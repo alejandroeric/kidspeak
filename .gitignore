@@ -1,0 +1,25 @@
+# Dependencias y build
+node_modules/
+dist/
+dist-ssr/
+*.local
+*.log
+coverage/
+test-results/
+playwright-report/
+
+# Secretos: nunca al repo
+.env
+.env.*
+!.env.example
+supabase/.temp/
+
+# Archivos temporales de Word
+~$*
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Prompt original (con datos personales): queda solo en la carpeta local
+prompt ingles.docx

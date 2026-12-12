@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/nunito";
+@import "@fontsource/fredoka/500.css";
+@import "@fontsource/fredoka/600.css";
+
+/*
+  Tema "Cuaderno de aventuras".
+  Colores planos, como lápices sobre papel. Sin rojo: el error se marca con la pista amarilla.
+  Contrastes medidos (WCAG 2.2): tinta/papel 13,4 · blanco/violeta 7,6 · tinta/amarillo 8,9 ·
+  blanco/turquesa 5,0 · tinta-suave/papel 6,2.
+*/
+@theme {
+  --color-papel: #fbf6ec;
+  --color-superficie: #fffdf8;
+  --color-tinta: #2a2350;
+  --color-tinta-suave: #5e5878;
+  --color-violeta: #5b3fa8;
+  --color-violeta-hundido: #4a3290;
+  --color-indigo: #3a3f9e;
+  --color-turquesa: #0e7c75;
+  --color-turquesa-claro: #d3f0ec;
+  --color-amarillo: #f6c445;
+  --color-amarillo-claro: #fff1c7;
+  --color-amarillo-borde: #c98a00;
+  --color-naranja-suave: #f2a65a;
+  --color-linea: #e4dccb;
+  --color-bloqueado: #8f8aa3;
+
+  --font-titulo: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-texto: "Nunito Variable", ui-rounded, system-ui, sans-serif;
+
+  /* Sombra dura y corta: "sticker pegado en el cuaderno". */
+  --shadow-sticker: 0 4px 0 0 var(--color-tinta);
+  --shadow-sticker-hundido: 0 1px 0 0 var(--color-tinta);
+}
+
+/* Variables que usan los componentes de shadcn, mapeadas a la paleta. */
+@theme inline {
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --radius: 0.875rem;
+  --background: var(--color-papel);
+  --foreground: var(--color-tinta);
+  --card: var(--color-superficie);
+  --card-foreground: var(--color-tinta);
+  --primary: var(--color-violeta);
+  --primary-foreground: #ffffff;
+  --secondary: var(--color-superficie);
+  --secondary-foreground: var(--color-tinta);
+  --muted: var(--color-papel);
+  --muted-foreground: var(--color-tinta-suave);
+  --accent: var(--color-amarillo-claro);
+  --accent-foreground: var(--color-tinta);
+  --border: var(--color-linea);
+  --input: var(--color-tinta-suave);
+  --ring: var(--color-indigo);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    font-size: 16px;
+  }
+  @media (min-width: 768px) {
+    html {
+      font-size: 18px;
+    }
+  }
+  body {
+    @apply bg-background font-texto text-foreground antialiased;
+    line-height: 1.55;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-titulo text-indigo;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  /* Foco visible siempre que se navega con teclado. */
+  :focus-visible {
+    outline: 3px solid var(--color-indigo);
+    outline-offset: 3px;
+  }
+}
