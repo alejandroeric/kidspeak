@@ -90,6 +90,15 @@
       font-size: 18px;
     }
   }
+  /* Preferencia "Letra más grande" del perfil: todo escala porque los tamaños usan rem. */
+  html.letra-grande {
+    font-size: 19px;
+  }
+  @media (min-width: 768px) {
+    html.letra-grande {
+      font-size: 21px;
+    }
+  }
   body {
     @apply bg-background font-texto text-foreground antialiased;
     line-height: 1.55;

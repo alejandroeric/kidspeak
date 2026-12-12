@@ -1,0 +1,111 @@
+import { MotionConfig } from 'motion/react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { salir } from '@/auth/acciones'
+import { Button } from '@/components/ui/button'
+import { supabase } from '@/lib/supabase'
+import { perfilVacio, type DatosPerfil, type Perfil } from '@/perfil/perfil'
+import { Candado } from '@/pantallas/Candado'
+import { FormPerfil } from '@/pantallas/FormPerfil'
+import { Inicio, type EstadoNube } from '@/pantallas/Inicio'
+import { Mensaje } from '@/pantallas/Mensaje'
+import { crearFuenteSupabase } from '@/storage/fuenteSupabase'
+import { crearRepositorioPerfiles } from '@/storage/repositorioPerfiles'
+
+type Acceso = 'verificando' | 'si' | 'no'
+type Vista = 'alumna' | 'candado' | 'adulto'
+
+const claveMiembro = (id: string) => `kidspeak-miembro-${id}`
+
+/** Pregunta a la base si la cuenta está en kidspeak.miembros. Sin internet, usa la última respuesta. */
+async function verificarMiembro(usuarioId: string): Promise<boolean> {
+  const { data, error } = await supabase.from('miembros').select('usuario_id').eq('usuario_id', usuarioId).maybeSingle()
+  if (error) return localStorage.getItem(claveMiembro(usuarioId)) === 'si'
+  localStorage.setItem(claveMiembro(usuarioId), data ? 'si' : 'no')
+  return Boolean(data)
+}
+
+export function AppConSesion({ usuarioId }: { usuarioId: string }) {
+  const repo = useMemo(() => crearRepositorioPerfiles(usuarioId, crearFuenteSupabase(supabase)), [usuarioId])
+  const [acceso, setAcceso] = useState<Acceso>('verificando')
+  const [perfil, setPerfil] = useState<Perfil | null | undefined>(undefined)
+  const [nube, setNube] = useState<EstadoNube>('sincronizando')
+  const [vista, setVista] = useState<Vista>('alumna')
+
+  const sincronizar = useCallback(async () => {
+    setNube('sincronizando')
+    const r = await repo.sincronizar()
+    setPerfil(await repo.obtener())
+    setNube(r === 'ok' && (await repo.cantidadPendientes()) === 0 ? 'guardado' : 'sin-conexion')
+  }, [repo])
+
+  useEffect(() => {
+    let vigente = true
+    verificarMiembro(usuarioId).then(async (ok) => {
+      if (!vigente) return
+      setAcceso(ok ? 'si' : 'no')
+      if (!ok) return
+      const local = await repo.obtener() // primero lo local: la app arranca aunque no haya internet
+      if (vigente && local) setPerfil(local)
+      await sincronizar()
+    })
+    const alVolver = () => void sincronizar()
+    window.addEventListener('online', alVolver)
+    return () => {
+      vigente = false
+      window.removeEventListener('online', alVolver)
+    }
+  }, [usuarioId, repo, sincronizar])
+
+  // Preferencias que afectan a toda la app.
+  const letraGrande = perfil?.preferencias.letraGrande ?? false
+  useEffect(() => {
+    document.documentElement.classList.toggle('letra-grande', letraGrande)
+  }, [letraGrande])
+
+  async function guardar(datos: DatosPerfil) {
+    const nuevo: Perfil = { ...datos, id: perfil?.id ?? crypto.randomUUID(), actualizadoEn: new Date().toISOString() }
+    await repo.guardar(nuevo)
+    setPerfil(nuevo)
+    setVista('alumna')
+    void sincronizar()
+  }
+
+  const contenido = (() => {
+    if (acceso === 'verificando' || perfil === undefined) return <Mensaje emocion="pensando" titulo="Preparando todo…" />
+    if (acceso === 'no')
+      return (
+        <Mensaje emocion="confundida" titulo="Esta cuenta no tiene acceso a KidSpeak">
+          <p>Si es un error, el adulto que administra la app tiene que sumarte como miembro.</p>
+          <Button variant="outline" onClick={() => void salir()}>
+            Salir
+          </Button>
+        </Mensaje>
+      )
+    if (perfil === null || vista === 'adulto') {
+      if (vista !== 'adulto') {
+        // Primera vez: el perfil lo carga el adulto, así que también pasa por el candado.
+        return <Candado onAbrir={() => setVista('adulto')} />
+      }
+      return (
+        <div className="mx-auto max-w-3xl px-4 py-8 md:px-8">
+          <FormPerfil
+            titulo={perfil ? 'Perfil de la alumna' : 'Primero, el perfil de la alumna'}
+            textoGuardar={perfil ? 'Guardar cambios' : 'Crear perfil'}
+            inicial={perfil ?? perfilVacio()}
+            onGuardar={guardar}
+            onCancelar={perfil ? () => setVista('alumna') : undefined}
+          />
+          <div className="mt-10 border-t-2 border-linea pt-6">
+            <Button variant="outline" onClick={() => void salir()}>
+              Cerrar sesión en esta compu
+            </Button>
+          </div>
+        </div>
+      )
+    }
+    if (vista === 'candado') return <Candado onAbrir={() => setVista('adulto')} onCancelar={() => setVista('alumna')} />
+    return <Inicio perfil={perfil} estadoNube={nube} onModoAdulto={() => setVista('candado')} />
+  })()
+
+  return <MotionConfig reducedMotion={perfil?.preferencias.bajoEstimulo ? 'always' : 'user'}>{contenido}</MotionConfig>
+}
