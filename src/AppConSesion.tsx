@@ -74,7 +74,7 @@ export function AppConSesion({ usuarioId }: { usuarioId: string }) {
     if (acceso === 'verificando') return <Mensaje emocion="pensando" titulo="Preparando todo…" />
     if (acceso === 'no')
       return (
-        <Mensaje emocion="confundida" titulo="Esta cuenta no tiene acceso a KidSpeak">
+        <Mensaje emocion="confundida" titulo="Esta cuenta no tiene acceso a English Adventure">
           <p>Si es un error, el adulto que administra la app tiene que sumarte como miembro.</p>
           <Button variant="outline" onClick={() => void salir()}>
             Salir

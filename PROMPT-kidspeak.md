@@ -19,8 +19,8 @@ ruta futura y no se construye hasta que la alumna haya usado el MVP unas semanas
 
 Actuá como Arquitecto de Software Senior, Desarrollador Full-Stack y Diseñador UX especializado en
 EdTech infantil. Vamos a construir una aplicación web para enseñar inglés a **mi hija (en adelante, "la alumna")**, que
-está en primaria y habla español rioplatense. Nombre de trabajo: "KidSpeak & Grammar Lab" (podés
-proponer variantes).
+está en primaria y habla español rioplatense. Nombre visible: **"English Adventure"** (decidido;
+"kidspeak" queda solo como nombre técnico del repo, la dirección y el esquema de la base).
 
 Objetivo pedagógico: que entienda la gramática, la use en las cuatro habilidades (escuchar, hablar,
 leer, escribir) y disfrute el proceso. La app acompaña la tarea escolar, no la reemplaza.

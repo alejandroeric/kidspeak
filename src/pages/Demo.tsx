@@ -37,7 +37,7 @@ export function Demo() {
     <main className="mx-auto flex max-w-5xl flex-col gap-12 px-4 py-8 md:px-8 md:py-12">
       <header className="flex flex-col gap-2">
         <p className="font-titulo text-sm tracking-wide text-tinta-suave uppercase">Demo · Etapa 1</p>
-        <h1 className="text-4xl md:text-5xl">KidSpeak</h1>
+        <h1 className="text-4xl md:text-5xl">English Adventure</h1>
         <p className="max-w-[65ch] text-tinta-suave">
           Katy provisoria, el mapa de camino y el tema "Cuaderno de aventuras".
         </p>
