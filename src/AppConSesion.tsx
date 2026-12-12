@@ -71,7 +71,7 @@ export function AppConSesion({ usuarioId }: { usuarioId: string }) {
   }
 
   const contenido = (() => {
-    if (acceso === 'verificando' || perfil === undefined) return <Mensaje emocion="pensando" titulo="Preparando todo…" />
+    if (acceso === 'verificando') return <Mensaje emocion="pensando" titulo="Preparando todo…" />
     if (acceso === 'no')
       return (
         <Mensaje emocion="confundida" titulo="Esta cuenta no tiene acceso a KidSpeak">
@@ -81,6 +81,8 @@ export function AppConSesion({ usuarioId }: { usuarioId: string }) {
           </Button>
         </Mensaje>
       )
+    // El perfil se carga recién después de confirmar el acceso; sin acceso nunca llega.
+    if (perfil === undefined) return <Mensaje emocion="pensando" titulo="Preparando todo…" />
     if (perfil === null || vista === 'adulto') {
       if (vista !== 'adulto') {
         // Primera vez: el perfil lo carga el adulto, así que también pasa por el candado.
