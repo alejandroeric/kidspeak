@@ -1,0 +1,135 @@
+{
+  "principios": [
+    {
+      "id": "descubrir-antes",
+      "principio": "Primero ejemplos y después la regla: que ella note el patrón antes de que se lo digan.",
+      "porque": "Notar el patrón por sí misma (enseñanza inductiva y \"noticing\") fija mejor la regla que recibirla hecha."
+    },
+    {
+      "id": "simple-aunque-incompleto",
+      "principio": "Simplificar la regla al nivel de ella, aunque quede incompleta, y sumar excepciones de a una.",
+      "porque": "Los menores de 12 todavía no aprovechan explicaciones gramaticales largas; una idea clara por vez sí."
+    },
+    {
+      "id": "andamiaje",
+      "principio": "Dar la ayuda justa, mirando qué hizo, y retirarla a medida que puede sola.",
+      "porque": "El andamiaje (scaffolding) ajustado a la respuesta de cada chico es lo que más mejora la precisión."
+    },
+    {
+      "id": "pista-antes-que-respuesta",
+      "principio": "Ante un error, primero una pista que la haga pensar; la respuesta correcta, solo al final.",
+      "porque": "Las pistas que invitan a autocorregirse funcionan mejor que darle la forma correcta, sobre todo en gramática."
+    },
+    {
+      "id": "error-sin-castigo",
+      "principio": "Equivocarse es parte de aprender: nunca rojo, nunca puntaje bajo, siempre un paso siguiente.",
+      "porque": "Con miedo a equivocarse los chicos dejan de intentar, y sin intentar no hay práctica."
+    },
+    {
+      "id": "practica-con-sentido",
+      "principio": "Practicar con su vida, sus intereses y oraciones que podría decir de verdad.",
+      "porque": "La práctica con significado se recuerda más que las oraciones sueltas sin contexto."
+    },
+    {
+      "id": "cuatro-habilidades",
+      "principio": "Cada tema se escucha, se dice, se lee y se escribe, no solo se completa.",
+      "porque": "Usar la estructura en distintas habilidades la vuelve propia."
+    }
+  ],
+  "escalera": [
+    {
+      "orden": 1,
+      "id": "pista",
+      "nombre": "Pista corta",
+      "queHace": "Señala dónde mirar sin decir la respuesta.",
+      "ejemplo": "Fijate quién hace la acción: ¿es una persona o varias?"
+    },
+    {
+      "orden": 2,
+      "id": "regla-simple",
+      "nombre": "Regla en una frase",
+      "queHace": "Recuerda la regla del tema con palabras simples, aplicada a esta oración.",
+      "ejemplo": "Con he, she o it, el verbo lleva una s al final."
+    },
+    {
+      "orden": 3,
+      "id": "analogia",
+      "nombre": "Analogía",
+      "queHace": "Explica la idea comparándola con algo de su vida.",
+      "ejemplo": "La s es como un timbre que suena solo cuando pasa he, she o it."
+    },
+    {
+      "orden": 4,
+      "id": "comparar-espanol",
+      "nombre": "Comparar con el castellano",
+      "queHace": "Muestra en qué se parece y en qué se diferencia del castellano, para desarmar la trampa.",
+      "ejemplo": "En castellano decimos \"juega\" sin pensar; en inglés, esa a final es la s de plays."
+    },
+    {
+      "orden": 5,
+      "id": "bloques-color",
+      "nombre": "Bloques de color",
+      "queHace": "Arma la oración en partes de color (quién, ayudante, acción, resto) y muestra cuál cambia.",
+      "ejemplo": "[She] [plays] [football]: mirá cómo el bloque verde cambia cuando el azul es She."
+    },
+    {
+      "orden": 6,
+      "id": "ejemplo-cotidiano",
+      "nombre": "Ejemplo de su vida",
+      "queHace": "Da dos o tres ejemplos nuevos con sus intereses, del más fácil al más parecido al ejercicio.",
+      "ejemplo": "Tu perro come mucho: My dog eats a lot. Vos comés mucho: I eat a lot."
+    },
+    {
+      "orden": 7,
+      "id": "paso-a-paso",
+      "nombre": "Paso a paso",
+      "queHace": "Resuelve un ejercicio parecido (no el mismo) en pasos chiquitos, preguntándole en cada paso.",
+      "ejemplo": "1) ¿Quién? He. 2) ¿Lleva s? Sí. 3) Entonces: He runs."
+    },
+    {
+      "orden": 8,
+      "id": "modelo-y-repetir",
+      "nombre": "Mostrar y volver a probar",
+      "queHace": "Muestra la respuesta de este ejercicio con su porqué y le propone un ejercicio gemelo para probar sola.",
+      "ejemplo": "Era plays, porque es she. ¿Probamos con otro igual?"
+    }
+  ],
+  "tiposDeError": [
+    {
+      "id": "forma-del-verbo",
+      "nombre": "Forma del verbo",
+      "comoSeVe": "Falta o sobra una terminación: she play, he can swims, did you played.",
+      "empezarPor": "pista"
+    },
+    {
+      "id": "falta-ayudante",
+      "nombre": "Falta o sobra el ayudante",
+      "comoSeVe": "Se olvida am/is/are, do/does o did: she happy, you like pizza?",
+      "empezarPor": "bloques-color"
+    },
+    {
+      "id": "orden",
+      "nombre": "Orden de las palabras",
+      "comoSeVe": "Palabras en el orden del castellano: a dog big, where you are?",
+      "empezarPor": "bloques-color"
+    },
+    {
+      "id": "trampa-del-espanol",
+      "nombre": "Traducción palabra por palabra",
+      "comoSeVe": "Copia una estructura del castellano: I have ten years, it has a cat (por hay).",
+      "empezarPor": "comparar-espanol"
+    },
+    {
+      "id": "palabra-equivocada",
+      "nombre": "Palabra parecida equivocada",
+      "comoSeVe": "Elige una palabra cercana pero incorrecta: in por on, his por her, this por these.",
+      "empezarPor": "analogia"
+    },
+    {
+      "id": "ortografia",
+      "nombre": "Ortografía",
+      "comoSeVe": "La idea está bien pero la palabra está mal escrita: watchs, babys, runing.",
+      "empezarPor": "regla-simple"
+    }
+  ]
+}

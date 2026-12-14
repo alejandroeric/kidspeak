@@ -1,0 +1,335 @@
+[
+  {
+    "id": "to-be", "titulo": "Verb To Be", "nombreEs": "El verbo ser y estar", "area": "gramatica", "nivel": "preA1",
+    "prerrequisitos": [],
+    "ideaClave": "Un solo verbo sirve para ser y para estar, y cambia de forma según quién: I am, you are, she is.",
+    "enfoque": "Arrancar por I am con datos de ella misma, después he/she/it is y por último we/you/they are. Negar agregando not y preguntar dando vuelta el orden.",
+    "trampaDelEspanol": "Como en castellano se dice \"es lindo\" sin sujeto, se olvidan el it o el verbo: \"Is big\" o \"She happy\".",
+    "ejemplos": ["I am ten years old.", "She is my friend.", "Are you happy?"],
+    "sonidos": ["th-sonora", "finales"], "preparado": true
+  },
+  {
+    "id": "have-got", "titulo": "Have Got", "nombreEs": "Tener", "area": "gramatica", "nivel": "preA1",
+    "prerrequisitos": ["to-be"],
+    "ideaClave": "Para decir lo que tenés se usa have got; con he, she o it cambia a has got.",
+    "enfoque": "Mostrar con cosas de ella (mascotas, hermanos, útiles). Practicar el cambio have/has y la pregunta Have you got...?",
+    "trampaDelEspanol": "Traducen \"tengo diez años\" como \"I have ten years\": la edad va con to be.",
+    "ejemplos": ["I have got a dog.", "She has got long hair.", "Have you got a pencil?"],
+    "sonidos": ["h-aspirada", "v-b"], "preparado": true
+  },
+  {
+    "id": "can", "titulo": "Can / Can't", "nombreEs": "Poder y saber hacer", "area": "gramatica", "nivel": "preA1",
+    "prerrequisitos": ["to-be"],
+    "ideaClave": "Can sirve para lo que sabés o podés hacer, y es igual para todos: I can, she can.",
+    "enfoque": "Jugar con habilidades (nadar, andar en bici, silbar). Remarcar que después de can el verbo va sin s y sin to.",
+    "trampaDelEspanol": "Le ponen s o to al verbo como en \"She can swims\" o \"I can to swim\".",
+    "ejemplos": ["I can ride a bike.", "Penguins can't fly.", "Can you swim?"],
+    "sonidos": ["finales"], "preparado": true
+  },
+  {
+    "id": "plurales", "titulo": "Plurals", "nombreEs": "Uno y muchos", "area": "gramatica", "nivel": "preA1",
+    "prerrequisitos": ["to-be"],
+    "ideaClave": "Para muchos se agrega s; algunas palabras llevan es o ies, y unas pocas cambian enteras.",
+    "enfoque": "Clasificar palabras en tres cajas (s, es/ies, especiales) y que descubra la regla mirando ejemplos antes de decírsela.",
+    "trampaDelEspanol": "Le agregan s a los adjetivos, como en \"bigs cats\": en inglés los adjetivos no tienen plural.",
+    "ejemplos": ["one cat, two cats", "one box, three boxes", "one child, two children"],
+    "sonidos": ["finales"], "preparado": true
+  },
+  {
+    "id": "preposiciones", "titulo": "Prepositions of Place", "nombreEs": "Dónde está cada cosa", "area": "gramatica", "nivel": "preA1",
+    "prerrequisitos": ["to-be"],
+    "ideaClave": "Palabras cortas que dicen dónde está algo: in, on, under, next to, behind, in front of.",
+    "enfoque": "Siempre con una imagen o con objetos reales: mover un juguete y decir dónde quedó.",
+    "trampaDelEspanol": "En castellano \"en\" sirve para dentro y para encima; en inglés son dos: in y on.",
+    "ejemplos": ["The cat is under the table.", "My book is in my bag.", "The ball is next to the box."],
+    "sonidos": ["th-sonora", "schwa"], "preparado": true
+  },
+  {
+    "id": "present-simple", "titulo": "Present Simple", "nombreEs": "El presente de todos los días", "area": "gramatica", "nivel": "A1",
+    "prerrequisitos": ["to-be"],
+    "ideaClave": "Para lo que pasa siempre o seguido; con he, she o it el verbo lleva una s al final.",
+    "enfoque": "Afirmativa con rutinas de ella, después la s de la tercera persona y recién después don't/doesn't y las preguntas con do/does.",
+    "trampaDelEspanol": "Preguntan sin do (\"You like pizza?\") o mezclan does con la s (\"Does she likes?\").",
+    "ejemplos": ["I play football on Saturdays.", "She watches TV every day.", "Does he like apples?"],
+    "sonidos": ["finales", "sh"], "preparado": true
+  },
+  {
+    "id": "articulos", "titulo": "A, An, The", "nombreEs": "Un, una, el, la", "area": "gramatica", "nivel": "preA1",
+    "prerrequisitos": [],
+    "ideaClave": "A y an son \"un/una\" (an antes de sonido de vocal); the es \"el, la, los, las\".",
+    "enfoque": "Escuchar el sonido inicial para elegir a o an (an apple, a banana). Mostrar que the no cambia por género ni número.",
+    "trampaDelEspanol": "Buscan femenino y masculino, o ponen the donde el castellano usa artículo general (\"The dogs are nice\" para hablar de todos los perros).",
+    "ejemplos": ["I have got an apple.", "It is a big dog.", "The sun is hot."],
+    "sonidos": ["th-sonora", "schwa"], "preparado": false
+  },
+  {
+    "id": "adjetivos", "titulo": "Adjectives", "nombreEs": "Cómo son las cosas", "area": "gramatica", "nivel": "preA1",
+    "prerrequisitos": ["to-be"],
+    "ideaClave": "El adjetivo va antes de la cosa y nunca cambia: a big dog, two big dogs.",
+    "enfoque": "Describir animales y personajes. Practicar el orden con bloques: primero cómo es, después qué es.",
+    "trampaDelEspanol": "Dicen \"a dog big\" como en castellano, o le ponen plural al adjetivo.",
+    "ejemplos": ["a red car", "She has got blue eyes.", "The small cats are funny."],
+    "sonidos": ["schwa"], "preparado": false
+  },
+  {
+    "id": "posesivos", "titulo": "My, Your, His, Her", "nombreEs": "De quién es", "area": "gramatica", "nivel": "preA1",
+    "prerrequisitos": ["to-be"],
+    "ideaClave": "Hay una palabra para cada dueño: my, your, his, her, its, our, their. Y con nombres se usa 's: Tom's bike.",
+    "enfoque": "Señalar cosas de distintas personas. Remarcar que his es de él y her es de ella, aunque la cosa sea de otro género.",
+    "trampaDelEspanol": "En castellano \"su\" sirve para él y ella; en inglés hay que elegir his o her según el dueño.",
+    "ejemplos": ["This is my bag.", "Her name is Ana.", "It is Tom's bike."],
+    "sonidos": ["h-aspirada"], "preparado": false
+  },
+  {
+    "id": "demostrativos", "titulo": "This, That, These, Those", "nombreEs": "Esto, eso, estos, esos", "area": "gramatica", "nivel": "preA1",
+    "prerrequisitos": ["to-be", "plurales"],
+    "ideaClave": "This y these para lo que está cerca; that y those para lo que está lejos. These y those son plurales.",
+    "enfoque": "Usar el cuerpo: tocar lo cercano (this) y señalar lo lejano (that). Después pasar a plural.",
+    "trampaDelEspanol": "Confunden this y these porque suenan parecido.",
+    "ejemplos": ["This is my pencil.", "Those birds are big.", "Is that your house?"],
+    "sonidos": ["th-sonora", "i-corta-larga"], "preparado": false
+  },
+  {
+    "id": "there-is", "titulo": "There Is / There Are", "nombreEs": "Hay", "area": "gramatica", "nivel": "preA1",
+    "prerrequisitos": ["to-be", "plurales"],
+    "ideaClave": "\"Hay\" se dice there is para una cosa y there are para varias.",
+    "enfoque": "Describir una habitación o una imagen y contar cosas. Practicar la pregunta Is there...? / Are there...?",
+    "trampaDelEspanol": "Como \"hay\" no cambia en castellano, usan there is con plurales, o dicen \"It has\".",
+    "ejemplos": ["There is a cat in the garden.", "There are three books on the table.", "Is there a park near your house?"],
+    "sonidos": ["th-sonora"], "preparado": false
+  },
+  {
+    "id": "imperativos", "titulo": "Imperatives", "nombreEs": "Dar órdenes e instrucciones", "area": "gramatica", "nivel": "preA1",
+    "prerrequisitos": [],
+    "ideaClave": "Para pedir u ordenar se usa el verbo solo, sin sujeto: Open the door. Para prohibir, Don't.",
+    "enfoque": "Juegos tipo Simón dice. Mostrar que es igual para una persona o para muchas.",
+    "trampaDelEspanol": "Agregan you al principio o conjugan el verbo.",
+    "ejemplos": ["Open your book.", "Don't run!", "Let's play!"],
+    "sonidos": [], "preparado": false
+  },
+  {
+    "id": "preguntas-wh", "titulo": "Wh- Questions", "nombreEs": "Preguntas con qué, dónde, quién", "area": "gramatica", "nivel": "preA1",
+    "prerrequisitos": ["to-be"],
+    "ideaClave": "La palabra de pregunta va primero y después el orden de pregunta: What is...? Where are...?",
+    "enfoque": "Presentar what, where, who, how old y how many con preguntas sobre ella. Respuestas cortas primero.",
+    "trampaDelEspanol": "Mantienen el orden de afirmación: \"Where you are?\".",
+    "ejemplos": ["What is your name?", "Where is my pencil?", "How many dogs have you got?"],
+    "sonidos": ["h-aspirada"], "preparado": false
+  },
+  {
+    "id": "present-continuous", "titulo": "Present Continuous", "nombreEs": "Lo que está pasando ahora", "area": "gramatica", "nivel": "preA1",
+    "prerrequisitos": ["to-be"],
+    "ideaClave": "Para lo que pasa en este momento: am/is/are más el verbo con -ing.",
+    "enfoque": "Describir imágenes en movimiento. Contrastar con el presente simple recién cuando el continuo esté firme.",
+    "trampaDelEspanol": "Se olvidan del am/is/are: \"She playing\". También lo usan para rutinas.",
+    "ejemplos": ["I am reading a book.", "They are playing in the park.", "Is she sleeping?"],
+    "sonidos": ["finales"], "preparado": false
+  },
+  {
+    "id": "like-ing", "titulo": "Like + -ing", "nombreEs": "Lo que me gusta hacer", "area": "gramatica", "nivel": "A1",
+    "prerrequisitos": ["present-simple"],
+    "ideaClave": "Para decir lo que te gusta hacer se usa like, love o hate y el verbo con -ing.",
+    "enfoque": "Encuestas entre amigos: Do you like swimming? Mostrar que la persona que gusta es el sujeto.",
+    "trampaDelEspanol": "Traducen \"me gusta\" al revés (\"Me like\") o ponen el verbo sin -ing.",
+    "ejemplos": ["I like swimming.", "She loves drawing.", "Do you like dancing?"],
+    "sonidos": ["finales"], "preparado": false
+  },
+  {
+    "id": "contables", "titulo": "Some, Any, How Much, How Many", "nombreEs": "Cosas que se cuentan y que no", "area": "gramatica", "nivel": "A1",
+    "prerrequisitos": ["plurales", "there-is"],
+    "ideaClave": "Algunas cosas se cuentan (apples) y otras no (water). Some en afirmaciones, any en preguntas y negaciones.",
+    "enfoque": "Hacer una lista de compras. Separar en dos cajas lo que se cuenta y lo que no.",
+    "trampaDelEspanol": "Ponen plural a lo que no se cuenta (\"breads\") o usan many con lo incontable.",
+    "ejemplos": ["There is some milk.", "Are there any apples?", "How much water do you drink?"],
+    "sonidos": [], "preparado": false
+  },
+  {
+    "id": "adverbios-frecuencia", "titulo": "Always, Usually, Never", "nombreEs": "Qué tan seguido", "area": "gramatica", "nivel": "A1",
+    "prerrequisitos": ["present-simple"],
+    "ideaClave": "Estas palabras dicen qué tan seguido pasa algo y van antes del verbo, pero después de am/is/are.",
+    "enfoque": "Una escalera del 100% al 0% con sus rutinas. Practicar la posición con bloques.",
+    "trampaDelEspanol": "Las ponen al final como en castellano o antes del to be (\"She always is late\").",
+    "ejemplos": ["I always brush my teeth.", "She never eats meat.", "He is usually happy."],
+    "sonidos": ["schwa"], "preparado": false
+  },
+  {
+    "id": "past-to-be", "titulo": "Was / Were", "nombreEs": "El pasado de ser y estar", "area": "gramatica", "nivel": "A1",
+    "prerrequisitos": ["to-be"],
+    "ideaClave": "Am e is pasan a was; are pasa a were.",
+    "enfoque": "Contar cómo era algo ayer o cuando era chica. Partir del to be que ya sabe.",
+    "trampaDelEspanol": "Usan was con you y con plurales.",
+    "ejemplos": ["I was at school yesterday.", "They were happy.", "Was it cold?"],
+    "sonidos": ["v-b"], "preparado": false
+  },
+  {
+    "id": "past-simple-regulares", "titulo": "Past Simple (regular verbs)", "nombreEs": "El pasado con -ed", "area": "gramatica", "nivel": "A1",
+    "prerrequisitos": ["present-simple", "past-to-be"],
+    "ideaClave": "Para lo que ya terminó se agrega -ed al verbo, igual para todos. Para negar y preguntar se usa did y el verbo vuelve a su forma base.",
+    "enfoque": "Contar qué hizo el fin de semana. Trabajar el sonido de -ed por separado y después did/didn't.",
+    "trampaDelEspanol": "Dejan el -ed después de did (\"Did you played?\") o leen la e de -ed.",
+    "ejemplos": ["I played football yesterday.", "She watched a film.", "Did you walk to school?"],
+    "sonidos": ["ed-pasado", "finales"], "preparado": false
+  },
+  {
+    "id": "past-simple-irregulares", "titulo": "Past Simple (irregular verbs)", "nombreEs": "Los pasados especiales", "area": "gramatica", "nivel": "A1",
+    "prerrequisitos": ["past-simple-regulares"],
+    "ideaClave": "Algunos verbos muy usados tienen su propio pasado: go → went, eat → ate, see → saw.",
+    "enfoque": "Aprenderlos de a pocos y por familias que suenan parecido (sing/sang, drink/drank). Juegos de memoria.",
+    "trampaDelEspanol": "Les agregan -ed (\"goed\") o usan el pasado después de did (\"Did you went?\").",
+    "ejemplos": ["We went to the beach.", "I ate a sandwich.", "Did she see the dog?"],
+    "sonidos": ["finales"], "preparado": false
+  },
+  {
+    "id": "comparativos", "titulo": "Comparatives and Superlatives", "nombreEs": "Comparar: más que y el más", "area": "gramatica", "nivel": "A1",
+    "prerrequisitos": ["adjetivos"],
+    "ideaClave": "Para comparar dos se agrega -er y than; para el número uno, the y -est. Con palabras largas, more y the most.",
+    "enfoque": "Comparar animales y alturas de la familia. Reglas de ortografía (big → bigger) después de entender la idea.",
+    "trampaDelEspanol": "Dicen \"more big\" o usan that en vez de than.",
+    "ejemplos": ["An elephant is bigger than a dog.", "She is the tallest in her class.", "This book is more interesting."],
+    "sonidos": ["th-sonora", "schwa"], "preparado": false
+  },
+  {
+    "id": "must", "titulo": "Must / Mustn't", "nombreEs": "Reglas: lo que hay que hacer y lo prohibido", "area": "gramatica", "nivel": "A1",
+    "prerrequisitos": ["can"],
+    "ideaClave": "Must es obligación y mustn't es prohibido. Funciona como can: igual para todos y sin to.",
+    "enfoque": "Armar las reglas del aula o de la casa. Relacionar con las señales (prohibido pasar).",
+    "trampaDelEspanol": "Agregan to (\"must to\") o confunden mustn't (prohibido) con \"no hace falta\".",
+    "ejemplos": ["You must wear a helmet.", "You mustn't run in the classroom.", "Must I go now?"],
+    "sonidos": ["finales"], "preparado": false
+  },
+  {
+    "id": "have-to", "titulo": "Have To", "nombreEs": "Tener que", "area": "gramatica", "nivel": "A1",
+    "prerrequisitos": ["present-simple", "must"],
+    "ideaClave": "Have to dice lo que tenés que hacer; con he, she o it es has to. En pasado, had to.",
+    "enfoque": "Hablar de tareas y obligaciones de la semana. Comparar con must y aclarar que don't have to es \"no hace falta\".",
+    "trampaDelEspanol": "Dicen \"I have that study\" por traducir \"tengo que\" palabra por palabra.",
+    "ejemplos": ["I have to do my homework.", "She has to get up early.", "Do we have to wear a uniform?"],
+    "sonidos": ["h-aspirada"], "preparado": false
+  },
+  {
+    "id": "adverbios-modo", "titulo": "Adverbs of Manner", "nombreEs": "Cómo se hace algo", "area": "gramatica", "nivel": "A1",
+    "prerrequisitos": ["adjetivos", "present-simple"],
+    "ideaClave": "Para decir cómo se hace algo se agrega -ly al adjetivo: quick → quickly. Algunos son especiales: good → well.",
+    "enfoque": "Hacer mímica de acciones de distintas maneras (caminar lento, rápido) y describirlas.",
+    "trampaDelEspanol": "Usan el adjetivo en vez del adverbio (\"She runs quick\") o \"good\" en vez de well.",
+    "ejemplos": ["The turtle walks slowly.", "She sings beautifully.", "He plays football well."],
+    "sonidos": ["finales"], "preparado": false
+  },
+  {
+    "id": "could", "titulo": "Could", "nombreEs": "Lo que podías hacer antes", "area": "gramatica", "nivel": "A1",
+    "prerrequisitos": ["can", "past-to-be"],
+    "ideaClave": "Could es el pasado de can: lo que sabías o podías hacer antes. También sirve para pedir con amabilidad.",
+    "enfoque": "Comparar cuando era bebé y ahora: I couldn't walk, now I can.",
+    "trampaDelEspanol": "Agregan -ed o to al verbo que sigue.",
+    "ejemplos": ["I could swim when I was five.", "She couldn't find her pencil.", "Could you help me, please?"],
+    "sonidos": ["finales"], "preparado": false
+  },
+  {
+    "id": "would-like", "titulo": "Would Like / Want To", "nombreEs": "Pedir y decir lo que querés", "area": "gramatica", "nivel": "A1",
+    "prerrequisitos": ["present-simple"],
+    "ideaClave": "Would like es la forma amable de querer algo; want to sirve para lo que querés hacer.",
+    "enfoque": "Juego de restaurante o kiosco. Practicar I'd like como frase completa.",
+    "trampaDelEspanol": "Usan \"I want\" para todo, que en inglés suena brusco al pedir.",
+    "ejemplos": ["I'd like an orange juice, please.", "Would you like some cake?", "I want to play outside."],
+    "sonidos": ["schwa"], "preparado": false
+  },
+  {
+    "id": "relativos", "titulo": "Who, Which, Where (relative clauses)", "nombreEs": "Que, el que, donde", "area": "gramatica", "nivel": "A1",
+    "prerrequisitos": ["preguntas-wh", "present-simple"],
+    "ideaClave": "Para dar más datos de algo dentro de la oración: who para personas, which para cosas, where para lugares.",
+    "enfoque": "Adivinanzas: It's an animal which has got a long neck. Unir dos oraciones cortas en una.",
+    "trampaDelEspanol": "Usan what para todo, porque en castellano \"que\" sirve para todo.",
+    "ejemplos": ["She is the girl who lives next door.", "This is the cake which I made.", "That's the park where we play."],
+    "sonidos": ["h-aspirada"], "preparado": false
+  },
+  {
+    "id": "going-to", "titulo": "Be Going To", "nombreEs": "Planes: lo que vas a hacer", "area": "gramatica", "nivel": "A2",
+    "prerrequisitos": ["to-be", "present-continuous"],
+    "ideaClave": "Para planes: am/is/are going to y el verbo. Es como el \"voy a\" del castellano.",
+    "enfoque": "Planear las vacaciones o el fin de semana. Mostrar que el to be cambia y el resto no.",
+    "trampaDelEspanol": "Se olvidan del am/is/are (\"I going to play\").",
+    "ejemplos": ["I am going to visit my grandma.", "It isn't going to rain today.", "Are you going to play?"],
+    "sonidos": ["schwa"], "preparado": false
+  },
+  {
+    "id": "will", "titulo": "Will", "nombreEs": "El futuro y las promesas", "area": "gramatica", "nivel": "A2",
+    "prerrequisitos": ["going-to"],
+    "ideaClave": "Will sirve para predecir, prometer o decidir en el momento. Es igual para todos y el verbo va sin to.",
+    "enfoque": "Predicciones divertidas sobre el futuro (In 2050, cars will fly). Comparar con going to para planes.",
+    "trampaDelEspanol": "Agregan to o conjugan el verbo después de will.",
+    "ejemplos": ["I think it will be sunny.", "I'll help you.", "Will you come to my party?"],
+    "sonidos": ["finales"], "preparado": false
+  },
+  {
+    "id": "past-continuous", "titulo": "Past Continuous", "nombreEs": "Lo que estaba pasando", "area": "gramatica", "nivel": "A2",
+    "prerrequisitos": ["present-continuous", "past-to-be"],
+    "ideaClave": "Para lo que estaba pasando en un momento del pasado: was/were y el verbo con -ing.",
+    "enfoque": "Contar una historia: qué estaba pasando cuando ocurrió algo (when). Línea de tiempo dibujada.",
+    "trampaDelEspanol": "Mezclan el uso con el pasado simple, o se olvidan del was/were.",
+    "ejemplos": ["I was reading when the phone rang.", "They were playing in the garden.", "What were you doing?"],
+    "sonidos": ["v-b", "finales"], "preparado": false
+  },
+  {
+    "id": "present-perfect", "titulo": "Present Perfect", "nombreEs": "Lo que hiciste alguna vez", "area": "gramatica", "nivel": "A2",
+    "prerrequisitos": ["past-simple-irregulares", "have-got"],
+    "ideaClave": "Have o has y el participio: sirve para experiencias (alguna vez) y cosas que acaban de pasar.",
+    "enfoque": "Encuesta Have you ever...? con experiencias divertidas. Sin fechas: si hay fecha, va pasado simple.",
+    "trampaDelEspanol": "Lo usan con ayer o con fechas, como en castellano rioplatense se usa el pasado para todo.",
+    "ejemplos": ["Have you ever been to the circus?", "I have never seen a whale.", "She has just finished."],
+    "sonidos": ["h-aspirada", "v-b"], "preparado": false
+  },
+  {
+    "id": "should", "titulo": "Should", "nombreEs": "Dar consejos", "area": "gramatica", "nivel": "A2",
+    "prerrequisitos": ["can"],
+    "ideaClave": "Should es para aconsejar: lo que conviene hacer. Igual para todos y sin to.",
+    "enfoque": "Dar consejos a un amigo con un problema (I'm tired → You should sleep).",
+    "trampaDelEspanol": "Agregan to después de should.",
+    "ejemplos": ["You should drink water.", "She shouldn't eat so many sweets.", "Should I wear a coat?"],
+    "sonidos": ["sh", "finales"], "preparado": false
+  },
+  {
+    "id": "may-might", "titulo": "May / Might", "nombreEs": "Lo que puede pasar", "area": "gramatica", "nivel": "A2",
+    "prerrequisitos": ["will"],
+    "ideaClave": "May y might dicen que algo puede pasar, pero no es seguro.",
+    "enfoque": "Hacer pronósticos del tiempo inciertos. Escala de seguridad: will (seguro) → might (quizás).",
+    "trampaDelEspanol": "Usan can para posibilidad (\"It can rain\") porque en castellano es \"puede\".",
+    "ejemplos": ["It might rain tomorrow.", "I may go to the party.", "She might be at home."],
+    "sonidos": [], "preparado": false
+  },
+  {
+    "id": "tag-questions", "titulo": "Tag Questions", "nombreEs": "¿No es cierto?", "area": "gramatica", "nivel": "A2",
+    "prerrequisitos": ["to-be", "present-simple"],
+    "ideaClave": "Una preguntita al final para confirmar: si la oración es positiva, la cola es negativa, y al revés.",
+    "enfoque": "Mostrar que reemplazan al \"¿no?\" o \"¿viste?\" del castellano. Practicar con to be primero.",
+    "trampaDelEspanol": "Usan siempre \"no?\" al final, o repiten el mismo signo (\"It's big, is it?\").",
+    "ejemplos": ["It's cold, isn't it?", "You like pizza, don't you?", "She can't swim, can she?"],
+    "sonidos": [], "preparado": false
+  },
+  {
+    "id": "numeros", "titulo": "Numbers", "nombreEs": "Los números", "area": "fundamentos", "nivel": "preA1",
+    "prerrequisitos": [],
+    "ideaClave": "Del 1 al 20 se aprenden de memoria; después se arman: twenty-one, thirty-five.",
+    "enfoque": "Contar cosas reales y jugar al bingo. Remarcar la diferencia de sonido entre thirteen y thirty.",
+    "trampaDelEspanol": "Confunden thirteen (13) y thirty (30): cambia dónde va la fuerza.",
+    "ejemplos": ["I am eleven.", "There are twenty-five children.", "thirteen, thirty"],
+    "sonidos": ["th-suave", "v-b"], "preparado": false
+  },
+  {
+    "id": "la-hora", "titulo": "Telling the Time", "nombreEs": "La hora", "area": "fundamentos", "nivel": "A1",
+    "prerrequisitos": ["numeros"],
+    "ideaClave": "What time is it? Se dice con o'clock, half past, quarter past y quarter to.",
+    "enfoque": "Con un reloj dibujado de agujas. Primero las en punto y las y media; después los cuartos.",
+    "trampaDelEspanol": "Traducen \"son las tres\" como \"are the three\": en inglés es It's three o'clock.",
+    "ejemplos": ["It's three o'clock.", "It's half past seven.", "School starts at eight."],
+    "sonidos": ["th-suave"], "preparado": false
+  },
+  {
+    "id": "fechas", "titulo": "Days, Months and Dates", "nombreEs": "Días, meses y fechas", "area": "fundamentos", "nivel": "preA1",
+    "prerrequisitos": ["numeros"],
+    "ideaClave": "Días y meses van con mayúscula; para el día del mes se usan los ordinales: first, second, third.",
+    "enfoque": "Su cumpleaños y el calendario de la clase. Preposiciones: on Monday, in July.",
+    "trampaDelEspanol": "Los escriben con minúscula como en castellano y dicen \"in Monday\".",
+    "ejemplos": ["My birthday is on the third of May.", "We have English on Tuesday.", "It is cold in July."],
+    "sonidos": ["th-suave", "schwa"], "preparado": false
+  }
+]

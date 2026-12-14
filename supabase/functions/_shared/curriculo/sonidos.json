@@ -1,0 +1,82 @@
+[
+  {
+    "id": "th-suave",
+    "nombre": "th suave (como en three)",
+    "ejemplos": ["three", "think", "thank you", "bathroom"],
+    "seConfundeCon": "la t o la f: decir \"tri\" o \"fri\"",
+    "consejo": "Sacá apenas la punta de la lengua entre los dientes de arriba y abajo y soplá despacito, sin voz. Es como la z de España.",
+    "pares": [["three", "tree"], ["think", "sink"]]
+  },
+  {
+    "id": "th-sonora",
+    "nombre": "th con voz (como en this)",
+    "ejemplos": ["this", "that", "mother", "they"],
+    "seConfundeCon": "la d: decir \"dis\" en vez de this",
+    "consejo": "Misma posición que la th suave, con la lengua entre los dientes, pero ahora con voz: tiene que vibrar un poquito.",
+    "pares": [["they", "day"], ["then", "den"]]
+  },
+  {
+    "id": "v-b",
+    "nombre": "v de vaca distinta de b",
+    "ejemplos": ["very", "van", "seven", "five"],
+    "seConfundeCon": "la b: en castellano la b y la v suenan igual",
+    "consejo": "Para la v, apoyá los dientes de arriba sobre el labio de abajo y hacé vibrar. Para la b, juntá los dos labios.",
+    "pares": [["very", "berry"], ["van", "ban"]]
+  },
+  {
+    "id": "i-corta-larga",
+    "nombre": "i corta e i larga",
+    "ejemplos": ["ship", "sheep", "sit", "seat"],
+    "seConfundeCon": "una sola i del castellano para las dos",
+    "consejo": "La i larga (sheep) es una sonrisa estirada y larga. La i corta (ship) es cortita y más relajada, casi entre i y e.",
+    "pares": [["ship", "sheep"], ["sit", "seat"], ["live", "leave"]]
+  },
+  {
+    "id": "sh",
+    "nombre": "sh (como en she)",
+    "ejemplos": ["she", "shoes", "fish", "shop"],
+    "seConfundeCon": "la s o la ch",
+    "consejo": "Poné los labios hacia adelante como para pedir silencio (shhh) y soplá suave.",
+    "pares": [["she", "see"], ["shoes", "choose"]]
+  },
+  {
+    "id": "h-aspirada",
+    "nombre": "h que suena (como en hello)",
+    "ejemplos": ["hello", "house", "happy", "have"],
+    "seConfundeCon": "la j fuerte, o dejarla muda como en castellano",
+    "consejo": "Es solo aire, como cuando empañás un vidrio con el aliento: suave, sin raspar la garganta.",
+    "pares": [["hat", "at"], ["hear", "ear"]]
+  },
+  {
+    "id": "s-inicial",
+    "nombre": "s al principio sin e delante",
+    "ejemplos": ["school", "Spain", "star", "small"],
+    "seConfundeCon": "agregar una e: decir \"eschool\"",
+    "consejo": "Empezá directo con la s, como una víbora: sssschool. Nada antes de la s.",
+    "pares": []
+  },
+  {
+    "id": "finales",
+    "nombre": "consonantes del final",
+    "ejemplos": ["plays", "watched", "cats", "jumped"],
+    "seConfundeCon": "comerse el final de la palabra",
+    "consejo": "El final cambia el significado: cat no es lo mismo que cats. Terminá la palabra con fuerza, como si la cerraras con una tapa.",
+    "pares": [["cat", "cats"], ["play", "played"]]
+  },
+  {
+    "id": "ed-pasado",
+    "nombre": "-ed del pasado",
+    "ejemplos": ["played", "jumped", "wanted", "needed"],
+    "seConfundeCon": "leer la e: decir \"play-ed\"",
+    "consejo": "Casi siempre la e no suena: played suena \"pleid\", jumped suena \"yampt\". Solo suena \"id\" después de t o d: wanted, needed.",
+    "pares": []
+  },
+  {
+    "id": "schwa",
+    "nombre": "vocal floja (la a de banana)",
+    "ejemplos": ["banana", "teacher", "about", "the"],
+    "seConfundeCon": "pronunciar todas las vocales claras como en castellano",
+    "consejo": "En inglés muchas vocales sin fuerza suenan cortitas y flojas, como un \"eh\" sin ganas. En ba-NA-na, solo la del medio suena clara.",
+    "pares": []
+  }
+]

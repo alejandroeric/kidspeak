@@ -1,8 +1,12 @@
-# Prompt: KidSpeak & Grammar Lab — v3 (MVP)
+# Prompt: English Adventure — v4
 
-Versión corregida del prompt maestro v2 (`prompt ingles.docx`). Este archivo es la única fuente de
-verdad: se construye **solo el MVP (etapas de la sección 13)**, una etapa por vez. La sección 14 es la hoja de
-ruta futura y no se construye hasta que la alumna haya usado el MVP unas semanas.
+Versión 4 del prompt maestro (la v2 es `prompt ingles.docx`; la v3 limitaba el MVP a 6 temas fijos).
+Este archivo es la única fuente de verdad: se construye **una etapa de la sección 13 por vez**. La
+sección 14 es la hoja de ruta futura y no se construye hasta que la alumna use la app unas semanas.
+
+**Cambio de rumbo de la v4 (2026-12-14):** la app se organiza alrededor de **lo que la alumna está
+estudiando en el colegio**. Cualquier tema que cargue se convierte en una Misión completa. Los 6
+temas preparados de la v3 quedan como contenido revisado de apoyo, no como límite.
 
 ## Cómo trabajar (leer primero)
 
@@ -24,6 +28,19 @@ está en primaria y habla español rioplatense. Nombre visible: **"English Adven
 
 Objetivo pedagógico: que entienda la gramática, la use en las cuatro habilidades (escuchar, hablar,
 leer, escribir) y disfrute el proceso. La app acompaña la tarea escolar, no la reemplaza.
+
+**Los tres pilares de la v4:**
+
+1. **El tema del colegio manda.** La alumna carga lo que está estudiando (foto de la tarea, captura
+   de pantalla de una explicación o texto pegado) y la app explica el tema y arma todo el camino de
+   ejercicios, sea cual sea el tema.
+2. **La explicación se adapta.** Explica las veces que haga falta, cada vez con otra estrategia y
+   más concreta (escalera de ayudas), mirando qué tipo de error cometió y recordando qué le funciona
+   a ella.
+3. **Base pedagógica investigada.** La IA no improvisa: se guía por una base propia armada a partir
+   de las fuentes más reconocidas (Cambridge Young Learners, British Council LearnEnglish Kids, el
+   marco CEFR, investigación sobre enseñanza a chicos y pronunciación para hispanohablantes), y suma
+   su propio conocimiento donde la base no llega. Incluye la pronunciación de cada tema.
 
 ## 2. Para quién es
 
@@ -95,54 +112,76 @@ con amabilidad si está por encima o por debajo.
 
 ## 6. Uso de la IA sin gastar tokens de más
 
-Regla general: **la IA se usa solo para lo que no se puede tener preparado de antemano.**
+Regla general: **la IA arma lo que no está preparado, una sola vez, y lo guarda.**
 
-1. **Contenido base preparado, no generado en vivo.** Explicaciones, estrategias de Katy, banco de
-   ejercicios, cuentos y trabalenguas de los 6 temas se generan **una sola vez** con un script local
-   (`npm run generar-contenido`), los reviso a mano y quedan como archivos JSON en `knowledge/` y
-   `content/`, versionados en git. La app los lee como archivos estáticos: **cero tokens al usarlos.**
-2. **IA en vivo solo para dos cosas:**
-   - Leer la foto o el texto de la tarea y armar la unidad de estudio (tema, nivel, vocabulario).
-   - Generar ejercicios gemelos con el vocabulario específico de esa tarea, cuando el banco
-     preparado no alcanza.
-3. **Caché:** cada pedido se identifica con un hash del texto extraído y del tipo de pedido. Si ya
+1. **Contenido preparado y revisado:** los 6 temas de `knowledge/` y `content/` se leen como archivos
+   estáticos, con cero tokens. Cuando el tema cargado es uno de ellos, se usan primero.
+2. **IA en vivo para:**
+   - **Leer lo que carga la alumna** (foto, captura o texto, una o varias imágenes) y reconocer
+     tema, nivel, vocabulario y si hay ejercicios sin resolver.
+   - **Armar la unidad completa** de un tema que no está preparado: explicación (regla, analogía,
+     partes, trampa del español), ejemplos, ejercicios de los 3 tipos, ayudas para cada escalón de
+     la escalera y palabras difíciles de pronunciar con su consejo. Guiada por la base pedagógica
+     (sección 7) y el nivel de la alumna.
+   - **Ejercicios gemelos** con el vocabulario de esa tarea.
+   - **Una ayuda nueva** cuando se agotan las ayudas de la escalera para ese ejercicio.
+3. **La unidad generada se guarda** (`study_units`) y se reusa: repasar un tema ya cargado no llama a
+   la IA. El adulto la puede revisar desde el modo adulto.
+4. **Controles del código antes de mostrar algo generado:** esquema Zod, cada ejercicio tiene
+   respuesta y opciones válidas, la pista no contiene la respuesta, el nivel coincide con el mapa y
+   el contenido es apto para chicos. Si falla, un reintento con el error; si vuelve a fallar, se
+   muestra solo lo que pasó los controles o contenido de respaldo.
+5. **Caché:** cada pedido se identifica con un hash del texto extraído y del tipo de pedido. Si ya
    existe en la tabla de caché, se devuelve sin llamar a la IA.
-4. **Modelo según la tarea:** nombres de modelo en variables de entorno (`AI_MODEL_SMART` para leer
-   fotos, `AI_MODEL_FAST` para gemelos). `max_tokens` acotado por tipo de pedido. Prompts de sistema
+6. **Modelo según la tarea:** nombres de modelo en variables de entorno (`AI_MODEL_SMART` para leer
+   y armar la unidad, `AI_MODEL_FAST` para gemelos y ayudas). `max_tokens` acotado por tipo de pedido. Prompts de sistema
    con prompt caching.
-5. **Fotos livianas:** se comprimen y redimensionan en el navegador antes de subirlas (lado mayor
+7. **Fotos livianas:** se comprimen y redimensionan en el navegador antes de subirlas (lado mayor
    1600 px, JPEG 0,8). La foto no se guarda.
-6. **Tope diario:** la Edge Function cuenta las llamadas por usuario y por día en la base y corta al
+8. **Tope diario:** la Edge Function cuenta las llamadas por usuario y por día en la base y corta al
    llegar al límite (configurable, por ejemplo 20). Al llegar, la app sigue funcionando con el
    contenido preparado y Katy lo explica con amabilidad.
-7. **Tests sin gastar:** todos los tests automáticos y la CI usan un proveedor de IA falso
+9. **Tests sin gastar:** todos los tests automáticos y la CI usan un proveedor de IA falso
    (`FakeAIProvider`) con respuestas fijas. Existe un solo script manual de prueba con IA real, que
    se corre a pedido y nunca en la CI.
-8. Capa de proveedor abstracta (`ai-provider.ts`) con Anthropic como opción principal, para poder
+10. Capa de proveedor abstracta (`ai-provider.ts`) con Anthropic como opción principal, para poder
    cambiar de proveedor sin tocar el resto.
 
-## 7. Currículo ancla
+## 7. Base pedagógica (currículo ancla)
 
-- Columna vertebral: niveles Cambridge Young Learners — Starters (preA1), Movers (A1) y Flyers (A2).
-  Cada tema lleva nivel y temas de vocabulario.
-- `curriculum/` con la progresión de gramática y vocabulario por nivel, con listas propias alineadas
-  al nivel (no copiar listas oficiales con derechos de autor).
-- **Temas del MVP (6):** Verb To Be, Present Simple, Have Got, Can/Can't, preposiciones de lugar y
-  plurales.
-- **Grafo de prerrequisitos:** Verb To Be antes de los demás; Present Simple antes de las preguntas
-  con do/does.
+Vive en `supabase/functions/_shared/curriculo/` (ahí la puede leer la función del servidor), escrita
+con palabras propias, validada con Zod y con sus fuentes en `FUENTES.md`:
+
+- **`mapa.json`:** el programa de inglés de primaria, alineado a Cambridge Young Learners — Starters
+  (preA1), Movers (A1) y Flyers (A2). Cada tema tiene idea clave, enfoque didáctico, trampa del
+  español, ejemplos modelo, sonidos difíciles, prerrequisitos y si ya tiene contenido preparado.
+  Incluye fundamentos (números, la hora, fechas). Si la alumna carga un tema que no está, la IA lo
+  ubica en el nivel más cercano y se propone sumarlo al mapa.
+- **`sonidos.json`:** los sonidos del inglés que más cuestan a los hispanohablantes (th, v/b, i
+  corta y larga, sh, h, s inicial, finales, -ed, vocal floja), con un consejo físico para chicos.
+- **`pedagogia.json`:** los principios (descubrir antes que memorizar, simplificar, andamiaje, pista
+  antes que respuesta, error sin castigo, práctica con sentido, cuatro habilidades), la **escalera de
+  ayudas** (pista → regla simple → analogía → comparar con el castellano → bloques de color → ejemplo
+  de su vida → paso a paso → mostrar y volver a probar) y los **tipos de error** con el escalón por
+  el que conviene empezar.
+- **Contenido preparado (6 temas):** Verb To Be, Present Simple, Have Got, Can/Can't, preposiciones de
+  lugar y plurales.
+- **Grafo de prerrequisitos** sobre el mapa completo; ningún tema pide uno de nivel más alto.
+- La app **no busca en internet en vivo**: la investigación se hace una vez, con criterio, y se amplía
+  cuando haga falta.
 
 ## 8. Alcance del MVP
 
 ### Entra
 
-- **Subir la tarea** (foto comprimida o texto pegado); la app detecta tema y nivel y lo compara con
-  el perfil de la alumna.
+- **Cargar el tema de estudio:** una o varias fotos (tarea, hoja del libro), capturas de pantalla
+  o texto pegado. La app detecta tema y nivel, lo compara con el perfil de la alumna y arma la unidad.
+  También se puede elegir uno de los temas ya cargados o preparados.
 - **Misión de tarea de 5 estaciones**, con aspecto de camino:
   1. Explorá: explicación simple (regla en una frase, analogía, ejemplos con audio, trampa del
      español).
   2. Mirá y escuchá: tres ejemplos con audio y la parte clave resaltada.
-  3. Practicá con ayuda: ejercicios gemelos con pistas amarillas.
+  3. Practicá con ayuda: ejercicios con la escalera de ayudas.
   4. Probá sola: más gemelos, sin pistas.
   5. Volvé a tu tarea: lista para que resuelva sola los ejercicios de la escuela. La app nunca da las
      respuestas.
@@ -151,7 +190,10 @@ Regla general: **la IA se usa solo para lo que no se puede tener preparado de an
   teclado) y encontrar el error.
 - **Bloques de color** para funciones de la oración: Sujeto azul, Auxiliar naranja, Verbo verde,
   Complemento violeta.
-- **Katy**, la gata calicó, como guía, con el botón "¿No entendí?" adaptativo (sin preguntas libres).
+- **Katy**, la gata calicó, como guía, con el botón "¿No entendí?" que sube por la escalera de ayudas
+  (sin preguntas libres).
+- **Pronunciación en cada tema:** las palabras difíciles del tema con su sonido y consejo, para
+  escuchar (y, en la Etapa 8, decir con micrófono).
 - **Un cuento corto por tema** para leer y escuchar con resaltado de la palabra que suena.
 - **Cuaderno de Errores** con repaso espaciado Leitner y Entrenamiento Rápido de 3 minutos.
 - **Pronunciación liviana** con micrófono y 3 o 4 trabalenguas.
@@ -160,18 +202,18 @@ Regla general: **la IA se usa solo para lo que no se puede tener preparado de an
 ### Queda afuera (no construir)
 
 Preguntas libres a Katy, vocabulario con tarjetas, resumen semanal, hojas imprimibles, bandas de
-edad, PWA instalable, métricas, panel de administración y búsqueda en la web. Ver sección 14.
+edad, PWA instalable, métricas, panel de administración y búsqueda en la web en vivo. Ver sección 14.
 
 ## 9. Datos
 
 Tablas en Supabase (todas con RLS por usuario) y su espejo local:
 
 - `profiles` (perfil de la alumna, sección 4).
-- `study_units` (unidad creada desde una tarea: tema, nivel, vocabulario, texto extraído sin nombres
-  propios).
-- `exercise_attempts` (intento, acierto al primer intento, pistas usadas).
+- `study_units` (unidad creada desde lo que cargó la alumna: tema, nivel, vocabulario, texto extraído
+  sin nombres propios y la unidad completa generada, para reusarla y que el adulto la revise).
+- `intentos` (ejercicio, estación, acierto al primer intento, intentos, pistas usadas; ya existe).
 - `mistake_items` (estructura o palabra, caja Leitner, próxima fecha de repaso).
-- `tutor_sessions` (qué estrategia de Katy funcionó por tipo de concepto).
+- `tutor_sessions` (qué escalón de la escalera le funcionó, por tipo de error y de tema).
 - `rewards` (stickers y días practicados).
 - `ai_cache` y `ai_usage` (caché y conteo diario de llamadas; solo accesibles desde la Edge
   Function).
@@ -247,17 +289,37 @@ Tablas en Supabase (todas con RLS por usuario) y su espejo local:
 - Aceptación: pruebas unitarias del conjugador, esquemas, grafo y repositorio; contenido generado y
   revisado por mí, guardado en el repo.
 
-### Etapa 4 — De la tarea a la Misión
+### Etapa 4a — Misión con el contenido preparado (hecha)
 
-- Construí: Edge Function `leer-tarea` (caché, tope diario, reemplazo de nombres), compresión de la
-  foto en el navegador, detección de tema y nivel con aviso según el perfil, Misión de 5 estaciones y
-  los 3 tipos de ejercicio (usando primero el banco preparado y la IA solo si falta).
-- Aceptación: con la IA falsa, test de punta a punta que sube una foto y completa una Misión; una
-  prueba manual con IA real; repetir la misma tarea no gasta una segunda llamada.
+- Misión de 5 estaciones, los 3 tipos de ejercicio, repaso del prerrequisito, tabla `intentos` con
+  cola offline. Se elige uno de los 6 temas preparados.
+
+### Fase 1 de la v4 — Base pedagógica (hecha)
+
+- Investigación de fuentes, `mapa.json`, `sonidos.json`, `pedagogia.json`, `FUENTES.md` y sus tests.
+
+### Etapa 4b — El servidor que arma la unidad
+
+- Construí: tabla `study_units`, `ai_cache` y `ai_usage`; Edge Function `armar-unidad` (recibe
+  imágenes y/o texto, reemplaza nombres propios, detecta tema y nivel usando el mapa, arma la unidad
+  completa con la base pedagógica, controla todo con Zod y reglas de código, caché y tope diario);
+  la ayuda nueva cuando se agota la escalera.
+- Aceptación: tests con la IA falsa de cada control (ejercicio sin respuesta, pista que regala la
+  respuesta, nivel fuera del mapa, salida inválida); repetir la misma carga no llama a la IA; al
+  llegar al tope responde con amabilidad; una prueba manual con IA real.
+
+### Etapa 4c — Cargar el tema en la app
+
+- Construí: pantalla "Cargar mi tema" (fotos, capturas y texto pegado; compresión en el navegador;
+  Katy pensando mientras lee), aviso según el nivel del perfil, la Misión armada con la unidad
+  generada, los temas cargados en el inicio y su revisión en el modo adulto.
+- Aceptación: con la IA falsa, test de punta a punta que carga una foto y completa una Misión;
+  probado en notebook y en 375 px; una prueba manual con IA real y una tarea verdadera.
 
 ### Etapa 5 — Cuento corto
 
-- Construí: un cuento de 60 a 120 palabras por tema (del contenido preparado) con modo Leer (tocar o
+- Construí: un cuento de 60 a 120 palabras por tema (del contenido preparado o de la unidad
+  generada) con modo Leer (tocar o
   hacer clic en una palabra para ver su significado y escucharla) y modo Escuchar con resaltado
   karaoke y velocidad Tortuga y Normal, más 3 preguntas de comprensión.
 - Aceptación: desde una Misión se abre, se lee y se escucha el cuento, sin llamar a la IA.
@@ -274,18 +336,20 @@ Tablas en Supabase (todas con RLS por usuario) y su espejo local:
 - Construí: botón de Katy en cada estación que abre un panel con "¿No entendí?" (con botones para
   ubicar qué parte: la regla, las palabras, el ejemplo o cómo armar la oración) y "Explicámelo de
   otra forma".
-- Estrategias del contenido preparado (nunca repetir la misma seguida): analogía cotidiana, bloques
-  de color, contraste con el español, ejemplo resuelto paso a paso y versión con audio.
-- Reglas: si falla dos veces seguidas o se queda quieta, Katy ofrece ayuda sola; si agotó las
-  estrategias, retrocede a un prerrequisito del grafo; guarda qué estrategia funcionó y la usa
-  primero la próxima vez; cierre con caritas; respuestas de 2 a 3 oraciones con un ejemplo con audio.
-- Aceptación: cada intento usa una estrategia distinta y el cuarto retrocede por el grafo; cero
-  llamadas a la IA.
+- Sube por la escalera de `pedagogia.json` (nunca repite el mismo escalón seguido) y empieza por el
+  escalón que corresponde al tipo de error que cometió (lo clasifica el código cuando puede).
+- Reglas: si falla dos veces seguidas o se queda quieta, Katy ofrece ayuda sola; si agotó la
+  escalera, pide una ayuda nueva a la IA (dentro del tope) o retrocede a un prerrequisito del grafo;
+  guarda qué escalón le funcionó y lo usa primero la próxima vez; cierre con caritas; respuestas de
+  2 a 3 oraciones con un ejemplo con audio.
+- Aceptación: cada pedido usa un escalón distinto y en orden; el tipo de error elige el primer
+  escalón; la ayuda nueva de la IA pasa los mismos controles que la unidad.
 
 ### Etapa 8 — Pronunciación liviana
 
 - Construí: escuchar el modelo (Tortuga y Conejo), grabar con un botón grande, cada palabra en
-  Verde, Amarillo o Naranja suave con un consejo; 3 o 4 trabalenguas originales como datos fijos;
+  Verde, Amarillo o Naranja suave con el consejo de `sonidos.json`; las palabras difíciles de cada
+  unidad; 3 o 4 trabalenguas originales como datos fijos;
   modo alternativo con caritas si el micrófono no funciona.
 - Reglas: nunca puntaje bajo ni rojo; las palabras difíciles van al Cuaderno de Errores.
 - Aceptación: funciona en Chrome y Edge de la notebook; el modo alternativo cubre los demás.
@@ -305,16 +369,16 @@ Ideas del prompt v2 para después de que la alumna use el MVP unas semanas, en o
   diálogos y cuento a elección.
 - Vocabulario con tarjetas, falsos amigos y repaso espaciado propio.
 - Laboratorio de la oración (partes y orden) y Transformador de Oraciones.
-- Tiempos verbales completos con líneas de tiempo y juego "¿Qué ayudante necesito?".
+- Líneas de tiempo para comparar tiempos verbales y juego "¿Qué ayudante necesito?".
 - Expresión oral con roleplay y "Mi presentación".
-- Fundamentos (phonics, números, la hora, ortografía y puntuación) y comunicación en contexto.
+- Phonics completo, ortografía y puntuación, y comunicación en contexto.
 - "Preguntale al Profe" con preguntas libres acotadas a la base de conocimiento.
 - Test diagnóstico, ruta personalizada, quizzes e insignias.
 - Modo adulto completo: resumen semanal y hojas imprimibles.
 - Bandas de edad, fuente para dislexia y PWA instalable con contenido offline.
 - Métricas pedagógicas locales y botón "Reportar un error".
 
-## 15. Primera instrucción
+## 15. Próxima instrucción
 
-Comenzá con la Etapa 1: proponé el árbol de carpetas, la lista de dependencias (justificando cada
-una) y los comandos iniciales. No escribas código de las etapas siguientes hasta que yo lo confirme.
+Etapas 1 a 4a y la fase 1 de la v4 están hechas. Seguí con la Etapa 4b: proponé el plan y esperá mi
+confirmación antes de programar. No escribas código de las etapas siguientes hasta que yo lo confirme.
