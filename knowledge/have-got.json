@@ -1,0 +1,50 @@
+{
+  "id": "have-got",
+  "titulo": "Have Got",
+  "nombreEs": "Tener",
+  "nivel": "preA1",
+  "prerrequisitos": ["to-be"],
+  "regla": "Have got es \"tener\". Con he, she o it se dice has got.",
+  "analogia": "Have got es como una mochila: I have got a book es \"en mi mochila hay un libro\". Si la mochila es de he, she o it, se dice has got.",
+  "partes": [
+    {
+      "id": "afirmativa",
+      "titulo": "Contar lo que tenemos",
+      "explicacion": "Sujeto + have got o has got + la cosa. Se puede acortar: I've got, she's got.",
+      "ejemplos": [
+        { "en": "I have got a dog.", "es": "Tengo un perro.", "clave": ["have got"] },
+        { "en": "She has got long hair.", "es": "Ella tiene el pelo largo.", "clave": ["has got"] },
+        { "en": "We've got two cats.", "es": "Tenemos dos gatos.", "clave": ["'ve got"] }
+      ]
+    },
+    {
+      "id": "negativa",
+      "titulo": "Decir que no tenemos",
+      "explicacion": "Se agrega not: haven't got o hasn't got.",
+      "ejemplos": [
+        { "en": "I haven't got a bike.", "es": "No tengo bici.", "clave": ["haven't got"] },
+        { "en": "He hasn't got a pencil.", "es": "Él no tiene lápiz.", "clave": ["hasn't got"] }
+      ]
+    },
+    {
+      "id": "preguntas",
+      "titulo": "Preguntar",
+      "explicacion": "Have o has pasa adelante, y got queda después del sujeto.",
+      "ejemplos": [
+        { "en": "Have you got a brother?", "es": "¿Tenés un hermano?", "clave": ["Have", "got"] },
+        { "en": "Has she got a pet?", "es": "¿Ella tiene mascota?", "clave": ["Has", "got"] },
+        { "en": "Yes, she has.", "es": "Sí, tiene.", "clave": ["has"] }
+      ]
+    }
+  ],
+  "excepciones": [
+    { "en": "She's got = She has got", "es": "Ojo: she's puede ser she is o she has. Si después viene got, es has." }
+  ],
+  "erroresTipicos": [
+    { "mal": "He have got a ball.", "bien": "He has got a ball.", "porque": "Con he va has." },
+    { "mal": "I have got ten years.", "bien": "I am ten years old.", "porque": "La edad no se \"tiene\": se dice con to be." },
+    { "mal": "Have got you a pen?", "bien": "Have you got a pen?", "porque": "En la pregunta, got va después del sujeto." }
+  ],
+  "trampaDelEspanol": "En castellano \"tener\" sirve para la edad, el hambre o el frío; en inglés eso va con to be, no con have got.",
+  "vocabulario": ["dog", "cat", "pet", "brother", "sister", "bike", "pencil", "hair", "eyes", "book"]
+}

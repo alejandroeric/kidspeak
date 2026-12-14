@@ -1,0 +1,52 @@
+{
+  "id": "plurales",
+  "titulo": "Plurals",
+  "nombreEs": "Uno y muchos",
+  "nivel": "preA1",
+  "prerrequisitos": ["to-be"],
+  "regla": "Para hablar de más de uno, casi siempre se agrega s: one cat, two cats. Algunas palabras cambian distinto.",
+  "analogia": "La s es como una fotocopiadora: one apple, y con la s salen muchas: apples. Pero algunas palabras son rebeldes y se transforman (child → children).",
+  "partes": [
+    {
+      "id": "con-s",
+      "titulo": "La regla de siempre: agregar s",
+      "explicacion": "La mayoría de las palabras suman s.",
+      "ejemplos": [
+        { "en": "one dog, three dogs", "es": "un perro, tres perros", "clave": ["dogs"] },
+        { "en": "I have got two books.", "es": "Tengo dos libros.", "clave": ["books"] },
+        { "en": "The apples are red.", "es": "Las manzanas son rojas.", "clave": ["apples", "are"] }
+      ]
+    },
+    {
+      "id": "es-ies",
+      "titulo": "Cuando se agrega es o ies",
+      "explicacion": "Si termina en s, sh, ch, x u o, se agrega es. Si termina en consonante + y, la y cambia por ies.",
+      "ejemplos": [
+        { "en": "one box, two boxes", "es": "una caja, dos cajas", "clave": ["boxes"] },
+        { "en": "one bus, two buses", "es": "un colectivo, dos colectivos", "clave": ["buses"] },
+        { "en": "one baby, two babies", "es": "un bebé, dos bebés", "clave": ["babies"] }
+      ]
+    },
+    {
+      "id": "irregulares",
+      "titulo": "Las palabras rebeldes",
+      "explicacion": "Algunas cambian entera. Hay que aprenderlas de memoria.",
+      "ejemplos": [
+        { "en": "one child, two children", "es": "un nene, dos nenes", "clave": ["children"] },
+        { "en": "one mouse, two mice", "es": "un ratón, dos ratones", "clave": ["mice"] },
+        { "en": "one foot, two feet", "es": "un pie, dos pies", "clave": ["feet"] }
+      ]
+    }
+  ],
+  "excepciones": [
+    { "en": "one sheep, two sheep", "es": "Sheep y fish no cambian: one fish, two fish." },
+    { "en": "boy → boys", "es": "Si antes de la y hay vocal, solo se agrega s: boys, toys, days." }
+  ],
+  "erroresTipicos": [
+    { "mal": "two childs", "bien": "two children", "porque": "Child es rebelde: el plural es children." },
+    { "mal": "three boxs", "bien": "three boxes", "porque": "Si termina en x, se agrega es." },
+    { "mal": "The cats is small.", "bien": "The cats are small.", "porque": "Si son muchos, va are, no is." }
+  ],
+  "trampaDelEspanol": "En castellano los adjetivos también van en plural (\"gatos negros\"), pero en inglés el adjetivo nunca lleva s: black cats.",
+  "vocabulario": ["cat", "apple", "box", "bus", "baby", "child", "mouse", "foot", "tooth", "fish"]
+}

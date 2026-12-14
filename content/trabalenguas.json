@@ -1,0 +1,17 @@
+[
+  { "id": "sh-s", "texto": "She sees six shiny shells.", "traduccion": "Ella ve seis caracoles brillantes.",
+    "sonido": "sh (como pedir silencio: shhh) contra s",
+    "consejo": "En she y shiny poné los labios redondos como para pedir silencio; en sees y six, sonreí un poco.", "nivel": "preA1" },
+  { "id": "th", "texto": "Three thin cats think.", "traduccion": "Tres gatos flacos piensan.",
+    "sonido": "th (la lengua asoma entre los dientes)",
+    "consejo": "Sacá apenas la puntita de la lengua entre los dientes y soplá. No es t ni s.", "nivel": "preA1" },
+  { "id": "v-b", "texto": "Vicky has a very big van.", "traduccion": "Vicky tiene una camioneta muy grande.",
+    "sonido": "v (dientes arriba tocan el labio de abajo) contra b",
+    "consejo": "Para la v, apoyá los dientes de arriba en el labio de abajo y que vibre. Para la b, juntá los labios.", "nivel": "preA1" },
+  { "id": "i-ee", "texto": "The sheep is on the ship.", "traduccion": "La oveja está en el barco.",
+    "sonido": "ee larga (sheep) contra i corta (ship)",
+    "consejo": "En sheep estirá la i como una sonrisa larga; en ship decila cortita y relajada.", "nivel": "preA1" },
+  { "id": "h", "texto": "A happy hen has a hat.", "traduccion": "Una gallina contenta tiene un sombrero.",
+    "sonido": "h (como empañar un vidrio con el aliento)",
+    "consejo": "La h no es j: es aire suave, como cuando empañás un vidrio. Haaa.", "nivel": "preA1" }
+]

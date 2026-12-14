@@ -1,0 +1,96 @@
+[
+  {
+    "id": "cuento-to-be", "tema": "to-be", "nivel": "preA1",
+    "titulo": "Katy Is Not Sad", "tituloEs": "Katy no está triste",
+    "palabrasClave": ["am", "is", "are", "isn't"],
+    "oraciones": [
+      { "en": "This is Katy.", "es": "Esta es Katy." },
+      { "en": "Katy is a little cat.", "es": "Katy es una gatita." },
+      { "en": "Today she is sad.", "es": "Hoy está triste." },
+      { "en": "\"Where are my friends?\" she asks.", "es": "\"¿Dónde están mis amigos?\", pregunta." },
+      { "en": "The bunny is in the garden.", "es": "La conejita está en el jardín." },
+      { "en": "The frog and the bear are in the garden too.", "es": "La ranita y el osito también están en el jardín." },
+      { "en": "\"Surprise! We are here!\"", "es": "\"¡Sorpresa! ¡Estamos acá!\"" },
+      { "en": "Now Katy isn't sad.", "es": "Ahora Katy no está triste." },
+      { "en": "\"I am very happy!\" she says.", "es": "\"¡Estoy muy contenta!\", dice." }
+    ]
+  },
+  {
+    "id": "cuento-present-simple", "tema": "present-simple", "nivel": "A1",
+    "titulo": "The Penguin's Day", "tituloEs": "El día del pingüino",
+    "palabrasClave": ["gets up", "eats", "doesn't", "Does"],
+    "oraciones": [
+      { "en": "The penguin gets up at seven every day.", "es": "El pingüino se levanta a las siete todos los días." },
+      { "en": "He eats fish for breakfast.", "es": "Come pescado en el desayuno." },
+      { "en": "He doesn't like hot milk.", "es": "No le gusta la leche caliente." },
+      { "en": "After breakfast, he swims in the cold sea.", "es": "Después del desayuno, nada en el mar frío." },
+      { "en": "Katy watches him from the beach.", "es": "Katy lo mira desde la playa." },
+      { "en": "\"Do you swim every day?\" Katy asks.", "es": "\"¿Nadás todos los días?\", pregunta Katy." },
+      { "en": "\"Yes, I do. I love the water!\"", "es": "\"Sí. ¡Me encanta el agua!\"" },
+      { "en": "\"Does Katy swim?\" asks the penguin.", "es": "\"¿Katy nada?\", pregunta el pingüino." },
+      { "en": "\"No, I don't. I play on the sand!\"", "es": "\"No. ¡Yo juego en la arena!\"" }
+    ]
+  },
+  {
+    "id": "cuento-have-got", "tema": "have-got", "nivel": "preA1",
+    "titulo": "What Have You Got?", "tituloEs": "¿Qué tenés?",
+    "palabrasClave": ["has got", "have got", "haven't got", "Have"],
+    "oraciones": [
+      { "en": "It is picnic day!", "es": "¡Es el día del picnic!" },
+      { "en": "The bear has got a pot of honey.", "es": "El osito tiene un pote de miel." },
+      { "en": "The bunny has got three carrots.", "es": "La conejita tiene tres zanahorias." },
+      { "en": "The dog has got a big ball.", "es": "El perrito tiene una pelota grande." },
+      { "en": "\"Have you got food, Katy?\"", "es": "\"¿Tenés comida, Katy?\"" },
+      { "en": "\"Oh no! I haven't got any food.\"", "es": "\"¡Ay, no! No tengo nada de comida.\"" },
+      { "en": "\"Don't worry. We have got lots of food!\"", "es": "\"No te preocupes. ¡Tenemos mucha comida!\"" },
+      { "en": "Katy smiles. She has got good friends.", "es": "Katy sonríe. Tiene buenos amigos." }
+    ]
+  },
+  {
+    "id": "cuento-can", "tema": "can", "nivel": "preA1",
+    "titulo": "The Talent Show", "tituloEs": "El show de talentos",
+    "palabrasClave": ["can", "can't", "Can"],
+    "oraciones": [
+      { "en": "Today is the talent show.", "es": "Hoy es el show de talentos." },
+      { "en": "The frog can jump very high.", "es": "La ranita puede saltar muy alto." },
+      { "en": "The fox can run very fast.", "es": "El zorrito puede correr muy rápido." },
+      { "en": "The bear can dance!", "es": "¡El osito sabe bailar!" },
+      { "en": "\"Can you sing, Katy?\"", "es": "\"¿Sabés cantar, Katy?\"" },
+      { "en": "\"No, I can't sing very well.\"", "es": "\"No, no canto muy bien.\"" },
+      { "en": "\"But I can draw!\"", "es": "\"¡Pero sé dibujar!\"" },
+      { "en": "Katy draws all her friends.", "es": "Katy dibuja a todos sus amigos." },
+      { "en": "Everybody can do something special.", "es": "Todos pueden hacer algo especial." }
+    ]
+  },
+  {
+    "id": "cuento-preposiciones", "tema": "preposiciones", "nivel": "preA1",
+    "titulo": "Where Is the Ball?", "tituloEs": "¿Dónde está la pelota?",
+    "palabrasClave": ["in", "on", "under", "behind", "next to"],
+    "oraciones": [
+      { "en": "The dog can't find his ball.", "es": "El perrito no encuentra su pelota." },
+      { "en": "\"Is it under the bed?\" No, it isn't.", "es": "\"¿Está debajo de la cama?\" No, no está." },
+      { "en": "\"Is it in the box?\" No, it isn't.", "es": "\"¿Está en la caja?\" No, no está." },
+      { "en": "\"Is it on the table?\" No, it isn't.", "es": "\"¿Está sobre la mesa?\" No, no está." },
+      { "en": "Katy is next to the door.", "es": "Katy está al lado de la puerta." },
+      { "en": "\"Look behind the sofa!\" she says.", "es": "\"¡Mirá atrás del sillón!\", dice." },
+      { "en": "The ball is behind the sofa!", "es": "¡La pelota está atrás del sillón!" },
+      { "en": "\"Thank you, Katy!\"", "es": "\"¡Gracias, Katy!\"" }
+    ]
+  },
+  {
+    "id": "cuento-plurales", "tema": "plurales", "nivel": "preA1",
+    "titulo": "Katy at the Farm", "tituloEs": "Katy en la granja",
+    "palabrasClave": ["cows", "sheep", "boxes", "mice", "children"],
+    "oraciones": [
+      { "en": "Katy visits a farm.", "es": "Katy visita una granja." },
+      { "en": "She can see two cows.", "es": "Ve dos vacas." },
+      { "en": "She can see five sheep.", "es": "Ve cinco ovejas." },
+      { "en": "There are three boxes in the barn.", "es": "Hay tres cajas en el granero." },
+      { "en": "Four little mice live in the boxes!", "es": "¡Cuatro ratoncitos viven en las cajas!" },
+      { "en": "The mice are not scared of Katy.", "es": "Los ratones no le tienen miedo a Katy." },
+      { "en": "Katy is a very kind cat.", "es": "Katy es una gata muy buena." },
+      { "en": "The children of the farm say hello.", "es": "Los chicos de la granja la saludan." },
+      { "en": "What a fun day!", "es": "¡Qué día tan divertido!" }
+    ]
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "id": "can",
+  "titulo": "Can / Can't",
+  "nombreEs": "Poder y saber hacer",
+  "nivel": "preA1",
+  "prerrequisitos": ["to-be"],
+  "regla": "Can es \"puedo\" o \"sé\" (hacer algo). Es igual para todos y el verbo que sigue va sin to y sin s.",
+  "analogia": "Can es un súper poder que no cambia nunca: I can, she can, they can. Siempre igual, como una capa que le queda a todos.",
+  "partes": [
+    {
+      "id": "afirmativa",
+      "titulo": "Decir lo que podemos o sabemos hacer",
+      "explicacion": "Sujeto + can + verbo.",
+      "ejemplos": [
+        { "en": "I can swim.", "es": "Sé nadar.", "clave": ["can"] },
+        { "en": "She can jump high.", "es": "Ella puede saltar alto.", "clave": ["can", "jump"] },
+        { "en": "Birds can fly.", "es": "Los pájaros pueden volar.", "clave": ["can"] }
+      ]
+    },
+    {
+      "id": "negativa",
+      "titulo": "Decir lo que no podemos",
+      "explicacion": "Can not se escribe junto: cannot, o más corto: can't.",
+      "ejemplos": [
+        { "en": "I can't whistle.", "es": "No sé silbar.", "clave": ["can't"] },
+        { "en": "Fish can't walk.", "es": "Los peces no pueden caminar.", "clave": ["can't"] }
+      ]
+    },
+    {
+      "id": "preguntas",
+      "titulo": "Preguntar",
+      "explicacion": "Can pasa adelante del sujeto.",
+      "ejemplos": [
+        { "en": "Can you ride a bike?", "es": "¿Sabés andar en bici?", "clave": ["Can"] },
+        { "en": "Yes, I can.", "es": "Sí, sé.", "clave": ["can"] },
+        { "en": "No, I can't.", "es": "No, no sé.", "clave": ["can't"] }
+      ]
+    }
+  ],
+  "excepciones": [
+    { "en": "Can I go to the toilet?", "es": "Can también sirve para pedir permiso: ¿puedo ir al baño?" }
+  ],
+  "erroresTipicos": [
+    { "mal": "She cans swim.", "bien": "She can swim.", "porque": "Can nunca lleva s." },
+    { "mal": "I can to dance.", "bien": "I can dance.", "porque": "Después de can, el verbo va sin to." },
+    { "mal": "He can swims.", "bien": "He can swim.", "porque": "El verbo después de can va sin s." }
+  ],
+  "trampaDelEspanol": "En castellano decimos \"puedo\" o \"sé\" según el caso; en inglés las dos ideas son can.",
+  "vocabulario": ["swim", "fly", "jump", "run", "dance", "sing", "climb", "ride a bike", "whistle", "draw"]
+}

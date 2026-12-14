@@ -1,0 +1,54 @@
+{
+  "id": "present-simple",
+  "titulo": "Present Simple",
+  "nombreEs": "El presente de todos los días",
+  "nivel": "A1",
+  "prerrequisitos": ["to-be"],
+  "regla": "Se usa para lo que pasa siempre o seguido. Con he, she o it el verbo lleva una s al final.",
+  "analogia": "He, she e it son como una puerta con timbre: cuando pasan por el verbo, suena una s. I play, pero she plays.",
+  "partes": [
+    {
+      "id": "afirmativa",
+      "titulo": "Contar lo que hacemos siempre",
+      "explicacion": "Sujeto + verbo. Si el sujeto es he, she o it, el verbo suma s (o es, o ies).",
+      "ejemplos": [
+        { "en": "I play football.", "es": "Juego al fútbol.", "clave": ["play"] },
+        { "en": "She plays the piano.", "es": "Ella toca el piano.", "clave": ["plays"] },
+        { "en": "He watches TV.", "es": "Él mira la tele.", "clave": ["watches"] },
+        { "en": "My cat sleeps a lot.", "es": "Mi gato duerme mucho.", "clave": ["sleeps"] }
+      ]
+    },
+    {
+      "id": "negativa",
+      "titulo": "Decir que no lo hacemos",
+      "explicacion": "Se usa don't, o doesn't con he, she e it. Con doesn't, el verbo pierde la s.",
+      "ejemplos": [
+        { "en": "I don't like milk.", "es": "No me gusta la leche.", "clave": ["don't"] },
+        { "en": "She doesn't eat meat.", "es": "Ella no come carne.", "clave": ["doesn't", "eat"] },
+        { "en": "We don't go to school on Sunday.", "es": "No vamos a la escuela el domingo.", "clave": ["don't"] }
+      ]
+    },
+    {
+      "id": "preguntas",
+      "titulo": "Preguntar con do y does",
+      "explicacion": "La pregunta empieza con Do, o Does con he, she e it. El verbo vuelve a quedar sin s.",
+      "ejemplos": [
+        { "en": "Do you like apples?", "es": "¿Te gustan las manzanas?", "clave": ["Do"] },
+        { "en": "Does he play tennis?", "es": "¿Él juega al tenis?", "clave": ["Does", "play"] },
+        { "en": "Yes, he does.", "es": "Sí, juega.", "clave": ["does"] }
+      ]
+    }
+  ],
+  "excepciones": [
+    { "en": "He has a bike.", "es": "Have con he, she o it se convierte en has." },
+    { "en": "She goes. He does.", "es": "Go y do suman es: goes, does." },
+    { "en": "She studies.", "es": "Si termina en consonante + y, la y cambia por ies: study → studies." }
+  ],
+  "erroresTipicos": [
+    { "mal": "She play football.", "bien": "She plays football.", "porque": "Con she, el verbo lleva s." },
+    { "mal": "He doesn't plays.", "bien": "He doesn't play.", "porque": "La s ya la lleva doesn't; el verbo queda sin s." },
+    { "mal": "You like apples?", "bien": "Do you like apples?", "porque": "En inglés la pregunta necesita do o does adelante." }
+  ],
+  "trampaDelEspanol": "En castellano preguntamos solo con el tono (\"¿te gusta?\"), pero en inglés hace falta Do o Does al principio.",
+  "vocabulario": ["play", "like", "eat", "watch", "go", "read", "sleep", "every day", "football", "piano"]
+}

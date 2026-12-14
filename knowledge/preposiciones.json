@@ -1,0 +1,50 @@
+{
+  "id": "preposiciones",
+  "titulo": "Prepositions of Place",
+  "nombreEs": "Dónde está cada cosa",
+  "nivel": "preA1",
+  "prerrequisitos": ["to-be"],
+  "regla": "In, on, under, next to, behind e in front of dicen dónde está algo. Van después de is o are.",
+  "analogia": "Pensá en Katy y una caja: in es adentro, on es arriba, under es abajo, next to es al lado, behind es atrás e in front of es adelante.",
+  "partes": [
+    {
+      "id": "lugar",
+      "titulo": "Decir dónde está algo",
+      "explicacion": "Cosa + is o are + preposición + lugar.",
+      "ejemplos": [
+        { "en": "The cat is in the box.", "es": "La gata está adentro de la caja.", "clave": ["in"] },
+        { "en": "The book is on the table.", "es": "El libro está sobre la mesa.", "clave": ["on"] },
+        { "en": "The ball is under the bed.", "es": "La pelota está debajo de la cama.", "clave": ["under"] },
+        { "en": "The dog is next to the door.", "es": "El perro está al lado de la puerta.", "clave": ["next to"] }
+      ]
+    },
+    {
+      "id": "atras-adelante",
+      "titulo": "Atrás y adelante",
+      "explicacion": "Behind es atrás; in front of es adelante (son tres palabras que van juntas).",
+      "ejemplos": [
+        { "en": "The bag is behind the chair.", "es": "La mochila está atrás de la silla.", "clave": ["behind"] },
+        { "en": "The tree is in front of the house.", "es": "El árbol está adelante de la casa.", "clave": ["in front of"] }
+      ]
+    },
+    {
+      "id": "preguntas",
+      "titulo": "Preguntar dónde está",
+      "explicacion": "Where is…? o Where are…? Se contesta con la preposición.",
+      "ejemplos": [
+        { "en": "Where is my pencil?", "es": "¿Dónde está mi lápiz?", "clave": ["Where is"] },
+        { "en": "It's on the desk.", "es": "Está sobre el escritorio.", "clave": ["on"] }
+      ]
+    }
+  ],
+  "excepciones": [
+    { "en": "in the picture", "es": "En una foto o un dibujo se dice in: in the picture." }
+  ],
+  "erroresTipicos": [
+    { "mal": "The book is in the table.", "bien": "The book is on the table.", "porque": "Si está arriba, apoyado, es on; in es adentro." },
+    { "mal": "The cat is next the box.", "bien": "The cat is next to the box.", "porque": "Next siempre va con to." },
+    { "mal": "The ball under the bed.", "bien": "The ball is under the bed.", "porque": "Falta is: en inglés no se puede saltear." }
+  ],
+  "trampaDelEspanol": "En castellano \"en\" sirve para adentro y para arriba (\"en la mesa\"); en inglés hay que elegir: in (adentro) u on (arriba).",
+  "vocabulario": ["box", "table", "bed", "chair", "door", "desk", "bag", "house", "tree", "window"]
+}

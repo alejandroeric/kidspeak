@@ -1,0 +1,53 @@
+{
+  "id": "to-be",
+  "titulo": "Verb To Be",
+  "nombreEs": "El verbo ser y estar",
+  "nivel": "preA1",
+  "prerrequisitos": [],
+  "regla": "To be es un solo verbo que en castellano vale por dos: ser y estar. Cambia según quién: I am, you are, he/she/it is.",
+  "analogia": "To be es como una camiseta que cambia de color según quién se la pone: con I es am, con he, she o it es is, y con todos los demás es are.",
+  "partes": [
+    {
+      "id": "afirmativa",
+      "titulo": "Decir cómo es o cómo está algo",
+      "explicacion": "Primero va quién (el sujeto) y después am, is o are.",
+      "ejemplos": [
+        { "en": "I am happy.", "es": "Estoy contenta.", "clave": ["am"] },
+        { "en": "She is my friend.", "es": "Ella es mi amiga.", "clave": ["is"] },
+        { "en": "We are in the park.", "es": "Estamos en el parque.", "clave": ["are"] },
+        { "en": "It is a cat.", "es": "Es un gato.", "clave": ["is"] }
+      ]
+    },
+    {
+      "id": "negativa",
+      "titulo": "Decir que no",
+      "explicacion": "Se agrega not después de am, is o are. Muchas veces se junta: isn't, aren't.",
+      "ejemplos": [
+        { "en": "I am not sad.", "es": "No estoy triste.", "clave": ["am not"] },
+        { "en": "He isn't at school.", "es": "Él no está en la escuela.", "clave": ["isn't"] },
+        { "en": "They aren't tall.", "es": "Ellos no son altos.", "clave": ["aren't"] }
+      ]
+    },
+    {
+      "id": "preguntas",
+      "titulo": "Preguntar",
+      "explicacion": "Para preguntar, am, is o are pasa adelante del sujeto.",
+      "ejemplos": [
+        { "en": "Are you OK?", "es": "¿Estás bien?", "clave": ["Are"] },
+        { "en": "Is it a dog?", "es": "¿Es un perro?", "clave": ["Is"] },
+        { "en": "Yes, it is.", "es": "Sí, lo es.", "clave": ["is"] }
+      ]
+    }
+  ],
+  "excepciones": [
+    { "en": "I'm ten years old.", "es": "En inglés la edad se dice con to be: \"soy diez años\", no \"tengo\"." },
+    { "en": "I'm hungry.", "es": "Hambre, sed, frío y calor también van con to be: I'm hungry, I'm cold." }
+  ],
+  "erroresTipicos": [
+    { "mal": "She are happy.", "bien": "She is happy.", "porque": "Con she va is, no are." },
+    { "mal": "I have ten years.", "bien": "I am ten years old.", "porque": "La edad en inglés se dice con to be." },
+    { "mal": "Is big.", "bien": "It is big.", "porque": "En inglés el sujeto no se puede saltear: hace falta it." }
+  ],
+  "trampaDelEspanol": "En castellano decimos \"es grande\" sin sujeto, pero en inglés siempre hay que decir quién: It is big.",
+  "vocabulario": ["happy", "sad", "tall", "small", "big", "friend", "school", "park", "hungry", "cold"]
+}
