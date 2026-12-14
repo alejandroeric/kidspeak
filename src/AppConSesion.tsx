@@ -2,13 +2,17 @@ import { MotionConfig } from 'motion/react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { salir } from '@/auth/acciones'
 import { Button } from '@/components/ui/button'
+import type { IdTema } from '@/contenido'
 import { supabase } from '@/lib/supabase'
+import { PantallaMision } from '@/mision/PantallaMision'
+import { leerTemasHechos, marcarTemaHecho } from '@/mision/progreso'
 import { perfilVacio, type DatosPerfil, type Perfil } from '@/perfil/perfil'
 import { Candado } from '@/pantallas/Candado'
 import { FormPerfil } from '@/pantallas/FormPerfil'
 import { Inicio, type EstadoNube } from '@/pantallas/Inicio'
 import { Mensaje } from '@/pantallas/Mensaje'
-import { crearFuenteSupabase } from '@/storage/fuenteSupabase'
+import { crearFuenteIntentosSupabase, crearFuenteSupabase } from '@/storage/fuenteSupabase'
+import { crearRepositorioIntentos, type Intento } from '@/storage/repositorioIntentos'
 import { crearRepositorioPerfiles } from '@/storage/repositorioPerfiles'
 
 type Acceso = 'verificando' | 'si' | 'no'
@@ -26,17 +30,21 @@ async function verificarMiembro(usuarioId: string): Promise<boolean> {
 
 export function AppConSesion({ usuarioId }: { usuarioId: string }) {
   const repo = useMemo(() => crearRepositorioPerfiles(usuarioId, crearFuenteSupabase(supabase)), [usuarioId])
+  const repoIntentos = useMemo(() => crearRepositorioIntentos(usuarioId, crearFuenteIntentosSupabase(supabase)), [usuarioId])
   const [acceso, setAcceso] = useState<Acceso>('verificando')
   const [perfil, setPerfil] = useState<Perfil | null | undefined>(undefined)
   const [nube, setNube] = useState<EstadoNube>('sincronizando')
   const [vista, setVista] = useState<Vista>('alumna')
+  const [temaMision, setTemaMision] = useState<IdTema | null>(null)
 
   const sincronizar = useCallback(async () => {
     setNube('sincronizando')
     const r = await repo.sincronizar()
+    const ri = await repoIntentos.sincronizar()
     setPerfil(await repo.obtener())
-    setNube(r === 'ok' && (await repo.cantidadPendientes()) === 0 ? 'guardado' : 'sin-conexion')
-  }, [repo])
+    const pendientes = (await repo.cantidadPendientes()) + (await repoIntentos.cantidadPendientes())
+    setNube(r === 'ok' && ri === 'ok' && pendientes === 0 ? 'guardado' : 'sin-conexion')
+  }, [repo, repoIntentos])
 
   useEffect(() => {
     let vigente = true
@@ -61,6 +69,16 @@ export function AppConSesion({ usuarioId }: { usuarioId: string }) {
   useEffect(() => {
     document.documentElement.classList.toggle('letra-grande', letraGrande)
   }, [letraGrande])
+
+  const perfilId = perfil?.id
+  // Lectura chica de localStorage: se hace en cada render y siempre está al día.
+  const temasHechos = perfilId ? leerTemasHechos(perfilId) : []
+
+  // Cada intento se guarda primero en la compu; después se intenta subir.
+  async function registrarIntento(intento: Intento) {
+    await repoIntentos.registrar(intento)
+    void sincronizar()
+  }
 
   async function guardar(datos: DatosPerfil) {
     const nuevo: Perfil = { ...datos, id: perfil?.id ?? crypto.randomUUID(), actualizadoEn: new Date().toISOString() }
@@ -106,7 +124,30 @@ export function AppConSesion({ usuarioId }: { usuarioId: string }) {
       )
     }
     if (vista === 'candado') return <Candado onAbrir={() => setVista('adulto')} onCancelar={() => setVista('alumna')} />
-    return <Inicio perfil={perfil} estadoNube={nube} onModoAdulto={() => setVista('candado')} />
+    if (temaMision)
+      return (
+        <PantallaMision
+          key={temaMision}
+          perfilId={perfil.id}
+          preferencias={perfil.preferencias}
+          tema={temaMision}
+          onIntento={(i) => void registrarIntento(i)}
+          onTerminar={(t) => {
+            marcarTemaHecho(perfil.id, t)
+            setTemaMision(null)
+          }}
+          onSalir={() => setTemaMision(null)}
+        />
+      )
+    return (
+      <Inicio
+        perfil={perfil}
+        estadoNube={nube}
+        onModoAdulto={() => setVista('candado')}
+        temasHechos={temasHechos}
+        onElegirTema={setTemaMision}
+      />
+    )
   })()
 
   return <MotionConfig reducedMotion={perfil?.preferencias.bajoEstimulo ? 'always' : 'user'}>{contenido}</MotionConfig>

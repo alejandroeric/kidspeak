@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { PREFERENCIAS_INICIALES, type Nivel, type Perfil, type Preferencias } from '@/perfil/perfil'
 import type { FuentePerfiles } from './repositorioPerfiles'
+import type { FuenteIntentos, Intento } from './repositorioIntentos'
 
 // Traduce entre la tabla kidspeak.perfiles (snake_case) y el Perfil de la app.
 
@@ -65,6 +66,31 @@ export function crearFuenteSupabase(cliente: SupabaseClient<any, any, any>): Fue
     async subir(perfil) {
       // adulto_id lo completa la base con auth.uid(); RLS controla que sea el dueño.
       const { error } = await cliente.from('perfiles').upsert(perfilAFila(perfil))
+      if (error) throw error
+    },
+  }
+}
+
+export function intentoAFila(i: Intento) {
+  return {
+    id: i.id,
+    perfil_id: i.perfilId,
+    ejercicio_id: i.ejercicioId,
+    tema: i.tema,
+    estacion: i.estacion,
+    acierto_primer_intento: i.aciertoPrimerIntento,
+    intentos: i.intentos,
+    pistas_usadas: i.pistasUsadas,
+    resuelto: i.resuelto,
+    creado_en: i.creadoEn,
+  }
+}
+
+export function crearFuenteIntentosSupabase(cliente: SupabaseClient<any, any, any>): FuenteIntentos {
+  return {
+    async subir(intentos) {
+      // ignoreDuplicates: si un intento ya había subido (corte a mitad de camino), se saltea.
+      const { error } = await cliente.from('intentos').upsert(intentos.map(intentoAFila), { ignoreDuplicates: true })
       if (error) throw error
     },
   }

@@ -28,6 +28,16 @@
   --color-linea: #e4dccb;
   --color-bloqueado: #8f8aa3;
 
+  /* Bloques de la oración: relleno claro + borde fuerte (≥ 3:1 sobre papel) + texto en tinta (≥ 11:1). */
+  --color-sujeto: #dce8fb;
+  --color-sujeto-borde: #2f6fd0;
+  --color-auxiliar: #ffe3cc;
+  --color-auxiliar-borde: #b85a06;
+  --color-verbo: #d6f2dc;
+  --color-verbo-borde: #2e8540;
+  --color-complemento: #eae1fa;
+  --color-complemento-borde: #6b4bb8;
+
   --font-titulo: "Fredoka", ui-rounded, system-ui, sans-serif;
   --font-texto: "Nunito Variable", ui-rounded, system-ui, sans-serif;
 

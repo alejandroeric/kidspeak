@@ -1,6 +1,8 @@
 import 'fake-indexeddb/auto'
+import { openDB } from 'idb'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { perfilVacio, type Perfil } from '@/perfil/perfil'
+import { crearRepositorioIntentos } from './repositorioIntentos'
 import { crearRepositorioPerfiles, type FuentePerfiles } from './repositorioPerfiles'
 
 // Nube falsa en memoria, con un interruptor para simular que no hay internet.
@@ -110,5 +112,68 @@ describe('repositorio de perfiles', () => {
     nube.desconectar()
     await crearRepositorioPerfiles(`a${usuario}`, nube.fuente).guardar(perfil())
     expect(await crearRepositorioPerfiles(`b${usuario}`, nube.fuente).obtener()).toBeNull()
+  })
+})
+
+describe('repositorio de intentos', () => {
+  const intento = (id: string) => ({
+    id,
+    perfilId: 'p1',
+    ejercicioId: 'tb-c1',
+    tema: 'to-be',
+    estacion: 'practica' as const,
+    aciertoPrimerIntento: true,
+    intentos: 1,
+    pistasUsadas: 0,
+    resuelto: true,
+    creadoEn: '2026-12-14T10:00:00.000Z',
+  })
+
+  it('sin internet los deja en cola y al volver los sube todos de una vez', async () => {
+    const subidos: string[] = []
+    let conectada = false
+    const repo = crearRepositorioIntentos(`i${usuario}`, {
+      async subir(lista) {
+        if (!conectada) throw new Error('sin red')
+        subidos.push(...lista.map((i) => i.id))
+      },
+    })
+    await repo.registrar(intento('a'))
+    await repo.registrar(intento('b'))
+    expect(await repo.sincronizar()).toBe('sin-conexion')
+    expect(await repo.cantidadPendientes()).toBe(2)
+
+    conectada = true
+    expect(await repo.sincronizar()).toBe('ok')
+    expect(subidos.sort()).toEqual(['a', 'b'])
+    expect(await repo.cantidadPendientes()).toBe(0)
+  })
+
+  it('comparte la base local con los perfiles sin pisarlos', async () => {
+    const nube = nubeFalsa()
+    nube.desconectar()
+    const perfiles = crearRepositorioPerfiles(`c${usuario}`, nube.fuente)
+    await perfiles.guardar(perfil())
+    await crearRepositorioIntentos(`c${usuario}`, { subir: async () => {} }).registrar(intento('x'))
+    expect(await perfiles.obtener()).toMatchObject({ apodo: 'Lu' })
+  })
+})
+
+describe('actualización de la base local', () => {
+  it('una base de la Etapa 2 (versión 1) pasa a la versión 2 sin perder el perfil', async () => {
+    const id = `v1-${usuario}`
+    const vieja = await openDB(`kidspeak-${id}`, 1, {
+      upgrade(db) {
+        db.createObjectStore('perfiles', { keyPath: 'id' })
+        db.createObjectStore('pendientes', { keyPath: 'id' })
+      },
+    })
+    await vieja.put('perfiles', perfil({ apodo: 'Guardada antes' }))
+    vieja.close()
+
+    const nube = nubeFalsa()
+    nube.desconectar()
+    expect(await crearRepositorioPerfiles(id, nube.fuente).obtener()).toMatchObject({ apodo: 'Guardada antes' })
+    expect(await crearRepositorioIntentos(id, { subir: async () => {} }).cantidadPendientes()).toBe(0)
   })
 })

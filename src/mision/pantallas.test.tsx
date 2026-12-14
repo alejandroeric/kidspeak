@@ -1,0 +1,143 @@
+import { fireEvent, render, screen, within } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
+import { EJERCICIOS, type Ejercicio } from '@/contenido'
+import { PREFERENCIAS_INICIALES } from '@/perfil/perfil'
+import { armarMision, mezclarBloques, opcionesDeCorreccion } from './mision'
+import { PantallaMision } from './PantallaMision'
+import { TarjetaEjercicio } from './TarjetaEjercicio'
+
+const boton = (nombre: string | RegExp) => screen.getByRole('button', { name: nombre })
+
+/** Resuelve bien el ejercicio que está en pantalla, como lo haría la alumna. */
+function resolverBien(e: Ejercicio) {
+  if (e.tipo === 'completar') {
+    fireEvent.click(within(screen.getByRole('group', { name: 'Opciones' })).getByRole('button', { name: e.respuestas.find((r) => e.opciones.includes(r))! }))
+  } else if (e.tipo === 'ordenar') {
+    const mezclados = mezclarBloques(e.bloques, e.id)
+    for (const b of e.bloques) {
+      const i = mezclados.indexOf(b)
+      fireEvent.click(screen.getAllByRole('button', { name: new RegExp(`Tocá para ponerlo`) }).find((el) => el.textContent?.startsWith(mezclados[i].texto))!)
+    }
+    fireEvent.click(boton('Comprobar la oración'))
+  } else {
+    fireEvent.click(within(screen.getByRole('group', { name: 'Palabras de la oración' })).getAllByRole('button')[e.indiceError])
+    fireEvent.click(within(screen.getByRole('group', { name: '¿Cómo va bien?' })).getByRole('button', { name: e.correccion }))
+  }
+}
+
+function equivocarse(e: Extract<Ejercicio, { tipo: 'completar' }>) {
+  const mala = e.opciones.find((o) => !e.respuestas.includes(o))!
+  fireEvent.click(within(screen.getByRole('group', { name: 'Opciones' })).getByRole('button', { name: mala }))
+}
+
+const completar = EJERCICIOS.find((e): e is Extract<Ejercicio, { tipo: 'completar' }> => e.id === 'tb-c1')!
+
+describe('TarjetaEjercicio', () => {
+  it('al equivocarse no castiga: avisa con calma y a los 2 errores muestra la pista', () => {
+    const onTerminado = vi.fn()
+    render(<TarjetaEjercicio ejercicio={completar} conAyuda numero={1} total={3} decir={vi.fn()} onTerminado={onTerminado} />)
+    equivocarse(completar)
+    expect(screen.getByRole('status')).toHaveTextContent('Casi. Probá otra vez.')
+    expect(screen.queryByText(completar.pista)).toBeNull()
+
+    // La opción ya probada queda desactivada; se escribe otra mal para el segundo error.
+    fireEvent.change(screen.getByLabelText('O escribila'), { target: { value: 'zzz' } })
+    fireEvent.click(boton('Comprobar'))
+    expect(screen.getByText(completar.pista)).toBeInTheDocument()
+
+    resolverBien(completar)
+    fireEvent.click(boton('Siguiente'))
+    expect(onTerminado).toHaveBeenCalledWith({ aciertoPrimerIntento: false, pistasUsadas: 1, resuelto: true }, 3)
+  })
+
+  it('"¿No entendí?" muestra la pista y una ayuda de Katy', () => {
+    render(<TarjetaEjercicio ejercicio={completar} conAyuda numero={1} total={3} decir={vi.fn()} onTerminado={vi.fn()} />)
+    fireEvent.click(boton('¿No entendí?'))
+    expect(screen.getByText(completar.pista)).toBeInTheDocument()
+  })
+
+  it('en "Probá sola" no hay pistas, pero se puede pasar al siguiente', () => {
+    const onTerminado = vi.fn()
+    render(<TarjetaEjercicio ejercicio={completar} conAyuda={false} numero={1} total={3} decir={vi.fn()} onTerminado={onTerminado} />)
+    expect(screen.queryByRole('button', { name: '¿No entendí?' })).toBeNull()
+    equivocarse(completar)
+    fireEvent.click(boton('Pasar al siguiente'))
+    expect(onTerminado).toHaveBeenCalledWith({ aciertoPrimerIntento: false, pistasUsadas: 0, resuelto: false }, 1)
+  })
+
+  it('ordenar: tocar un bloque lo sube y tocarlo de nuevo lo baja', () => {
+    const e = EJERCICIOS.find((x) => x.tipo === 'ordenar')!
+    render(<TarjetaEjercicio ejercicio={e} conAyuda numero={1} total={3} decir={vi.fn()} onTerminado={vi.fn()} />)
+    expect(boton('Comprobar la oración')).toBeDisabled()
+    const primero = screen.getAllByRole('button', { name: /Tocá para ponerlo/ })[0]
+    fireEvent.click(primero)
+    expect(screen.getAllByRole('button', { name: /Tocá para sacarlo/ })).toHaveLength(1)
+    fireEvent.click(screen.getByRole('button', { name: /Tocá para sacarlo/ }))
+    expect(screen.queryAllByRole('button', { name: /Tocá para sacarlo/ })).toHaveLength(0)
+  })
+
+  it('encontrar el error: tocar una palabra correcta cuenta como intento y no se puede volver a tocar', () => {
+    const e = EJERCICIOS.find((x): x is Extract<Ejercicio, { tipo: 'encontrar-error' }> => x.tipo === 'encontrar-error')!
+    render(<TarjetaEjercicio ejercicio={e} conAyuda numero={1} total={3} decir={vi.fn()} onTerminado={vi.fn()} />)
+    const otra = e.indiceError === 0 ? 1 : 0
+    const palabras = within(screen.getByRole('group', { name: 'Palabras de la oración' })).getAllByRole('button')
+    fireEvent.click(palabras[otra])
+    expect(palabras[otra]).toBeDisabled()
+    expect(opcionesDeCorreccion(e)).toContain(e.correccion)
+  })
+})
+
+describe('PantallaMision (punta a punta, sin IA)', () => {
+  it('recorre las 5 estaciones, guarda un intento por ejercicio y termina', () => {
+    const onIntento = vi.fn()
+    const onTerminar = vi.fn()
+    render(
+      <PantallaMision
+        perfilId="p1"
+        preferencias={PREFERENCIAS_INICIALES}
+        tema="can"
+        onIntento={onIntento}
+        onTerminar={onTerminar}
+        onSalir={vi.fn()}
+      />,
+    )
+    const mision = armarMision('can')
+
+    fireEvent.click(boton('Seguir')) // Explorá
+    fireEvent.click(boton('Siguiente ejemplo'))
+    fireEvent.click(boton('Siguiente ejemplo'))
+    fireEvent.click(boton('Seguir')) // Mirá y escuchá
+
+    for (const estacion of mision.estaciones.filter((e) => e.ejercicios.length)) {
+      for (const e of estacion.ejercicios) {
+        resolverBien(e)
+        fireEvent.click(boton('Siguiente'))
+      }
+    }
+
+    expect(screen.getByRole('heading', { name: /Ahora hacé tu tarea vos sola/ })).toBeInTheDocument()
+    expect(onIntento).toHaveBeenCalledTimes(6)
+    expect(onIntento.mock.calls.every(([i]) => i.perfilId === 'p1' && i.aciertoPrimerIntento && i.resuelto)).toBe(true)
+    expect(onIntento.mock.calls.map(([i]) => i.estacion)).toEqual(['practica', 'practica', 'practica', 'proba', 'proba', 'proba'])
+
+    fireEvent.click(boton('Terminar la Misión'))
+    expect(onTerminar).toHaveBeenCalledWith('can')
+  })
+
+  it('si "Practicá con ayuda" cuesta, suma un repaso de Verb To Be antes de "Probá sola"', () => {
+    render(
+      <PantallaMision perfilId="p1" preferencias={PREFERENCIAS_INICIALES} tema="can" onIntento={vi.fn()} onTerminar={vi.fn()} onSalir={vi.fn()} />,
+    )
+    fireEvent.click(boton('Seguir'))
+    fireEvent.click(boton('Siguiente ejemplo'))
+    fireEvent.click(boton('Siguiente ejemplo'))
+    fireEvent.click(boton('Seguir'))
+    for (const e of armarMision('can').estaciones[2].ejercicios) {
+      fireEvent.click(boton('¿No entendí?'))
+      resolverBien(e)
+      fireEvent.click(boton('Siguiente'))
+    }
+    expect(screen.getByText(/Antes de probar sola, repasemos/)).toBeInTheDocument()
+    expect(screen.getAllByLabelText(/Estación 4: Repaso: Verb To Be/).length).toBeGreaterThan(0)
+  })
+})

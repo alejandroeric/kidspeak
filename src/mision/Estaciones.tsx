@@ -1,0 +1,136 @@
+import { Snail, Volume2 } from 'lucide-react'
+import { useState, type ReactNode } from 'react'
+import { Katy } from '@/components/katy/Katy'
+import { Button } from '@/components/ui/button'
+import type { Tema } from '@/contenido'
+import type { Velocidad } from './useVoz'
+
+type Decir = (texto: string, velocidad?: Velocidad) => void
+
+/** Marca en amarillo las palabras clave del ejemplo. */
+export function Resaltado({ texto, claves }: { texto: string; claves: readonly string[] }) {
+  const patron = new RegExp(`(${claves.map((c) => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`)
+  return (
+    <>
+      {texto.split(patron).map((trozo, i) =>
+        claves.includes(trozo) ? (
+          <mark key={i} className="rounded bg-amarillo-claro px-1 text-tinta">
+            {trozo}
+          </mark>
+        ) : (
+          trozo
+        ),
+      )}
+    </>
+  )
+}
+
+function Encabezado({ children, katy = 'contenta' }: { children: ReactNode; katy?: 'contenta' | 'celebrando' }) {
+  return (
+    <div className="flex items-center gap-4">
+      <Katy emocion={katy} tamano={96} decorativa />
+      <div className="flex-1">{children}</div>
+    </div>
+  )
+}
+
+const BotonEscuchar = ({ texto, decir, etiqueta }: { texto: string; decir: Decir; etiqueta: string }) => (
+  <Button variant="outline" size="icon-sm" aria-label={etiqueta} onClick={() => decir(texto)}>
+    <Volume2 aria-hidden="true" />
+  </Button>
+)
+
+// 1. Explorá: la regla en una frase, la analogía y cada parte con un ejemplo.
+export function Explora({ tema, decir, onSeguir }: { tema: Tema; decir: Decir; onSeguir: () => void }) {
+  return (
+    <section aria-labelledby="titulo-estacion" className="flex flex-col gap-6">
+      <Encabezado>
+        <p className="text-sm text-tinta-suave">{tema.nombreEs}</p>
+        <h2 id="titulo-estacion" className="text-2xl md:text-3xl">
+          {tema.regla}
+        </h2>
+      </Encabezado>
+      <p className="rounded-2xl border-2 border-linea bg-superficie p-4 text-lg">
+        <strong>Pensalo así:</strong> {tema.analogia}
+      </p>
+      <ol className="flex flex-col gap-4">
+        {tema.partes.map((parte) => {
+          const ejemplo = parte.ejemplos[0]
+          return (
+            <li key={parte.id} className="rounded-2xl bg-superficie p-4">
+              <h3 className="text-xl">{parte.titulo}</h3>
+              <p className="mt-1 max-w-[60ch]">{parte.explicacion}</p>
+              <div className="mt-3 flex items-center gap-3">
+                <BotonEscuchar texto={ejemplo.en} decir={decir} etiqueta={`Escuchar: ${ejemplo.en}`} />
+                <p>
+                  <span lang="en" className="font-titulo text-xl">
+                    <Resaltado texto={ejemplo.en} claves={ejemplo.clave} />
+                  </span>{' '}
+                  <span className="text-tinta-suave">({ejemplo.es})</span>
+                </p>
+              </div>
+            </li>
+          )
+        })}
+      </ol>
+      <div>
+        <Button onClick={onSeguir}>Seguir</Button>
+      </div>
+    </section>
+  )
+}
+
+// 2. Mirá y escuchá: tres ejemplos grandes, uno por vez.
+export function Mira({ tema, decir, onSeguir }: { tema: Tema; decir: Decir; onSeguir: () => void }) {
+  const ejemplos = tema.partes.flatMap((p) => p.ejemplos).slice(0, 3)
+  const [i, setI] = useState(0)
+  const ejemplo = ejemplos[i]
+  const ultimo = i === ejemplos.length - 1
+  return (
+    <section aria-labelledby="titulo-estacion" className="flex flex-col gap-6">
+      <Encabezado>
+        <p className="text-sm text-tinta-suave">
+          Ejemplo {i + 1} de {ejemplos.length}
+        </p>
+        <h2 id="titulo-estacion" className="text-2xl md:text-3xl">
+          Mirá y escuchá
+        </h2>
+      </Encabezado>
+      <div className="flex flex-col items-center gap-3 rounded-2xl border-[3px] border-linea bg-superficie px-4 py-10 text-center">
+        <p lang="en" aria-live="polite" className="font-titulo text-4xl leading-tight md:text-5xl">
+          <Resaltado texto={ejemplo.en} claves={ejemplo.clave} />
+        </p>
+        <p className="text-lg text-tinta-suave">{ejemplo.es}</p>
+      </div>
+      <div className="flex flex-wrap gap-3">
+        <Button variant="outline" onClick={() => decir(ejemplo.en, 'normal')}>
+          <Volume2 aria-hidden="true" />
+          Escuchar
+        </Button>
+        <Button variant="outline" onClick={() => decir(ejemplo.en, 'lenta')}>
+          <Snail aria-hidden="true" />
+          Modo Tortuga
+        </Button>
+        <Button onClick={() => (ultimo ? onSeguir() : setI(i + 1))}>{ultimo ? 'Seguir' : 'Siguiente ejemplo'}</Button>
+      </div>
+    </section>
+  )
+}
+
+// 5. Volvé a tu tarea: Katy anima a hacerla sola y resume lo practicado.
+export function VolveATuTarea({ tema, practicados, onTerminar }: { tema: Tema; practicados: number; onTerminar: () => void }) {
+  return (
+    <section aria-labelledby="titulo-estacion" className="flex flex-col items-center gap-5 text-center">
+      <Katy emocion="celebrando" tamano={160} decorativa />
+      <h2 id="titulo-estacion" className="text-3xl md:text-4xl">
+        Ahora hacé tu tarea vos sola. Ya sabés cómo.
+      </h2>
+      <p className="max-w-[50ch] text-lg">
+        Practicaste {practicados} {practicados === 1 ? 'ejercicio' : 'ejercicios'} de <span lang="en">{tema.titulo}</span>. Acordate: {tema.regla}
+      </p>
+      <Button size="lg" onClick={onTerminar}>
+        Terminar la Misión
+      </Button>
+    </section>
+  )
+}

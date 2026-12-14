@@ -1,0 +1,98 @@
+import { describe, expect, it } from 'vitest'
+import { EJERCICIOS } from '@/contenido'
+import {
+  agregarRepasoSiHaceFalta,
+  armarMision,
+  corregirCompletar,
+  corregirOrdenar,
+  leCosto,
+  mezclarBloques,
+  opcionesDeCorreccion,
+  oracionCompleta,
+  ordenEstable,
+} from './mision'
+
+const bien = { aciertoPrimerIntento: true, pistasUsadas: 0, resuelto: true }
+const conPista = { aciertoPrimerIntento: false, pistasUsadas: 1, resuelto: true }
+
+describe('armarMision', () => {
+  it('tiene las 5 estaciones en orden', () => {
+    expect(armarMision('can').estaciones.map((e) => e.tipo)).toEqual(['explora', 'mira', 'practica', 'proba', 'tarea'])
+  })
+  it('práctica y prueba traen un ejercicio de cada tipo, sin repetir', () => {
+    const m = armarMision('present-simple')
+    const practica = m.estaciones.find((e) => e.tipo === 'practica')!.ejercicios
+    const proba = m.estaciones.find((e) => e.tipo === 'proba')!.ejercicios
+    expect(practica.map((e) => e.tipo)).toEqual(['completar', 'ordenar', 'encontrar-error'])
+    expect(proba.map((e) => e.tipo)).toEqual(['completar', 'ordenar', 'encontrar-error'])
+    expect(practica.map((e) => e.id).some((id) => proba.some((p) => p.id === id))).toBe(false)
+  })
+})
+
+describe('repaso del prerrequisito', () => {
+  it('se considera que le costó si la mayoría necesitó pista', () => {
+    expect(leCosto([bien, bien, conPista])).toBe(false)
+    expect(leCosto([bien, conPista, conPista])).toBe(true)
+  })
+  it('si le costó, agrega un repaso de Verb To Be antes de Probá sola', () => {
+    const m = agregarRepasoSiHaceFalta(armarMision('have-got'), [conPista, conPista, bien])
+    expect(m.estaciones.map((e) => e.tipo)).toEqual(['explora', 'mira', 'practica', 'repaso', 'proba', 'tarea'])
+    const repaso = m.estaciones.find((e) => e.tipo === 'repaso')!
+    expect(repaso.tema).toBe('to-be')
+    expect(repaso.ejercicios.every((e) => e.tema === 'to-be')).toBe(true)
+  })
+  it('si le fue bien, o el tema no tiene prerrequisito, no cambia', () => {
+    expect(agregarRepasoSiHaceFalta(armarMision('can'), [bien, bien, bien]).estaciones).toHaveLength(5)
+    expect(agregarRepasoSiHaceFalta(armarMision('to-be'), [conPista, conPista, conPista]).estaciones).toHaveLength(5)
+  })
+  it('no agrega dos repasos', () => {
+    const una = agregarRepasoSiHaceFalta(armarMision('can'), [conPista, conPista])
+    expect(agregarRepasoSiHaceFalta(una, [conPista, conPista]).estaciones).toHaveLength(6)
+  })
+})
+
+describe('corrección', () => {
+  it('completar acepta mayúsculas, espacios y apóstrofos distintos', () => {
+    expect(corregirCompletar(['is'], ' IS ')).toBe(true)
+    expect(corregirCompletar(["doesn't", 'does not'], 'doesn’t')).toBe(true)
+    expect(corregirCompletar(["doesn't", 'does not'], 'does  not')).toBe(true)
+    expect(corregirCompletar(['is'], 'are')).toBe(false)
+    expect(corregirCompletar(['is'], '')).toBe(false)
+  })
+  it('ordenar compara el orden de los bloques', () => {
+    expect(corregirOrdenar(['The cat', 'is', 'small'], ['The cat', 'is', 'small'])).toBe(true)
+    expect(corregirOrdenar(['The cat', 'is', 'small'], ['is', 'The cat', 'small'])).toBe(false)
+    expect(corregirOrdenar(['The cat', 'is', 'small'], ['The cat', 'is'])).toBe(false)
+  })
+  it('las opciones para corregir incluyen la corrección y no la palabra mal', () => {
+    for (const e of EJERCICIOS) {
+      if (e.tipo !== 'encontrar-error') continue
+      const opciones = opcionesDeCorreccion(e)
+      expect(opciones, e.id).toContain(e.correccion)
+      expect(opciones.map((o) => o.toLowerCase()), e.id).not.toContain(e.palabras[e.indiceError].toLowerCase())
+    }
+  })
+})
+
+describe('mezclas', () => {
+  it('son siempre iguales para el mismo ejercicio', () => {
+    expect(ordenEstable([1, 2, 3, 4], 'x')).toEqual(ordenEstable([1, 2, 3, 4], 'x'))
+  })
+  it('los bloques nunca empiezan ya ordenados', () => {
+    for (const e of EJERCICIOS) {
+      if (e.tipo !== 'ordenar') continue
+      const mezcla = mezclarBloques(e.bloques, e.id)
+      expect(mezcla.map((b) => b.texto), e.id).not.toEqual(e.bloques.map((b) => b.texto))
+    }
+  })
+})
+
+describe('oracionCompleta', () => {
+  it('arma la oración corregida de cada tipo', () => {
+    for (const e of EJERCICIOS) {
+      const o = oracionCompleta(e)
+      expect(o, e.id).not.toContain('___')
+      expect(o, e.id).toMatch(/[.?!]$/)
+    }
+  })
+})

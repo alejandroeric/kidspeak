@@ -1,5 +1,5 @@
-import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
 import type { Perfil } from '@/perfil/perfil'
+import { abrirBaseLocal } from './baseLocal'
 
 // Repositorio de perfiles: las pantallas solo hablan con esto.
 // - La nube (Supabase) es la fuente de verdad.
@@ -22,23 +22,11 @@ export interface RepositorioPerfiles {
   sincronizar(): Promise<ResultadoSync>
 }
 
-interface EsquemaLocal extends DBSchema {
-  perfiles: { key: string; value: Perfil }
-  pendientes: { key: string; value: Perfil }
-}
-
 const masNuevo = (a: Perfil, b: Perfil) => Date.parse(a.actualizadoEn) > Date.parse(b.actualizadoEn)
 
 /** Una base local por cuenta, para que dos cuentas en la misma máquina no se mezclen. */
 export function crearRepositorioPerfiles(usuarioId: string, fuente: FuentePerfiles): RepositorioPerfiles {
-  let conexion: Promise<IDBPDatabase<EsquemaLocal>> | null = null
-  const db = () =>
-    (conexion ??= openDB<EsquemaLocal>(`kidspeak-${usuarioId}`, 1, {
-      upgrade(base) {
-        base.createObjectStore('perfiles', { keyPath: 'id' })
-        base.createObjectStore('pendientes', { keyPath: 'id' })
-      },
-    }))
+  const db = () => abrirBaseLocal(usuarioId)
 
   return {
     async obtener() {
