@@ -2,6 +2,7 @@ import { useRef, useState, type FormEvent } from 'react'
 import { Button } from '@/components/ui/button'
 import { Campo, claseControl } from '@/components/ui/campo'
 import { cn } from '@/lib/utils'
+import type { IdiomaKaty } from '@/voz/catalogo'
 import {
   calcularEdad,
   HABILIDADES,
@@ -145,7 +146,21 @@ export function FormPerfil({ inicial, titulo, textoGuardar, onGuardar, onCancela
 
       <fieldset className="grid gap-5 rounded-2xl border-2 border-linea bg-superficie p-5 md:grid-cols-2 md:p-6">
         <legend className="px-2 font-titulo text-lg text-indigo">Preferencias</legend>
-        <Campo id="voz" etiqueta="Voz en inglés">
+        <Campo id="idiomaKaty" etiqueta="Katy habla en" ayuda="Con las dos, dice cada frase primero en inglés y después en castellano.">
+          {(p) => (
+            <select
+              {...p}
+              value={datos.preferencias.idiomaKaty}
+              onChange={(e) => cambiar('preferencias', { ...datos.preferencias, idiomaKaty: e.target.value as IdiomaKaty })}
+              className={claseControl}
+            >
+              <option value="ambos">Inglés y castellano</option>
+              <option value="es">Castellano</option>
+              <option value="en">Inglés</option>
+            </select>
+          )}
+        </Campo>
+        <Campo id="voz" etiqueta="Voz de respaldo en inglés" ayuda="La de la compu, para lo que no tiene audio grabado.">
           {(p) => (
             <select
               {...p}

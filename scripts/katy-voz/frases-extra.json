@@ -1,0 +1,21 @@
+[
+  { "id": "buen-dia", "momento": "inicio", "es": "¡Buen día! ¿Lista para aprender?", "en": "Good morning! Ready to learn?" },
+  { "id": "buenas-tardes", "momento": "inicio", "es": "¡Buenas tardes! ¿Qué hacemos hoy?", "en": "Good afternoon! What shall we do today?" },
+  { "id": "otra-vez", "momento": "consigna", "es": "¿Querés escucharlo otra vez?", "en": "Do you want to hear it again?" },
+  { "id": "otro-ejercicio", "momento": "consigna", "es": "¿Seguimos con otro ejercicio?", "en": "Shall we do another one?" },
+
+  { "id": "bravo", "momento": "acierto", "es": "¡Bravo!", "en": "Bravo!" },
+  { "id": "que-bien-lo-hiciste", "momento": "acierto", "es": "¡Qué bien que lo hiciste!", "en": "You did that really well!" },
+  { "id": "sos-una-genia", "momento": "acierto", "es": "¡Sos una genia!", "en": "You're a star!" },
+  { "id": "cuanto-aprendiste", "momento": "acierto", "es": "¡Mirá todo lo que aprendiste!", "en": "Look how much you've learned!" },
+  { "id": "le-agarras-la-mano", "momento": "acierto", "es": "¡Le estás agarrando la mano!", "en": "You're getting the hang of it!" },
+  { "id": "increible", "momento": "acierto", "es": "¡Increíble!", "en": "Amazing!" },
+
+  { "id": "vos-podes", "momento": "error", "es": "Vos podés. Probá de nuevo.", "en": "You can do it. Try again." },
+  { "id": "mira-con-calma", "momento": "error", "es": "Mirá con calma y fijate otra vez.", "en": "Look carefully and check again." },
+  { "id": "ya-casi", "momento": "error", "es": "Ya casi lo tenés.", "en": "You've almost got it." },
+  { "id": "respira-hondo", "momento": "error", "es": "Respirá hondo y seguimos.", "en": "Take a deep breath and let's carry on." },
+
+  { "id": "sticker-nuevo", "momento": "cierre", "es": "¡Ganaste un sticker nuevo!", "en": "You got a new sticker!" },
+  { "id": "practicaste-un-monton", "momento": "cierre", "es": "Hoy practicaste un montón. ¡Muy bien!", "en": "You practised a lot today. Well done!" }
+]

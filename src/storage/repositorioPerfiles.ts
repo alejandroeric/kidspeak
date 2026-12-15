@@ -1,4 +1,4 @@
-import type { Perfil } from '@/perfil/perfil'
+import { PREFERENCIAS_INICIALES, type Perfil } from '@/perfil/perfil'
 import { abrirBaseLocal } from './baseLocal'
 
 // Repositorio de perfiles: las pantallas solo hablan con esto.
@@ -32,7 +32,9 @@ export function crearRepositorioPerfiles(usuarioId: string, fuente: FuentePerfil
     async obtener() {
       const todos = await (await db()).getAll('perfiles')
       // El MVP usa un solo perfil; si hubiera varios, el más reciente.
-      return todos.sort((a, b) => Date.parse(b.actualizadoEn) - Date.parse(a.actualizadoEn))[0] ?? null
+      const perfil = todos.sort((a, b) => Date.parse(b.actualizadoEn) - Date.parse(a.actualizadoEn))[0]
+      // Los perfiles guardados antes de una preferencia nueva la toman con su valor por defecto.
+      return perfil ? { ...perfil, preferencias: { ...PREFERENCIAS_INICIALES, ...perfil.preferencias } } : null
     },
 
     async guardar(perfil) {

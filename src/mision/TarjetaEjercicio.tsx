@@ -10,6 +10,7 @@ import { Completar } from './ejercicios/Completar'
 import { EncontrarError } from './ejercicios/EncontrarError'
 import { Ordenar } from './ejercicios/Ordenar'
 import { oracionCompleta, type ResultadoEjercicio } from './mision'
+import { ANIMOS, clipExplicacion, clipIngles, clipsDeKaty, FESTEJOS, turnar, type Clip, type IdiomaKaty } from '@/voz/catalogo'
 
 const CONSIGNA: Record<Ejercicio['tipo'], string> = {
   completar: 'Completá la oración.',
@@ -24,13 +25,15 @@ type Props = {
   numero: number
   total: number
   decir: (texto: string) => void
+  reproducir: (clips: Clip[], opciones?: { auto?: boolean }) => void
+  idiomaKaty: IdiomaKaty
   /** `intentos`: cuántas veces probó en total (para el registro). */
   onTerminado: (resultado: ResultadoEjercicio, intentos: number) => void
 }
 
 // Un ejercicio con todo lo que lo rodea: consigna, Katy, pista, aviso y "Siguiente".
 // Equivocarse nunca se marca en rojo: Katy piensa y aparece la pista amarilla.
-export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, onTerminado }: Props) {
+export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, reproducir, idiomaKaty, onTerminado }: Props) {
   const [intentos, setIntentos] = useState(0)
   const [errores, setErrores] = useState(0)
   const [resuelto, setResuelto] = useState(false)
@@ -52,19 +55,30 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, on
     if (correcto) {
       setResuelto(true)
       setEmocion('celebrando')
-      decir(oracionCompleta(ejercicio))
+      // Katy festeja (a la primera, o con una frase que va cambiando) y después suena la oración.
+      const festejo = errores === 0 ? 'bien-primera' : turnar(FESTEJOS, numero + errores)
+      reproducir([...clipsDeKaty(festejo, idiomaKaty), clipIngles(oracionCompleta(ejercicio))], { auto: true })
       return
     }
     const nuevos = errores + 1
     setErrores(nuevos)
     setEmocion('pensando')
     if (conAyuda && nuevos >= 2) mostrarPista()
+    reproducir(clipsDeKaty(fraseDeAnimo(nuevos), idiomaKaty), { auto: true })
+  }
+
+  /** Qué dice Katy después de cada error: nunca reta, y avisa cuando aparece la pista. */
+  function fraseDeAnimo(nuevos: number): string {
+    if (nuevos === 1) return conAyuda ? 'casi' : 'casi-sola'
+    if (conAyuda && nuevos === 2) return 'ayuda-pista'
+    return turnar(ANIMOS, nuevos)
   }
 
   function noEntendi() {
     setAyudas((n) => n + 1)
     setEmocion('confundida')
     mostrarPista()
+    reproducir(clipsDeKaty(ayudas === 0 ? 'ayuda-pista' : 'otra-forma', idiomaKaty))
   }
 
   const terminar = (resueltoFinal: boolean) =>
@@ -106,12 +120,20 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, on
           animate={{ opacity: 1, y: 0 }}
           className="flex flex-col gap-2 rounded-2xl border-2 border-amarillo-borde bg-amarillo-claro p-4"
         >
-          <p className="flex items-start gap-2">
-            <Lightbulb aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
-            <span>
+          <div className="flex items-start gap-2">
+            <Lightbulb aria-hidden="true" className="mt-1.5 size-5 shrink-0" />
+            <p className="flex-1">
               <strong>Pista:</strong> {ejercicio.pista}
-            </span>
-          </p>
+            </p>
+            <Button
+              variant="outline"
+              size="icon-sm"
+              aria-label="Escuchar la pista"
+              onClick={() => reproducir([clipExplicacion(`pista-${ejercicio.id}`, ejercicio.pista)])}
+            >
+              <Volume2 aria-hidden="true" />
+            </Button>
+          </div>
           {estrategia && <p>{estrategia.texto}</p>}
           {estrategia?.ejemplo && (
             <p lang="en" className="font-titulo text-lg">

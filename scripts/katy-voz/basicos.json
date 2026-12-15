@@ -1,0 +1,787 @@
+[
+ {
+  "id": "letra-a",
+  "momento": "abecedario",
+  "en": "A."
+ },
+ {
+  "id": "letra-b",
+  "momento": "abecedario",
+  "en": "B."
+ },
+ {
+  "id": "letra-c",
+  "momento": "abecedario",
+  "en": "C."
+ },
+ {
+  "id": "letra-d",
+  "momento": "abecedario",
+  "en": "D."
+ },
+ {
+  "id": "letra-e",
+  "momento": "abecedario",
+  "en": "E."
+ },
+ {
+  "id": "letra-f",
+  "momento": "abecedario",
+  "en": "F."
+ },
+ {
+  "id": "letra-g",
+  "momento": "abecedario",
+  "en": "G."
+ },
+ {
+  "id": "letra-h",
+  "momento": "abecedario",
+  "en": "H."
+ },
+ {
+  "id": "letra-i",
+  "momento": "abecedario",
+  "en": "I."
+ },
+ {
+  "id": "letra-j",
+  "momento": "abecedario",
+  "en": "J."
+ },
+ {
+  "id": "letra-k",
+  "momento": "abecedario",
+  "en": "K."
+ },
+ {
+  "id": "letra-l",
+  "momento": "abecedario",
+  "en": "L."
+ },
+ {
+  "id": "letra-m",
+  "momento": "abecedario",
+  "en": "M."
+ },
+ {
+  "id": "letra-n",
+  "momento": "abecedario",
+  "en": "N."
+ },
+ {
+  "id": "letra-o",
+  "momento": "abecedario",
+  "en": "O."
+ },
+ {
+  "id": "letra-p",
+  "momento": "abecedario",
+  "en": "P."
+ },
+ {
+  "id": "letra-q",
+  "momento": "abecedario",
+  "en": "Q."
+ },
+ {
+  "id": "letra-r",
+  "momento": "abecedario",
+  "en": "R."
+ },
+ {
+  "id": "letra-s",
+  "momento": "abecedario",
+  "en": "S."
+ },
+ {
+  "id": "letra-t",
+  "momento": "abecedario",
+  "en": "T."
+ },
+ {
+  "id": "letra-u",
+  "momento": "abecedario",
+  "en": "U."
+ },
+ {
+  "id": "letra-v",
+  "momento": "abecedario",
+  "en": "V."
+ },
+ {
+  "id": "letra-w",
+  "momento": "abecedario",
+  "en": "W."
+ },
+ {
+  "id": "letra-x",
+  "momento": "abecedario",
+  "en": "X."
+ },
+ {
+  "id": "letra-y",
+  "momento": "abecedario",
+  "en": "Y."
+ },
+ {
+  "id": "letra-z",
+  "momento": "abecedario",
+  "en": "Z."
+ },
+ {
+  "id": "numero-0",
+  "momento": "numeros",
+  "en": "Zero."
+ },
+ {
+  "id": "numero-1",
+  "momento": "numeros",
+  "en": "One."
+ },
+ {
+  "id": "numero-2",
+  "momento": "numeros",
+  "en": "Two."
+ },
+ {
+  "id": "numero-3",
+  "momento": "numeros",
+  "en": "Three."
+ },
+ {
+  "id": "numero-4",
+  "momento": "numeros",
+  "en": "Four."
+ },
+ {
+  "id": "numero-5",
+  "momento": "numeros",
+  "en": "Five."
+ },
+ {
+  "id": "numero-6",
+  "momento": "numeros",
+  "en": "Six."
+ },
+ {
+  "id": "numero-7",
+  "momento": "numeros",
+  "en": "Seven."
+ },
+ {
+  "id": "numero-8",
+  "momento": "numeros",
+  "en": "Eight."
+ },
+ {
+  "id": "numero-9",
+  "momento": "numeros",
+  "en": "Nine."
+ },
+ {
+  "id": "numero-10",
+  "momento": "numeros",
+  "en": "Ten."
+ },
+ {
+  "id": "numero-11",
+  "momento": "numeros",
+  "en": "Eleven."
+ },
+ {
+  "id": "numero-12",
+  "momento": "numeros",
+  "en": "Twelve."
+ },
+ {
+  "id": "numero-13",
+  "momento": "numeros",
+  "en": "Thirteen."
+ },
+ {
+  "id": "numero-14",
+  "momento": "numeros",
+  "en": "Fourteen."
+ },
+ {
+  "id": "numero-15",
+  "momento": "numeros",
+  "en": "Fifteen."
+ },
+ {
+  "id": "numero-16",
+  "momento": "numeros",
+  "en": "Sixteen."
+ },
+ {
+  "id": "numero-17",
+  "momento": "numeros",
+  "en": "Seventeen."
+ },
+ {
+  "id": "numero-18",
+  "momento": "numeros",
+  "en": "Eighteen."
+ },
+ {
+  "id": "numero-19",
+  "momento": "numeros",
+  "en": "Nineteen."
+ },
+ {
+  "id": "numero-20",
+  "momento": "numeros",
+  "en": "Twenty."
+ },
+ {
+  "id": "numero-21",
+  "momento": "numeros",
+  "en": "Twenty-one."
+ },
+ {
+  "id": "numero-22",
+  "momento": "numeros",
+  "en": "Twenty-two."
+ },
+ {
+  "id": "numero-23",
+  "momento": "numeros",
+  "en": "Twenty-three."
+ },
+ {
+  "id": "numero-24",
+  "momento": "numeros",
+  "en": "Twenty-four."
+ },
+ {
+  "id": "numero-25",
+  "momento": "numeros",
+  "en": "Twenty-five."
+ },
+ {
+  "id": "numero-26",
+  "momento": "numeros",
+  "en": "Twenty-six."
+ },
+ {
+  "id": "numero-27",
+  "momento": "numeros",
+  "en": "Twenty-seven."
+ },
+ {
+  "id": "numero-28",
+  "momento": "numeros",
+  "en": "Twenty-eight."
+ },
+ {
+  "id": "numero-29",
+  "momento": "numeros",
+  "en": "Twenty-nine."
+ },
+ {
+  "id": "numero-30",
+  "momento": "numeros",
+  "en": "Thirty."
+ },
+ {
+  "id": "numero-31",
+  "momento": "numeros",
+  "en": "Thirty-one."
+ },
+ {
+  "id": "numero-32",
+  "momento": "numeros",
+  "en": "Thirty-two."
+ },
+ {
+  "id": "numero-33",
+  "momento": "numeros",
+  "en": "Thirty-three."
+ },
+ {
+  "id": "numero-34",
+  "momento": "numeros",
+  "en": "Thirty-four."
+ },
+ {
+  "id": "numero-35",
+  "momento": "numeros",
+  "en": "Thirty-five."
+ },
+ {
+  "id": "numero-36",
+  "momento": "numeros",
+  "en": "Thirty-six."
+ },
+ {
+  "id": "numero-37",
+  "momento": "numeros",
+  "en": "Thirty-seven."
+ },
+ {
+  "id": "numero-38",
+  "momento": "numeros",
+  "en": "Thirty-eight."
+ },
+ {
+  "id": "numero-39",
+  "momento": "numeros",
+  "en": "Thirty-nine."
+ },
+ {
+  "id": "numero-40",
+  "momento": "numeros",
+  "en": "Forty."
+ },
+ {
+  "id": "numero-41",
+  "momento": "numeros",
+  "en": "Forty-one."
+ },
+ {
+  "id": "numero-42",
+  "momento": "numeros",
+  "en": "Forty-two."
+ },
+ {
+  "id": "numero-43",
+  "momento": "numeros",
+  "en": "Forty-three."
+ },
+ {
+  "id": "numero-44",
+  "momento": "numeros",
+  "en": "Forty-four."
+ },
+ {
+  "id": "numero-45",
+  "momento": "numeros",
+  "en": "Forty-five."
+ },
+ {
+  "id": "numero-46",
+  "momento": "numeros",
+  "en": "Forty-six."
+ },
+ {
+  "id": "numero-47",
+  "momento": "numeros",
+  "en": "Forty-seven."
+ },
+ {
+  "id": "numero-48",
+  "momento": "numeros",
+  "en": "Forty-eight."
+ },
+ {
+  "id": "numero-49",
+  "momento": "numeros",
+  "en": "Forty-nine."
+ },
+ {
+  "id": "numero-50",
+  "momento": "numeros",
+  "en": "Fifty."
+ },
+ {
+  "id": "numero-51",
+  "momento": "numeros",
+  "en": "Fifty-one."
+ },
+ {
+  "id": "numero-52",
+  "momento": "numeros",
+  "en": "Fifty-two."
+ },
+ {
+  "id": "numero-53",
+  "momento": "numeros",
+  "en": "Fifty-three."
+ },
+ {
+  "id": "numero-54",
+  "momento": "numeros",
+  "en": "Fifty-four."
+ },
+ {
+  "id": "numero-55",
+  "momento": "numeros",
+  "en": "Fifty-five."
+ },
+ {
+  "id": "numero-56",
+  "momento": "numeros",
+  "en": "Fifty-six."
+ },
+ {
+  "id": "numero-57",
+  "momento": "numeros",
+  "en": "Fifty-seven."
+ },
+ {
+  "id": "numero-58",
+  "momento": "numeros",
+  "en": "Fifty-eight."
+ },
+ {
+  "id": "numero-59",
+  "momento": "numeros",
+  "en": "Fifty-nine."
+ },
+ {
+  "id": "numero-60",
+  "momento": "numeros",
+  "en": "Sixty."
+ },
+ {
+  "id": "numero-61",
+  "momento": "numeros",
+  "en": "Sixty-one."
+ },
+ {
+  "id": "numero-62",
+  "momento": "numeros",
+  "en": "Sixty-two."
+ },
+ {
+  "id": "numero-63",
+  "momento": "numeros",
+  "en": "Sixty-three."
+ },
+ {
+  "id": "numero-64",
+  "momento": "numeros",
+  "en": "Sixty-four."
+ },
+ {
+  "id": "numero-65",
+  "momento": "numeros",
+  "en": "Sixty-five."
+ },
+ {
+  "id": "numero-66",
+  "momento": "numeros",
+  "en": "Sixty-six."
+ },
+ {
+  "id": "numero-67",
+  "momento": "numeros",
+  "en": "Sixty-seven."
+ },
+ {
+  "id": "numero-68",
+  "momento": "numeros",
+  "en": "Sixty-eight."
+ },
+ {
+  "id": "numero-69",
+  "momento": "numeros",
+  "en": "Sixty-nine."
+ },
+ {
+  "id": "numero-70",
+  "momento": "numeros",
+  "en": "Seventy."
+ },
+ {
+  "id": "numero-71",
+  "momento": "numeros",
+  "en": "Seventy-one."
+ },
+ {
+  "id": "numero-72",
+  "momento": "numeros",
+  "en": "Seventy-two."
+ },
+ {
+  "id": "numero-73",
+  "momento": "numeros",
+  "en": "Seventy-three."
+ },
+ {
+  "id": "numero-74",
+  "momento": "numeros",
+  "en": "Seventy-four."
+ },
+ {
+  "id": "numero-75",
+  "momento": "numeros",
+  "en": "Seventy-five."
+ },
+ {
+  "id": "numero-76",
+  "momento": "numeros",
+  "en": "Seventy-six."
+ },
+ {
+  "id": "numero-77",
+  "momento": "numeros",
+  "en": "Seventy-seven."
+ },
+ {
+  "id": "numero-78",
+  "momento": "numeros",
+  "en": "Seventy-eight."
+ },
+ {
+  "id": "numero-79",
+  "momento": "numeros",
+  "en": "Seventy-nine."
+ },
+ {
+  "id": "numero-80",
+  "momento": "numeros",
+  "en": "Eighty."
+ },
+ {
+  "id": "numero-81",
+  "momento": "numeros",
+  "en": "Eighty-one."
+ },
+ {
+  "id": "numero-82",
+  "momento": "numeros",
+  "en": "Eighty-two."
+ },
+ {
+  "id": "numero-83",
+  "momento": "numeros",
+  "en": "Eighty-three."
+ },
+ {
+  "id": "numero-84",
+  "momento": "numeros",
+  "en": "Eighty-four."
+ },
+ {
+  "id": "numero-85",
+  "momento": "numeros",
+  "en": "Eighty-five."
+ },
+ {
+  "id": "numero-86",
+  "momento": "numeros",
+  "en": "Eighty-six."
+ },
+ {
+  "id": "numero-87",
+  "momento": "numeros",
+  "en": "Eighty-seven."
+ },
+ {
+  "id": "numero-88",
+  "momento": "numeros",
+  "en": "Eighty-eight."
+ },
+ {
+  "id": "numero-89",
+  "momento": "numeros",
+  "en": "Eighty-nine."
+ },
+ {
+  "id": "numero-90",
+  "momento": "numeros",
+  "en": "Ninety."
+ },
+ {
+  "id": "numero-91",
+  "momento": "numeros",
+  "en": "Ninety-one."
+ },
+ {
+  "id": "numero-92",
+  "momento": "numeros",
+  "en": "Ninety-two."
+ },
+ {
+  "id": "numero-93",
+  "momento": "numeros",
+  "en": "Ninety-three."
+ },
+ {
+  "id": "numero-94",
+  "momento": "numeros",
+  "en": "Ninety-four."
+ },
+ {
+  "id": "numero-95",
+  "momento": "numeros",
+  "en": "Ninety-five."
+ },
+ {
+  "id": "numero-96",
+  "momento": "numeros",
+  "en": "Ninety-six."
+ },
+ {
+  "id": "numero-97",
+  "momento": "numeros",
+  "en": "Ninety-seven."
+ },
+ {
+  "id": "numero-98",
+  "momento": "numeros",
+  "en": "Ninety-eight."
+ },
+ {
+  "id": "numero-99",
+  "momento": "numeros",
+  "en": "Ninety-nine."
+ },
+ {
+  "id": "numero-100",
+  "momento": "numeros",
+  "en": "One hundred."
+ },
+ {
+  "id": "dia-monday",
+  "momento": "dias",
+  "en": "Monday."
+ },
+ {
+  "id": "dia-tuesday",
+  "momento": "dias",
+  "en": "Tuesday."
+ },
+ {
+  "id": "dia-wednesday",
+  "momento": "dias",
+  "en": "Wednesday."
+ },
+ {
+  "id": "dia-thursday",
+  "momento": "dias",
+  "en": "Thursday."
+ },
+ {
+  "id": "dia-friday",
+  "momento": "dias",
+  "en": "Friday."
+ },
+ {
+  "id": "dia-saturday",
+  "momento": "dias",
+  "en": "Saturday."
+ },
+ {
+  "id": "dia-sunday",
+  "momento": "dias",
+  "en": "Sunday."
+ },
+ {
+  "id": "mes-january",
+  "momento": "meses",
+  "en": "January."
+ },
+ {
+  "id": "mes-february",
+  "momento": "meses",
+  "en": "February."
+ },
+ {
+  "id": "mes-march",
+  "momento": "meses",
+  "en": "March."
+ },
+ {
+  "id": "mes-april",
+  "momento": "meses",
+  "en": "April."
+ },
+ {
+  "id": "mes-may",
+  "momento": "meses",
+  "en": "May."
+ },
+ {
+  "id": "mes-june",
+  "momento": "meses",
+  "en": "June."
+ },
+ {
+  "id": "mes-july",
+  "momento": "meses",
+  "en": "July."
+ },
+ {
+  "id": "mes-august",
+  "momento": "meses",
+  "en": "August."
+ },
+ {
+  "id": "mes-september",
+  "momento": "meses",
+  "en": "September."
+ },
+ {
+  "id": "mes-october",
+  "momento": "meses",
+  "en": "October."
+ },
+ {
+  "id": "mes-november",
+  "momento": "meses",
+  "en": "November."
+ },
+ {
+  "id": "mes-december",
+  "momento": "meses",
+  "en": "December."
+ },
+ {
+  "id": "color-red",
+  "momento": "colores",
+  "en": "Red."
+ },
+ {
+  "id": "color-blue",
+  "momento": "colores",
+  "en": "Blue."
+ },
+ {
+  "id": "color-green",
+  "momento": "colores",
+  "en": "Green."
+ },
+ {
+  "id": "color-yellow",
+  "momento": "colores",
+  "en": "Yellow."
+ },
+ {
+  "id": "color-orange",
+  "momento": "colores",
+  "en": "Orange."
+ },
+ {
+  "id": "color-purple",
+  "momento": "colores",
+  "en": "Purple."
+ },
+ {
+  "id": "color-pink",
+  "momento": "colores",
+  "en": "Pink."
+ },
+ {
+  "id": "color-black",
+  "momento": "colores",
+  "en": "Black."
+ },
+ {
+  "id": "color-white",
+  "momento": "colores",
+  "en": "White."
+ },
+ {
+  "id": "color-brown",
+  "momento": "colores",
+  "en": "Brown."
+ },
+ {
+  "id": "color-grey",
+  "momento": "colores",
+  "en": "Grey."
+ }
+]

@@ -1,0 +1,224 @@
+[
+  {
+    "id": "tema-to-be",
+    "momento": "tema",
+    "es": "Hoy aprendemos Verb To Be: el verbo ser y estar.",
+    "en": "Today we're learning Verb To Be."
+  },
+  {
+    "id": "tema-have-got",
+    "momento": "tema",
+    "es": "Hoy aprendemos Have Got: tener.",
+    "en": "Today we're learning Have Got."
+  },
+  {
+    "id": "tema-can",
+    "momento": "tema",
+    "es": "Hoy aprendemos Can / Can't: poder y saber hacer.",
+    "en": "Today we're learning Can / Can't."
+  },
+  {
+    "id": "tema-plurales",
+    "momento": "tema",
+    "es": "Hoy aprendemos Plurals: uno y muchos.",
+    "en": "Today we're learning Plurals."
+  },
+  {
+    "id": "tema-preposiciones",
+    "momento": "tema",
+    "es": "Hoy aprendemos Prepositions of Place: dónde está cada cosa.",
+    "en": "Today we're learning Prepositions of Place."
+  },
+  {
+    "id": "tema-present-simple",
+    "momento": "tema",
+    "es": "Hoy aprendemos Present Simple: el presente de todos los días.",
+    "en": "Today we're learning Present Simple."
+  },
+  {
+    "id": "tema-articulos",
+    "momento": "tema",
+    "es": "Hoy aprendemos A, An, The: un, una, el, la.",
+    "en": "Today we're learning A, An, The."
+  },
+  {
+    "id": "tema-adjetivos",
+    "momento": "tema",
+    "es": "Hoy aprendemos Adjectives: cómo son las cosas.",
+    "en": "Today we're learning Adjectives."
+  },
+  {
+    "id": "tema-posesivos",
+    "momento": "tema",
+    "es": "Hoy aprendemos My, Your, His, Her: de quién es.",
+    "en": "Today we're learning My, Your, His, Her."
+  },
+  {
+    "id": "tema-demostrativos",
+    "momento": "tema",
+    "es": "Hoy aprendemos This, That, These, Those: esto, eso, estos, esos.",
+    "en": "Today we're learning This, That, These, Those."
+  },
+  {
+    "id": "tema-there-is",
+    "momento": "tema",
+    "es": "Hoy aprendemos There Is / There Are: hay.",
+    "en": "Today we're learning There Is / There Are."
+  },
+  {
+    "id": "tema-imperativos",
+    "momento": "tema",
+    "es": "Hoy aprendemos Imperatives: dar órdenes e instrucciones.",
+    "en": "Today we're learning Imperatives."
+  },
+  {
+    "id": "tema-preguntas-wh",
+    "momento": "tema",
+    "es": "Hoy aprendemos Wh- Questions: preguntas con qué, dónde, quién.",
+    "en": "Today we're learning Wh- Questions."
+  },
+  {
+    "id": "tema-present-continuous",
+    "momento": "tema",
+    "es": "Hoy aprendemos Present Continuous: lo que está pasando ahora.",
+    "en": "Today we're learning Present Continuous."
+  },
+  {
+    "id": "tema-like-ing",
+    "momento": "tema",
+    "es": "Hoy aprendemos Like + -ing: lo que me gusta hacer.",
+    "en": "Today we're learning Like + -ing."
+  },
+  {
+    "id": "tema-contables",
+    "momento": "tema",
+    "es": "Hoy aprendemos Some, Any, How Much, How Many: cosas que se cuentan y que no.",
+    "en": "Today we're learning Some, Any, How Much, How Many."
+  },
+  {
+    "id": "tema-adverbios-frecuencia",
+    "momento": "tema",
+    "es": "Hoy aprendemos Always, Usually, Never: qué tan seguido.",
+    "en": "Today we're learning Always, Usually, Never."
+  },
+  {
+    "id": "tema-past-to-be",
+    "momento": "tema",
+    "es": "Hoy aprendemos Was / Were: el pasado de ser y estar.",
+    "en": "Today we're learning Was / Were."
+  },
+  {
+    "id": "tema-past-simple-regulares",
+    "momento": "tema",
+    "es": "Hoy aprendemos Past Simple (regular verbs): el pasado con -ed.",
+    "en": "Today we're learning Past Simple (regular verbs)."
+  },
+  {
+    "id": "tema-past-simple-irregulares",
+    "momento": "tema",
+    "es": "Hoy aprendemos Past Simple (irregular verbs): los pasados especiales.",
+    "en": "Today we're learning Past Simple (irregular verbs)."
+  },
+  {
+    "id": "tema-comparativos",
+    "momento": "tema",
+    "es": "Hoy aprendemos Comparatives and Superlatives: comparar: más que y el más.",
+    "en": "Today we're learning Comparatives and Superlatives."
+  },
+  {
+    "id": "tema-must",
+    "momento": "tema",
+    "es": "Hoy aprendemos Must / Mustn't: reglas: lo que hay que hacer y lo prohibido.",
+    "en": "Today we're learning Must / Mustn't."
+  },
+  {
+    "id": "tema-have-to",
+    "momento": "tema",
+    "es": "Hoy aprendemos Have To: tener que.",
+    "en": "Today we're learning Have To."
+  },
+  {
+    "id": "tema-adverbios-modo",
+    "momento": "tema",
+    "es": "Hoy aprendemos Adverbs of Manner: cómo se hace algo.",
+    "en": "Today we're learning Adverbs of Manner."
+  },
+  {
+    "id": "tema-could",
+    "momento": "tema",
+    "es": "Hoy aprendemos Could: lo que podías hacer antes.",
+    "en": "Today we're learning Could."
+  },
+  {
+    "id": "tema-would-like",
+    "momento": "tema",
+    "es": "Hoy aprendemos Would Like / Want To: pedir y decir lo que querés.",
+    "en": "Today we're learning Would Like / Want To."
+  },
+  {
+    "id": "tema-relativos",
+    "momento": "tema",
+    "es": "Hoy aprendemos Who, Which, Where (relative clauses): que, el que, donde.",
+    "en": "Today we're learning Who, Which, Where (relative clauses)."
+  },
+  {
+    "id": "tema-going-to",
+    "momento": "tema",
+    "es": "Hoy aprendemos Be Going To: planes: lo que vas a hacer.",
+    "en": "Today we're learning Be Going To."
+  },
+  {
+    "id": "tema-will",
+    "momento": "tema",
+    "es": "Hoy aprendemos Will: el futuro y las promesas.",
+    "en": "Today we're learning Will."
+  },
+  {
+    "id": "tema-past-continuous",
+    "momento": "tema",
+    "es": "Hoy aprendemos Past Continuous: lo que estaba pasando.",
+    "en": "Today we're learning Past Continuous."
+  },
+  {
+    "id": "tema-present-perfect",
+    "momento": "tema",
+    "es": "Hoy aprendemos Present Perfect: lo que hiciste alguna vez.",
+    "en": "Today we're learning Present Perfect."
+  },
+  {
+    "id": "tema-should",
+    "momento": "tema",
+    "es": "Hoy aprendemos Should: dar consejos.",
+    "en": "Today we're learning Should."
+  },
+  {
+    "id": "tema-may-might",
+    "momento": "tema",
+    "es": "Hoy aprendemos May / Might: lo que puede pasar.",
+    "en": "Today we're learning May / Might."
+  },
+  {
+    "id": "tema-tag-questions",
+    "momento": "tema",
+    "es": "Hoy aprendemos Tag Questions: ¿No es cierto?.",
+    "en": "Today we're learning Tag Questions."
+  },
+  {
+    "id": "tema-numeros",
+    "momento": "tema",
+    "es": "Hoy aprendemos Numbers: los números.",
+    "en": "Today we're learning Numbers."
+  },
+  {
+    "id": "tema-la-hora",
+    "momento": "tema",
+    "es": "Hoy aprendemos Telling the Time: la hora.",
+    "en": "Today we're learning Telling the Time."
+  },
+  {
+    "id": "tema-fechas",
+    "momento": "tema",
+    "es": "Hoy aprendemos Days, Months and Dates: días, meses y fechas.",
+    "en": "Today we're learning Days, Months and Dates."
+  }
+]

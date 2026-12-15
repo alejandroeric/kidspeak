@@ -1,0 +1,462 @@
+[
+ {
+  "id": "i-have-got-an-apple",
+  "momento": "ejemplo-articulos",
+  "en": "I have got an apple."
+ },
+ {
+  "id": "it-is-a-big-dog",
+  "momento": "ejemplo-articulos",
+  "en": "It is a big dog."
+ },
+ {
+  "id": "the-sun-is-hot",
+  "momento": "ejemplo-articulos",
+  "en": "The sun is hot."
+ },
+ {
+  "id": "a-red-car",
+  "momento": "ejemplo-adjetivos",
+  "en": "a red car"
+ },
+ {
+  "id": "she-has-got-blue-eyes",
+  "momento": "ejemplo-adjetivos",
+  "en": "She has got blue eyes."
+ },
+ {
+  "id": "the-small-cats-are-funny",
+  "momento": "ejemplo-adjetivos",
+  "en": "The small cats are funny."
+ },
+ {
+  "id": "this-is-my-bag",
+  "momento": "ejemplo-posesivos",
+  "en": "This is my bag."
+ },
+ {
+  "id": "her-name-is-ana",
+  "momento": "ejemplo-posesivos",
+  "en": "Her name is Ana."
+ },
+ {
+  "id": "it-is-tom-s-bike",
+  "momento": "ejemplo-posesivos",
+  "en": "It is Tom's bike."
+ },
+ {
+  "id": "this-is-my-pencil",
+  "momento": "ejemplo-demostrativos",
+  "en": "This is my pencil."
+ },
+ {
+  "id": "those-birds-are-big",
+  "momento": "ejemplo-demostrativos",
+  "en": "Those birds are big."
+ },
+ {
+  "id": "is-that-your-house",
+  "momento": "ejemplo-demostrativos",
+  "en": "Is that your house?"
+ },
+ {
+  "id": "there-is-a-cat-in-the-garden",
+  "momento": "ejemplo-there-is",
+  "en": "There is a cat in the garden."
+ },
+ {
+  "id": "there-are-three-books-on-the-table",
+  "momento": "ejemplo-there-is",
+  "en": "There are three books on the table."
+ },
+ {
+  "id": "is-there-a-park-near-your-house",
+  "momento": "ejemplo-there-is",
+  "en": "Is there a park near your house?"
+ },
+ {
+  "id": "open-your-book",
+  "momento": "ejemplo-imperativos",
+  "en": "Open your book."
+ },
+ {
+  "id": "don-t-run",
+  "momento": "ejemplo-imperativos",
+  "en": "Don't run!"
+ },
+ {
+  "id": "let-s-play",
+  "momento": "ejemplo-imperativos",
+  "en": "Let's play!"
+ },
+ {
+  "id": "what-is-your-name",
+  "momento": "ejemplo-preguntas-wh",
+  "en": "What is your name?"
+ },
+ {
+  "id": "how-many-dogs-have-you-got",
+  "momento": "ejemplo-preguntas-wh",
+  "en": "How many dogs have you got?"
+ },
+ {
+  "id": "i-am-reading-a-book",
+  "momento": "ejemplo-present-continuous",
+  "en": "I am reading a book."
+ },
+ {
+  "id": "they-are-playing-in-the-park",
+  "momento": "ejemplo-present-continuous",
+  "en": "They are playing in the park."
+ },
+ {
+  "id": "is-she-sleeping",
+  "momento": "ejemplo-present-continuous",
+  "en": "Is she sleeping?"
+ },
+ {
+  "id": "i-like-swimming",
+  "momento": "ejemplo-like-ing",
+  "en": "I like swimming."
+ },
+ {
+  "id": "she-loves-drawing",
+  "momento": "ejemplo-like-ing",
+  "en": "She loves drawing."
+ },
+ {
+  "id": "do-you-like-dancing",
+  "momento": "ejemplo-like-ing",
+  "en": "Do you like dancing?"
+ },
+ {
+  "id": "there-is-some-milk",
+  "momento": "ejemplo-contables",
+  "en": "There is some milk."
+ },
+ {
+  "id": "are-there-any-apples",
+  "momento": "ejemplo-contables",
+  "en": "Are there any apples?"
+ },
+ {
+  "id": "how-much-water-do-you-drink",
+  "momento": "ejemplo-contables",
+  "en": "How much water do you drink?"
+ },
+ {
+  "id": "i-always-brush-my-teeth",
+  "momento": "ejemplo-adverbios-frecuencia",
+  "en": "I always brush my teeth."
+ },
+ {
+  "id": "she-never-eats-meat",
+  "momento": "ejemplo-adverbios-frecuencia",
+  "en": "She never eats meat."
+ },
+ {
+  "id": "he-is-usually-happy",
+  "momento": "ejemplo-adverbios-frecuencia",
+  "en": "He is usually happy."
+ },
+ {
+  "id": "i-was-at-school-yesterday",
+  "momento": "ejemplo-past-to-be",
+  "en": "I was at school yesterday."
+ },
+ {
+  "id": "they-were-happy",
+  "momento": "ejemplo-past-to-be",
+  "en": "They were happy."
+ },
+ {
+  "id": "was-it-cold",
+  "momento": "ejemplo-past-to-be",
+  "en": "Was it cold?"
+ },
+ {
+  "id": "i-played-football-yesterday",
+  "momento": "ejemplo-past-simple-regulares",
+  "en": "I played football yesterday."
+ },
+ {
+  "id": "she-watched-a-film",
+  "momento": "ejemplo-past-simple-regulares",
+  "en": "She watched a film."
+ },
+ {
+  "id": "did-you-walk-to-school",
+  "momento": "ejemplo-past-simple-regulares",
+  "en": "Did you walk to school?"
+ },
+ {
+  "id": "we-went-to-the-beach",
+  "momento": "ejemplo-past-simple-irregulares",
+  "en": "We went to the beach."
+ },
+ {
+  "id": "i-ate-a-sandwich",
+  "momento": "ejemplo-past-simple-irregulares",
+  "en": "I ate a sandwich."
+ },
+ {
+  "id": "did-she-see-the-dog",
+  "momento": "ejemplo-past-simple-irregulares",
+  "en": "Did she see the dog?"
+ },
+ {
+  "id": "an-elephant-is-bigger-than-a-dog",
+  "momento": "ejemplo-comparativos",
+  "en": "An elephant is bigger than a dog."
+ },
+ {
+  "id": "she-is-the-tallest-in-her-class",
+  "momento": "ejemplo-comparativos",
+  "en": "She is the tallest in her class."
+ },
+ {
+  "id": "this-book-is-more-interesting",
+  "momento": "ejemplo-comparativos",
+  "en": "This book is more interesting."
+ },
+ {
+  "id": "you-must-wear-a-helmet",
+  "momento": "ejemplo-must",
+  "en": "You must wear a helmet."
+ },
+ {
+  "id": "you-mustn-t-run-in-the-classroom",
+  "momento": "ejemplo-must",
+  "en": "You mustn't run in the classroom."
+ },
+ {
+  "id": "must-i-go-now",
+  "momento": "ejemplo-must",
+  "en": "Must I go now?"
+ },
+ {
+  "id": "i-have-to-do-my-homework",
+  "momento": "ejemplo-have-to",
+  "en": "I have to do my homework."
+ },
+ {
+  "id": "she-has-to-get-up-early",
+  "momento": "ejemplo-have-to",
+  "en": "She has to get up early."
+ },
+ {
+  "id": "do-we-have-to-wear-a-uniform",
+  "momento": "ejemplo-have-to",
+  "en": "Do we have to wear a uniform?"
+ },
+ {
+  "id": "the-turtle-walks-slowly",
+  "momento": "ejemplo-adverbios-modo",
+  "en": "The turtle walks slowly."
+ },
+ {
+  "id": "she-sings-beautifully",
+  "momento": "ejemplo-adverbios-modo",
+  "en": "She sings beautifully."
+ },
+ {
+  "id": "he-plays-football-well",
+  "momento": "ejemplo-adverbios-modo",
+  "en": "He plays football well."
+ },
+ {
+  "id": "i-could-swim-when-i-was-five",
+  "momento": "ejemplo-could",
+  "en": "I could swim when I was five."
+ },
+ {
+  "id": "she-couldn-t-find-her-pencil",
+  "momento": "ejemplo-could",
+  "en": "She couldn't find her pencil."
+ },
+ {
+  "id": "could-you-help-me-please",
+  "momento": "ejemplo-could",
+  "en": "Could you help me, please?"
+ },
+ {
+  "id": "i-d-like-an-orange-juice-please",
+  "momento": "ejemplo-would-like",
+  "en": "I'd like an orange juice, please."
+ },
+ {
+  "id": "would-you-like-some-cake",
+  "momento": "ejemplo-would-like",
+  "en": "Would you like some cake?"
+ },
+ {
+  "id": "i-want-to-play-outside",
+  "momento": "ejemplo-would-like",
+  "en": "I want to play outside."
+ },
+ {
+  "id": "she-is-the-girl-who-lives-next-door",
+  "momento": "ejemplo-relativos",
+  "en": "She is the girl who lives next door."
+ },
+ {
+  "id": "this-is-the-cake-which-i-made",
+  "momento": "ejemplo-relativos",
+  "en": "This is the cake which I made."
+ },
+ {
+  "id": "that-s-the-park-where-we-play",
+  "momento": "ejemplo-relativos",
+  "en": "That's the park where we play."
+ },
+ {
+  "id": "i-am-going-to-visit-my-grandma",
+  "momento": "ejemplo-going-to",
+  "en": "I am going to visit my grandma."
+ },
+ {
+  "id": "it-isn-t-going-to-rain-today",
+  "momento": "ejemplo-going-to",
+  "en": "It isn't going to rain today."
+ },
+ {
+  "id": "are-you-going-to-play",
+  "momento": "ejemplo-going-to",
+  "en": "Are you going to play?"
+ },
+ {
+  "id": "i-think-it-will-be-sunny",
+  "momento": "ejemplo-will",
+  "en": "I think it will be sunny."
+ },
+ {
+  "id": "i-ll-help-you",
+  "momento": "ejemplo-will",
+  "en": "I'll help you."
+ },
+ {
+  "id": "will-you-come-to-my-party",
+  "momento": "ejemplo-will",
+  "en": "Will you come to my party?"
+ },
+ {
+  "id": "i-was-reading-when-the-phone-rang",
+  "momento": "ejemplo-past-continuous",
+  "en": "I was reading when the phone rang."
+ },
+ {
+  "id": "they-were-playing-in-the-garden",
+  "momento": "ejemplo-past-continuous",
+  "en": "They were playing in the garden."
+ },
+ {
+  "id": "what-were-you-doing",
+  "momento": "ejemplo-past-continuous",
+  "en": "What were you doing?"
+ },
+ {
+  "id": "have-you-ever-been-to-the-circus",
+  "momento": "ejemplo-present-perfect",
+  "en": "Have you ever been to the circus?"
+ },
+ {
+  "id": "i-have-never-seen-a-whale",
+  "momento": "ejemplo-present-perfect",
+  "en": "I have never seen a whale."
+ },
+ {
+  "id": "she-has-just-finished",
+  "momento": "ejemplo-present-perfect",
+  "en": "She has just finished."
+ },
+ {
+  "id": "you-should-drink-water",
+  "momento": "ejemplo-should",
+  "en": "You should drink water."
+ },
+ {
+  "id": "she-shouldn-t-eat-so-many-sweets",
+  "momento": "ejemplo-should",
+  "en": "She shouldn't eat so many sweets."
+ },
+ {
+  "id": "should-i-wear-a-coat",
+  "momento": "ejemplo-should",
+  "en": "Should I wear a coat?"
+ },
+ {
+  "id": "it-might-rain-tomorrow",
+  "momento": "ejemplo-may-might",
+  "en": "It might rain tomorrow."
+ },
+ {
+  "id": "i-may-go-to-the-party",
+  "momento": "ejemplo-may-might",
+  "en": "I may go to the party."
+ },
+ {
+  "id": "she-might-be-at-home",
+  "momento": "ejemplo-may-might",
+  "en": "She might be at home."
+ },
+ {
+  "id": "it-s-cold-isn-t-it",
+  "momento": "ejemplo-tag-questions",
+  "en": "It's cold, isn't it?"
+ },
+ {
+  "id": "you-like-pizza-don-t-you",
+  "momento": "ejemplo-tag-questions",
+  "en": "You like pizza, don't you?"
+ },
+ {
+  "id": "she-can-t-swim-can-she",
+  "momento": "ejemplo-tag-questions",
+  "en": "She can't swim, can she?"
+ },
+ {
+  "id": "i-am-eleven",
+  "momento": "ejemplo-numeros",
+  "en": "I am eleven."
+ },
+ {
+  "id": "there-are-twenty-five-children",
+  "momento": "ejemplo-numeros",
+  "en": "There are twenty-five children."
+ },
+ {
+  "id": "thirteen-thirty",
+  "momento": "ejemplo-numeros",
+  "en": "thirteen, thirty"
+ },
+ {
+  "id": "it-s-three-o-clock",
+  "momento": "ejemplo-la-hora",
+  "en": "It's three o'clock."
+ },
+ {
+  "id": "it-s-half-past-seven",
+  "momento": "ejemplo-la-hora",
+  "en": "It's half past seven."
+ },
+ {
+  "id": "school-starts-at-eight",
+  "momento": "ejemplo-la-hora",
+  "en": "School starts at eight."
+ },
+ {
+  "id": "my-birthday-is-on-the-third-of-may",
+  "momento": "ejemplo-fechas",
+  "en": "My birthday is on the third of May."
+ },
+ {
+  "id": "we-have-english-on-tuesday",
+  "momento": "ejemplo-fechas",
+  "en": "We have English on Tuesday."
+ },
+ {
+  "id": "it-is-cold-in-july",
+  "momento": "ejemplo-fechas",
+  "en": "It is cold in July."
+ }
+]

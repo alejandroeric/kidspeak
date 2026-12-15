@@ -1,0 +1,89 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { crearReproductor } from './reproductor'
+
+// Un <audio> de mentira, para ver qué se pidió y disparar el final o un error a mano.
+class AudioFalso {
+  static ultimo: AudioFalso
+  src = ''
+  playbackRate = 1
+  defaultPlaybackRate = 1
+  preservesPitch = false
+  onended: (() => void) | null = null
+  onerror: (() => void) | null = null
+  play = vi.fn(() => Promise.resolve())
+  pause = vi.fn()
+  constructor() {
+    AudioFalso.ultimo = this
+  }
+}
+
+const dichos: string[] = []
+
+beforeEach(() => {
+  dichos.length = 0
+  vi.stubGlobal('Audio', AudioFalso)
+  vi.stubGlobal(
+    'SpeechSynthesisUtterance',
+    class {
+      lang = ''
+      rate = 1
+      voice = null
+      onend: (() => void) | null = null
+      text: string
+      constructor(text: string) {
+        this.text = text
+      }
+    },
+  )
+  vi.stubGlobal('speechSynthesis', {
+    speak: (f: { text: string; onend: () => void }) => dichos.push(f.text),
+    cancel: vi.fn(),
+    getVoices: () => [],
+  })
+})
+afterEach(() => vi.unstubAllGlobals())
+
+describe('reproductor', () => {
+  it('reproduce en orden y, si un tramo no tiene audio grabado, lo dice la voz de la compu', () => {
+    const r = crearReproductor()
+    r.reproducir(
+      [
+        { texto: 'Hi', idioma: 'en', archivo: 'audio/katy/en/hola.mp3' },
+        { texto: 'Hola', idioma: 'es' },
+      ],
+      'en-GB',
+    )
+    expect(AudioFalso.ultimo.src).toMatch(/audio\/katy\/en\/hola\.mp3$/)
+    expect(dichos).toEqual([])
+    AudioFalso.ultimo.onended!()
+    expect(dichos).toEqual(['Hola'])
+  })
+
+  it('si el audio no carga, usa la voz de la compu con el mismo texto', () => {
+    crearReproductor().reproducir([{ texto: 'She is my friend.', idioma: 'en', archivo: 'audio/no-esta.mp3' }], 'en-US')
+    AudioFalso.ultimo.onerror!()
+    expect(dichos).toEqual(['She is my friend.'])
+  })
+
+  it('el Modo Tortuga baja la velocidad sin cambiar el tono', () => {
+    crearReproductor().reproducir([{ texto: 'I can swim.', idioma: 'en', archivo: 'audio/ingles/en/i-can-swim.mp3', lento: true }], 'en-US')
+    expect(AudioFalso.ultimo.playbackRate).toBeLessThan(1)
+    expect(AudioFalso.ultimo.preservesPitch).toBe(true)
+  })
+
+  it('una reproducción nueva corta la anterior: lo viejo no sigue sonando', () => {
+    const r = crearReproductor()
+    r.reproducir(
+      [
+        { texto: 'Uno', idioma: 'es', archivo: 'audio/uno.mp3' },
+        { texto: 'Dos', idioma: 'es' },
+      ],
+      'en-US',
+    )
+    const viejoTermina = AudioFalso.ultimo.onended!
+    r.reproducir([{ texto: 'Tres', idioma: 'es', archivo: 'audio/tres.mp3' }], 'en-US')
+    viejoTermina()
+    expect(dichos).toEqual([])
+    expect(AudioFalso.ultimo.src).toMatch(/tres\.mp3$/)
+  })
+})

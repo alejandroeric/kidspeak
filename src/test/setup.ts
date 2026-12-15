@@ -18,3 +18,7 @@ if (!window.matchMedia) {
       dispatchEvent: () => false,
     }) as MediaQueryList
 }
+
+// jsdom no reproduce audio: play() y pause() no hacen nada (el reproductor de la app lo tolera).
+window.HTMLMediaElement.prototype.play = () => Promise.resolve()
+window.HTMLMediaElement.prototype.pause = () => {}

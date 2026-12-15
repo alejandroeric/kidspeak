@@ -1,0 +1,2872 @@
+{
+  "letra-a": {
+    "momento": "abecedario",
+    "en": "A.",
+    "archivos": {
+      "en": "audio/ingles/en/letra-a.mp3"
+    }
+  },
+  "letra-b": {
+    "momento": "abecedario",
+    "en": "B.",
+    "archivos": {
+      "en": "audio/ingles/en/letra-b.mp3"
+    }
+  },
+  "letra-c": {
+    "momento": "abecedario",
+    "en": "C.",
+    "archivos": {
+      "en": "audio/ingles/en/letra-c.mp3"
+    }
+  },
+  "letra-d": {
+    "momento": "abecedario",
+    "en": "D.",
+    "archivos": {
+      "en": "audio/ingles/en/letra-d.mp3"
+    }
+  },
+  "letra-e": {
+    "momento": "abecedario",
+    "en": "E.",
+    "archivos": {
+      "en": "audio/ingles/en/letra-e.mp3"
+    }
+  },
+  "letra-f": {
+    "momento": "abecedario",
+    "en": "F.",
+    "archivos": {
+      "en": "audio/ingles/en/letra-f.mp3"
+    }
+  },
+  "letra-g": {
+    "momento": "abecedario",
+    "en": "G.",
+    "archivos": {
+      "en": "audio/ingles/en/letra-g.mp3"
+    }
+  },
+  "letra-h": {
+    "momento": "abecedario",
+    "en": "H.",
+    "archivos": {
+      "en": "audio/ingles/en/letra-h.mp3"
+    }
+  },
+  "letra-i": {
+    "momento": "abecedario",
+    "en": "I.",
+    "archivos": {
+      "en": "audio/ingles/en/letra-i.mp3"
+    }
+  },
+  "letra-j": {
+    "momento": "abecedario",
+    "en": "J.",
+    "archivos": {
+      "en": "audio/ingles/en/letra-j.mp3"
+    }
+  },
+  "letra-k": {
+    "momento": "abecedario",
+    "en": "K.",
+    "archivos": {
+      "en": "audio/ingles/en/letra-k.mp3"
+    }
+  },
+  "letra-l": {
+    "momento": "abecedario",
+    "en": "L.",
+    "archivos": {
+      "en": "audio/ingles/en/letra-l.mp3"
+    }
+  },
+  "letra-m": {
+    "momento": "abecedario",
+    "en": "M.",
+    "archivos": {
+      "en": "audio/ingles/en/letra-m.mp3"
+    }
+  },
+  "letra-n": {
+    "momento": "abecedario",
+    "en": "N.",
+    "archivos": {
+      "en": "audio/ingles/en/letra-n.mp3"
+    }
+  },
+  "letra-o": {
+    "momento": "abecedario",
+    "en": "O.",
+    "archivos": {
+      "en": "audio/ingles/en/letra-o.mp3"
+    }
+  },
+  "letra-p": {
+    "momento": "abecedario",
+    "en": "P.",
+    "archivos": {
+      "en": "audio/ingles/en/letra-p.mp3"
+    }
+  },
+  "letra-q": {
+    "momento": "abecedario",
+    "en": "Q.",
+    "archivos": {
+      "en": "audio/ingles/en/letra-q.mp3"
+    }
+  },
+  "letra-r": {
+    "momento": "abecedario",
+    "en": "R.",
+    "archivos": {
+      "en": "audio/ingles/en/letra-r.mp3"
+    }
+  },
+  "letra-s": {
+    "momento": "abecedario",
+    "en": "S.",
+    "archivos": {
+      "en": "audio/ingles/en/letra-s.mp3"
+    }
+  },
+  "letra-t": {
+    "momento": "abecedario",
+    "en": "T.",
+    "archivos": {
+      "en": "audio/ingles/en/letra-t.mp3"
+    }
+  },
+  "letra-u": {
+    "momento": "abecedario",
+    "en": "U.",
+    "archivos": {
+      "en": "audio/ingles/en/letra-u.mp3"
+    }
+  },
+  "letra-v": {
+    "momento": "abecedario",
+    "en": "V.",
+    "archivos": {
+      "en": "audio/ingles/en/letra-v.mp3"
+    }
+  },
+  "letra-w": {
+    "momento": "abecedario",
+    "en": "W.",
+    "archivos": {
+      "en": "audio/ingles/en/letra-w.mp3"
+    }
+  },
+  "letra-x": {
+    "momento": "abecedario",
+    "en": "X.",
+    "archivos": {
+      "en": "audio/ingles/en/letra-x.mp3"
+    }
+  },
+  "letra-y": {
+    "momento": "abecedario",
+    "en": "Y.",
+    "archivos": {
+      "en": "audio/ingles/en/letra-y.mp3"
+    }
+  },
+  "letra-z": {
+    "momento": "abecedario",
+    "en": "Z.",
+    "archivos": {
+      "en": "audio/ingles/en/letra-z.mp3"
+    }
+  },
+  "numero-0": {
+    "momento": "numeros",
+    "en": "Zero.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-0.mp3"
+    }
+  },
+  "numero-1": {
+    "momento": "numeros",
+    "en": "One.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-1.mp3"
+    }
+  },
+  "numero-2": {
+    "momento": "numeros",
+    "en": "Two.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-2.mp3"
+    }
+  },
+  "numero-3": {
+    "momento": "numeros",
+    "en": "Three.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-3.mp3"
+    }
+  },
+  "numero-4": {
+    "momento": "numeros",
+    "en": "Four.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-4.mp3"
+    }
+  },
+  "numero-5": {
+    "momento": "numeros",
+    "en": "Five.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-5.mp3"
+    }
+  },
+  "numero-6": {
+    "momento": "numeros",
+    "en": "Six.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-6.mp3"
+    }
+  },
+  "numero-7": {
+    "momento": "numeros",
+    "en": "Seven.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-7.mp3"
+    }
+  },
+  "numero-8": {
+    "momento": "numeros",
+    "en": "Eight.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-8.mp3"
+    }
+  },
+  "numero-9": {
+    "momento": "numeros",
+    "en": "Nine.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-9.mp3"
+    }
+  },
+  "numero-10": {
+    "momento": "numeros",
+    "en": "Ten.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-10.mp3"
+    }
+  },
+  "numero-11": {
+    "momento": "numeros",
+    "en": "Eleven.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-11.mp3"
+    }
+  },
+  "numero-12": {
+    "momento": "numeros",
+    "en": "Twelve.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-12.mp3"
+    }
+  },
+  "numero-13": {
+    "momento": "numeros",
+    "en": "Thirteen.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-13.mp3"
+    }
+  },
+  "numero-14": {
+    "momento": "numeros",
+    "en": "Fourteen.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-14.mp3"
+    }
+  },
+  "numero-15": {
+    "momento": "numeros",
+    "en": "Fifteen.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-15.mp3"
+    }
+  },
+  "numero-16": {
+    "momento": "numeros",
+    "en": "Sixteen.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-16.mp3"
+    }
+  },
+  "numero-17": {
+    "momento": "numeros",
+    "en": "Seventeen.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-17.mp3"
+    }
+  },
+  "numero-18": {
+    "momento": "numeros",
+    "en": "Eighteen.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-18.mp3"
+    }
+  },
+  "numero-19": {
+    "momento": "numeros",
+    "en": "Nineteen.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-19.mp3"
+    }
+  },
+  "numero-20": {
+    "momento": "numeros",
+    "en": "Twenty.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-20.mp3"
+    }
+  },
+  "numero-21": {
+    "momento": "numeros",
+    "en": "Twenty-one.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-21.mp3"
+    }
+  },
+  "numero-22": {
+    "momento": "numeros",
+    "en": "Twenty-two.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-22.mp3"
+    }
+  },
+  "numero-23": {
+    "momento": "numeros",
+    "en": "Twenty-three.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-23.mp3"
+    }
+  },
+  "numero-24": {
+    "momento": "numeros",
+    "en": "Twenty-four.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-24.mp3"
+    }
+  },
+  "numero-25": {
+    "momento": "numeros",
+    "en": "Twenty-five.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-25.mp3"
+    }
+  },
+  "numero-26": {
+    "momento": "numeros",
+    "en": "Twenty-six.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-26.mp3"
+    }
+  },
+  "numero-27": {
+    "momento": "numeros",
+    "en": "Twenty-seven.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-27.mp3"
+    }
+  },
+  "numero-28": {
+    "momento": "numeros",
+    "en": "Twenty-eight.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-28.mp3"
+    }
+  },
+  "numero-29": {
+    "momento": "numeros",
+    "en": "Twenty-nine.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-29.mp3"
+    }
+  },
+  "numero-30": {
+    "momento": "numeros",
+    "en": "Thirty.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-30.mp3"
+    }
+  },
+  "numero-31": {
+    "momento": "numeros",
+    "en": "Thirty-one.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-31.mp3"
+    }
+  },
+  "numero-32": {
+    "momento": "numeros",
+    "en": "Thirty-two.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-32.mp3"
+    }
+  },
+  "numero-33": {
+    "momento": "numeros",
+    "en": "Thirty-three.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-33.mp3"
+    }
+  },
+  "numero-34": {
+    "momento": "numeros",
+    "en": "Thirty-four.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-34.mp3"
+    }
+  },
+  "numero-35": {
+    "momento": "numeros",
+    "en": "Thirty-five.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-35.mp3"
+    }
+  },
+  "numero-36": {
+    "momento": "numeros",
+    "en": "Thirty-six.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-36.mp3"
+    }
+  },
+  "numero-37": {
+    "momento": "numeros",
+    "en": "Thirty-seven.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-37.mp3"
+    }
+  },
+  "numero-38": {
+    "momento": "numeros",
+    "en": "Thirty-eight.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-38.mp3"
+    }
+  },
+  "numero-39": {
+    "momento": "numeros",
+    "en": "Thirty-nine.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-39.mp3"
+    }
+  },
+  "numero-40": {
+    "momento": "numeros",
+    "en": "Forty.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-40.mp3"
+    }
+  },
+  "numero-41": {
+    "momento": "numeros",
+    "en": "Forty-one.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-41.mp3"
+    }
+  },
+  "numero-42": {
+    "momento": "numeros",
+    "en": "Forty-two.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-42.mp3"
+    }
+  },
+  "numero-43": {
+    "momento": "numeros",
+    "en": "Forty-three.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-43.mp3"
+    }
+  },
+  "numero-44": {
+    "momento": "numeros",
+    "en": "Forty-four.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-44.mp3"
+    }
+  },
+  "numero-45": {
+    "momento": "numeros",
+    "en": "Forty-five.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-45.mp3"
+    }
+  },
+  "numero-46": {
+    "momento": "numeros",
+    "en": "Forty-six.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-46.mp3"
+    }
+  },
+  "numero-47": {
+    "momento": "numeros",
+    "en": "Forty-seven.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-47.mp3"
+    }
+  },
+  "numero-48": {
+    "momento": "numeros",
+    "en": "Forty-eight.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-48.mp3"
+    }
+  },
+  "numero-49": {
+    "momento": "numeros",
+    "en": "Forty-nine.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-49.mp3"
+    }
+  },
+  "numero-50": {
+    "momento": "numeros",
+    "en": "Fifty.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-50.mp3"
+    }
+  },
+  "numero-51": {
+    "momento": "numeros",
+    "en": "Fifty-one.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-51.mp3"
+    }
+  },
+  "numero-52": {
+    "momento": "numeros",
+    "en": "Fifty-two.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-52.mp3"
+    }
+  },
+  "numero-53": {
+    "momento": "numeros",
+    "en": "Fifty-three.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-53.mp3"
+    }
+  },
+  "numero-54": {
+    "momento": "numeros",
+    "en": "Fifty-four.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-54.mp3"
+    }
+  },
+  "numero-55": {
+    "momento": "numeros",
+    "en": "Fifty-five.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-55.mp3"
+    }
+  },
+  "numero-56": {
+    "momento": "numeros",
+    "en": "Fifty-six.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-56.mp3"
+    }
+  },
+  "numero-57": {
+    "momento": "numeros",
+    "en": "Fifty-seven.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-57.mp3"
+    }
+  },
+  "numero-58": {
+    "momento": "numeros",
+    "en": "Fifty-eight.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-58.mp3"
+    }
+  },
+  "numero-59": {
+    "momento": "numeros",
+    "en": "Fifty-nine.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-59.mp3"
+    }
+  },
+  "numero-60": {
+    "momento": "numeros",
+    "en": "Sixty.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-60.mp3"
+    }
+  },
+  "numero-61": {
+    "momento": "numeros",
+    "en": "Sixty-one.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-61.mp3"
+    }
+  },
+  "numero-62": {
+    "momento": "numeros",
+    "en": "Sixty-two.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-62.mp3"
+    }
+  },
+  "numero-63": {
+    "momento": "numeros",
+    "en": "Sixty-three.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-63.mp3"
+    }
+  },
+  "numero-64": {
+    "momento": "numeros",
+    "en": "Sixty-four.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-64.mp3"
+    }
+  },
+  "numero-65": {
+    "momento": "numeros",
+    "en": "Sixty-five.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-65.mp3"
+    }
+  },
+  "numero-66": {
+    "momento": "numeros",
+    "en": "Sixty-six.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-66.mp3"
+    }
+  },
+  "numero-67": {
+    "momento": "numeros",
+    "en": "Sixty-seven.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-67.mp3"
+    }
+  },
+  "numero-68": {
+    "momento": "numeros",
+    "en": "Sixty-eight.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-68.mp3"
+    }
+  },
+  "numero-69": {
+    "momento": "numeros",
+    "en": "Sixty-nine.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-69.mp3"
+    }
+  },
+  "numero-70": {
+    "momento": "numeros",
+    "en": "Seventy.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-70.mp3"
+    }
+  },
+  "numero-71": {
+    "momento": "numeros",
+    "en": "Seventy-one.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-71.mp3"
+    }
+  },
+  "numero-72": {
+    "momento": "numeros",
+    "en": "Seventy-two.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-72.mp3"
+    }
+  },
+  "numero-73": {
+    "momento": "numeros",
+    "en": "Seventy-three.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-73.mp3"
+    }
+  },
+  "numero-74": {
+    "momento": "numeros",
+    "en": "Seventy-four.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-74.mp3"
+    }
+  },
+  "numero-75": {
+    "momento": "numeros",
+    "en": "Seventy-five.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-75.mp3"
+    }
+  },
+  "numero-76": {
+    "momento": "numeros",
+    "en": "Seventy-six.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-76.mp3"
+    }
+  },
+  "numero-77": {
+    "momento": "numeros",
+    "en": "Seventy-seven.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-77.mp3"
+    }
+  },
+  "numero-78": {
+    "momento": "numeros",
+    "en": "Seventy-eight.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-78.mp3"
+    }
+  },
+  "numero-79": {
+    "momento": "numeros",
+    "en": "Seventy-nine.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-79.mp3"
+    }
+  },
+  "numero-80": {
+    "momento": "numeros",
+    "en": "Eighty.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-80.mp3"
+    }
+  },
+  "numero-81": {
+    "momento": "numeros",
+    "en": "Eighty-one.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-81.mp3"
+    }
+  },
+  "numero-82": {
+    "momento": "numeros",
+    "en": "Eighty-two.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-82.mp3"
+    }
+  },
+  "numero-83": {
+    "momento": "numeros",
+    "en": "Eighty-three.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-83.mp3"
+    }
+  },
+  "numero-84": {
+    "momento": "numeros",
+    "en": "Eighty-four.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-84.mp3"
+    }
+  },
+  "numero-85": {
+    "momento": "numeros",
+    "en": "Eighty-five.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-85.mp3"
+    }
+  },
+  "numero-86": {
+    "momento": "numeros",
+    "en": "Eighty-six.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-86.mp3"
+    }
+  },
+  "numero-87": {
+    "momento": "numeros",
+    "en": "Eighty-seven.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-87.mp3"
+    }
+  },
+  "numero-88": {
+    "momento": "numeros",
+    "en": "Eighty-eight.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-88.mp3"
+    }
+  },
+  "numero-89": {
+    "momento": "numeros",
+    "en": "Eighty-nine.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-89.mp3"
+    }
+  },
+  "numero-90": {
+    "momento": "numeros",
+    "en": "Ninety.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-90.mp3"
+    }
+  },
+  "numero-91": {
+    "momento": "numeros",
+    "en": "Ninety-one.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-91.mp3"
+    }
+  },
+  "numero-92": {
+    "momento": "numeros",
+    "en": "Ninety-two.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-92.mp3"
+    }
+  },
+  "numero-93": {
+    "momento": "numeros",
+    "en": "Ninety-three.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-93.mp3"
+    }
+  },
+  "numero-94": {
+    "momento": "numeros",
+    "en": "Ninety-four.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-94.mp3"
+    }
+  },
+  "numero-95": {
+    "momento": "numeros",
+    "en": "Ninety-five.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-95.mp3"
+    }
+  },
+  "numero-96": {
+    "momento": "numeros",
+    "en": "Ninety-six.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-96.mp3"
+    }
+  },
+  "numero-97": {
+    "momento": "numeros",
+    "en": "Ninety-seven.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-97.mp3"
+    }
+  },
+  "numero-98": {
+    "momento": "numeros",
+    "en": "Ninety-eight.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-98.mp3"
+    }
+  },
+  "numero-99": {
+    "momento": "numeros",
+    "en": "Ninety-nine.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-99.mp3"
+    }
+  },
+  "numero-100": {
+    "momento": "numeros",
+    "en": "One hundred.",
+    "archivos": {
+      "en": "audio/ingles/en/numero-100.mp3"
+    }
+  },
+  "dia-monday": {
+    "momento": "dias",
+    "en": "Monday.",
+    "archivos": {
+      "en": "audio/ingles/en/dia-monday.mp3"
+    }
+  },
+  "dia-tuesday": {
+    "momento": "dias",
+    "en": "Tuesday.",
+    "archivos": {
+      "en": "audio/ingles/en/dia-tuesday.mp3"
+    }
+  },
+  "dia-wednesday": {
+    "momento": "dias",
+    "en": "Wednesday.",
+    "archivos": {
+      "en": "audio/ingles/en/dia-wednesday.mp3"
+    }
+  },
+  "dia-thursday": {
+    "momento": "dias",
+    "en": "Thursday.",
+    "archivos": {
+      "en": "audio/ingles/en/dia-thursday.mp3"
+    }
+  },
+  "dia-friday": {
+    "momento": "dias",
+    "en": "Friday.",
+    "archivos": {
+      "en": "audio/ingles/en/dia-friday.mp3"
+    }
+  },
+  "dia-saturday": {
+    "momento": "dias",
+    "en": "Saturday.",
+    "archivos": {
+      "en": "audio/ingles/en/dia-saturday.mp3"
+    }
+  },
+  "dia-sunday": {
+    "momento": "dias",
+    "en": "Sunday.",
+    "archivos": {
+      "en": "audio/ingles/en/dia-sunday.mp3"
+    }
+  },
+  "mes-january": {
+    "momento": "meses",
+    "en": "January.",
+    "archivos": {
+      "en": "audio/ingles/en/mes-january.mp3"
+    }
+  },
+  "mes-february": {
+    "momento": "meses",
+    "en": "February.",
+    "archivos": {
+      "en": "audio/ingles/en/mes-february.mp3"
+    }
+  },
+  "mes-march": {
+    "momento": "meses",
+    "en": "March.",
+    "archivos": {
+      "en": "audio/ingles/en/mes-march.mp3"
+    }
+  },
+  "mes-april": {
+    "momento": "meses",
+    "en": "April.",
+    "archivos": {
+      "en": "audio/ingles/en/mes-april.mp3"
+    }
+  },
+  "mes-may": {
+    "momento": "meses",
+    "en": "May.",
+    "archivos": {
+      "en": "audio/ingles/en/mes-may.mp3"
+    }
+  },
+  "mes-june": {
+    "momento": "meses",
+    "en": "June.",
+    "archivos": {
+      "en": "audio/ingles/en/mes-june.mp3"
+    }
+  },
+  "mes-july": {
+    "momento": "meses",
+    "en": "July.",
+    "archivos": {
+      "en": "audio/ingles/en/mes-july.mp3"
+    }
+  },
+  "mes-august": {
+    "momento": "meses",
+    "en": "August.",
+    "archivos": {
+      "en": "audio/ingles/en/mes-august.mp3"
+    }
+  },
+  "mes-september": {
+    "momento": "meses",
+    "en": "September.",
+    "archivos": {
+      "en": "audio/ingles/en/mes-september.mp3"
+    }
+  },
+  "mes-october": {
+    "momento": "meses",
+    "en": "October.",
+    "archivos": {
+      "en": "audio/ingles/en/mes-october.mp3"
+    }
+  },
+  "mes-november": {
+    "momento": "meses",
+    "en": "November.",
+    "archivos": {
+      "en": "audio/ingles/en/mes-november.mp3"
+    }
+  },
+  "mes-december": {
+    "momento": "meses",
+    "en": "December.",
+    "archivos": {
+      "en": "audio/ingles/en/mes-december.mp3"
+    }
+  },
+  "color-red": {
+    "momento": "colores",
+    "en": "Red.",
+    "archivos": {
+      "en": "audio/ingles/en/color-red.mp3"
+    }
+  },
+  "color-blue": {
+    "momento": "colores",
+    "en": "Blue.",
+    "archivos": {
+      "en": "audio/ingles/en/color-blue.mp3"
+    }
+  },
+  "color-green": {
+    "momento": "colores",
+    "en": "Green.",
+    "archivos": {
+      "en": "audio/ingles/en/color-green.mp3"
+    }
+  },
+  "color-yellow": {
+    "momento": "colores",
+    "en": "Yellow.",
+    "archivos": {
+      "en": "audio/ingles/en/color-yellow.mp3"
+    }
+  },
+  "color-orange": {
+    "momento": "colores",
+    "en": "Orange.",
+    "archivos": {
+      "en": "audio/ingles/en/color-orange.mp3"
+    }
+  },
+  "color-purple": {
+    "momento": "colores",
+    "en": "Purple.",
+    "archivos": {
+      "en": "audio/ingles/en/color-purple.mp3"
+    }
+  },
+  "color-pink": {
+    "momento": "colores",
+    "en": "Pink.",
+    "archivos": {
+      "en": "audio/ingles/en/color-pink.mp3"
+    }
+  },
+  "color-black": {
+    "momento": "colores",
+    "en": "Black.",
+    "archivos": {
+      "en": "audio/ingles/en/color-black.mp3"
+    }
+  },
+  "color-white": {
+    "momento": "colores",
+    "en": "White.",
+    "archivos": {
+      "en": "audio/ingles/en/color-white.mp3"
+    }
+  },
+  "color-brown": {
+    "momento": "colores",
+    "en": "Brown.",
+    "archivos": {
+      "en": "audio/ingles/en/color-brown.mp3"
+    }
+  },
+  "color-grey": {
+    "momento": "colores",
+    "en": "Grey.",
+    "archivos": {
+      "en": "audio/ingles/en/color-grey.mp3"
+    }
+  },
+  "i-can-swim": {
+    "momento": "ejemplo-can",
+    "en": "I can swim.",
+    "archivos": {
+      "en": "audio/ingles/en/i-can-swim.mp3"
+    }
+  },
+  "she-can-jump-high": {
+    "momento": "ejemplo-can",
+    "en": "She can jump high.",
+    "archivos": {
+      "en": "audio/ingles/en/she-can-jump-high.mp3"
+    }
+  },
+  "birds-can-fly": {
+    "momento": "ejemplo-can",
+    "en": "Birds can fly.",
+    "archivos": {
+      "en": "audio/ingles/en/birds-can-fly.mp3"
+    }
+  },
+  "i-can-t-whistle": {
+    "momento": "ejemplo-can",
+    "en": "I can't whistle.",
+    "archivos": {
+      "en": "audio/ingles/en/i-can-t-whistle.mp3"
+    }
+  },
+  "fish-can-t-walk": {
+    "momento": "ejemplo-can",
+    "en": "Fish can't walk.",
+    "archivos": {
+      "en": "audio/ingles/en/fish-can-t-walk.mp3"
+    }
+  },
+  "can-you-ride-a-bike": {
+    "momento": "ejemplo-can",
+    "en": "Can you ride a bike?",
+    "archivos": {
+      "en": "audio/ingles/en/can-you-ride-a-bike.mp3"
+    }
+  },
+  "yes-i-can": {
+    "momento": "ejemplo-can",
+    "en": "Yes, I can.",
+    "archivos": {
+      "en": "audio/ingles/en/yes-i-can.mp3"
+    }
+  },
+  "no-i-can-t": {
+    "momento": "ejemplo-can",
+    "en": "No, I can't.",
+    "archivos": {
+      "en": "audio/ingles/en/no-i-can-t.mp3"
+    }
+  },
+  "i-have-got-a-dog": {
+    "momento": "ejemplo-have-got",
+    "en": "I have got a dog.",
+    "archivos": {
+      "en": "audio/ingles/en/i-have-got-a-dog.mp3"
+    }
+  },
+  "she-has-got-long-hair": {
+    "momento": "ejemplo-have-got",
+    "en": "She has got long hair.",
+    "archivos": {
+      "en": "audio/ingles/en/she-has-got-long-hair.mp3"
+    }
+  },
+  "we-ve-got-two-cats": {
+    "momento": "ejemplo-have-got",
+    "en": "We've got two cats.",
+    "archivos": {
+      "en": "audio/ingles/en/we-ve-got-two-cats.mp3"
+    }
+  },
+  "i-haven-t-got-a-bike": {
+    "momento": "ejemplo-have-got",
+    "en": "I haven't got a bike.",
+    "archivos": {
+      "en": "audio/ingles/en/i-haven-t-got-a-bike.mp3"
+    }
+  },
+  "he-hasn-t-got-a-pencil": {
+    "momento": "ejemplo-have-got",
+    "en": "He hasn't got a pencil.",
+    "archivos": {
+      "en": "audio/ingles/en/he-hasn-t-got-a-pencil.mp3"
+    }
+  },
+  "have-you-got-a-brother": {
+    "momento": "ejemplo-have-got",
+    "en": "Have you got a brother?",
+    "archivos": {
+      "en": "audio/ingles/en/have-you-got-a-brother.mp3"
+    }
+  },
+  "has-she-got-a-pet": {
+    "momento": "ejemplo-have-got",
+    "en": "Has she got a pet?",
+    "archivos": {
+      "en": "audio/ingles/en/has-she-got-a-pet.mp3"
+    }
+  },
+  "yes-she-has": {
+    "momento": "ejemplo-have-got",
+    "en": "Yes, she has.",
+    "archivos": {
+      "en": "audio/ingles/en/yes-she-has.mp3"
+    }
+  },
+  "one-dog-three-dogs": {
+    "momento": "ejemplo-plurales",
+    "en": "one dog, three dogs",
+    "archivos": {
+      "en": "audio/ingles/en/one-dog-three-dogs.mp3"
+    }
+  },
+  "i-have-got-two-books": {
+    "momento": "ejemplo-plurales",
+    "en": "I have got two books.",
+    "archivos": {
+      "en": "audio/ingles/en/i-have-got-two-books.mp3"
+    }
+  },
+  "the-apples-are-red": {
+    "momento": "ejemplo-plurales",
+    "en": "The apples are red.",
+    "archivos": {
+      "en": "audio/ingles/en/the-apples-are-red.mp3"
+    }
+  },
+  "one-box-two-boxes": {
+    "momento": "ejemplo-plurales",
+    "en": "one box, two boxes",
+    "archivos": {
+      "en": "audio/ingles/en/one-box-two-boxes.mp3"
+    }
+  },
+  "one-bus-two-buses": {
+    "momento": "ejemplo-plurales",
+    "en": "one bus, two buses",
+    "archivos": {
+      "en": "audio/ingles/en/one-bus-two-buses.mp3"
+    }
+  },
+  "one-baby-two-babies": {
+    "momento": "ejemplo-plurales",
+    "en": "one baby, two babies",
+    "archivos": {
+      "en": "audio/ingles/en/one-baby-two-babies.mp3"
+    }
+  },
+  "one-child-two-children": {
+    "momento": "ejemplo-plurales",
+    "en": "one child, two children",
+    "archivos": {
+      "en": "audio/ingles/en/one-child-two-children.mp3"
+    }
+  },
+  "one-mouse-two-mice": {
+    "momento": "ejemplo-plurales",
+    "en": "one mouse, two mice",
+    "archivos": {
+      "en": "audio/ingles/en/one-mouse-two-mice.mp3"
+    }
+  },
+  "one-foot-two-feet": {
+    "momento": "ejemplo-plurales",
+    "en": "one foot, two feet",
+    "archivos": {
+      "en": "audio/ingles/en/one-foot-two-feet.mp3"
+    }
+  },
+  "the-cat-is-in-the-box": {
+    "momento": "ejemplo-preposiciones",
+    "en": "The cat is in the box.",
+    "archivos": {
+      "en": "audio/ingles/en/the-cat-is-in-the-box.mp3"
+    }
+  },
+  "the-book-is-on-the-table": {
+    "momento": "ejemplo-preposiciones",
+    "en": "The book is on the table.",
+    "archivos": {
+      "en": "audio/ingles/en/the-book-is-on-the-table.mp3"
+    }
+  },
+  "the-ball-is-under-the-bed": {
+    "momento": "ejemplo-preposiciones",
+    "en": "The ball is under the bed.",
+    "archivos": {
+      "en": "audio/ingles/en/the-ball-is-under-the-bed.mp3"
+    }
+  },
+  "the-dog-is-next-to-the-door": {
+    "momento": "ejemplo-preposiciones",
+    "en": "The dog is next to the door.",
+    "archivos": {
+      "en": "audio/ingles/en/the-dog-is-next-to-the-door.mp3"
+    }
+  },
+  "the-bag-is-behind-the-chair": {
+    "momento": "ejemplo-preposiciones",
+    "en": "The bag is behind the chair.",
+    "archivos": {
+      "en": "audio/ingles/en/the-bag-is-behind-the-chair.mp3"
+    }
+  },
+  "the-tree-is-in-front-of-the-house": {
+    "momento": "ejemplo-preposiciones",
+    "en": "The tree is in front of the house.",
+    "archivos": {
+      "en": "audio/ingles/en/the-tree-is-in-front-of-the-house.mp3"
+    }
+  },
+  "where-is-my-pencil": {
+    "momento": "ejemplo-preposiciones",
+    "en": "Where is my pencil?",
+    "archivos": {
+      "en": "audio/ingles/en/where-is-my-pencil.mp3"
+    }
+  },
+  "it-s-on-the-desk": {
+    "momento": "ejemplo-preposiciones",
+    "en": "It's on the desk.",
+    "archivos": {
+      "en": "audio/ingles/en/it-s-on-the-desk.mp3"
+    }
+  },
+  "i-play-football": {
+    "momento": "ejemplo-present-simple",
+    "en": "I play football.",
+    "archivos": {
+      "en": "audio/ingles/en/i-play-football.mp3"
+    }
+  },
+  "she-plays-the-piano": {
+    "momento": "ejemplo-present-simple",
+    "en": "She plays the piano.",
+    "archivos": {
+      "en": "audio/ingles/en/she-plays-the-piano.mp3"
+    }
+  },
+  "he-watches-tv": {
+    "momento": "ejemplo-present-simple",
+    "en": "He watches TV.",
+    "archivos": {
+      "en": "audio/ingles/en/he-watches-tv.mp3"
+    }
+  },
+  "my-cat-sleeps-a-lot": {
+    "momento": "ejemplo-present-simple",
+    "en": "My cat sleeps a lot.",
+    "archivos": {
+      "en": "audio/ingles/en/my-cat-sleeps-a-lot.mp3"
+    }
+  },
+  "i-don-t-like-milk": {
+    "momento": "ejemplo-present-simple",
+    "en": "I don't like milk.",
+    "archivos": {
+      "en": "audio/ingles/en/i-don-t-like-milk.mp3"
+    }
+  },
+  "she-doesn-t-eat-meat": {
+    "momento": "ejemplo-present-simple",
+    "en": "She doesn't eat meat.",
+    "archivos": {
+      "en": "audio/ingles/en/she-doesn-t-eat-meat.mp3"
+    }
+  },
+  "we-don-t-go-to-school-on-sunday": {
+    "momento": "ejemplo-present-simple",
+    "en": "We don't go to school on Sunday.",
+    "archivos": {
+      "en": "audio/ingles/en/we-don-t-go-to-school-on-sunday.mp3"
+    }
+  },
+  "do-you-like-apples": {
+    "momento": "ejemplo-present-simple",
+    "en": "Do you like apples?",
+    "archivos": {
+      "en": "audio/ingles/en/do-you-like-apples.mp3"
+    }
+  },
+  "does-he-play-tennis": {
+    "momento": "ejemplo-present-simple",
+    "en": "Does he play tennis?",
+    "archivos": {
+      "en": "audio/ingles/en/does-he-play-tennis.mp3"
+    }
+  },
+  "yes-he-does": {
+    "momento": "ejemplo-present-simple",
+    "en": "Yes, he does.",
+    "archivos": {
+      "en": "audio/ingles/en/yes-he-does.mp3"
+    }
+  },
+  "i-am-happy": {
+    "momento": "ejemplo-to-be",
+    "en": "I am happy.",
+    "archivos": {
+      "en": "audio/ingles/en/i-am-happy.mp3"
+    }
+  },
+  "she-is-my-friend": {
+    "momento": "ejemplo-to-be",
+    "en": "She is my friend.",
+    "archivos": {
+      "en": "audio/ingles/en/she-is-my-friend.mp3"
+    }
+  },
+  "we-are-in-the-park": {
+    "momento": "ejemplo-to-be",
+    "en": "We are in the park.",
+    "archivos": {
+      "en": "audio/ingles/en/we-are-in-the-park.mp3"
+    }
+  },
+  "it-is-a-cat": {
+    "momento": "ejemplo-to-be",
+    "en": "It is a cat.",
+    "archivos": {
+      "en": "audio/ingles/en/it-is-a-cat.mp3"
+    }
+  },
+  "i-am-not-sad": {
+    "momento": "ejemplo-to-be",
+    "en": "I am not sad.",
+    "archivos": {
+      "en": "audio/ingles/en/i-am-not-sad.mp3"
+    }
+  },
+  "he-isn-t-at-school": {
+    "momento": "ejemplo-to-be",
+    "en": "He isn't at school.",
+    "archivos": {
+      "en": "audio/ingles/en/he-isn-t-at-school.mp3"
+    }
+  },
+  "they-aren-t-tall": {
+    "momento": "ejemplo-to-be",
+    "en": "They aren't tall.",
+    "archivos": {
+      "en": "audio/ingles/en/they-aren-t-tall.mp3"
+    }
+  },
+  "are-you-ok": {
+    "momento": "ejemplo-to-be",
+    "en": "Are you OK?",
+    "archivos": {
+      "en": "audio/ingles/en/are-you-ok.mp3"
+    }
+  },
+  "is-it-a-dog": {
+    "momento": "ejemplo-to-be",
+    "en": "Is it a dog?",
+    "archivos": {
+      "en": "audio/ingles/en/is-it-a-dog.mp3"
+    }
+  },
+  "yes-it-is": {
+    "momento": "ejemplo-to-be",
+    "en": "Yes, it is.",
+    "archivos": {
+      "en": "audio/ingles/en/yes-it-is.mp3"
+    }
+  },
+  "penguins-can-swim-very-well": {
+    "momento": "ejercicio-can",
+    "en": "Penguins can swim very well.",
+    "archivos": {
+      "en": "audio/ingles/en/penguins-can-swim-very-well.mp3"
+    }
+  },
+  "a-frog-can-t-fly": {
+    "momento": "ejercicio-can",
+    "en": "A frog can't fly.",
+    "archivos": {
+      "en": "audio/ingles/en/a-frog-can-t-fly.mp3"
+    }
+  },
+  "can-you-draw-a-cat": {
+    "momento": "ejercicio-can",
+    "en": "Can you draw a cat?",
+    "archivos": {
+      "en": "audio/ingles/en/can-you-draw-a-cat.mp3"
+    }
+  },
+  "the-fox-can-run-very-fast": {
+    "momento": "ejercicio-can",
+    "en": "The fox can run very fast.",
+    "archivos": {
+      "en": "audio/ingles/en/the-fox-can-run-very-fast.mp3"
+    }
+  },
+  "i-can-t-climb-that-tree": {
+    "momento": "ejercicio-can",
+    "en": "I can't climb that tree.",
+    "archivos": {
+      "en": "audio/ingles/en/i-can-t-climb-that-tree.mp3"
+    }
+  },
+  "can-your-brother-sing": {
+    "momento": "ejercicio-can",
+    "en": "Can your brother sing?",
+    "archivos": {
+      "en": "audio/ingles/en/can-your-brother-sing.mp3"
+    }
+  },
+  "she-can-dance": {
+    "momento": "ejercicio-can",
+    "en": "She can dance.",
+    "archivos": {
+      "en": "audio/ingles/en/she-can-dance.mp3"
+    }
+  },
+  "my-dog-can-jump-high": {
+    "momento": "ejercicio-can",
+    "en": "My dog can jump high.",
+    "archivos": {
+      "en": "audio/ingles/en/my-dog-can-jump-high.mp3"
+    }
+  },
+  "can-she-swim": {
+    "momento": "ejercicio-can",
+    "en": "Can she swim?",
+    "archivos": {
+      "en": "audio/ingles/en/can-she-swim.mp3"
+    }
+  },
+  "katy-has-got-green-eyes": {
+    "momento": "ejercicio-have-got",
+    "en": "Katy has got green eyes.",
+    "archivos": {
+      "en": "audio/ingles/en/katy-has-got-green-eyes.mp3"
+    }
+  },
+  "i-haven-t-got-a-brother": {
+    "momento": "ejercicio-have-got",
+    "en": "I haven't got a brother.",
+    "archivos": {
+      "en": "audio/ingles/en/i-haven-t-got-a-brother.mp3"
+    }
+  },
+  "have-you-got-a-pet": {
+    "momento": "ejercicio-have-got",
+    "en": "Have you got a pet?",
+    "archivos": {
+      "en": "audio/ingles/en/have-you-got-a-pet.mp3"
+    }
+  },
+  "we-have-got-a-big-garden": {
+    "momento": "ejercicio-have-got",
+    "en": "We have got a big garden.",
+    "archivos": {
+      "en": "audio/ingles/en/we-have-got-a-big-garden.mp3"
+    }
+  },
+  "the-bunny-hasn-t-got-a-hat": {
+    "momento": "ejercicio-have-got",
+    "en": "The bunny hasn't got a hat.",
+    "archivos": {
+      "en": "audio/ingles/en/the-bunny-hasn-t-got-a-hat.mp3"
+    }
+  },
+  "has-he-got-a-red-bike": {
+    "momento": "ejercicio-have-got",
+    "en": "Has he got a red bike?",
+    "archivos": {
+      "en": "audio/ingles/en/has-he-got-a-red-bike.mp3"
+    }
+  },
+  "my-dog-has-got-long-ears": {
+    "momento": "ejercicio-have-got",
+    "en": "My dog has got long ears.",
+    "archivos": {
+      "en": "audio/ingles/en/my-dog-has-got-long-ears.mp3"
+    }
+  },
+  "have-they-got-a-car": {
+    "momento": "ejercicio-have-got",
+    "en": "Have they got a car?",
+    "archivos": {
+      "en": "audio/ingles/en/have-they-got-a-car.mp3"
+    }
+  },
+  "she-hasn-t-got-a-pencil": {
+    "momento": "ejercicio-have-got",
+    "en": "She hasn't got a pencil.",
+    "archivos": {
+      "en": "audio/ingles/en/she-hasn-t-got-a-pencil.mp3"
+    }
+  },
+  "i-have-got-three-dogs": {
+    "momento": "ejercicio-plurales",
+    "en": "I have got three dogs.",
+    "archivos": {
+      "en": "audio/ingles/en/i-have-got-three-dogs.mp3"
+    }
+  },
+  "there-are-two-boxes-on-the-shelf": {
+    "momento": "ejercicio-plurales",
+    "en": "There are two boxes on the shelf.",
+    "archivos": {
+      "en": "audio/ingles/en/there-are-two-boxes-on-the-shelf.mp3"
+    }
+  },
+  "the-children-are-in-the-park": {
+    "momento": "ejercicio-plurales",
+    "en": "The children are in the park.",
+    "archivos": {
+      "en": "audio/ingles/en/the-children-are-in-the-park.mp3"
+    }
+  },
+  "the-cats-are-black": {
+    "momento": "ejercicio-plurales",
+    "en": "The cats are black.",
+    "archivos": {
+      "en": "audio/ingles/en/the-cats-are-black.mp3"
+    }
+  },
+  "the-babies-are-asleep": {
+    "momento": "ejercicio-plurales",
+    "en": "The babies are asleep.",
+    "archivos": {
+      "en": "audio/ingles/en/the-babies-are-asleep.mp3"
+    }
+  },
+  "my-feet-are-cold": {
+    "momento": "ejercicio-plurales",
+    "en": "My feet are cold.",
+    "archivos": {
+      "en": "audio/ingles/en/my-feet-are-cold.mp3"
+    }
+  },
+  "i-can-see-two-mice": {
+    "momento": "ejercicio-plurales",
+    "en": "I can see two mice.",
+    "archivos": {
+      "en": "audio/ingles/en/i-can-see-two-mice.mp3"
+    }
+  },
+  "i-have-got-two-blue-pencils": {
+    "momento": "ejercicio-plurales",
+    "en": "I have got two blue pencils.",
+    "archivos": {
+      "en": "audio/ingles/en/i-have-got-two-blue-pencils.mp3"
+    }
+  },
+  "my-shoes-are-under-the-bed": {
+    "momento": "ejercicio-preposiciones",
+    "en": "My shoes are under the bed.",
+    "archivos": {
+      "en": "audio/ingles/en/my-shoes-are-under-the-bed.mp3"
+    }
+  },
+  "the-frog-is-behind-the-tree": {
+    "momento": "ejercicio-preposiciones",
+    "en": "The frog is behind the tree.",
+    "archivos": {
+      "en": "audio/ingles/en/the-frog-is-behind-the-tree.mp3"
+    }
+  },
+  "the-book-is-on-the-desk": {
+    "momento": "ejercicio-preposiciones",
+    "en": "The book is on the desk.",
+    "archivos": {
+      "en": "audio/ingles/en/the-book-is-on-the-desk.mp3"
+    }
+  },
+  "the-dogs-are-next-to-the-door": {
+    "momento": "ejercicio-preposiciones",
+    "en": "The dogs are next to the door.",
+    "archivos": {
+      "en": "audio/ingles/en/the-dogs-are-next-to-the-door.mp3"
+    }
+  },
+  "where-is-my-bag": {
+    "momento": "ejercicio-preposiciones",
+    "en": "Where is my bag?",
+    "archivos": {
+      "en": "audio/ingles/en/where-is-my-bag.mp3"
+    }
+  },
+  "the-apple-is-on-the-table": {
+    "momento": "ejercicio-preposiciones",
+    "en": "The apple is on the table.",
+    "archivos": {
+      "en": "audio/ingles/en/the-apple-is-on-the-table.mp3"
+    }
+  },
+  "the-bear-is-next-to-the-window": {
+    "momento": "ejercicio-preposiciones",
+    "en": "The bear is next to the window.",
+    "archivos": {
+      "en": "audio/ingles/en/the-bear-is-next-to-the-window.mp3"
+    }
+  },
+  "the-car-is-in-front-of-the-house": {
+    "momento": "ejercicio-preposiciones",
+    "en": "The car is in front of the house.",
+    "archivos": {
+      "en": "audio/ingles/en/the-car-is-in-front-of-the-house.mp3"
+    }
+  },
+  "my-sister-goes-to-school-by-bus": {
+    "momento": "ejercicio-present-simple",
+    "en": "My sister goes to school by bus.",
+    "archivos": {
+      "en": "audio/ingles/en/my-sister-goes-to-school-by-bus.mp3"
+    }
+  },
+  "he-doesn-t-like-carrots": {
+    "momento": "ejercicio-present-simple",
+    "en": "He doesn't like carrots.",
+    "archivos": {
+      "en": "audio/ingles/en/he-doesn-t-like-carrots.mp3"
+    }
+  },
+  "do-you-read-every-day": {
+    "momento": "ejercicio-present-simple",
+    "en": "Do you read every day?",
+    "archivos": {
+      "en": "audio/ingles/en/do-you-read-every-day.mp3"
+    }
+  },
+  "katy-eats-fish-every-day": {
+    "momento": "ejercicio-present-simple",
+    "en": "Katy eats fish every day.",
+    "archivos": {
+      "en": "audio/ingles/en/katy-eats-fish-every-day.mp3"
+    }
+  },
+  "we-don-t-watch-tv-at-night": {
+    "momento": "ejercicio-present-simple",
+    "en": "We don't watch TV at night.",
+    "archivos": {
+      "en": "audio/ingles/en/we-don-t-watch-tv-at-night.mp3"
+    }
+  },
+  "does-your-friend-play-the-guitar": {
+    "momento": "ejercicio-present-simple",
+    "en": "Does your friend play the guitar?",
+    "archivos": {
+      "en": "audio/ingles/en/does-your-friend-play-the-guitar.mp3"
+    }
+  },
+  "she-plays-with-her-dog": {
+    "momento": "ejercicio-present-simple",
+    "en": "She plays with her dog.",
+    "archivos": {
+      "en": "audio/ingles/en/she-plays-with-her-dog.mp3"
+    }
+  },
+  "he-doesn-t-like-milk": {
+    "momento": "ejercicio-present-simple",
+    "en": "He doesn't like milk.",
+    "archivos": {
+      "en": "audio/ingles/en/he-doesn-t-like-milk.mp3"
+    }
+  },
+  "does-she-speak-english": {
+    "momento": "ejercicio-present-simple",
+    "en": "Does she speak English?",
+    "archivos": {
+      "en": "audio/ingles/en/does-she-speak-english.mp3"
+    }
+  },
+  "she-is-my-best-friend": {
+    "momento": "ejercicio-to-be",
+    "en": "She is my best friend.",
+    "archivos": {
+      "en": "audio/ingles/en/she-is-my-best-friend.mp3"
+    }
+  },
+  "we-are-in-the-garden": {
+    "momento": "ejercicio-to-be",
+    "en": "We are in the garden.",
+    "archivos": {
+      "en": "audio/ingles/en/we-are-in-the-garden.mp3"
+    }
+  },
+  "i-am-not-tired": {
+    "momento": "ejercicio-to-be",
+    "en": "I am not tired.",
+    "archivos": {
+      "en": "audio/ingles/en/i-am-not-tired.mp3"
+    }
+  },
+  "the-cat-is-very-small": {
+    "momento": "ejercicio-to-be",
+    "en": "The cat is very small.",
+    "archivos": {
+      "en": "audio/ingles/en/the-cat-is-very-small.mp3"
+    }
+  },
+  "they-aren-t-at-home": {
+    "momento": "ejercicio-to-be",
+    "en": "They aren't at home.",
+    "archivos": {
+      "en": "audio/ingles/en/they-aren-t-at-home.mp3"
+    }
+  },
+  "is-your-dog-hungry": {
+    "momento": "ejercicio-to-be",
+    "en": "Is your dog hungry?",
+    "archivos": {
+      "en": "audio/ingles/en/is-your-dog-hungry.mp3"
+    }
+  },
+  "he-is-my-brother": {
+    "momento": "ejercicio-to-be",
+    "en": "He is my brother.",
+    "archivos": {
+      "en": "audio/ingles/en/he-is-my-brother.mp3"
+    }
+  },
+  "i-am-ten-years-old": {
+    "momento": "ejercicio-to-be",
+    "en": "I am ten years old.",
+    "archivos": {
+      "en": "audio/ingles/en/i-am-ten-years-old.mp3"
+    }
+  },
+  "are-you-happy": {
+    "momento": "ejercicio-to-be",
+    "en": "Are you happy?",
+    "archivos": {
+      "en": "audio/ingles/en/are-you-happy.mp3"
+    }
+  },
+  "three": {
+    "momento": "sonido-th-suave",
+    "en": "three",
+    "archivos": {
+      "en": "audio/ingles/en/three.mp3"
+    }
+  },
+  "think": {
+    "momento": "sonido-th-suave",
+    "en": "think",
+    "archivos": {
+      "en": "audio/ingles/en/think.mp3"
+    }
+  },
+  "thank-you": {
+    "momento": "sonido-th-suave",
+    "en": "thank you",
+    "archivos": {
+      "en": "audio/ingles/en/thank-you.mp3"
+    }
+  },
+  "bathroom": {
+    "momento": "sonido-th-suave",
+    "en": "bathroom",
+    "archivos": {
+      "en": "audio/ingles/en/bathroom.mp3"
+    }
+  },
+  "tree": {
+    "momento": "sonido-th-suave",
+    "en": "tree",
+    "archivos": {
+      "en": "audio/ingles/en/tree.mp3"
+    }
+  },
+  "sink": {
+    "momento": "sonido-th-suave",
+    "en": "sink",
+    "archivos": {
+      "en": "audio/ingles/en/sink.mp3"
+    }
+  },
+  "this": {
+    "momento": "sonido-th-sonora",
+    "en": "this",
+    "archivos": {
+      "en": "audio/ingles/en/this.mp3"
+    }
+  },
+  "that": {
+    "momento": "sonido-th-sonora",
+    "en": "that",
+    "archivos": {
+      "en": "audio/ingles/en/that.mp3"
+    }
+  },
+  "mother": {
+    "momento": "sonido-th-sonora",
+    "en": "mother",
+    "archivos": {
+      "en": "audio/ingles/en/mother.mp3"
+    }
+  },
+  "they": {
+    "momento": "sonido-th-sonora",
+    "en": "they",
+    "archivos": {
+      "en": "audio/ingles/en/they.mp3"
+    }
+  },
+  "day": {
+    "momento": "sonido-th-sonora",
+    "en": "day",
+    "archivos": {
+      "en": "audio/ingles/en/day.mp3"
+    }
+  },
+  "then": {
+    "momento": "sonido-th-sonora",
+    "en": "then",
+    "archivos": {
+      "en": "audio/ingles/en/then.mp3"
+    }
+  },
+  "den": {
+    "momento": "sonido-th-sonora",
+    "en": "den",
+    "archivos": {
+      "en": "audio/ingles/en/den.mp3"
+    }
+  },
+  "very": {
+    "momento": "sonido-v-b",
+    "en": "very",
+    "archivos": {
+      "en": "audio/ingles/en/very.mp3"
+    }
+  },
+  "van": {
+    "momento": "sonido-v-b",
+    "en": "van",
+    "archivos": {
+      "en": "audio/ingles/en/van.mp3"
+    }
+  },
+  "seven": {
+    "momento": "sonido-v-b",
+    "en": "seven",
+    "archivos": {
+      "en": "audio/ingles/en/seven.mp3"
+    }
+  },
+  "five": {
+    "momento": "sonido-v-b",
+    "en": "five",
+    "archivos": {
+      "en": "audio/ingles/en/five.mp3"
+    }
+  },
+  "berry": {
+    "momento": "sonido-v-b",
+    "en": "berry",
+    "archivos": {
+      "en": "audio/ingles/en/berry.mp3"
+    }
+  },
+  "ban": {
+    "momento": "sonido-v-b",
+    "en": "ban",
+    "archivos": {
+      "en": "audio/ingles/en/ban.mp3"
+    }
+  },
+  "ship": {
+    "momento": "sonido-i-corta-larga",
+    "en": "ship",
+    "archivos": {
+      "en": "audio/ingles/en/ship.mp3"
+    }
+  },
+  "sheep": {
+    "momento": "sonido-i-corta-larga",
+    "en": "sheep",
+    "archivos": {
+      "en": "audio/ingles/en/sheep.mp3"
+    }
+  },
+  "sit": {
+    "momento": "sonido-i-corta-larga",
+    "en": "sit",
+    "archivos": {
+      "en": "audio/ingles/en/sit.mp3"
+    }
+  },
+  "seat": {
+    "momento": "sonido-i-corta-larga",
+    "en": "seat",
+    "archivos": {
+      "en": "audio/ingles/en/seat.mp3"
+    }
+  },
+  "live": {
+    "momento": "sonido-i-corta-larga",
+    "en": "live",
+    "archivos": {
+      "en": "audio/ingles/en/live.mp3"
+    }
+  },
+  "leave": {
+    "momento": "sonido-i-corta-larga",
+    "en": "leave",
+    "archivos": {
+      "en": "audio/ingles/en/leave.mp3"
+    }
+  },
+  "she": {
+    "momento": "sonido-sh",
+    "en": "she",
+    "archivos": {
+      "en": "audio/ingles/en/she.mp3"
+    }
+  },
+  "shoes": {
+    "momento": "sonido-sh",
+    "en": "shoes",
+    "archivos": {
+      "en": "audio/ingles/en/shoes.mp3"
+    }
+  },
+  "fish": {
+    "momento": "sonido-sh",
+    "en": "fish",
+    "archivos": {
+      "en": "audio/ingles/en/fish.mp3"
+    }
+  },
+  "shop": {
+    "momento": "sonido-sh",
+    "en": "shop",
+    "archivos": {
+      "en": "audio/ingles/en/shop.mp3"
+    }
+  },
+  "see": {
+    "momento": "sonido-sh",
+    "en": "see",
+    "archivos": {
+      "en": "audio/ingles/en/see.mp3"
+    }
+  },
+  "choose": {
+    "momento": "sonido-sh",
+    "en": "choose",
+    "archivos": {
+      "en": "audio/ingles/en/choose.mp3"
+    }
+  },
+  "hello": {
+    "momento": "sonido-h-aspirada",
+    "en": "hello",
+    "archivos": {
+      "en": "audio/ingles/en/hello.mp3"
+    }
+  },
+  "house": {
+    "momento": "sonido-h-aspirada",
+    "en": "house",
+    "archivos": {
+      "en": "audio/ingles/en/house.mp3"
+    }
+  },
+  "happy": {
+    "momento": "sonido-h-aspirada",
+    "en": "happy",
+    "archivos": {
+      "en": "audio/ingles/en/happy.mp3"
+    }
+  },
+  "have": {
+    "momento": "sonido-h-aspirada",
+    "en": "have",
+    "archivos": {
+      "en": "audio/ingles/en/have.mp3"
+    }
+  },
+  "hat": {
+    "momento": "sonido-h-aspirada",
+    "en": "hat",
+    "archivos": {
+      "en": "audio/ingles/en/hat.mp3"
+    }
+  },
+  "at": {
+    "momento": "sonido-h-aspirada",
+    "en": "at",
+    "archivos": {
+      "en": "audio/ingles/en/at.mp3"
+    }
+  },
+  "hear": {
+    "momento": "sonido-h-aspirada",
+    "en": "hear",
+    "archivos": {
+      "en": "audio/ingles/en/hear.mp3"
+    }
+  },
+  "ear": {
+    "momento": "sonido-h-aspirada",
+    "en": "ear",
+    "archivos": {
+      "en": "audio/ingles/en/ear.mp3"
+    }
+  },
+  "school": {
+    "momento": "sonido-s-inicial",
+    "en": "school",
+    "archivos": {
+      "en": "audio/ingles/en/school.mp3"
+    }
+  },
+  "spain": {
+    "momento": "sonido-s-inicial",
+    "en": "Spain",
+    "archivos": {
+      "en": "audio/ingles/en/spain.mp3"
+    }
+  },
+  "star": {
+    "momento": "sonido-s-inicial",
+    "en": "star",
+    "archivos": {
+      "en": "audio/ingles/en/star.mp3"
+    }
+  },
+  "small": {
+    "momento": "sonido-s-inicial",
+    "en": "small",
+    "archivos": {
+      "en": "audio/ingles/en/small.mp3"
+    }
+  },
+  "plays": {
+    "momento": "sonido-finales",
+    "en": "plays",
+    "archivos": {
+      "en": "audio/ingles/en/plays.mp3"
+    }
+  },
+  "watched": {
+    "momento": "sonido-finales",
+    "en": "watched",
+    "archivos": {
+      "en": "audio/ingles/en/watched.mp3"
+    }
+  },
+  "cats": {
+    "momento": "sonido-finales",
+    "en": "cats",
+    "archivos": {
+      "en": "audio/ingles/en/cats.mp3"
+    }
+  },
+  "jumped": {
+    "momento": "sonido-finales",
+    "en": "jumped",
+    "archivos": {
+      "en": "audio/ingles/en/jumped.mp3"
+    }
+  },
+  "cat": {
+    "momento": "sonido-finales",
+    "en": "cat",
+    "archivos": {
+      "en": "audio/ingles/en/cat.mp3"
+    }
+  },
+  "play": {
+    "momento": "sonido-finales",
+    "en": "play",
+    "archivos": {
+      "en": "audio/ingles/en/play.mp3"
+    }
+  },
+  "played": {
+    "momento": "sonido-finales",
+    "en": "played",
+    "archivos": {
+      "en": "audio/ingles/en/played.mp3"
+    }
+  },
+  "wanted": {
+    "momento": "sonido-ed-pasado",
+    "en": "wanted",
+    "archivos": {
+      "en": "audio/ingles/en/wanted.mp3"
+    }
+  },
+  "needed": {
+    "momento": "sonido-ed-pasado",
+    "en": "needed",
+    "archivos": {
+      "en": "audio/ingles/en/needed.mp3"
+    }
+  },
+  "banana": {
+    "momento": "sonido-schwa",
+    "en": "banana",
+    "archivos": {
+      "en": "audio/ingles/en/banana.mp3"
+    }
+  },
+  "teacher": {
+    "momento": "sonido-schwa",
+    "en": "teacher",
+    "archivos": {
+      "en": "audio/ingles/en/teacher.mp3"
+    }
+  },
+  "about": {
+    "momento": "sonido-schwa",
+    "en": "about",
+    "archivos": {
+      "en": "audio/ingles/en/about.mp3"
+    }
+  },
+  "the": {
+    "momento": "sonido-schwa",
+    "en": "the",
+    "archivos": {
+      "en": "audio/ingles/en/the.mp3"
+    }
+  },
+  "i-have-got-an-apple": {
+    "momento": "ejemplo-articulos",
+    "en": "I have got an apple.",
+    "archivos": {
+      "en": "audio/ingles/en/i-have-got-an-apple.mp3"
+    }
+  },
+  "it-is-a-big-dog": {
+    "momento": "ejemplo-articulos",
+    "en": "It is a big dog.",
+    "archivos": {
+      "en": "audio/ingles/en/it-is-a-big-dog.mp3"
+    }
+  },
+  "the-sun-is-hot": {
+    "momento": "ejemplo-articulos",
+    "en": "The sun is hot.",
+    "archivos": {
+      "en": "audio/ingles/en/the-sun-is-hot.mp3"
+    }
+  },
+  "a-red-car": {
+    "momento": "ejemplo-adjetivos",
+    "en": "a red car",
+    "archivos": {
+      "en": "audio/ingles/en/a-red-car.mp3"
+    }
+  },
+  "she-has-got-blue-eyes": {
+    "momento": "ejemplo-adjetivos",
+    "en": "She has got blue eyes.",
+    "archivos": {
+      "en": "audio/ingles/en/she-has-got-blue-eyes.mp3"
+    }
+  },
+  "the-small-cats-are-funny": {
+    "momento": "ejemplo-adjetivos",
+    "en": "The small cats are funny.",
+    "archivos": {
+      "en": "audio/ingles/en/the-small-cats-are-funny.mp3"
+    }
+  },
+  "this-is-my-bag": {
+    "momento": "ejemplo-posesivos",
+    "en": "This is my bag.",
+    "archivos": {
+      "en": "audio/ingles/en/this-is-my-bag.mp3"
+    }
+  },
+  "her-name-is-ana": {
+    "momento": "ejemplo-posesivos",
+    "en": "Her name is Ana.",
+    "archivos": {
+      "en": "audio/ingles/en/her-name-is-ana.mp3"
+    }
+  },
+  "it-is-tom-s-bike": {
+    "momento": "ejemplo-posesivos",
+    "en": "It is Tom's bike.",
+    "archivos": {
+      "en": "audio/ingles/en/it-is-tom-s-bike.mp3"
+    }
+  },
+  "this-is-my-pencil": {
+    "momento": "ejemplo-demostrativos",
+    "en": "This is my pencil.",
+    "archivos": {
+      "en": "audio/ingles/en/this-is-my-pencil.mp3"
+    }
+  },
+  "those-birds-are-big": {
+    "momento": "ejemplo-demostrativos",
+    "en": "Those birds are big.",
+    "archivos": {
+      "en": "audio/ingles/en/those-birds-are-big.mp3"
+    }
+  },
+  "is-that-your-house": {
+    "momento": "ejemplo-demostrativos",
+    "en": "Is that your house?",
+    "archivos": {
+      "en": "audio/ingles/en/is-that-your-house.mp3"
+    }
+  },
+  "there-is-a-cat-in-the-garden": {
+    "momento": "ejemplo-there-is",
+    "en": "There is a cat in the garden.",
+    "archivos": {
+      "en": "audio/ingles/en/there-is-a-cat-in-the-garden.mp3"
+    }
+  },
+  "there-are-three-books-on-the-table": {
+    "momento": "ejemplo-there-is",
+    "en": "There are three books on the table.",
+    "archivos": {
+      "en": "audio/ingles/en/there-are-three-books-on-the-table.mp3"
+    }
+  },
+  "is-there-a-park-near-your-house": {
+    "momento": "ejemplo-there-is",
+    "en": "Is there a park near your house?",
+    "archivos": {
+      "en": "audio/ingles/en/is-there-a-park-near-your-house.mp3"
+    }
+  },
+  "open-your-book": {
+    "momento": "ejemplo-imperativos",
+    "en": "Open your book.",
+    "archivos": {
+      "en": "audio/ingles/en/open-your-book.mp3"
+    }
+  },
+  "don-t-run": {
+    "momento": "ejemplo-imperativos",
+    "en": "Don't run!",
+    "archivos": {
+      "en": "audio/ingles/en/don-t-run.mp3"
+    }
+  },
+  "let-s-play": {
+    "momento": "ejemplo-imperativos",
+    "en": "Let's play!",
+    "archivos": {
+      "en": "audio/ingles/en/let-s-play.mp3"
+    }
+  },
+  "what-is-your-name": {
+    "momento": "ejemplo-preguntas-wh",
+    "en": "What is your name?",
+    "archivos": {
+      "en": "audio/ingles/en/what-is-your-name.mp3"
+    }
+  },
+  "how-many-dogs-have-you-got": {
+    "momento": "ejemplo-preguntas-wh",
+    "en": "How many dogs have you got?",
+    "archivos": {
+      "en": "audio/ingles/en/how-many-dogs-have-you-got.mp3"
+    }
+  },
+  "i-am-reading-a-book": {
+    "momento": "ejemplo-present-continuous",
+    "en": "I am reading a book.",
+    "archivos": {
+      "en": "audio/ingles/en/i-am-reading-a-book.mp3"
+    }
+  },
+  "they-are-playing-in-the-park": {
+    "momento": "ejemplo-present-continuous",
+    "en": "They are playing in the park.",
+    "archivos": {
+      "en": "audio/ingles/en/they-are-playing-in-the-park.mp3"
+    }
+  },
+  "is-she-sleeping": {
+    "momento": "ejemplo-present-continuous",
+    "en": "Is she sleeping?",
+    "archivos": {
+      "en": "audio/ingles/en/is-she-sleeping.mp3"
+    }
+  },
+  "i-like-swimming": {
+    "momento": "ejemplo-like-ing",
+    "en": "I like swimming.",
+    "archivos": {
+      "en": "audio/ingles/en/i-like-swimming.mp3"
+    }
+  },
+  "she-loves-drawing": {
+    "momento": "ejemplo-like-ing",
+    "en": "She loves drawing.",
+    "archivos": {
+      "en": "audio/ingles/en/she-loves-drawing.mp3"
+    }
+  },
+  "do-you-like-dancing": {
+    "momento": "ejemplo-like-ing",
+    "en": "Do you like dancing?",
+    "archivos": {
+      "en": "audio/ingles/en/do-you-like-dancing.mp3"
+    }
+  },
+  "there-is-some-milk": {
+    "momento": "ejemplo-contables",
+    "en": "There is some milk.",
+    "archivos": {
+      "en": "audio/ingles/en/there-is-some-milk.mp3"
+    }
+  },
+  "are-there-any-apples": {
+    "momento": "ejemplo-contables",
+    "en": "Are there any apples?",
+    "archivos": {
+      "en": "audio/ingles/en/are-there-any-apples.mp3"
+    }
+  },
+  "how-much-water-do-you-drink": {
+    "momento": "ejemplo-contables",
+    "en": "How much water do you drink?",
+    "archivos": {
+      "en": "audio/ingles/en/how-much-water-do-you-drink.mp3"
+    }
+  },
+  "i-always-brush-my-teeth": {
+    "momento": "ejemplo-adverbios-frecuencia",
+    "en": "I always brush my teeth.",
+    "archivos": {
+      "en": "audio/ingles/en/i-always-brush-my-teeth.mp3"
+    }
+  },
+  "she-never-eats-meat": {
+    "momento": "ejemplo-adverbios-frecuencia",
+    "en": "She never eats meat.",
+    "archivos": {
+      "en": "audio/ingles/en/she-never-eats-meat.mp3"
+    }
+  },
+  "he-is-usually-happy": {
+    "momento": "ejemplo-adverbios-frecuencia",
+    "en": "He is usually happy.",
+    "archivos": {
+      "en": "audio/ingles/en/he-is-usually-happy.mp3"
+    }
+  },
+  "i-was-at-school-yesterday": {
+    "momento": "ejemplo-past-to-be",
+    "en": "I was at school yesterday.",
+    "archivos": {
+      "en": "audio/ingles/en/i-was-at-school-yesterday.mp3"
+    }
+  },
+  "they-were-happy": {
+    "momento": "ejemplo-past-to-be",
+    "en": "They were happy.",
+    "archivos": {
+      "en": "audio/ingles/en/they-were-happy.mp3"
+    }
+  },
+  "was-it-cold": {
+    "momento": "ejemplo-past-to-be",
+    "en": "Was it cold?",
+    "archivos": {
+      "en": "audio/ingles/en/was-it-cold.mp3"
+    }
+  },
+  "i-played-football-yesterday": {
+    "momento": "ejemplo-past-simple-regulares",
+    "en": "I played football yesterday.",
+    "archivos": {
+      "en": "audio/ingles/en/i-played-football-yesterday.mp3"
+    }
+  },
+  "she-watched-a-film": {
+    "momento": "ejemplo-past-simple-regulares",
+    "en": "She watched a film.",
+    "archivos": {
+      "en": "audio/ingles/en/she-watched-a-film.mp3"
+    }
+  },
+  "did-you-walk-to-school": {
+    "momento": "ejemplo-past-simple-regulares",
+    "en": "Did you walk to school?",
+    "archivos": {
+      "en": "audio/ingles/en/did-you-walk-to-school.mp3"
+    }
+  },
+  "we-went-to-the-beach": {
+    "momento": "ejemplo-past-simple-irregulares",
+    "en": "We went to the beach.",
+    "archivos": {
+      "en": "audio/ingles/en/we-went-to-the-beach.mp3"
+    }
+  },
+  "i-ate-a-sandwich": {
+    "momento": "ejemplo-past-simple-irregulares",
+    "en": "I ate a sandwich.",
+    "archivos": {
+      "en": "audio/ingles/en/i-ate-a-sandwich.mp3"
+    }
+  },
+  "did-she-see-the-dog": {
+    "momento": "ejemplo-past-simple-irregulares",
+    "en": "Did she see the dog?",
+    "archivos": {
+      "en": "audio/ingles/en/did-she-see-the-dog.mp3"
+    }
+  },
+  "an-elephant-is-bigger-than-a-dog": {
+    "momento": "ejemplo-comparativos",
+    "en": "An elephant is bigger than a dog.",
+    "archivos": {
+      "en": "audio/ingles/en/an-elephant-is-bigger-than-a-dog.mp3"
+    }
+  },
+  "she-is-the-tallest-in-her-class": {
+    "momento": "ejemplo-comparativos",
+    "en": "She is the tallest in her class.",
+    "archivos": {
+      "en": "audio/ingles/en/she-is-the-tallest-in-her-class.mp3"
+    }
+  },
+  "this-book-is-more-interesting": {
+    "momento": "ejemplo-comparativos",
+    "en": "This book is more interesting.",
+    "archivos": {
+      "en": "audio/ingles/en/this-book-is-more-interesting.mp3"
+    }
+  },
+  "you-must-wear-a-helmet": {
+    "momento": "ejemplo-must",
+    "en": "You must wear a helmet.",
+    "archivos": {
+      "en": "audio/ingles/en/you-must-wear-a-helmet.mp3"
+    }
+  },
+  "you-mustn-t-run-in-the-classroom": {
+    "momento": "ejemplo-must",
+    "en": "You mustn't run in the classroom.",
+    "archivos": {
+      "en": "audio/ingles/en/you-mustn-t-run-in-the-classroom.mp3"
+    }
+  },
+  "must-i-go-now": {
+    "momento": "ejemplo-must",
+    "en": "Must I go now?",
+    "archivos": {
+      "en": "audio/ingles/en/must-i-go-now.mp3"
+    }
+  },
+  "i-have-to-do-my-homework": {
+    "momento": "ejemplo-have-to",
+    "en": "I have to do my homework.",
+    "archivos": {
+      "en": "audio/ingles/en/i-have-to-do-my-homework.mp3"
+    }
+  },
+  "she-has-to-get-up-early": {
+    "momento": "ejemplo-have-to",
+    "en": "She has to get up early.",
+    "archivos": {
+      "en": "audio/ingles/en/she-has-to-get-up-early.mp3"
+    }
+  },
+  "do-we-have-to-wear-a-uniform": {
+    "momento": "ejemplo-have-to",
+    "en": "Do we have to wear a uniform?",
+    "archivos": {
+      "en": "audio/ingles/en/do-we-have-to-wear-a-uniform.mp3"
+    }
+  },
+  "the-turtle-walks-slowly": {
+    "momento": "ejemplo-adverbios-modo",
+    "en": "The turtle walks slowly.",
+    "archivos": {
+      "en": "audio/ingles/en/the-turtle-walks-slowly.mp3"
+    }
+  },
+  "she-sings-beautifully": {
+    "momento": "ejemplo-adverbios-modo",
+    "en": "She sings beautifully.",
+    "archivos": {
+      "en": "audio/ingles/en/she-sings-beautifully.mp3"
+    }
+  },
+  "he-plays-football-well": {
+    "momento": "ejemplo-adverbios-modo",
+    "en": "He plays football well.",
+    "archivos": {
+      "en": "audio/ingles/en/he-plays-football-well.mp3"
+    }
+  },
+  "i-could-swim-when-i-was-five": {
+    "momento": "ejemplo-could",
+    "en": "I could swim when I was five.",
+    "archivos": {
+      "en": "audio/ingles/en/i-could-swim-when-i-was-five.mp3"
+    }
+  },
+  "she-couldn-t-find-her-pencil": {
+    "momento": "ejemplo-could",
+    "en": "She couldn't find her pencil.",
+    "archivos": {
+      "en": "audio/ingles/en/she-couldn-t-find-her-pencil.mp3"
+    }
+  },
+  "could-you-help-me-please": {
+    "momento": "ejemplo-could",
+    "en": "Could you help me, please?",
+    "archivos": {
+      "en": "audio/ingles/en/could-you-help-me-please.mp3"
+    }
+  },
+  "i-d-like-an-orange-juice-please": {
+    "momento": "ejemplo-would-like",
+    "en": "I'd like an orange juice, please.",
+    "archivos": {
+      "en": "audio/ingles/en/i-d-like-an-orange-juice-please.mp3"
+    }
+  },
+  "would-you-like-some-cake": {
+    "momento": "ejemplo-would-like",
+    "en": "Would you like some cake?",
+    "archivos": {
+      "en": "audio/ingles/en/would-you-like-some-cake.mp3"
+    }
+  },
+  "i-want-to-play-outside": {
+    "momento": "ejemplo-would-like",
+    "en": "I want to play outside.",
+    "archivos": {
+      "en": "audio/ingles/en/i-want-to-play-outside.mp3"
+    }
+  },
+  "she-is-the-girl-who-lives-next-door": {
+    "momento": "ejemplo-relativos",
+    "en": "She is the girl who lives next door.",
+    "archivos": {
+      "en": "audio/ingles/en/she-is-the-girl-who-lives-next-door.mp3"
+    }
+  },
+  "this-is-the-cake-which-i-made": {
+    "momento": "ejemplo-relativos",
+    "en": "This is the cake which I made.",
+    "archivos": {
+      "en": "audio/ingles/en/this-is-the-cake-which-i-made.mp3"
+    }
+  },
+  "that-s-the-park-where-we-play": {
+    "momento": "ejemplo-relativos",
+    "en": "That's the park where we play.",
+    "archivos": {
+      "en": "audio/ingles/en/that-s-the-park-where-we-play.mp3"
+    }
+  },
+  "i-am-going-to-visit-my-grandma": {
+    "momento": "ejemplo-going-to",
+    "en": "I am going to visit my grandma.",
+    "archivos": {
+      "en": "audio/ingles/en/i-am-going-to-visit-my-grandma.mp3"
+    }
+  },
+  "it-isn-t-going-to-rain-today": {
+    "momento": "ejemplo-going-to",
+    "en": "It isn't going to rain today.",
+    "archivos": {
+      "en": "audio/ingles/en/it-isn-t-going-to-rain-today.mp3"
+    }
+  },
+  "are-you-going-to-play": {
+    "momento": "ejemplo-going-to",
+    "en": "Are you going to play?",
+    "archivos": {
+      "en": "audio/ingles/en/are-you-going-to-play.mp3"
+    }
+  },
+  "i-think-it-will-be-sunny": {
+    "momento": "ejemplo-will",
+    "en": "I think it will be sunny.",
+    "archivos": {
+      "en": "audio/ingles/en/i-think-it-will-be-sunny.mp3"
+    }
+  },
+  "i-ll-help-you": {
+    "momento": "ejemplo-will",
+    "en": "I'll help you.",
+    "archivos": {
+      "en": "audio/ingles/en/i-ll-help-you.mp3"
+    }
+  },
+  "will-you-come-to-my-party": {
+    "momento": "ejemplo-will",
+    "en": "Will you come to my party?",
+    "archivos": {
+      "en": "audio/ingles/en/will-you-come-to-my-party.mp3"
+    }
+  },
+  "i-was-reading-when-the-phone-rang": {
+    "momento": "ejemplo-past-continuous",
+    "en": "I was reading when the phone rang.",
+    "archivos": {
+      "en": "audio/ingles/en/i-was-reading-when-the-phone-rang.mp3"
+    }
+  },
+  "they-were-playing-in-the-garden": {
+    "momento": "ejemplo-past-continuous",
+    "en": "They were playing in the garden.",
+    "archivos": {
+      "en": "audio/ingles/en/they-were-playing-in-the-garden.mp3"
+    }
+  },
+  "what-were-you-doing": {
+    "momento": "ejemplo-past-continuous",
+    "en": "What were you doing?",
+    "archivos": {
+      "en": "audio/ingles/en/what-were-you-doing.mp3"
+    }
+  },
+  "have-you-ever-been-to-the-circus": {
+    "momento": "ejemplo-present-perfect",
+    "en": "Have you ever been to the circus?",
+    "archivos": {
+      "en": "audio/ingles/en/have-you-ever-been-to-the-circus.mp3"
+    }
+  },
+  "i-have-never-seen-a-whale": {
+    "momento": "ejemplo-present-perfect",
+    "en": "I have never seen a whale.",
+    "archivos": {
+      "en": "audio/ingles/en/i-have-never-seen-a-whale.mp3"
+    }
+  },
+  "she-has-just-finished": {
+    "momento": "ejemplo-present-perfect",
+    "en": "She has just finished.",
+    "archivos": {
+      "en": "audio/ingles/en/she-has-just-finished.mp3"
+    }
+  },
+  "you-should-drink-water": {
+    "momento": "ejemplo-should",
+    "en": "You should drink water.",
+    "archivos": {
+      "en": "audio/ingles/en/you-should-drink-water.mp3"
+    }
+  },
+  "she-shouldn-t-eat-so-many-sweets": {
+    "momento": "ejemplo-should",
+    "en": "She shouldn't eat so many sweets.",
+    "archivos": {
+      "en": "audio/ingles/en/she-shouldn-t-eat-so-many-sweets.mp3"
+    }
+  },
+  "should-i-wear-a-coat": {
+    "momento": "ejemplo-should",
+    "en": "Should I wear a coat?",
+    "archivos": {
+      "en": "audio/ingles/en/should-i-wear-a-coat.mp3"
+    }
+  },
+  "it-might-rain-tomorrow": {
+    "momento": "ejemplo-may-might",
+    "en": "It might rain tomorrow.",
+    "archivos": {
+      "en": "audio/ingles/en/it-might-rain-tomorrow.mp3"
+    }
+  },
+  "i-may-go-to-the-party": {
+    "momento": "ejemplo-may-might",
+    "en": "I may go to the party.",
+    "archivos": {
+      "en": "audio/ingles/en/i-may-go-to-the-party.mp3"
+    }
+  },
+  "she-might-be-at-home": {
+    "momento": "ejemplo-may-might",
+    "en": "She might be at home.",
+    "archivos": {
+      "en": "audio/ingles/en/she-might-be-at-home.mp3"
+    }
+  },
+  "it-s-cold-isn-t-it": {
+    "momento": "ejemplo-tag-questions",
+    "en": "It's cold, isn't it?",
+    "archivos": {
+      "en": "audio/ingles/en/it-s-cold-isn-t-it.mp3"
+    }
+  },
+  "you-like-pizza-don-t-you": {
+    "momento": "ejemplo-tag-questions",
+    "en": "You like pizza, don't you?",
+    "archivos": {
+      "en": "audio/ingles/en/you-like-pizza-don-t-you.mp3"
+    }
+  },
+  "she-can-t-swim-can-she": {
+    "momento": "ejemplo-tag-questions",
+    "en": "She can't swim, can she?",
+    "archivos": {
+      "en": "audio/ingles/en/she-can-t-swim-can-she.mp3"
+    }
+  },
+  "i-am-eleven": {
+    "momento": "ejemplo-numeros",
+    "en": "I am eleven.",
+    "archivos": {
+      "en": "audio/ingles/en/i-am-eleven.mp3"
+    }
+  },
+  "there-are-twenty-five-children": {
+    "momento": "ejemplo-numeros",
+    "en": "There are twenty-five children.",
+    "archivos": {
+      "en": "audio/ingles/en/there-are-twenty-five-children.mp3"
+    }
+  },
+  "thirteen-thirty": {
+    "momento": "ejemplo-numeros",
+    "en": "thirteen, thirty",
+    "archivos": {
+      "en": "audio/ingles/en/thirteen-thirty.mp3"
+    }
+  },
+  "it-s-three-o-clock": {
+    "momento": "ejemplo-la-hora",
+    "en": "It's three o'clock.",
+    "archivos": {
+      "en": "audio/ingles/en/it-s-three-o-clock.mp3"
+    }
+  },
+  "it-s-half-past-seven": {
+    "momento": "ejemplo-la-hora",
+    "en": "It's half past seven.",
+    "archivos": {
+      "en": "audio/ingles/en/it-s-half-past-seven.mp3"
+    }
+  },
+  "school-starts-at-eight": {
+    "momento": "ejemplo-la-hora",
+    "en": "School starts at eight.",
+    "archivos": {
+      "en": "audio/ingles/en/school-starts-at-eight.mp3"
+    }
+  },
+  "my-birthday-is-on-the-third-of-may": {
+    "momento": "ejemplo-fechas",
+    "en": "My birthday is on the third of May.",
+    "archivos": {
+      "en": "audio/ingles/en/my-birthday-is-on-the-third-of-may.mp3"
+    }
+  },
+  "we-have-english-on-tuesday": {
+    "momento": "ejemplo-fechas",
+    "en": "We have English on Tuesday.",
+    "archivos": {
+      "en": "audio/ingles/en/we-have-english-on-tuesday.mp3"
+    }
+  },
+  "it-is-cold-in-july": {
+    "momento": "ejemplo-fechas",
+    "en": "It is cold in July.",
+    "archivos": {
+      "en": "audio/ingles/en/it-is-cold-in-july.mp3"
+    }
+  }
+}

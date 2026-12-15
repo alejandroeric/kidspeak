@@ -1,0 +1,2126 @@
+{
+  "hola": {
+    "momento": "inicio",
+    "es": "¡Hola! Soy Katy. ¿Qué vamos a aprender hoy?",
+    "en": "Hi! I'm Katy. What are we learning today?",
+    "archivos": {
+      "es": "audio/katy/es/hola.mp3",
+      "en": "audio/katy/en/hola.mp3"
+    }
+  },
+  "hola-de-nuevo": {
+    "momento": "inicio",
+    "es": "¡Qué bueno verte de nuevo!",
+    "en": "It's great to see you again!",
+    "archivos": {
+      "es": "audio/katy/es/hola-de-nuevo.mp3",
+      "en": "audio/katy/en/hola-de-nuevo.mp3"
+    }
+  },
+  "elegir-tema": {
+    "momento": "inicio",
+    "es": "¿Qué tema tiene tu tarea? Elegilo y practicamos juntas.",
+    "en": "What's your homework about? Choose a topic and let's practise together.",
+    "archivos": {
+      "es": "audio/katy/es/elegir-tema.mp3",
+      "en": "audio/katy/en/elegir-tema.mp3"
+    }
+  },
+  "cargar-tema": {
+    "momento": "inicio",
+    "es": "Mostrame tu tarea: sacale una foto o pegá el texto.",
+    "en": "Show me your homework: take a photo or paste the text.",
+    "archivos": {
+      "es": "audio/katy/es/cargar-tema.mp3",
+      "en": "audio/katy/en/cargar-tema.mp3"
+    }
+  },
+  "leyendo-tarea": {
+    "momento": "espera",
+    "es": "Dame un segundito, estoy leyendo tu tarea.",
+    "en": "Give me a second, I'm reading your homework.",
+    "archivos": {
+      "es": "audio/katy/es/leyendo-tarea.mp3",
+      "en": "audio/katy/en/leyendo-tarea.mp3"
+    }
+  },
+  "preparando": {
+    "momento": "espera",
+    "es": "Estoy preparando todo.",
+    "en": "I'm getting everything ready.",
+    "archivos": {
+      "es": "audio/katy/es/preparando.mp3",
+      "en": "audio/katy/en/preparando.mp3"
+    }
+  },
+  "estacion-explora": {
+    "momento": "estacion",
+    "es": "Primera estación: Explorá. Vamos a descubrir cómo funciona.",
+    "en": "First stop: Explore. Let's find out how it works.",
+    "archivos": {
+      "es": "audio/katy/es/estacion-explora.mp3",
+      "en": "audio/katy/en/estacion-explora.mp3"
+    }
+  },
+  "estacion-mira": {
+    "momento": "estacion",
+    "es": "Ahora mirá y escuchá estos ejemplos.",
+    "en": "Now look and listen to these examples.",
+    "archivos": {
+      "es": "audio/katy/es/estacion-mira.mp3",
+      "en": "audio/katy/en/estacion-mira.mp3"
+    }
+  },
+  "estacion-practica": {
+    "momento": "estacion",
+    "es": "Practiquemos juntas. Si necesitás ayuda, tocá: ¿No entendí?",
+    "en": "Let's practise together. If you need help, tap: I don't understand.",
+    "archivos": {
+      "es": "audio/katy/es/estacion-practica.mp3",
+      "en": "audio/katy/en/estacion-practica.mp3"
+    }
+  },
+  "estacion-repaso": {
+    "momento": "estacion",
+    "es": "Antes de seguir, repasemos un poquito. Te va a ayudar.",
+    "en": "Before we go on, let's review a little. It will help you.",
+    "archivos": {
+      "es": "audio/katy/es/estacion-repaso.mp3",
+      "en": "audio/katy/en/estacion-repaso.mp3"
+    }
+  },
+  "estacion-proba": {
+    "momento": "estacion",
+    "es": "Ahora probá vos sola. ¡Yo sé que podés!",
+    "en": "Now try it on your own. I know you can do it!",
+    "archivos": {
+      "es": "audio/katy/es/estacion-proba.mp3",
+      "en": "audio/katy/en/estacion-proba.mp3"
+    }
+  },
+  "estacion-tarea": {
+    "momento": "estacion",
+    "es": "Ahora hacé tu tarea vos sola. Ya sabés cómo.",
+    "en": "Now do your homework on your own. You know how.",
+    "archivos": {
+      "es": "audio/katy/es/estacion-tarea.mp3",
+      "en": "audio/katy/en/estacion-tarea.mp3"
+    }
+  },
+  "mision-terminada": {
+    "momento": "estacion",
+    "es": "¡Terminaste la Misión! Estoy muy orgullosa de vos.",
+    "en": "You finished the mission! I'm so proud of you.",
+    "archivos": {
+      "es": "audio/katy/es/mision-terminada.mp3",
+      "en": "audio/katy/en/mision-terminada.mp3"
+    }
+  },
+  "consigna-completar": {
+    "momento": "consigna",
+    "es": "Completá la oración.",
+    "en": "Complete the sentence.",
+    "archivos": {
+      "es": "audio/katy/es/consigna-completar.mp3",
+      "en": "audio/katy/en/consigna-completar.mp3"
+    }
+  },
+  "consigna-ordenar": {
+    "momento": "consigna",
+    "es": "Ordená la oración.",
+    "en": "Put the words in order.",
+    "archivos": {
+      "es": "audio/katy/es/consigna-ordenar.mp3",
+      "en": "audio/katy/en/consigna-ordenar.mp3"
+    }
+  },
+  "consigna-error": {
+    "momento": "consigna",
+    "es": "Encontrá el error.",
+    "en": "Find the mistake.",
+    "archivos": {
+      "es": "audio/katy/es/consigna-error.mp3",
+      "en": "audio/katy/en/consigna-error.mp3"
+    }
+  },
+  "tocar-palabra-mal": {
+    "momento": "consigna",
+    "es": "Tocá la palabra que está mal.",
+    "en": "Tap the word that is wrong.",
+    "archivos": {
+      "es": "audio/katy/es/tocar-palabra-mal.mp3",
+      "en": "audio/katy/en/tocar-palabra-mal.mp3"
+    }
+  },
+  "como-va-bien": {
+    "momento": "consigna",
+    "es": "¡Esa es! ¿Cómo va bien?",
+    "en": "That's the one! What's the right word?",
+    "archivos": {
+      "es": "audio/katy/es/como-va-bien.mp3",
+      "en": "audio/katy/en/como-va-bien.mp3"
+    }
+  },
+  "tocar-bloques": {
+    "momento": "consigna",
+    "es": "Tocá los bloques en orden para armar la oración.",
+    "en": "Tap the blocks in order to build the sentence.",
+    "archivos": {
+      "es": "audio/katy/es/tocar-bloques.mp3",
+      "en": "audio/katy/en/tocar-bloques.mp3"
+    }
+  },
+  "escucha-atenta": {
+    "momento": "consigna",
+    "es": "Escuchá con atención.",
+    "en": "Listen carefully.",
+    "archivos": {
+      "es": "audio/katy/es/escucha-atenta.mp3",
+      "en": "audio/katy/en/escucha-atenta.mp3"
+    }
+  },
+  "modo-tortuga": {
+    "momento": "consigna",
+    "es": "Ahora más despacito, en modo tortuga.",
+    "en": "Now nice and slow, in turtle mode.",
+    "archivos": {
+      "es": "audio/katy/es/modo-tortuga.mp3",
+      "en": "audio/katy/en/modo-tortuga.mp3"
+    }
+  },
+  "bien-primera": {
+    "momento": "acierto",
+    "es": "¡Bien! Te salió a la primera.",
+    "en": "Great! You got it first time.",
+    "archivos": {
+      "es": "audio/katy/es/bien-primera.mp3",
+      "en": "audio/katy/en/bien-primera.mp3"
+    }
+  },
+  "bien-lograste": {
+    "momento": "acierto",
+    "es": "¡Bien! Lo lograste.",
+    "en": "Well done! You did it.",
+    "archivos": {
+      "es": "audio/katy/es/bien-lograste.mp3",
+      "en": "audio/katy/en/bien-lograste.mp3"
+    }
+  },
+  "genial": {
+    "momento": "acierto",
+    "es": "¡Genial!",
+    "en": "Awesome!",
+    "archivos": {
+      "es": "audio/katy/es/genial.mp3",
+      "en": "audio/katy/en/genial.mp3"
+    }
+  },
+  "excelente": {
+    "momento": "acierto",
+    "es": "¡Excelente trabajo!",
+    "en": "Excellent work!",
+    "archivos": {
+      "es": "audio/katy/es/excelente.mp3",
+      "en": "audio/katy/en/excelente.mp3"
+    }
+  },
+  "eso-es": {
+    "momento": "acierto",
+    "es": "¡Eso es!",
+    "en": "That's it!",
+    "archivos": {
+      "es": "audio/katy/es/eso-es.mp3",
+      "en": "audio/katy/en/eso-es.mp3"
+    }
+  },
+  "perfecto": {
+    "momento": "acierto",
+    "es": "¡Perfecto!",
+    "en": "Perfect!",
+    "archivos": {
+      "es": "audio/katy/es/perfecto.mp3",
+      "en": "audio/katy/en/perfecto.mp3"
+    }
+  },
+  "segui-asi": {
+    "momento": "acierto",
+    "es": "¡Muy bien, seguí así!",
+    "en": "Very good, keep going!",
+    "archivos": {
+      "es": "audio/katy/es/segui-asi.mp3",
+      "en": "audio/katy/en/segui-asi.mp3"
+    }
+  },
+  "sabia-que-podias": {
+    "momento": "acierto",
+    "es": "¡Sabía que lo ibas a lograr!",
+    "en": "I knew you could do it!",
+    "archivos": {
+      "es": "audio/katy/es/sabia-que-podias.mp3",
+      "en": "audio/katy/en/sabia-que-podias.mp3"
+    }
+  },
+  "cada-vez-mejor": {
+    "momento": "acierto",
+    "es": "¡Cada vez te sale mejor!",
+    "en": "You're getting better and better!",
+    "archivos": {
+      "es": "audio/katy/es/cada-vez-mejor.mp3",
+      "en": "audio/katy/en/cada-vez-mejor.mp3"
+    }
+  },
+  "casi": {
+    "momento": "error",
+    "es": "Casi. Probá otra vez.",
+    "en": "Almost! Try again.",
+    "archivos": {
+      "es": "audio/katy/es/casi.mp3",
+      "en": "audio/katy/en/casi.mp3"
+    }
+  },
+  "casi-sola": {
+    "momento": "error",
+    "es": "Casi. Probá otra vez o pasá al siguiente.",
+    "en": "Almost! Try again or go to the next one.",
+    "archivos": {
+      "es": "audio/katy/es/casi-sola.mp3",
+      "en": "audio/katy/en/casi-sola.mp3"
+    }
+  },
+  "equivocarse-es-aprender": {
+    "momento": "error",
+    "es": "Equivocarse es parte de aprender.",
+    "en": "Mistakes help us learn.",
+    "archivos": {
+      "es": "audio/katy/es/equivocarse-es-aprender.mp3",
+      "en": "audio/katy/en/equivocarse-es-aprender.mp3"
+    }
+  },
+  "no-pasa-nada": {
+    "momento": "error",
+    "es": "No pasa nada, probemos de nuevo.",
+    "en": "That's okay, let's try again.",
+    "archivos": {
+      "es": "audio/katy/es/no-pasa-nada.mp3",
+      "en": "audio/katy/en/no-pasa-nada.mp3"
+    }
+  },
+  "tranqui": {
+    "momento": "error",
+    "es": "Tranqui, vamos despacito.",
+    "en": "Take your time.",
+    "archivos": {
+      "es": "audio/katy/es/tranqui.mp3",
+      "en": "audio/katy/en/tranqui.mp3"
+    }
+  },
+  "esa-esta-bien": {
+    "momento": "error",
+    "es": "Esa palabra está bien. Buscá otra.",
+    "en": "That word is fine. Look for another one.",
+    "archivos": {
+      "es": "audio/katy/es/esa-esta-bien.mp3",
+      "en": "audio/katy/en/esa-esta-bien.mp3"
+    }
+  },
+  "pensemos-juntas": {
+    "momento": "error",
+    "es": "Pensemos juntas.",
+    "en": "Let's think together.",
+    "archivos": {
+      "es": "audio/katy/es/pensemos-juntas.mp3",
+      "en": "audio/katy/en/pensemos-juntas.mp3"
+    }
+  },
+  "ayuda-pista": {
+    "momento": "ayuda",
+    "es": "Te dejo una pista.",
+    "en": "Here's a clue.",
+    "archivos": {
+      "es": "audio/katy/es/ayuda-pista.mp3",
+      "en": "audio/katy/en/ayuda-pista.mp3"
+    }
+  },
+  "ayuda-regla": {
+    "momento": "ayuda",
+    "es": "Te recuerdo la regla.",
+    "en": "Let me remind you of the rule.",
+    "archivos": {
+      "es": "audio/katy/es/ayuda-regla.mp3",
+      "en": "audio/katy/en/ayuda-regla.mp3"
+    }
+  },
+  "ayuda-analogia": {
+    "momento": "ayuda",
+    "es": "Pensalo así.",
+    "en": "Think of it like this.",
+    "archivos": {
+      "es": "audio/katy/es/ayuda-analogia.mp3",
+      "en": "audio/katy/en/ayuda-analogia.mp3"
+    }
+  },
+  "ayuda-castellano": {
+    "momento": "ayuda",
+    "es": "Comparémoslo con el castellano.",
+    "en": "Let's compare it with Spanish.",
+    "archivos": {
+      "es": "audio/katy/es/ayuda-castellano.mp3",
+      "en": "audio/katy/en/ayuda-castellano.mp3"
+    }
+  },
+  "ayuda-bloques": {
+    "momento": "ayuda",
+    "es": "Miremos los bloques de colores.",
+    "en": "Let's look at the coloured blocks.",
+    "archivos": {
+      "es": "audio/katy/es/ayuda-bloques.mp3",
+      "en": "audio/katy/en/ayuda-bloques.mp3"
+    }
+  },
+  "ayuda-ejemplo": {
+    "momento": "ayuda",
+    "es": "Te doy un ejemplo de tu vida.",
+    "en": "Here's an example from your life.",
+    "archivos": {
+      "es": "audio/katy/es/ayuda-ejemplo.mp3",
+      "en": "audio/katy/en/ayuda-ejemplo.mp3"
+    }
+  },
+  "ayuda-paso-a-paso": {
+    "momento": "ayuda",
+    "es": "Vamos paso a paso.",
+    "en": "Let's go step by step.",
+    "archivos": {
+      "es": "audio/katy/es/ayuda-paso-a-paso.mp3",
+      "en": "audio/katy/en/ayuda-paso-a-paso.mp3"
+    }
+  },
+  "ayuda-mostrar": {
+    "momento": "ayuda",
+    "es": "Mirá cómo va, y después probás con uno igual.",
+    "en": "Look how it goes, and then try one just like it.",
+    "archivos": {
+      "es": "audio/katy/es/ayuda-mostrar.mp3",
+      "en": "audio/katy/en/ayuda-mostrar.mp3"
+    }
+  },
+  "otra-forma": {
+    "momento": "ayuda",
+    "es": "Te lo explico de otra forma.",
+    "en": "Let me explain it another way.",
+    "archivos": {
+      "es": "audio/katy/es/otra-forma.mp3",
+      "en": "audio/katy/en/otra-forma.mp3"
+    }
+  },
+  "nivel-alto": {
+    "momento": "aviso",
+    "es": "Este tema es un poquito más difícil. Vamos con calma.",
+    "en": "This topic is a bit harder. Let's take it slowly.",
+    "archivos": {
+      "es": "audio/katy/es/nivel-alto.mp3",
+      "en": "audio/katy/en/nivel-alto.mp3"
+    }
+  },
+  "nivel-bajo": {
+    "momento": "aviso",
+    "es": "¡Este tema ya lo sabés bastante! Lo repasamos rápido.",
+    "en": "You already know this topic quite well! Let's review it quickly.",
+    "archivos": {
+      "es": "audio/katy/es/nivel-bajo.mp3",
+      "en": "audio/katy/en/nivel-bajo.mp3"
+    }
+  },
+  "conviene-antes": {
+    "momento": "aviso",
+    "es": "Antes conviene repasar otro tema. ¿Vamos?",
+    "en": "It's a good idea to review another topic first. Shall we?",
+    "archivos": {
+      "es": "audio/katy/es/conviene-antes.mp3",
+      "en": "audio/katy/en/conviene-antes.mp3"
+    }
+  },
+  "tope-diario": {
+    "momento": "aviso",
+    "es": "Por hoy ya cargamos muchos temas nuevos. Podés repasar los que ya tenés, y mañana seguimos.",
+    "en": "We've added lots of new topics today. You can review the ones you have, and we'll carry on tomorrow.",
+    "archivos": {
+      "es": "audio/katy/es/tope-diario.mp3",
+      "en": "audio/katy/en/tope-diario.mp3"
+    }
+  },
+  "sin-internet": {
+    "momento": "aviso",
+    "es": "Se cortó internet, pero seguimos practicando. Yo guardo todo.",
+    "en": "The internet is off, but we can keep practising. I'll save everything.",
+    "archivos": {
+      "es": "audio/katy/es/sin-internet.mp3",
+      "en": "audio/katy/en/sin-internet.mp3"
+    }
+  },
+  "no-pude-leer": {
+    "momento": "aviso",
+    "es": "Uy, no pude leer bien la foto. ¿Probás con otra más clara?",
+    "en": "Oops, I couldn't read the photo. Can you try a clearer one?",
+    "archivos": {
+      "es": "audio/katy/es/no-pude-leer.mp3",
+      "en": "audio/katy/en/no-pude-leer.mp3"
+    }
+  },
+  "decilo-vos": {
+    "momento": "pronunciacion",
+    "es": "Ahora decilo vos.",
+    "en": "Now you say it.",
+    "archivos": {
+      "es": "audio/katy/es/decilo-vos.mp3",
+      "en": "audio/katy/en/decilo-vos.mp3"
+    }
+  },
+  "bien-pronunciado": {
+    "momento": "pronunciacion",
+    "es": "¡Muy bien pronunciado!",
+    "en": "Great pronunciation!",
+    "archivos": {
+      "es": "audio/katy/es/bien-pronunciado.mp3",
+      "en": "audio/katy/en/bien-pronunciado.mp3"
+    }
+  },
+  "escucha-y-repeti": {
+    "momento": "pronunciacion",
+    "es": "Casi. Escuchalo otra vez y repetí.",
+    "en": "Almost. Listen again and repeat.",
+    "archivos": {
+      "es": "audio/katy/es/escucha-y-repeti.mp3",
+      "en": "audio/katy/en/escucha-y-repeti.mp3"
+    }
+  },
+  "pausa": {
+    "momento": "cierre",
+    "es": "¿Hacemos una pausa? Tomá un poco de agua.",
+    "en": "Shall we take a break? Have some water.",
+    "archivos": {
+      "es": "audio/katy/es/pausa.mp3",
+      "en": "audio/katy/en/pausa.mp3"
+    }
+  },
+  "chau": {
+    "momento": "cierre",
+    "es": "¡Chau! Nos vemos la próxima.",
+    "en": "Bye! See you next time.",
+    "archivos": {
+      "es": "audio/katy/es/chau.mp3",
+      "en": "audio/katy/en/chau.mp3"
+    }
+  },
+  "buen-dia": {
+    "momento": "inicio",
+    "es": "¡Buen día! ¿Lista para aprender?",
+    "en": "Good morning! Ready to learn?",
+    "archivos": {
+      "es": "audio/katy/es/buen-dia.mp3",
+      "en": "audio/katy/en/buen-dia.mp3"
+    }
+  },
+  "buenas-tardes": {
+    "momento": "inicio",
+    "es": "¡Buenas tardes! ¿Qué hacemos hoy?",
+    "en": "Good afternoon! What shall we do today?",
+    "archivos": {
+      "es": "audio/katy/es/buenas-tardes.mp3",
+      "en": "audio/katy/en/buenas-tardes.mp3"
+    }
+  },
+  "otra-vez": {
+    "momento": "consigna",
+    "es": "¿Querés escucharlo otra vez?",
+    "en": "Do you want to hear it again?",
+    "archivos": {
+      "es": "audio/katy/es/otra-vez.mp3",
+      "en": "audio/katy/en/otra-vez.mp3"
+    }
+  },
+  "otro-ejercicio": {
+    "momento": "consigna",
+    "es": "¿Seguimos con otro ejercicio?",
+    "en": "Shall we do another one?",
+    "archivos": {
+      "es": "audio/katy/es/otro-ejercicio.mp3",
+      "en": "audio/katy/en/otro-ejercicio.mp3"
+    }
+  },
+  "bravo": {
+    "momento": "acierto",
+    "es": "¡Bravo!",
+    "en": "Bravo!",
+    "archivos": {
+      "es": "audio/katy/es/bravo.mp3",
+      "en": "audio/katy/en/bravo.mp3"
+    }
+  },
+  "que-bien-lo-hiciste": {
+    "momento": "acierto",
+    "es": "¡Qué bien que lo hiciste!",
+    "en": "You did that really well!",
+    "archivos": {
+      "es": "audio/katy/es/que-bien-lo-hiciste.mp3",
+      "en": "audio/katy/en/que-bien-lo-hiciste.mp3"
+    }
+  },
+  "sos-una-genia": {
+    "momento": "acierto",
+    "es": "¡Sos una genia!",
+    "en": "You're a star!",
+    "archivos": {
+      "es": "audio/katy/es/sos-una-genia.mp3",
+      "en": "audio/katy/en/sos-una-genia.mp3"
+    }
+  },
+  "cuanto-aprendiste": {
+    "momento": "acierto",
+    "es": "¡Mirá todo lo que aprendiste!",
+    "en": "Look how much you've learned!",
+    "archivos": {
+      "es": "audio/katy/es/cuanto-aprendiste.mp3",
+      "en": "audio/katy/en/cuanto-aprendiste.mp3"
+    }
+  },
+  "le-agarras-la-mano": {
+    "momento": "acierto",
+    "es": "¡Le estás agarrando la mano!",
+    "en": "You're getting the hang of it!",
+    "archivos": {
+      "es": "audio/katy/es/le-agarras-la-mano.mp3",
+      "en": "audio/katy/en/le-agarras-la-mano.mp3"
+    }
+  },
+  "increible": {
+    "momento": "acierto",
+    "es": "¡Increíble!",
+    "en": "Amazing!",
+    "archivos": {
+      "es": "audio/katy/es/increible.mp3",
+      "en": "audio/katy/en/increible.mp3"
+    }
+  },
+  "vos-podes": {
+    "momento": "error",
+    "es": "Vos podés. Probá de nuevo.",
+    "en": "You can do it. Try again.",
+    "archivos": {
+      "es": "audio/katy/es/vos-podes.mp3",
+      "en": "audio/katy/en/vos-podes.mp3"
+    }
+  },
+  "mira-con-calma": {
+    "momento": "error",
+    "es": "Mirá con calma y fijate otra vez.",
+    "en": "Look carefully and check again.",
+    "archivos": {
+      "es": "audio/katy/es/mira-con-calma.mp3",
+      "en": "audio/katy/en/mira-con-calma.mp3"
+    }
+  },
+  "ya-casi": {
+    "momento": "error",
+    "es": "Ya casi lo tenés.",
+    "en": "You've almost got it.",
+    "archivos": {
+      "es": "audio/katy/es/ya-casi.mp3",
+      "en": "audio/katy/en/ya-casi.mp3"
+    }
+  },
+  "respira-hondo": {
+    "momento": "error",
+    "es": "Respirá hondo y seguimos.",
+    "en": "Take a deep breath and let's carry on.",
+    "archivos": {
+      "es": "audio/katy/es/respira-hondo.mp3",
+      "en": "audio/katy/en/respira-hondo.mp3"
+    }
+  },
+  "sticker-nuevo": {
+    "momento": "cierre",
+    "es": "¡Ganaste un sticker nuevo!",
+    "en": "You got a new sticker!",
+    "archivos": {
+      "es": "audio/katy/es/sticker-nuevo.mp3",
+      "en": "audio/katy/en/sticker-nuevo.mp3"
+    }
+  },
+  "practicaste-un-monton": {
+    "momento": "cierre",
+    "es": "Hoy practicaste un montón. ¡Muy bien!",
+    "en": "You practised a lot today. Well done!",
+    "archivos": {
+      "es": "audio/katy/es/practicaste-un-monton.mp3",
+      "en": "audio/katy/en/practicaste-un-monton.mp3"
+    }
+  },
+  "tema-to-be": {
+    "momento": "tema",
+    "es": "Hoy aprendemos Verb To Be: el verbo ser y estar.",
+    "en": "Today we're learning Verb To Be.",
+    "archivos": {
+      "es": "audio/katy/es/tema-to-be.mp3",
+      "en": "audio/katy/en/tema-to-be.mp3"
+    }
+  },
+  "tema-have-got": {
+    "momento": "tema",
+    "es": "Hoy aprendemos Have Got: tener.",
+    "en": "Today we're learning Have Got.",
+    "archivos": {
+      "es": "audio/katy/es/tema-have-got.mp3",
+      "en": "audio/katy/en/tema-have-got.mp3"
+    }
+  },
+  "tema-can": {
+    "momento": "tema",
+    "es": "Hoy aprendemos Can / Can't: poder y saber hacer.",
+    "en": "Today we're learning Can / Can't.",
+    "archivos": {
+      "es": "audio/katy/es/tema-can.mp3",
+      "en": "audio/katy/en/tema-can.mp3"
+    }
+  },
+  "tema-plurales": {
+    "momento": "tema",
+    "es": "Hoy aprendemos Plurals: uno y muchos.",
+    "en": "Today we're learning Plurals.",
+    "archivos": {
+      "es": "audio/katy/es/tema-plurales.mp3",
+      "en": "audio/katy/en/tema-plurales.mp3"
+    }
+  },
+  "tema-preposiciones": {
+    "momento": "tema",
+    "es": "Hoy aprendemos Prepositions of Place: dónde está cada cosa.",
+    "en": "Today we're learning Prepositions of Place.",
+    "archivos": {
+      "es": "audio/katy/es/tema-preposiciones.mp3",
+      "en": "audio/katy/en/tema-preposiciones.mp3"
+    }
+  },
+  "tema-present-simple": {
+    "momento": "tema",
+    "es": "Hoy aprendemos Present Simple: el presente de todos los días.",
+    "en": "Today we're learning Present Simple.",
+    "archivos": {
+      "es": "audio/katy/es/tema-present-simple.mp3",
+      "en": "audio/katy/en/tema-present-simple.mp3"
+    }
+  },
+  "tema-articulos": {
+    "momento": "tema",
+    "es": "Hoy aprendemos A, An, The: un, una, el, la.",
+    "en": "Today we're learning A, An, The.",
+    "archivos": {
+      "es": "audio/katy/es/tema-articulos.mp3",
+      "en": "audio/katy/en/tema-articulos.mp3"
+    }
+  },
+  "tema-adjetivos": {
+    "momento": "tema",
+    "es": "Hoy aprendemos Adjectives: cómo son las cosas.",
+    "en": "Today we're learning Adjectives.",
+    "archivos": {
+      "es": "audio/katy/es/tema-adjetivos.mp3",
+      "en": "audio/katy/en/tema-adjetivos.mp3"
+    }
+  },
+  "tema-posesivos": {
+    "momento": "tema",
+    "es": "Hoy aprendemos My, Your, His, Her: de quién es.",
+    "en": "Today we're learning My, Your, His, Her.",
+    "archivos": {
+      "es": "audio/katy/es/tema-posesivos.mp3",
+      "en": "audio/katy/en/tema-posesivos.mp3"
+    }
+  },
+  "tema-demostrativos": {
+    "momento": "tema",
+    "es": "Hoy aprendemos This, That, These, Those: esto, eso, estos, esos.",
+    "en": "Today we're learning This, That, These, Those.",
+    "archivos": {
+      "es": "audio/katy/es/tema-demostrativos.mp3",
+      "en": "audio/katy/en/tema-demostrativos.mp3"
+    }
+  },
+  "tema-there-is": {
+    "momento": "tema",
+    "es": "Hoy aprendemos There Is / There Are: hay.",
+    "en": "Today we're learning There Is / There Are.",
+    "archivos": {
+      "es": "audio/katy/es/tema-there-is.mp3",
+      "en": "audio/katy/en/tema-there-is.mp3"
+    }
+  },
+  "tema-imperativos": {
+    "momento": "tema",
+    "es": "Hoy aprendemos Imperatives: dar órdenes e instrucciones.",
+    "en": "Today we're learning Imperatives.",
+    "archivos": {
+      "es": "audio/katy/es/tema-imperativos.mp3",
+      "en": "audio/katy/en/tema-imperativos.mp3"
+    }
+  },
+  "tema-preguntas-wh": {
+    "momento": "tema",
+    "es": "Hoy aprendemos Wh- Questions: preguntas con qué, dónde, quién.",
+    "en": "Today we're learning Wh- Questions.",
+    "archivos": {
+      "es": "audio/katy/es/tema-preguntas-wh.mp3",
+      "en": "audio/katy/en/tema-preguntas-wh.mp3"
+    }
+  },
+  "tema-present-continuous": {
+    "momento": "tema",
+    "es": "Hoy aprendemos Present Continuous: lo que está pasando ahora.",
+    "en": "Today we're learning Present Continuous.",
+    "archivos": {
+      "es": "audio/katy/es/tema-present-continuous.mp3",
+      "en": "audio/katy/en/tema-present-continuous.mp3"
+    }
+  },
+  "tema-like-ing": {
+    "momento": "tema",
+    "es": "Hoy aprendemos Like + -ing: lo que me gusta hacer.",
+    "en": "Today we're learning Like + -ing.",
+    "archivos": {
+      "es": "audio/katy/es/tema-like-ing.mp3",
+      "en": "audio/katy/en/tema-like-ing.mp3"
+    }
+  },
+  "tema-contables": {
+    "momento": "tema",
+    "es": "Hoy aprendemos Some, Any, How Much, How Many: cosas que se cuentan y que no.",
+    "en": "Today we're learning Some, Any, How Much, How Many.",
+    "archivos": {
+      "es": "audio/katy/es/tema-contables.mp3",
+      "en": "audio/katy/en/tema-contables.mp3"
+    }
+  },
+  "tema-adverbios-frecuencia": {
+    "momento": "tema",
+    "es": "Hoy aprendemos Always, Usually, Never: qué tan seguido.",
+    "en": "Today we're learning Always, Usually, Never.",
+    "archivos": {
+      "es": "audio/katy/es/tema-adverbios-frecuencia.mp3",
+      "en": "audio/katy/en/tema-adverbios-frecuencia.mp3"
+    }
+  },
+  "tema-past-to-be": {
+    "momento": "tema",
+    "es": "Hoy aprendemos Was / Were: el pasado de ser y estar.",
+    "en": "Today we're learning Was / Were.",
+    "archivos": {
+      "es": "audio/katy/es/tema-past-to-be.mp3",
+      "en": "audio/katy/en/tema-past-to-be.mp3"
+    }
+  },
+  "tema-past-simple-regulares": {
+    "momento": "tema",
+    "es": "Hoy aprendemos Past Simple (regular verbs): el pasado con -ed.",
+    "en": "Today we're learning Past Simple (regular verbs).",
+    "archivos": {
+      "es": "audio/katy/es/tema-past-simple-regulares.mp3",
+      "en": "audio/katy/en/tema-past-simple-regulares.mp3"
+    }
+  },
+  "tema-past-simple-irregulares": {
+    "momento": "tema",
+    "es": "Hoy aprendemos Past Simple (irregular verbs): los pasados especiales.",
+    "en": "Today we're learning Past Simple (irregular verbs).",
+    "archivos": {
+      "es": "audio/katy/es/tema-past-simple-irregulares.mp3",
+      "en": "audio/katy/en/tema-past-simple-irregulares.mp3"
+    }
+  },
+  "tema-comparativos": {
+    "momento": "tema",
+    "es": "Hoy aprendemos Comparatives and Superlatives: comparar: más que y el más.",
+    "en": "Today we're learning Comparatives and Superlatives.",
+    "archivos": {
+      "es": "audio/katy/es/tema-comparativos.mp3",
+      "en": "audio/katy/en/tema-comparativos.mp3"
+    }
+  },
+  "tema-must": {
+    "momento": "tema",
+    "es": "Hoy aprendemos Must / Mustn't: reglas: lo que hay que hacer y lo prohibido.",
+    "en": "Today we're learning Must / Mustn't.",
+    "archivos": {
+      "es": "audio/katy/es/tema-must.mp3",
+      "en": "audio/katy/en/tema-must.mp3"
+    }
+  },
+  "tema-have-to": {
+    "momento": "tema",
+    "es": "Hoy aprendemos Have To: tener que.",
+    "en": "Today we're learning Have To.",
+    "archivos": {
+      "es": "audio/katy/es/tema-have-to.mp3",
+      "en": "audio/katy/en/tema-have-to.mp3"
+    }
+  },
+  "tema-adverbios-modo": {
+    "momento": "tema",
+    "es": "Hoy aprendemos Adverbs of Manner: cómo se hace algo.",
+    "en": "Today we're learning Adverbs of Manner.",
+    "archivos": {
+      "es": "audio/katy/es/tema-adverbios-modo.mp3",
+      "en": "audio/katy/en/tema-adverbios-modo.mp3"
+    }
+  },
+  "tema-could": {
+    "momento": "tema",
+    "es": "Hoy aprendemos Could: lo que podías hacer antes.",
+    "en": "Today we're learning Could.",
+    "archivos": {
+      "es": "audio/katy/es/tema-could.mp3",
+      "en": "audio/katy/en/tema-could.mp3"
+    }
+  },
+  "tema-would-like": {
+    "momento": "tema",
+    "es": "Hoy aprendemos Would Like / Want To: pedir y decir lo que querés.",
+    "en": "Today we're learning Would Like / Want To.",
+    "archivos": {
+      "es": "audio/katy/es/tema-would-like.mp3",
+      "en": "audio/katy/en/tema-would-like.mp3"
+    }
+  },
+  "tema-relativos": {
+    "momento": "tema",
+    "es": "Hoy aprendemos Who, Which, Where (relative clauses): que, el que, donde.",
+    "en": "Today we're learning Who, Which, Where (relative clauses).",
+    "archivos": {
+      "es": "audio/katy/es/tema-relativos.mp3",
+      "en": "audio/katy/en/tema-relativos.mp3"
+    }
+  },
+  "tema-going-to": {
+    "momento": "tema",
+    "es": "Hoy aprendemos Be Going To: planes: lo que vas a hacer.",
+    "en": "Today we're learning Be Going To.",
+    "archivos": {
+      "es": "audio/katy/es/tema-going-to.mp3",
+      "en": "audio/katy/en/tema-going-to.mp3"
+    }
+  },
+  "tema-will": {
+    "momento": "tema",
+    "es": "Hoy aprendemos Will: el futuro y las promesas.",
+    "en": "Today we're learning Will.",
+    "archivos": {
+      "es": "audio/katy/es/tema-will.mp3",
+      "en": "audio/katy/en/tema-will.mp3"
+    }
+  },
+  "tema-past-continuous": {
+    "momento": "tema",
+    "es": "Hoy aprendemos Past Continuous: lo que estaba pasando.",
+    "en": "Today we're learning Past Continuous.",
+    "archivos": {
+      "es": "audio/katy/es/tema-past-continuous.mp3",
+      "en": "audio/katy/en/tema-past-continuous.mp3"
+    }
+  },
+  "tema-present-perfect": {
+    "momento": "tema",
+    "es": "Hoy aprendemos Present Perfect: lo que hiciste alguna vez.",
+    "en": "Today we're learning Present Perfect.",
+    "archivos": {
+      "es": "audio/katy/es/tema-present-perfect.mp3",
+      "en": "audio/katy/en/tema-present-perfect.mp3"
+    }
+  },
+  "tema-should": {
+    "momento": "tema",
+    "es": "Hoy aprendemos Should: dar consejos.",
+    "en": "Today we're learning Should.",
+    "archivos": {
+      "es": "audio/katy/es/tema-should.mp3",
+      "en": "audio/katy/en/tema-should.mp3"
+    }
+  },
+  "tema-may-might": {
+    "momento": "tema",
+    "es": "Hoy aprendemos May / Might: lo que puede pasar.",
+    "en": "Today we're learning May / Might.",
+    "archivos": {
+      "es": "audio/katy/es/tema-may-might.mp3",
+      "en": "audio/katy/en/tema-may-might.mp3"
+    }
+  },
+  "tema-tag-questions": {
+    "momento": "tema",
+    "es": "Hoy aprendemos Tag Questions: ¿No es cierto?.",
+    "en": "Today we're learning Tag Questions.",
+    "archivos": {
+      "es": "audio/katy/es/tema-tag-questions.mp3",
+      "en": "audio/katy/en/tema-tag-questions.mp3"
+    }
+  },
+  "tema-numeros": {
+    "momento": "tema",
+    "es": "Hoy aprendemos Numbers: los números.",
+    "en": "Today we're learning Numbers.",
+    "archivos": {
+      "es": "audio/katy/es/tema-numeros.mp3",
+      "en": "audio/katy/en/tema-numeros.mp3"
+    }
+  },
+  "tema-la-hora": {
+    "momento": "tema",
+    "es": "Hoy aprendemos Telling the Time: la hora.",
+    "en": "Today we're learning Telling the Time.",
+    "archivos": {
+      "es": "audio/katy/es/tema-la-hora.mp3",
+      "en": "audio/katy/en/tema-la-hora.mp3"
+    }
+  },
+  "tema-fechas": {
+    "momento": "tema",
+    "es": "Hoy aprendemos Days, Months and Dates: días, meses y fechas.",
+    "en": "Today we're learning Days, Months and Dates.",
+    "archivos": {
+      "es": "audio/katy/es/tema-fechas.mp3",
+      "en": "audio/katy/en/tema-fechas.mp3"
+    }
+  },
+  "regla-can": {
+    "momento": "explicacion",
+    "es": "Can es \"puedo\" o \"sé\" (hacer algo). Es igual para todos y el verbo que sigue va sin to y sin s.",
+    "archivos": {
+      "es": "audio/katy/es/regla-can.mp3"
+    }
+  },
+  "analogia-can": {
+    "momento": "explicacion",
+    "es": "Can es un súper poder que no cambia nunca: I can, she can, they can. Siempre igual, como una capa que le queda a todos.",
+    "archivos": {
+      "es": "audio/katy/es/analogia-can.mp3"
+    }
+  },
+  "explica-can-afirmativa": {
+    "momento": "explicacion",
+    "es": "Sujeto + can + verbo.",
+    "archivos": {
+      "es": "audio/katy/es/explica-can-afirmativa.mp3"
+    }
+  },
+  "explica-can-negativa": {
+    "momento": "explicacion",
+    "es": "Can not se escribe junto: cannot, o más corto: can't.",
+    "archivos": {
+      "es": "audio/katy/es/explica-can-negativa.mp3"
+    }
+  },
+  "explica-can-preguntas": {
+    "momento": "explicacion",
+    "es": "Can pasa adelante del sujeto.",
+    "archivos": {
+      "es": "audio/katy/es/explica-can-preguntas.mp3"
+    }
+  },
+  "regla-have-got": {
+    "momento": "explicacion",
+    "es": "Have got es \"tener\". Con he, she o it se dice has got.",
+    "archivos": {
+      "es": "audio/katy/es/regla-have-got.mp3"
+    }
+  },
+  "analogia-have-got": {
+    "momento": "explicacion",
+    "es": "Have got es como una mochila: I have got a book es \"en mi mochila hay un libro\". Si la mochila es de he, she o it, se dice has got.",
+    "archivos": {
+      "es": "audio/katy/es/analogia-have-got.mp3"
+    }
+  },
+  "explica-have-got-afirmativa": {
+    "momento": "explicacion",
+    "es": "Sujeto + have got o has got + la cosa. Se puede acortar: I've got, she's got.",
+    "archivos": {
+      "es": "audio/katy/es/explica-have-got-afirmativa.mp3"
+    }
+  },
+  "explica-have-got-negativa": {
+    "momento": "explicacion",
+    "es": "Se agrega not: haven't got o hasn't got.",
+    "archivos": {
+      "es": "audio/katy/es/explica-have-got-negativa.mp3"
+    }
+  },
+  "explica-have-got-preguntas": {
+    "momento": "explicacion",
+    "es": "Have o has pasa adelante, y got queda después del sujeto.",
+    "archivos": {
+      "es": "audio/katy/es/explica-have-got-preguntas.mp3"
+    }
+  },
+  "regla-plurales": {
+    "momento": "explicacion",
+    "es": "Para hablar de más de uno, casi siempre se agrega s: one cat, two cats. Algunas palabras cambian distinto.",
+    "archivos": {
+      "es": "audio/katy/es/regla-plurales.mp3"
+    }
+  },
+  "analogia-plurales": {
+    "momento": "explicacion",
+    "es": "La s es como una fotocopiadora: one apple, y con la s salen muchas: apples. Pero algunas palabras son rebeldes y se transforman (child → children).",
+    "archivos": {
+      "es": "audio/katy/es/analogia-plurales.mp3"
+    }
+  },
+  "explica-plurales-con-s": {
+    "momento": "explicacion",
+    "es": "La mayoría de las palabras suman s.",
+    "archivos": {
+      "es": "audio/katy/es/explica-plurales-con-s.mp3"
+    }
+  },
+  "explica-plurales-es-ies": {
+    "momento": "explicacion",
+    "es": "Si termina en s, sh, ch, x u o, se agrega es. Si termina en consonante + y, la y cambia por ies.",
+    "archivos": {
+      "es": "audio/katy/es/explica-plurales-es-ies.mp3"
+    }
+  },
+  "explica-plurales-irregulares": {
+    "momento": "explicacion",
+    "es": "Algunas cambian entera. Hay que aprenderlas de memoria.",
+    "archivos": {
+      "es": "audio/katy/es/explica-plurales-irregulares.mp3"
+    }
+  },
+  "regla-preposiciones": {
+    "momento": "explicacion",
+    "es": "In, on, under, next to, behind e in front of dicen dónde está algo. Van después de is o are.",
+    "archivos": {
+      "es": "audio/katy/es/regla-preposiciones.mp3"
+    }
+  },
+  "analogia-preposiciones": {
+    "momento": "explicacion",
+    "es": "Pensá en Katy y una caja: in es adentro, on es arriba, under es abajo, next to es al lado, behind es atrás e in front of es adelante.",
+    "archivos": {
+      "es": "audio/katy/es/analogia-preposiciones.mp3"
+    }
+  },
+  "explica-preposiciones-lugar": {
+    "momento": "explicacion",
+    "es": "Cosa + is o are + preposición + lugar.",
+    "archivos": {
+      "es": "audio/katy/es/explica-preposiciones-lugar.mp3"
+    }
+  },
+  "explica-preposiciones-atras-adelante": {
+    "momento": "explicacion",
+    "es": "Behind es atrás; in front of es adelante (son tres palabras que van juntas).",
+    "archivos": {
+      "es": "audio/katy/es/explica-preposiciones-atras-adelante.mp3"
+    }
+  },
+  "explica-preposiciones-preguntas": {
+    "momento": "explicacion",
+    "es": "Where is…? o Where are…? Se contesta con la preposición.",
+    "archivos": {
+      "es": "audio/katy/es/explica-preposiciones-preguntas.mp3"
+    }
+  },
+  "regla-present-simple": {
+    "momento": "explicacion",
+    "es": "Se usa para lo que pasa siempre o seguido. Con he, she o it el verbo lleva una s al final.",
+    "archivos": {
+      "es": "audio/katy/es/regla-present-simple.mp3"
+    }
+  },
+  "analogia-present-simple": {
+    "momento": "explicacion",
+    "es": "He, she e it son como una puerta con timbre: cuando pasan por el verbo, suena una s. I play, pero she plays.",
+    "archivos": {
+      "es": "audio/katy/es/analogia-present-simple.mp3"
+    }
+  },
+  "explica-present-simple-afirmativa": {
+    "momento": "explicacion",
+    "es": "Sujeto + verbo. Si el sujeto es he, she o it, el verbo suma s (o es, o ies).",
+    "archivos": {
+      "es": "audio/katy/es/explica-present-simple-afirmativa.mp3"
+    }
+  },
+  "explica-present-simple-negativa": {
+    "momento": "explicacion",
+    "es": "Se usa don't, o doesn't con he, she e it. Con doesn't, el verbo pierde la s.",
+    "archivos": {
+      "es": "audio/katy/es/explica-present-simple-negativa.mp3"
+    }
+  },
+  "explica-present-simple-preguntas": {
+    "momento": "explicacion",
+    "es": "La pregunta empieza con Do, o Does con he, she e it. El verbo vuelve a quedar sin s.",
+    "archivos": {
+      "es": "audio/katy/es/explica-present-simple-preguntas.mp3"
+    }
+  },
+  "regla-to-be": {
+    "momento": "explicacion",
+    "es": "To be es un solo verbo que en castellano vale por dos: ser y estar. Cambia según quién: I am, you are, he/she/it is.",
+    "archivos": {
+      "es": "audio/katy/es/regla-to-be.mp3"
+    }
+  },
+  "analogia-to-be": {
+    "momento": "explicacion",
+    "es": "To be es como una camiseta que cambia de color según quién se la pone: con I es am, con he, she o it es is, y con todos los demás es are.",
+    "archivos": {
+      "es": "audio/katy/es/analogia-to-be.mp3"
+    }
+  },
+  "explica-to-be-afirmativa": {
+    "momento": "explicacion",
+    "es": "Primero va quién (el sujeto) y después am, is o are.",
+    "archivos": {
+      "es": "audio/katy/es/explica-to-be-afirmativa.mp3"
+    }
+  },
+  "explica-to-be-negativa": {
+    "momento": "explicacion",
+    "es": "Se agrega not después de am, is o are. Muchas veces se junta: isn't, aren't.",
+    "archivos": {
+      "es": "audio/katy/es/explica-to-be-negativa.mp3"
+    }
+  },
+  "explica-to-be-preguntas": {
+    "momento": "explicacion",
+    "es": "Para preguntar, am, is o are pasa adelante del sujeto.",
+    "archivos": {
+      "es": "audio/katy/es/explica-to-be-preguntas.mp3"
+    }
+  },
+  "pista-cn-c1": {
+    "momento": "pista",
+    "es": "Después de can, el verbo va limpito: sin to y sin s.",
+    "archivos": {
+      "es": "audio/katy/es/pista-cn-c1.mp3"
+    }
+  },
+  "pista-cn-c2": {
+    "momento": "pista",
+    "es": "Una rana, ¿puede volar? Usá el no de can.",
+    "archivos": {
+      "es": "audio/katy/es/pista-cn-c2.mp3"
+    }
+  },
+  "pista-cn-c3": {
+    "momento": "pista",
+    "es": "Preguntás si sabe hacer algo.",
+    "archivos": {
+      "es": "audio/katy/es/pista-cn-c3.mp3"
+    }
+  },
+  "pista-cn-o1": {
+    "momento": "pista",
+    "es": "Can va justo antes del verbo verde.",
+    "archivos": {
+      "es": "audio/katy/es/pista-cn-o1.mp3"
+    }
+  },
+  "pista-cn-o2": {
+    "momento": "pista",
+    "es": "Quién, can't, qué cosa y dónde.",
+    "archivos": {
+      "es": "audio/katy/es/pista-cn-o2.mp3"
+    }
+  },
+  "pista-cn-o3": {
+    "momento": "pista",
+    "es": "La pregunta empieza con el bloque naranja.",
+    "archivos": {
+      "es": "audio/katy/es/pista-cn-o3.mp3"
+    }
+  },
+  "pista-cn-e1": {
+    "momento": "pista",
+    "es": "Mirá la palabra que va antes del verbo: ¿cambia según quién lo hace?",
+    "archivos": {
+      "es": "audio/katy/es/pista-cn-e1.mp3"
+    }
+  },
+  "pista-cn-e2": {
+    "momento": "pista",
+    "es": "Mirá el verbo que viene después de can.",
+    "archivos": {
+      "es": "audio/katy/es/pista-cn-e2.mp3"
+    }
+  },
+  "pista-cn-e3": {
+    "momento": "pista",
+    "es": "En la pregunta también: después de can, el verbo va limpito.",
+    "archivos": {
+      "es": "audio/katy/es/pista-cn-e3.mp3"
+    }
+  },
+  "pista-hg-c1": {
+    "momento": "pista",
+    "es": "Katy es she. ¿De quién es la mochila?",
+    "archivos": {
+      "es": "audio/katy/es/pista-hg-c1.mp3"
+    }
+  },
+  "pista-hg-c2": {
+    "momento": "pista",
+    "es": "Con I, ¿qué forma de tener va? Después sumale el no.",
+    "archivos": {
+      "es": "audio/katy/es/pista-hg-c2.mp3"
+    }
+  },
+  "pista-hg-c3": {
+    "momento": "pista",
+    "es": "Pensá qué forma va con I, you, we y they, y ponela adelante.",
+    "archivos": {
+      "es": "audio/katy/es/pista-hg-c3.mp3"
+    }
+  },
+  "pista-hg-o1": {
+    "momento": "pista",
+    "es": "Have y got van juntos, uno detrás del otro.",
+    "archivos": {
+      "es": "audio/katy/es/pista-hg-o1.mp3"
+    }
+  },
+  "pista-hg-o2": {
+    "momento": "pista",
+    "es": "Empezá por quién no tiene.",
+    "archivos": {
+      "es": "audio/katy/es/pista-hg-o2.mp3"
+    }
+  },
+  "pista-hg-o3": {
+    "momento": "pista",
+    "es": "En la pregunta, has va primero y got después del sujeto.",
+    "archivos": {
+      "es": "audio/katy/es/pista-hg-o3.mp3"
+    }
+  },
+  "pista-hg-e1": {
+    "momento": "pista",
+    "es": "My dog es it.",
+    "archivos": {
+      "es": "audio/katy/es/pista-hg-e1.mp3"
+    }
+  },
+  "pista-hg-e2": {
+    "momento": "pista",
+    "es": "They son varios. Has es solo para he, she o it.",
+    "archivos": {
+      "es": "audio/katy/es/pista-hg-e2.mp3"
+    }
+  },
+  "pista-hg-e3": {
+    "momento": "pista",
+    "es": "¿Qué forma va con she?",
+    "archivos": {
+      "es": "audio/katy/es/pista-hg-e3.mp3"
+    }
+  },
+  "pista-pl-c1": {
+    "momento": "pista",
+    "es": "Son tres: hace falta la fotocopiadora.",
+    "archivos": {
+      "es": "audio/katy/es/pista-pl-c1.mp3"
+    }
+  },
+  "pista-pl-c2": {
+    "momento": "pista",
+    "es": "Box termina en x.",
+    "archivos": {
+      "es": "audio/katy/es/pista-pl-c2.mp3"
+    }
+  },
+  "pista-pl-c3": {
+    "momento": "pista",
+    "es": "Child es una palabra rebelde.",
+    "archivos": {
+      "es": "audio/katy/es/pista-pl-c3.mp3"
+    }
+  },
+  "pista-pl-o1": {
+    "momento": "pista",
+    "es": "Muchos gatos van con are.",
+    "archivos": {
+      "es": "audio/katy/es/pista-pl-o1.mp3"
+    }
+  },
+  "pista-pl-o2": {
+    "momento": "pista",
+    "es": "Quién, are, y cómo están.",
+    "archivos": {
+      "es": "audio/katy/es/pista-pl-o2.mp3"
+    }
+  },
+  "pista-pl-o3": {
+    "momento": "pista",
+    "es": "Feet ya es plural: son los dos pies.",
+    "archivos": {
+      "es": "audio/katy/es/pista-pl-o3.mp3"
+    }
+  },
+  "pista-pl-e1": {
+    "momento": "pista",
+    "es": "Mouse es rebelde: no usa s.",
+    "archivos": {
+      "es": "audio/katy/es/pista-pl-e1.mp3"
+    }
+  },
+  "pista-pl-e2": {
+    "momento": "pista",
+    "es": "Son muchas manzanas. ¿Qué forma de to be va?",
+    "archivos": {
+      "es": "audio/katy/es/pista-pl-e2.mp3"
+    }
+  },
+  "pista-pl-e3": {
+    "momento": "pista",
+    "es": "En inglés, la palabra del color nunca lleva s.",
+    "archivos": {
+      "es": "audio/katy/es/pista-pl-e3.mp3"
+    }
+  },
+  "pista-pr-c1": {
+    "momento": "pista",
+    "es": "Katy se metió adentro de la caja.",
+    "archivos": {
+      "es": "audio/katy/es/pista-pr-c1.mp3"
+    }
+  },
+  "pista-pr-c2": {
+    "momento": "pista",
+    "es": "Los zapatos están abajo, en el piso.",
+    "archivos": {
+      "es": "audio/katy/es/pista-pr-c2.mp3"
+    }
+  },
+  "pista-pr-c3": {
+    "momento": "pista",
+    "es": "La ranita se escondió atrás.",
+    "archivos": {
+      "es": "audio/katy/es/pista-pr-c3.mp3"
+    }
+  },
+  "pista-pr-o1": {
+    "momento": "pista",
+    "es": "Qué cosa, is, y dónde está.",
+    "archivos": {
+      "es": "audio/katy/es/pista-pr-o1.mp3"
+    }
+  },
+  "pista-pr-o2": {
+    "momento": "pista",
+    "es": "Son varios perros: fijate qué forma de to be va.",
+    "archivos": {
+      "es": "audio/katy/es/pista-pr-o2.mp3"
+    }
+  },
+  "pista-pr-o3": {
+    "momento": "pista",
+    "es": "La pregunta empieza con dónde.",
+    "archivos": {
+      "es": "audio/katy/es/pista-pr-o3.mp3"
+    }
+  },
+  "pista-pr-e1": {
+    "momento": "pista",
+    "es": "La manzana está apoyada arriba, no adentro.",
+    "archivos": {
+      "es": "audio/katy/es/pista-pr-e1.mp3"
+    }
+  },
+  "pista-pr-e2": {
+    "momento": "pista",
+    "es": "Next siempre tiene una compañera.",
+    "archivos": {
+      "es": "audio/katy/es/pista-pr-e2.mp3"
+    }
+  },
+  "pista-pr-e3": {
+    "momento": "pista",
+    "es": "In front siempre termina con la misma palabra.",
+    "archivos": {
+      "es": "audio/katy/es/pista-pr-e3.mp3"
+    }
+  },
+  "pista-ps-c1": {
+    "momento": "pista",
+    "es": "My sister es she. Y go es de los que suman es.",
+    "archivos": {
+      "es": "audio/katy/es/pista-ps-c1.mp3"
+    }
+  },
+  "pista-ps-c2": {
+    "momento": "pista",
+    "es": "Con he, el no se dice con la forma que tiene s.",
+    "archivos": {
+      "es": "audio/katy/es/pista-ps-c2.mp3"
+    }
+  },
+  "pista-ps-c3": {
+    "momento": "pista",
+    "es": "La pregunta es para you, no para he, she o it.",
+    "archivos": {
+      "es": "audio/katy/es/pista-ps-c3.mp3"
+    }
+  },
+  "pista-ps-o1": {
+    "momento": "pista",
+    "es": "Quién, qué hace y después el resto.",
+    "archivos": {
+      "es": "audio/katy/es/pista-ps-o1.mp3"
+    }
+  },
+  "pista-ps-o2": {
+    "momento": "pista",
+    "es": "El bloque naranja (don't) va entre quién y el verbo.",
+    "archivos": {
+      "es": "audio/katy/es/pista-ps-o2.mp3"
+    }
+  },
+  "pista-ps-o3": {
+    "momento": "pista",
+    "es": "La pregunta arranca con el bloque naranja.",
+    "archivos": {
+      "es": "audio/katy/es/pista-ps-o3.mp3"
+    }
+  },
+  "pista-ps-e1": {
+    "momento": "pista",
+    "es": "Con she, el verbo hace sonar el timbre.",
+    "archivos": {
+      "es": "audio/katy/es/pista-ps-e1.mp3"
+    }
+  },
+  "pista-ps-e2": {
+    "momento": "pista",
+    "es": "Si ya está doesn't, ¿el verbo necesita s?",
+    "archivos": {
+      "es": "audio/katy/es/pista-ps-e2.mp3"
+    }
+  },
+  "pista-ps-e3": {
+    "momento": "pista",
+    "es": "La pregunta es sobre she.",
+    "archivos": {
+      "es": "audio/katy/es/pista-ps-e3.mp3"
+    }
+  },
+  "pista-tb-c1": {
+    "momento": "pista",
+    "es": "¿Quién es? She. ¿Qué camiseta se pone she?",
+    "archivos": {
+      "es": "audio/katy/es/pista-tb-c1.mp3"
+    }
+  },
+  "pista-tb-c2": {
+    "momento": "pista",
+    "es": "We son varios. Con varios, to be es…",
+    "archivos": {
+      "es": "audio/katy/es/pista-tb-c2.mp3"
+    }
+  },
+  "pista-tb-c3": {
+    "momento": "pista",
+    "es": "I tiene su propia forma, que no usa nadie más.",
+    "archivos": {
+      "es": "audio/katy/es/pista-tb-c3.mp3"
+    }
+  },
+  "pista-tb-o1": {
+    "momento": "pista",
+    "es": "Empezá por quién: el bloque azul.",
+    "archivos": {
+      "es": "audio/katy/es/pista-tb-o1.mp3"
+    }
+  },
+  "pista-tb-o2": {
+    "momento": "pista",
+    "es": "Quién, después el verbo con not, y al final dónde.",
+    "archivos": {
+      "es": "audio/katy/es/pista-tb-o2.mp3"
+    }
+  },
+  "pista-tb-o3": {
+    "momento": "pista",
+    "es": "En las preguntas, to be pasa adelante.",
+    "archivos": {
+      "es": "audio/katy/es/pista-tb-o3.mp3"
+    }
+  },
+  "pista-tb-e1": {
+    "momento": "pista",
+    "es": "Mirá quién es el sujeto y qué forma de to be le toca.",
+    "archivos": {
+      "es": "audio/katy/es/pista-tb-e1.mp3"
+    }
+  },
+  "pista-tb-e2": {
+    "momento": "pista",
+    "es": "I siempre va con la misma forma.",
+    "archivos": {
+      "es": "audio/katy/es/pista-tb-e2.mp3"
+    }
+  },
+  "pista-tb-e3": {
+    "momento": "pista",
+    "es": "La pregunta es para you. ¿Qué forma va con you?",
+    "archivos": {
+      "es": "audio/katy/es/pista-tb-e3.mp3"
+    }
+  },
+  "consejo-th-suave": {
+    "momento": "pronunciacion",
+    "es": "Sacá apenas la punta de la lengua entre los dientes de arriba y abajo y soplá despacito, sin voz. Es como la z de España.",
+    "archivos": {
+      "es": "audio/katy/es/consejo-th-suave.mp3"
+    }
+  },
+  "consejo-th-sonora": {
+    "momento": "pronunciacion",
+    "es": "Misma posición que la th suave, con la lengua entre los dientes, pero ahora con voz: tiene que vibrar un poquito.",
+    "archivos": {
+      "es": "audio/katy/es/consejo-th-sonora.mp3"
+    }
+  },
+  "consejo-v-b": {
+    "momento": "pronunciacion",
+    "es": "Para la v, apoyá los dientes de arriba sobre el labio de abajo y hacé vibrar. Para la b, juntá los dos labios.",
+    "archivos": {
+      "es": "audio/katy/es/consejo-v-b.mp3"
+    }
+  },
+  "consejo-i-corta-larga": {
+    "momento": "pronunciacion",
+    "es": "La i larga (sheep) es una sonrisa estirada y larga. La i corta (ship) es cortita y más relajada, casi entre i y e.",
+    "archivos": {
+      "es": "audio/katy/es/consejo-i-corta-larga.mp3"
+    }
+  },
+  "consejo-sh": {
+    "momento": "pronunciacion",
+    "es": "Poné los labios hacia adelante como para pedir silencio (shhh) y soplá suave.",
+    "archivos": {
+      "es": "audio/katy/es/consejo-sh.mp3"
+    }
+  },
+  "consejo-h-aspirada": {
+    "momento": "pronunciacion",
+    "es": "Es solo aire, como cuando empañás un vidrio con el aliento: suave, sin raspar la garganta.",
+    "archivos": {
+      "es": "audio/katy/es/consejo-h-aspirada.mp3"
+    }
+  },
+  "consejo-s-inicial": {
+    "momento": "pronunciacion",
+    "es": "Empezá directo con la s, como una víbora: sssschool. Nada antes de la s.",
+    "archivos": {
+      "es": "audio/katy/es/consejo-s-inicial.mp3"
+    }
+  },
+  "consejo-finales": {
+    "momento": "pronunciacion",
+    "es": "El final cambia el significado: cat no es lo mismo que cats. Terminá la palabra con fuerza, como si la cerraras con una tapa.",
+    "archivos": {
+      "es": "audio/katy/es/consejo-finales.mp3"
+    }
+  },
+  "consejo-ed-pasado": {
+    "momento": "pronunciacion",
+    "es": "Casi siempre la e no suena: played suena \"pleid\", jumped suena \"yampt\". Solo suena \"id\" después de t o d: wanted, needed.",
+    "archivos": {
+      "es": "audio/katy/es/consejo-ed-pasado.mp3"
+    }
+  },
+  "consejo-schwa": {
+    "momento": "pronunciacion",
+    "es": "En inglés muchas vocales sin fuerza suenan cortitas y flojas, como un \"eh\" sin ganas. En ba-NA-na, solo la del medio suena clara.",
+    "archivos": {
+      "es": "audio/katy/es/consejo-schwa.mp3"
+    }
+  },
+  "idea-articulos": {
+    "momento": "idea-clave",
+    "es": "A y an son \"un/una\" (an antes de sonido de vocal); the es \"el, la, los, las\".",
+    "archivos": {
+      "es": "audio/katy/es/idea-articulos.mp3"
+    }
+  },
+  "idea-adjetivos": {
+    "momento": "idea-clave",
+    "es": "El adjetivo va antes de la cosa y nunca cambia: a big dog, two big dogs.",
+    "archivos": {
+      "es": "audio/katy/es/idea-adjetivos.mp3"
+    }
+  },
+  "idea-posesivos": {
+    "momento": "idea-clave",
+    "es": "Hay una palabra para cada dueño: my, your, his, her, its, our, their. Y con nombres se usa 's: Tom's bike.",
+    "archivos": {
+      "es": "audio/katy/es/idea-posesivos.mp3"
+    }
+  },
+  "idea-demostrativos": {
+    "momento": "idea-clave",
+    "es": "This y these para lo que está cerca; that y those para lo que está lejos. These y those son plurales.",
+    "archivos": {
+      "es": "audio/katy/es/idea-demostrativos.mp3"
+    }
+  },
+  "idea-there-is": {
+    "momento": "idea-clave",
+    "es": "\"Hay\" se dice there is para una cosa y there are para varias.",
+    "archivos": {
+      "es": "audio/katy/es/idea-there-is.mp3"
+    }
+  },
+  "idea-imperativos": {
+    "momento": "idea-clave",
+    "es": "Para pedir u ordenar se usa el verbo solo, sin sujeto: Open the door. Para prohibir, Don't.",
+    "archivos": {
+      "es": "audio/katy/es/idea-imperativos.mp3"
+    }
+  },
+  "idea-preguntas-wh": {
+    "momento": "idea-clave",
+    "es": "La palabra de pregunta va primero y después el orden de pregunta: What is...? Where are...?",
+    "archivos": {
+      "es": "audio/katy/es/idea-preguntas-wh.mp3"
+    }
+  },
+  "idea-present-continuous": {
+    "momento": "idea-clave",
+    "es": "Para lo que pasa en este momento: am/is/are más el verbo con -ing.",
+    "archivos": {
+      "es": "audio/katy/es/idea-present-continuous.mp3"
+    }
+  },
+  "idea-like-ing": {
+    "momento": "idea-clave",
+    "es": "Para decir lo que te gusta hacer se usa like, love o hate y el verbo con -ing.",
+    "archivos": {
+      "es": "audio/katy/es/idea-like-ing.mp3"
+    }
+  },
+  "idea-contables": {
+    "momento": "idea-clave",
+    "es": "Algunas cosas se cuentan (apples) y otras no (water). Some en afirmaciones, any en preguntas y negaciones.",
+    "archivos": {
+      "es": "audio/katy/es/idea-contables.mp3"
+    }
+  },
+  "idea-adverbios-frecuencia": {
+    "momento": "idea-clave",
+    "es": "Estas palabras dicen qué tan seguido pasa algo y van antes del verbo, pero después de am/is/are.",
+    "archivos": {
+      "es": "audio/katy/es/idea-adverbios-frecuencia.mp3"
+    }
+  },
+  "idea-past-to-be": {
+    "momento": "idea-clave",
+    "es": "Am e is pasan a was; are pasa a were.",
+    "archivos": {
+      "es": "audio/katy/es/idea-past-to-be.mp3"
+    }
+  },
+  "idea-past-simple-regulares": {
+    "momento": "idea-clave",
+    "es": "Para lo que ya terminó se agrega -ed al verbo, igual para todos. Para negar y preguntar se usa did y el verbo vuelve a su forma base.",
+    "archivos": {
+      "es": "audio/katy/es/idea-past-simple-regulares.mp3"
+    }
+  },
+  "idea-past-simple-irregulares": {
+    "momento": "idea-clave",
+    "es": "Algunos verbos muy usados tienen su propio pasado: go → went, eat → ate, see → saw.",
+    "archivos": {
+      "es": "audio/katy/es/idea-past-simple-irregulares.mp3"
+    }
+  },
+  "idea-comparativos": {
+    "momento": "idea-clave",
+    "es": "Para comparar dos se agrega -er y than; para el número uno, the y -est. Con palabras largas, more y the most.",
+    "archivos": {
+      "es": "audio/katy/es/idea-comparativos.mp3"
+    }
+  },
+  "idea-must": {
+    "momento": "idea-clave",
+    "es": "Must es obligación y mustn't es prohibido. Funciona como can: igual para todos y sin to.",
+    "archivos": {
+      "es": "audio/katy/es/idea-must.mp3"
+    }
+  },
+  "idea-have-to": {
+    "momento": "idea-clave",
+    "es": "Have to dice lo que tenés que hacer; con he, she o it es has to. En pasado, had to.",
+    "archivos": {
+      "es": "audio/katy/es/idea-have-to.mp3"
+    }
+  },
+  "idea-adverbios-modo": {
+    "momento": "idea-clave",
+    "es": "Para decir cómo se hace algo se agrega -ly al adjetivo: quick → quickly. Algunos son especiales: good → well.",
+    "archivos": {
+      "es": "audio/katy/es/idea-adverbios-modo.mp3"
+    }
+  },
+  "idea-could": {
+    "momento": "idea-clave",
+    "es": "Could es el pasado de can: lo que sabías o podías hacer antes. También sirve para pedir con amabilidad.",
+    "archivos": {
+      "es": "audio/katy/es/idea-could.mp3"
+    }
+  },
+  "idea-would-like": {
+    "momento": "idea-clave",
+    "es": "Would like es la forma amable de querer algo; want to sirve para lo que querés hacer.",
+    "archivos": {
+      "es": "audio/katy/es/idea-would-like.mp3"
+    }
+  },
+  "idea-relativos": {
+    "momento": "idea-clave",
+    "es": "Para dar más datos de algo dentro de la oración: who para personas, which para cosas, where para lugares.",
+    "archivos": {
+      "es": "audio/katy/es/idea-relativos.mp3"
+    }
+  },
+  "idea-going-to": {
+    "momento": "idea-clave",
+    "es": "Para planes: am/is/are going to y el verbo. Es como el \"voy a\" del castellano.",
+    "archivos": {
+      "es": "audio/katy/es/idea-going-to.mp3"
+    }
+  },
+  "idea-will": {
+    "momento": "idea-clave",
+    "es": "Will sirve para predecir, prometer o decidir en el momento. Es igual para todos y el verbo va sin to.",
+    "archivos": {
+      "es": "audio/katy/es/idea-will.mp3"
+    }
+  },
+  "idea-past-continuous": {
+    "momento": "idea-clave",
+    "es": "Para lo que estaba pasando en un momento del pasado: was/were y el verbo con -ing.",
+    "archivos": {
+      "es": "audio/katy/es/idea-past-continuous.mp3"
+    }
+  },
+  "idea-present-perfect": {
+    "momento": "idea-clave",
+    "es": "Have o has y el participio: sirve para experiencias (alguna vez) y cosas que acaban de pasar.",
+    "archivos": {
+      "es": "audio/katy/es/idea-present-perfect.mp3"
+    }
+  },
+  "idea-should": {
+    "momento": "idea-clave",
+    "es": "Should es para aconsejar: lo que conviene hacer. Igual para todos y sin to.",
+    "archivos": {
+      "es": "audio/katy/es/idea-should.mp3"
+    }
+  },
+  "idea-may-might": {
+    "momento": "idea-clave",
+    "es": "May y might dicen que algo puede pasar, pero no es seguro.",
+    "archivos": {
+      "es": "audio/katy/es/idea-may-might.mp3"
+    }
+  },
+  "idea-tag-questions": {
+    "momento": "idea-clave",
+    "es": "Una preguntita al final para confirmar: si la oración es positiva, la cola es negativa, y al revés.",
+    "archivos": {
+      "es": "audio/katy/es/idea-tag-questions.mp3"
+    }
+  },
+  "idea-numeros": {
+    "momento": "idea-clave",
+    "es": "Del 1 al 20 se aprenden de memoria; después se arman: twenty-one, thirty-five.",
+    "archivos": {
+      "es": "audio/katy/es/idea-numeros.mp3"
+    }
+  },
+  "idea-la-hora": {
+    "momento": "idea-clave",
+    "es": "What time is it? Se dice con o'clock, half past, quarter past y quarter to.",
+    "archivos": {
+      "es": "audio/katy/es/idea-la-hora.mp3"
+    }
+  },
+  "idea-fechas": {
+    "momento": "idea-clave",
+    "es": "Días y meses van con mayúscula; para el día del mes se usan los ordinales: first, second, third.",
+    "archivos": {
+      "es": "audio/katy/es/idea-fechas.mp3"
+    }
+  },
+  "trampa-to-be": {
+    "momento": "trampa",
+    "es": "Como en castellano se dice \"es lindo\" sin sujeto, se olvidan el it o el verbo: \"Is big\" o \"She happy\".",
+    "archivos": {
+      "es": "audio/katy/es/trampa-to-be.mp3"
+    }
+  },
+  "trampa-have-got": {
+    "momento": "trampa",
+    "es": "Traducen \"tengo diez años\" como \"I have ten years\": la edad va con to be.",
+    "archivos": {
+      "es": "audio/katy/es/trampa-have-got.mp3"
+    }
+  },
+  "trampa-can": {
+    "momento": "trampa",
+    "es": "Le ponen s o to al verbo como en \"She can swims\" o \"I can to swim\".",
+    "archivos": {
+      "es": "audio/katy/es/trampa-can.mp3"
+    }
+  },
+  "trampa-plurales": {
+    "momento": "trampa",
+    "es": "Le agregan s a los adjetivos, como en \"bigs cats\": en inglés los adjetivos no tienen plural.",
+    "archivos": {
+      "es": "audio/katy/es/trampa-plurales.mp3"
+    }
+  },
+  "trampa-preposiciones": {
+    "momento": "trampa",
+    "es": "En castellano \"en\" sirve para dentro y para encima; en inglés son dos: in y on.",
+    "archivos": {
+      "es": "audio/katy/es/trampa-preposiciones.mp3"
+    }
+  },
+  "trampa-present-simple": {
+    "momento": "trampa",
+    "es": "Preguntan sin do (\"You like pizza?\") o mezclan does con la s (\"Does she likes?\").",
+    "archivos": {
+      "es": "audio/katy/es/trampa-present-simple.mp3"
+    }
+  },
+  "trampa-articulos": {
+    "momento": "trampa",
+    "es": "Buscan femenino y masculino, o ponen the donde el castellano usa artículo general (\"The dogs are nice\" para hablar de todos los perros).",
+    "archivos": {
+      "es": "audio/katy/es/trampa-articulos.mp3"
+    }
+  },
+  "trampa-adjetivos": {
+    "momento": "trampa",
+    "es": "Dicen \"a dog big\" como en castellano, o le ponen plural al adjetivo.",
+    "archivos": {
+      "es": "audio/katy/es/trampa-adjetivos.mp3"
+    }
+  },
+  "trampa-posesivos": {
+    "momento": "trampa",
+    "es": "En castellano \"su\" sirve para él y ella; en inglés hay que elegir his o her según el dueño.",
+    "archivos": {
+      "es": "audio/katy/es/trampa-posesivos.mp3"
+    }
+  },
+  "trampa-demostrativos": {
+    "momento": "trampa",
+    "es": "Confunden this y these porque suenan parecido.",
+    "archivos": {
+      "es": "audio/katy/es/trampa-demostrativos.mp3"
+    }
+  },
+  "trampa-there-is": {
+    "momento": "trampa",
+    "es": "Como \"hay\" no cambia en castellano, usan there is con plurales, o dicen \"It has\".",
+    "archivos": {
+      "es": "audio/katy/es/trampa-there-is.mp3"
+    }
+  },
+  "trampa-imperativos": {
+    "momento": "trampa",
+    "es": "Agregan you al principio o conjugan el verbo.",
+    "archivos": {
+      "es": "audio/katy/es/trampa-imperativos.mp3"
+    }
+  },
+  "trampa-preguntas-wh": {
+    "momento": "trampa",
+    "es": "Mantienen el orden de afirmación: \"Where you are?\".",
+    "archivos": {
+      "es": "audio/katy/es/trampa-preguntas-wh.mp3"
+    }
+  },
+  "trampa-present-continuous": {
+    "momento": "trampa",
+    "es": "Se olvidan del am/is/are: \"She playing\". También lo usan para rutinas.",
+    "archivos": {
+      "es": "audio/katy/es/trampa-present-continuous.mp3"
+    }
+  },
+  "trampa-like-ing": {
+    "momento": "trampa",
+    "es": "Traducen \"me gusta\" al revés (\"Me like\") o ponen el verbo sin -ing.",
+    "archivos": {
+      "es": "audio/katy/es/trampa-like-ing.mp3"
+    }
+  },
+  "trampa-contables": {
+    "momento": "trampa",
+    "es": "Ponen plural a lo que no se cuenta (\"breads\") o usan many con lo incontable.",
+    "archivos": {
+      "es": "audio/katy/es/trampa-contables.mp3"
+    }
+  },
+  "trampa-adverbios-frecuencia": {
+    "momento": "trampa",
+    "es": "Las ponen al final como en castellano o antes del to be (\"She always is late\").",
+    "archivos": {
+      "es": "audio/katy/es/trampa-adverbios-frecuencia.mp3"
+    }
+  },
+  "trampa-past-to-be": {
+    "momento": "trampa",
+    "es": "Usan was con you y con plurales.",
+    "archivos": {
+      "es": "audio/katy/es/trampa-past-to-be.mp3"
+    }
+  },
+  "trampa-past-simple-regulares": {
+    "momento": "trampa",
+    "es": "Dejan el -ed después de did (\"Did you played?\") o leen la e de -ed.",
+    "archivos": {
+      "es": "audio/katy/es/trampa-past-simple-regulares.mp3"
+    }
+  },
+  "trampa-past-simple-irregulares": {
+    "momento": "trampa",
+    "es": "Les agregan -ed (\"goed\") o usan el pasado después de did (\"Did you went?\").",
+    "archivos": {
+      "es": "audio/katy/es/trampa-past-simple-irregulares.mp3"
+    }
+  },
+  "trampa-comparativos": {
+    "momento": "trampa",
+    "es": "Dicen \"more big\" o usan that en vez de than.",
+    "archivos": {
+      "es": "audio/katy/es/trampa-comparativos.mp3"
+    }
+  },
+  "trampa-must": {
+    "momento": "trampa",
+    "es": "Agregan to (\"must to\") o confunden mustn't (prohibido) con \"no hace falta\".",
+    "archivos": {
+      "es": "audio/katy/es/trampa-must.mp3"
+    }
+  },
+  "trampa-have-to": {
+    "momento": "trampa",
+    "es": "Dicen \"I have that study\" por traducir \"tengo que\" palabra por palabra.",
+    "archivos": {
+      "es": "audio/katy/es/trampa-have-to.mp3"
+    }
+  },
+  "trampa-adverbios-modo": {
+    "momento": "trampa",
+    "es": "Usan el adjetivo en vez del adverbio (\"She runs quick\") o \"good\" en vez de well.",
+    "archivos": {
+      "es": "audio/katy/es/trampa-adverbios-modo.mp3"
+    }
+  },
+  "trampa-could": {
+    "momento": "trampa",
+    "es": "Agregan -ed o to al verbo que sigue.",
+    "archivos": {
+      "es": "audio/katy/es/trampa-could.mp3"
+    }
+  },
+  "trampa-would-like": {
+    "momento": "trampa",
+    "es": "Usan \"I want\" para todo, que en inglés suena brusco al pedir.",
+    "archivos": {
+      "es": "audio/katy/es/trampa-would-like.mp3"
+    }
+  },
+  "trampa-relativos": {
+    "momento": "trampa",
+    "es": "Usan what para todo, porque en castellano \"que\" sirve para todo.",
+    "archivos": {
+      "es": "audio/katy/es/trampa-relativos.mp3"
+    }
+  },
+  "trampa-going-to": {
+    "momento": "trampa",
+    "es": "Se olvidan del am/is/are (\"I going to play\").",
+    "archivos": {
+      "es": "audio/katy/es/trampa-going-to.mp3"
+    }
+  },
+  "trampa-will": {
+    "momento": "trampa",
+    "es": "Agregan to o conjugan el verbo después de will.",
+    "archivos": {
+      "es": "audio/katy/es/trampa-will.mp3"
+    }
+  },
+  "trampa-past-continuous": {
+    "momento": "trampa",
+    "es": "Mezclan el uso con el pasado simple, o se olvidan del was/were.",
+    "archivos": {
+      "es": "audio/katy/es/trampa-past-continuous.mp3"
+    }
+  },
+  "trampa-present-perfect": {
+    "momento": "trampa",
+    "es": "Lo usan con ayer o con fechas, como en castellano rioplatense se usa el pasado para todo.",
+    "archivos": {
+      "es": "audio/katy/es/trampa-present-perfect.mp3"
+    }
+  },
+  "trampa-should": {
+    "momento": "trampa",
+    "es": "Agregan to después de should.",
+    "archivos": {
+      "es": "audio/katy/es/trampa-should.mp3"
+    }
+  },
+  "trampa-may-might": {
+    "momento": "trampa",
+    "es": "Usan can para posibilidad (\"It can rain\") porque en castellano es \"puede\".",
+    "archivos": {
+      "es": "audio/katy/es/trampa-may-might.mp3"
+    }
+  },
+  "trampa-tag-questions": {
+    "momento": "trampa",
+    "es": "Usan siempre \"no?\" al final, o repiten el mismo signo (\"It's big, is it?\").",
+    "archivos": {
+      "es": "audio/katy/es/trampa-tag-questions.mp3"
+    }
+  },
+  "trampa-numeros": {
+    "momento": "trampa",
+    "es": "Confunden thirteen (13) y thirty (30): cambia dónde va la fuerza.",
+    "archivos": {
+      "es": "audio/katy/es/trampa-numeros.mp3"
+    }
+  },
+  "trampa-la-hora": {
+    "momento": "trampa",
+    "es": "Traducen \"son las tres\" como \"are the three\": en inglés es It's three o'clock.",
+    "archivos": {
+      "es": "audio/katy/es/trampa-la-hora.mp3"
+    }
+  },
+  "trampa-fechas": {
+    "momento": "trampa",
+    "es": "Los escriben con minúscula como en castellano y dicen \"in Monday\".",
+    "archivos": {
+      "es": "audio/katy/es/trampa-fechas.mp3"
+    }
+  }
+}

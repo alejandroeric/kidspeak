@@ -1,0 +1,157 @@
+[
+ {
+  "id": "idea-articulos",
+  "momento": "idea-clave",
+  "es": "A y an son \"un/una\" (an antes de sonido de vocal); the es \"el, la, los, las\"."
+ },
+ {
+  "id": "idea-adjetivos",
+  "momento": "idea-clave",
+  "es": "El adjetivo va antes de la cosa y nunca cambia: a big dog, two big dogs."
+ },
+ {
+  "id": "idea-posesivos",
+  "momento": "idea-clave",
+  "es": "Hay una palabra para cada dueño: my, your, his, her, its, our, their. Y con nombres se usa 's: Tom's bike."
+ },
+ {
+  "id": "idea-demostrativos",
+  "momento": "idea-clave",
+  "es": "This y these para lo que está cerca; that y those para lo que está lejos. These y those son plurales."
+ },
+ {
+  "id": "idea-there-is",
+  "momento": "idea-clave",
+  "es": "\"Hay\" se dice there is para una cosa y there are para varias."
+ },
+ {
+  "id": "idea-imperativos",
+  "momento": "idea-clave",
+  "es": "Para pedir u ordenar se usa el verbo solo, sin sujeto: Open the door. Para prohibir, Don't."
+ },
+ {
+  "id": "idea-preguntas-wh",
+  "momento": "idea-clave",
+  "es": "La palabra de pregunta va primero y después el orden de pregunta: What is...? Where are...?"
+ },
+ {
+  "id": "idea-present-continuous",
+  "momento": "idea-clave",
+  "es": "Para lo que pasa en este momento: am/is/are más el verbo con -ing."
+ },
+ {
+  "id": "idea-like-ing",
+  "momento": "idea-clave",
+  "es": "Para decir lo que te gusta hacer se usa like, love o hate y el verbo con -ing."
+ },
+ {
+  "id": "idea-contables",
+  "momento": "idea-clave",
+  "es": "Algunas cosas se cuentan (apples) y otras no (water). Some en afirmaciones, any en preguntas y negaciones."
+ },
+ {
+  "id": "idea-adverbios-frecuencia",
+  "momento": "idea-clave",
+  "es": "Estas palabras dicen qué tan seguido pasa algo y van antes del verbo, pero después de am/is/are."
+ },
+ {
+  "id": "idea-past-to-be",
+  "momento": "idea-clave",
+  "es": "Am e is pasan a was; are pasa a were."
+ },
+ {
+  "id": "idea-past-simple-regulares",
+  "momento": "idea-clave",
+  "es": "Para lo que ya terminó se agrega -ed al verbo, igual para todos. Para negar y preguntar se usa did y el verbo vuelve a su forma base."
+ },
+ {
+  "id": "idea-past-simple-irregulares",
+  "momento": "idea-clave",
+  "es": "Algunos verbos muy usados tienen su propio pasado: go → went, eat → ate, see → saw."
+ },
+ {
+  "id": "idea-comparativos",
+  "momento": "idea-clave",
+  "es": "Para comparar dos se agrega -er y than; para el número uno, the y -est. Con palabras largas, more y the most."
+ },
+ {
+  "id": "idea-must",
+  "momento": "idea-clave",
+  "es": "Must es obligación y mustn't es prohibido. Funciona como can: igual para todos y sin to."
+ },
+ {
+  "id": "idea-have-to",
+  "momento": "idea-clave",
+  "es": "Have to dice lo que tenés que hacer; con he, she o it es has to. En pasado, had to."
+ },
+ {
+  "id": "idea-adverbios-modo",
+  "momento": "idea-clave",
+  "es": "Para decir cómo se hace algo se agrega -ly al adjetivo: quick → quickly. Algunos son especiales: good → well."
+ },
+ {
+  "id": "idea-could",
+  "momento": "idea-clave",
+  "es": "Could es el pasado de can: lo que sabías o podías hacer antes. También sirve para pedir con amabilidad."
+ },
+ {
+  "id": "idea-would-like",
+  "momento": "idea-clave",
+  "es": "Would like es la forma amable de querer algo; want to sirve para lo que querés hacer."
+ },
+ {
+  "id": "idea-relativos",
+  "momento": "idea-clave",
+  "es": "Para dar más datos de algo dentro de la oración: who para personas, which para cosas, where para lugares."
+ },
+ {
+  "id": "idea-going-to",
+  "momento": "idea-clave",
+  "es": "Para planes: am/is/are going to y el verbo. Es como el \"voy a\" del castellano."
+ },
+ {
+  "id": "idea-will",
+  "momento": "idea-clave",
+  "es": "Will sirve para predecir, prometer o decidir en el momento. Es igual para todos y el verbo va sin to."
+ },
+ {
+  "id": "idea-past-continuous",
+  "momento": "idea-clave",
+  "es": "Para lo que estaba pasando en un momento del pasado: was/were y el verbo con -ing."
+ },
+ {
+  "id": "idea-present-perfect",
+  "momento": "idea-clave",
+  "es": "Have o has y el participio: sirve para experiencias (alguna vez) y cosas que acaban de pasar."
+ },
+ {
+  "id": "idea-should",
+  "momento": "idea-clave",
+  "es": "Should es para aconsejar: lo que conviene hacer. Igual para todos y sin to."
+ },
+ {
+  "id": "idea-may-might",
+  "momento": "idea-clave",
+  "es": "May y might dicen que algo puede pasar, pero no es seguro."
+ },
+ {
+  "id": "idea-tag-questions",
+  "momento": "idea-clave",
+  "es": "Una preguntita al final para confirmar: si la oración es positiva, la cola es negativa, y al revés."
+ },
+ {
+  "id": "idea-numeros",
+  "momento": "idea-clave",
+  "es": "Del 1 al 20 se aprenden de memoria; después se arman: twenty-one, thirty-five."
+ },
+ {
+  "id": "idea-la-hora",
+  "momento": "idea-clave",
+  "es": "What time is it? Se dice con o'clock, half past, quarter past y quarter to."
+ },
+ {
+  "id": "idea-fechas",
+  "momento": "idea-clave",
+  "es": "Días y meses van con mayúscula; para el día del mes se usan los ordinales: first, second, third."
+ }
+]

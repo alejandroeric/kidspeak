@@ -1,0 +1,62 @@
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { EJERCICIOS, TEMAS } from '@/contenido'
+import { oracionCompleta } from '@/mision/mision'
+import { ANIMOS, archivosDelCatalogo, claveDeTexto, clipExplicacion, clipIngles, clipsDeKaty, existeFraseDeKaty, FESTEJOS } from './catalogo'
+
+describe('catálogo de audios', () => {
+  it('arma la clave igual que el script que grabó los audios', () => {
+    expect(claveDeTexto("Today we're learning Verb To Be.")).toBe('today-we-re-learning-verb-to-be')
+    expect(claveDeTexto('¿Qué tal?')).toBe('que-tal')
+  })
+
+  it('Katy habla en el idioma elegido; con "las dos", primero inglés', () => {
+    expect(clipsDeKaty('casi', 'es').map((c) => c.texto)).toEqual(['Casi. Probá otra vez.'])
+    expect(clipsDeKaty('casi', 'en').map((c) => c.texto)).toEqual(['Almost! Try again.'])
+    expect(clipsDeKaty('casi', 'ambos').map((c) => c.idioma)).toEqual(['en', 'es'])
+    expect(clipsDeKaty('no-existe', 'ambos')).toEqual([])
+  })
+
+  it('si un texto cambió, no usa el audio viejo: queda la voz de la compu', () => {
+    expect(clipExplicacion('regla-to-be', 'Otro texto').archivo).toBeUndefined()
+    expect(clipIngles('A sentence nobody recorded.').archivo).toBeUndefined()
+  })
+
+  it('todos los archivos que nombra el catálogo existen', () => {
+    const faltan = archivosDelCatalogo().filter((a) => !existsSync(join('public', a)))
+    expect(faltan).toEqual([])
+  })
+
+  it('las frases que usa la app están grabadas', () => {
+    const usadas = [
+      ...FESTEJOS,
+      ...ANIMOS,
+      ...['explora', 'mira', 'practica', 'repaso', 'proba', 'tarea'].map((t) => `estacion-${t}`),
+      ...['consigna-completar', 'consigna-ordenar', 'consigna-error'],
+      ...['bien-primera', 'casi', 'casi-sola', 'ayuda-pista', 'otra-forma'],
+    ]
+    expect(usadas.filter((id) => !existeFraseDeKaty(id))).toEqual([])
+  })
+})
+
+// Si se cambia una explicación, una pista o un ejemplo, este test avisa qué audio hay que regenerar
+// con scripts/katy-voz (o se acepta que esa frase suene con la voz de la compu).
+describe('los audios siguen coincidiendo con el contenido', () => {
+  it('las explicaciones y las pistas de Katy', () => {
+    const viejos = [
+      ...TEMAS.flatMap((t) => [
+        clipExplicacion(`regla-${t.id}`, t.regla),
+        clipExplicacion(`analogia-${t.id}`, t.analogia),
+        ...t.partes.map((p) => clipExplicacion(`explica-${t.id}-${p.id}`, p.explicacion)),
+      ]),
+      ...EJERCICIOS.map((e) => clipExplicacion(`pista-${e.id}`, e.pista)),
+    ].filter((c) => !c.archivo)
+    expect(viejos.map((c) => c.texto)).toEqual([])
+  })
+
+  it('los ejemplos y las oraciones en inglés', () => {
+    const textos = [...TEMAS.flatMap((t) => t.partes.flatMap((p) => p.ejemplos.map((e) => e.en))), ...EJERCICIOS.map(oracionCompleta)]
+    expect(textos.filter((t) => !clipIngles(t).archivo)).toEqual([])
+  })
+})

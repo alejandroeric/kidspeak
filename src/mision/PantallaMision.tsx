@@ -1,5 +1,5 @@
 import { Check, Home } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { MapaCamino } from '@/components/camino/MapaCamino'
 import type { Estacion as EstacionMapa } from '@/components/camino/tipos'
 import { Button } from '@/components/ui/button'
@@ -11,6 +11,9 @@ import { Explora, Mira, VolveATuTarea } from './Estaciones'
 import { agregarRepasoSiHaceFalta, armarMision, temaPorId, type Mision, type ResultadoEjercicio } from './mision'
 import { TarjetaEjercicio } from './TarjetaEjercicio'
 import { useVoz } from './useVoz'
+import { clipsDeKaty } from '@/voz/catalogo'
+
+const CONSIGNA_KATY = { completar: 'consigna-completar', ordenar: 'consigna-ordenar', 'encontrar-error': 'consigna-error' } as const
 
 type Props = {
   perfilId: string
@@ -28,10 +31,19 @@ export function PantallaMision({ perfilId, preferencias, tema, onIntento, onTerm
   const [viendo, setViendo] = useState(0)
   const [ejercicio, setEjercicio] = useState(0)
   const [resultados, setResultados] = useState<ResultadoEjercicio[]>([])
-  const { decir } = useVoz(preferencias)
+  const { decir, reproducir } = useVoz(preferencias)
   const hoja = useRef<HTMLDivElement>(null)
 
   const estacion = mision.estaciones[viendo]
+  /** Una frase fija de Katy, en el idioma elegido en el perfil. Por defecto la dice sola. */
+  const hablar = (id: string, auto = true) => reproducir(clipsDeKaty(id, preferencias.idiomaKaty), { auto })
+
+  // Al llegar a una estación Katy la presenta; en los ejercicios siguientes dice la consigna.
+  const presentar = useEffectEvent(() => {
+    const e = estacion.ejercicios[ejercicio]
+    hablar(ejercicio === 0 || !e ? `estacion-${estacion.tipo}` : CONSIGNA_KATY[e.tipo])
+  })
+  useEffect(() => presentar(), [viendo, ejercicio])
 
   // Al cambiar de estación o de ejercicio, el foco va a la hoja nueva (teclado y lector de pantalla).
   useEffect(() => {
@@ -132,7 +144,7 @@ export function PantallaMision({ perfilId, preferencias, tema, onIntento, onTerm
       </nav>
 
       <div ref={hoja} tabIndex={-1} className="mt-4 rounded-3xl border-2 border-linea bg-papel p-4 outline-none md:mt-6 md:p-8">
-        {estacion.tipo === 'explora' && <Explora tema={mision.tema} decir={decir} onSeguir={seguir} />}
+        {estacion.tipo === 'explora' && <Explora tema={mision.tema} decir={decir} reproducir={reproducir} onSeguir={seguir} />}
         {estacion.tipo === 'mira' && <Mira tema={mision.tema} decir={decir} onSeguir={seguir} />}
         {(estacion.tipo === 'practica' || estacion.tipo === 'proba' || estacion.tipo === 'repaso') && (
           <>
@@ -148,6 +160,8 @@ export function PantallaMision({ perfilId, preferencias, tema, onIntento, onTerm
               numero={ejercicio + 1}
               total={estacion.ejercicios.length}
               decir={decir}
+              reproducir={reproducir}
+              idiomaKaty={preferencias.idiomaKaty}
               onTerminado={alTerminarEjercicio}
             />
           </>

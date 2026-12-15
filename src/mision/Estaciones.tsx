@@ -3,9 +3,11 @@ import { useState, type ReactNode } from 'react'
 import { Katy } from '@/components/katy/Katy'
 import { Button } from '@/components/ui/button'
 import type { Tema } from '@/contenido'
+import { clipExplicacion, type Clip } from '@/voz/catalogo'
 import type { Velocidad } from './useVoz'
 
 type Decir = (texto: string, velocidad?: Velocidad) => void
+type Reproducir = (clips: Clip[]) => void
 
 /** Marca en amarillo las palabras clave del ejemplo. */
 export function Resaltado({ texto, claves }: { texto: string; claves: readonly string[] }) {
@@ -34,34 +36,48 @@ function Encabezado({ children, katy = 'contenta' }: { children: ReactNode; katy
   )
 }
 
-const BotonEscuchar = ({ texto, decir, etiqueta }: { texto: string; decir: Decir; etiqueta: string }) => (
-  <Button variant="outline" size="icon-sm" aria-label={etiqueta} onClick={() => decir(texto)}>
+const BotonEscuchar = ({ onEscuchar, etiqueta }: { onEscuchar: () => void; etiqueta: string }) => (
+  <Button variant="outline" size="icon-sm" aria-label={etiqueta} className="shrink-0" onClick={onEscuchar}>
     <Volume2 aria-hidden="true" />
   </Button>
 )
 
 // 1. Explorá: la regla en una frase, la analogía y cada parte con un ejemplo.
-export function Explora({ tema, decir, onSeguir }: { tema: Tema; decir: Decir; onSeguir: () => void }) {
+export function Explora({ tema, decir, reproducir, onSeguir }: { tema: Tema; decir: Decir; reproducir: Reproducir; onSeguir: () => void }) {
+  // Las explicaciones las lee Katy solo cuando ella toca el parlante.
+  const leer = (id: string, texto: string) => () => reproducir([clipExplicacion(id, texto)])
   return (
     <section aria-labelledby="titulo-estacion" className="flex flex-col gap-6">
       <Encabezado>
-        <p className="text-sm text-tinta-suave">{tema.nombreEs}</p>
-        <h2 id="titulo-estacion" className="text-2xl md:text-3xl">
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-sm text-tinta-suave">{tema.nombreEs}</p>
+          <BotonEscuchar onEscuchar={leer(`regla-${tema.id}`, tema.regla)} etiqueta="Escuchar a Katy leer la regla" />
+        </div>
+        <h2 id="titulo-estacion" className="mt-1 text-2xl md:text-3xl">
           {tema.regla}
         </h2>
       </Encabezado>
-      <p className="rounded-2xl border-2 border-linea bg-superficie p-4 text-lg">
-        <strong>Pensalo así:</strong> {tema.analogia}
-      </p>
+      <div className="flex items-start gap-3 rounded-2xl border-2 border-linea bg-superficie p-4">
+        <p className="flex-1 text-lg">
+          <strong>Pensalo así:</strong> {tema.analogia}
+        </p>
+        <BotonEscuchar onEscuchar={leer(`analogia-${tema.id}`, tema.analogia)} etiqueta="Escuchar a Katy leer la comparación" />
+      </div>
       <ol className="flex flex-col gap-4">
         {tema.partes.map((parte) => {
           const ejemplo = parte.ejemplos[0]
           return (
             <li key={parte.id} className="rounded-2xl bg-superficie p-4">
               <h3 className="text-xl">{parte.titulo}</h3>
-              <p className="mt-1 max-w-[60ch]">{parte.explicacion}</p>
+              <div className="mt-1 flex items-start gap-3">
+                <p className="max-w-[60ch] flex-1">{parte.explicacion}</p>
+                <BotonEscuchar
+                  onEscuchar={leer(`explica-${tema.id}-${parte.id}`, parte.explicacion)}
+                  etiqueta={`Escuchar a Katy explicar: ${parte.titulo}`}
+                />
+              </div>
               <div className="mt-3 flex items-center gap-3">
-                <BotonEscuchar texto={ejemplo.en} decir={decir} etiqueta={`Escuchar: ${ejemplo.en}`} />
+                <BotonEscuchar onEscuchar={() => decir(ejemplo.en)} etiqueta={`Escuchar: ${ejemplo.en}`} />
                 <p>
                   <span lang="en" className="font-titulo text-xl">
                     <Resaltado texto={ejemplo.en} claves={ejemplo.clave} />

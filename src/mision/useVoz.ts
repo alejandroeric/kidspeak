@@ -1,44 +1,35 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { Preferencias } from '@/perfil/perfil'
+import { clipIngles, type Clip } from '@/voz/catalogo'
+import { crearReproductor } from '@/voz/reproductor'
 
-// Voz del navegador (speechSynthesis): gratis, sin servidor. Si no hay voces en inglés, la app
-// lo avisa con amabilidad y sigue funcionando con el texto.
+// La voz de la app para las pantallas: audios grabados con respaldo en la voz de la compu.
 
 export type Velocidad = 'normal' | 'lenta'
-const TASA: Record<Velocidad, number> = { normal: 0.95, lenta: 0.65 }
 
-function hayVoz(): boolean {
-  return typeof window !== 'undefined' && 'speechSynthesis' in window
+type Opciones = {
+  /** Lo dice sola (sin que la alumna toque nada): no suena en modo bajo estímulo. */
+  auto?: boolean
 }
 
-export function useVoz(preferencias: Pick<Preferencias, 'voz' | 'velocidad'>) {
-  const [voces, setVoces] = useState<SpeechSynthesisVoice[]>(() => (hayVoz() ? speechSynthesis.getVoices() : []))
+export function useVoz(preferencias: Pick<Preferencias, 'voz' | 'velocidad' | 'bajoEstimulo'>) {
+  const [reproductor] = useState(crearReproductor)
+  useEffect(() => reproductor.parar, [reproductor])
 
-  useEffect(() => {
-    if (!hayVoz()) return
-    const actualizar = () => setVoces(speechSynthesis.getVoices())
-    speechSynthesis.addEventListener('voiceschanged', actualizar)
-    return () => {
-      speechSynthesis.removeEventListener('voiceschanged', actualizar)
-      speechSynthesis.cancel()
-    }
-  }, [])
-
-  const enIngles = voces.filter((v) => v.lang.toLowerCase().startsWith('en'))
-  const elegida = enIngles.find((v) => v.lang === preferencias.voz) ?? enIngles[0]
-
-  const decir = useCallback(
-    (texto: string, velocidad: Velocidad = preferencias.velocidad) => {
-      if (!hayVoz()) return
-      speechSynthesis.cancel()
-      const frase = new SpeechSynthesisUtterance(texto)
-      frase.lang = elegida?.lang ?? preferencias.voz
-      if (elegida) frase.voice = elegida
-      frase.rate = TASA[velocidad]
-      speechSynthesis.speak(frase)
+  /** Reproduce una lista de tramos en orden, cortando lo que estuviera sonando. */
+  const reproducir = useCallback(
+    (clips: Clip[], { auto = false }: Opciones = {}) => {
+      if (auto && preferencias.bajoEstimulo) return
+      reproductor.reproducir(clips, preferencias.voz)
     },
-    [elegida, preferencias.voz, preferencias.velocidad],
+    [reproductor, preferencias.bajoEstimulo, preferencias.voz],
   )
 
-  return { decir, disponible: hayVoz() && enIngles.length > 0 }
+  /** Una oración en inglés. "lenta" es el Modo Tortuga. */
+  const decir = useCallback(
+    (texto: string, velocidad: Velocidad = preferencias.velocidad) => reproducir([clipIngles(texto, velocidad === 'lenta')]),
+    [reproducir, preferencias.velocidad],
+  )
+
+  return { decir, reproducir }
 }

@@ -1,4 +1,5 @@
 // Perfil de la alumna: tipos, valores por defecto, validación y cálculos (los hace el código).
+import type { IdiomaKaty } from '@/voz/catalogo'
 
 export const NIVELES = ['preA1', 'A1', 'A2'] as const
 export type Nivel = (typeof NIVELES)[number]
@@ -26,7 +27,10 @@ export const INTERESES = [
 ] as const
 
 export type Preferencias = {
+  /** Voz de la compu para el inglés, cuando no hay audio grabado. */
   voz: 'en-US' | 'en-GB'
+  /** En qué idioma habla Katy. "ambos": primero en inglés y después en castellano. */
+  idiomaKaty: IdiomaKaty
   velocidad: 'normal' | 'lenta'
   bajoEstimulo: boolean
   letraGrande: boolean
@@ -47,6 +51,7 @@ export type Perfil = {
 
 export const PREFERENCIAS_INICIALES: Preferencias = {
   voz: 'en-US',
+  idiomaKaty: 'ambos',
   velocidad: 'normal',
   bajoEstimulo: false,
   letraGrande: false,

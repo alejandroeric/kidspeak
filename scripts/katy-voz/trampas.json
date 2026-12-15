@@ -1,0 +1,187 @@
+[
+ {
+  "id": "trampa-to-be",
+  "momento": "trampa",
+  "es": "Como en castellano se dice \"es lindo\" sin sujeto, se olvidan el it o el verbo: \"Is big\" o \"She happy\"."
+ },
+ {
+  "id": "trampa-have-got",
+  "momento": "trampa",
+  "es": "Traducen \"tengo diez años\" como \"I have ten years\": la edad va con to be."
+ },
+ {
+  "id": "trampa-can",
+  "momento": "trampa",
+  "es": "Le ponen s o to al verbo como en \"She can swims\" o \"I can to swim\"."
+ },
+ {
+  "id": "trampa-plurales",
+  "momento": "trampa",
+  "es": "Le agregan s a los adjetivos, como en \"bigs cats\": en inglés los adjetivos no tienen plural."
+ },
+ {
+  "id": "trampa-preposiciones",
+  "momento": "trampa",
+  "es": "En castellano \"en\" sirve para dentro y para encima; en inglés son dos: in y on."
+ },
+ {
+  "id": "trampa-present-simple",
+  "momento": "trampa",
+  "es": "Preguntan sin do (\"You like pizza?\") o mezclan does con la s (\"Does she likes?\")."
+ },
+ {
+  "id": "trampa-articulos",
+  "momento": "trampa",
+  "es": "Buscan femenino y masculino, o ponen the donde el castellano usa artículo general (\"The dogs are nice\" para hablar de todos los perros)."
+ },
+ {
+  "id": "trampa-adjetivos",
+  "momento": "trampa",
+  "es": "Dicen \"a dog big\" como en castellano, o le ponen plural al adjetivo."
+ },
+ {
+  "id": "trampa-posesivos",
+  "momento": "trampa",
+  "es": "En castellano \"su\" sirve para él y ella; en inglés hay que elegir his o her según el dueño."
+ },
+ {
+  "id": "trampa-demostrativos",
+  "momento": "trampa",
+  "es": "Confunden this y these porque suenan parecido."
+ },
+ {
+  "id": "trampa-there-is",
+  "momento": "trampa",
+  "es": "Como \"hay\" no cambia en castellano, usan there is con plurales, o dicen \"It has\"."
+ },
+ {
+  "id": "trampa-imperativos",
+  "momento": "trampa",
+  "es": "Agregan you al principio o conjugan el verbo."
+ },
+ {
+  "id": "trampa-preguntas-wh",
+  "momento": "trampa",
+  "es": "Mantienen el orden de afirmación: \"Where you are?\"."
+ },
+ {
+  "id": "trampa-present-continuous",
+  "momento": "trampa",
+  "es": "Se olvidan del am/is/are: \"She playing\". También lo usan para rutinas."
+ },
+ {
+  "id": "trampa-like-ing",
+  "momento": "trampa",
+  "es": "Traducen \"me gusta\" al revés (\"Me like\") o ponen el verbo sin -ing."
+ },
+ {
+  "id": "trampa-contables",
+  "momento": "trampa",
+  "es": "Ponen plural a lo que no se cuenta (\"breads\") o usan many con lo incontable."
+ },
+ {
+  "id": "trampa-adverbios-frecuencia",
+  "momento": "trampa",
+  "es": "Las ponen al final como en castellano o antes del to be (\"She always is late\")."
+ },
+ {
+  "id": "trampa-past-to-be",
+  "momento": "trampa",
+  "es": "Usan was con you y con plurales."
+ },
+ {
+  "id": "trampa-past-simple-regulares",
+  "momento": "trampa",
+  "es": "Dejan el -ed después de did (\"Did you played?\") o leen la e de -ed."
+ },
+ {
+  "id": "trampa-past-simple-irregulares",
+  "momento": "trampa",
+  "es": "Les agregan -ed (\"goed\") o usan el pasado después de did (\"Did you went?\")."
+ },
+ {
+  "id": "trampa-comparativos",
+  "momento": "trampa",
+  "es": "Dicen \"more big\" o usan that en vez de than."
+ },
+ {
+  "id": "trampa-must",
+  "momento": "trampa",
+  "es": "Agregan to (\"must to\") o confunden mustn't (prohibido) con \"no hace falta\"."
+ },
+ {
+  "id": "trampa-have-to",
+  "momento": "trampa",
+  "es": "Dicen \"I have that study\" por traducir \"tengo que\" palabra por palabra."
+ },
+ {
+  "id": "trampa-adverbios-modo",
+  "momento": "trampa",
+  "es": "Usan el adjetivo en vez del adverbio (\"She runs quick\") o \"good\" en vez de well."
+ },
+ {
+  "id": "trampa-could",
+  "momento": "trampa",
+  "es": "Agregan -ed o to al verbo que sigue."
+ },
+ {
+  "id": "trampa-would-like",
+  "momento": "trampa",
+  "es": "Usan \"I want\" para todo, que en inglés suena brusco al pedir."
+ },
+ {
+  "id": "trampa-relativos",
+  "momento": "trampa",
+  "es": "Usan what para todo, porque en castellano \"que\" sirve para todo."
+ },
+ {
+  "id": "trampa-going-to",
+  "momento": "trampa",
+  "es": "Se olvidan del am/is/are (\"I going to play\")."
+ },
+ {
+  "id": "trampa-will",
+  "momento": "trampa",
+  "es": "Agregan to o conjugan el verbo después de will."
+ },
+ {
+  "id": "trampa-past-continuous",
+  "momento": "trampa",
+  "es": "Mezclan el uso con el pasado simple, o se olvidan del was/were."
+ },
+ {
+  "id": "trampa-present-perfect",
+  "momento": "trampa",
+  "es": "Lo usan con ayer o con fechas, como en castellano rioplatense se usa el pasado para todo."
+ },
+ {
+  "id": "trampa-should",
+  "momento": "trampa",
+  "es": "Agregan to después de should."
+ },
+ {
+  "id": "trampa-may-might",
+  "momento": "trampa",
+  "es": "Usan can para posibilidad (\"It can rain\") porque en castellano es \"puede\"."
+ },
+ {
+  "id": "trampa-tag-questions",
+  "momento": "trampa",
+  "es": "Usan siempre \"no?\" al final, o repiten el mismo signo (\"It's big, is it?\")."
+ },
+ {
+  "id": "trampa-numeros",
+  "momento": "trampa",
+  "es": "Confunden thirteen (13) y thirty (30): cambia dónde va la fuerza."
+ },
+ {
+  "id": "trampa-la-hora",
+  "momento": "trampa",
+  "es": "Traducen \"son las tres\" como \"are the three\": en inglés es It's three o'clock."
+ },
+ {
+  "id": "trampa-fechas",
+  "momento": "trampa",
+  "es": "Los escriben con minúscula como en castellano y dicen \"in Monday\"."
+ }
+]

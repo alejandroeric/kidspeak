@@ -1,0 +1,472 @@
+[
+ {
+  "id": "regla-can",
+  "momento": "explicacion",
+  "es": "Can es \"puedo\" o \"sé\" (hacer algo). Es igual para todos y el verbo que sigue va sin to y sin s."
+ },
+ {
+  "id": "analogia-can",
+  "momento": "explicacion",
+  "es": "Can es un súper poder que no cambia nunca: I can, she can, they can. Siempre igual, como una capa que le queda a todos."
+ },
+ {
+  "id": "explica-can-afirmativa",
+  "momento": "explicacion",
+  "es": "Sujeto + can + verbo."
+ },
+ {
+  "id": "explica-can-negativa",
+  "momento": "explicacion",
+  "es": "Can not se escribe junto: cannot, o más corto: can't."
+ },
+ {
+  "id": "explica-can-preguntas",
+  "momento": "explicacion",
+  "es": "Can pasa adelante del sujeto."
+ },
+ {
+  "id": "regla-have-got",
+  "momento": "explicacion",
+  "es": "Have got es \"tener\". Con he, she o it se dice has got."
+ },
+ {
+  "id": "analogia-have-got",
+  "momento": "explicacion",
+  "es": "Have got es como una mochila: I have got a book es \"en mi mochila hay un libro\". Si la mochila es de he, she o it, se dice has got."
+ },
+ {
+  "id": "explica-have-got-afirmativa",
+  "momento": "explicacion",
+  "es": "Sujeto + have got o has got + la cosa. Se puede acortar: I've got, she's got."
+ },
+ {
+  "id": "explica-have-got-negativa",
+  "momento": "explicacion",
+  "es": "Se agrega not: haven't got o hasn't got."
+ },
+ {
+  "id": "explica-have-got-preguntas",
+  "momento": "explicacion",
+  "es": "Have o has pasa adelante, y got queda después del sujeto."
+ },
+ {
+  "id": "regla-plurales",
+  "momento": "explicacion",
+  "es": "Para hablar de más de uno, casi siempre se agrega s: one cat, two cats. Algunas palabras cambian distinto."
+ },
+ {
+  "id": "analogia-plurales",
+  "momento": "explicacion",
+  "es": "La s es como una fotocopiadora: one apple, y con la s salen muchas: apples. Pero algunas palabras son rebeldes y se transforman (child → children)."
+ },
+ {
+  "id": "explica-plurales-con-s",
+  "momento": "explicacion",
+  "es": "La mayoría de las palabras suman s."
+ },
+ {
+  "id": "explica-plurales-es-ies",
+  "momento": "explicacion",
+  "es": "Si termina en s, sh, ch, x u o, se agrega es. Si termina en consonante + y, la y cambia por ies."
+ },
+ {
+  "id": "explica-plurales-irregulares",
+  "momento": "explicacion",
+  "es": "Algunas cambian entera. Hay que aprenderlas de memoria."
+ },
+ {
+  "id": "regla-preposiciones",
+  "momento": "explicacion",
+  "es": "In, on, under, next to, behind e in front of dicen dónde está algo. Van después de is o are."
+ },
+ {
+  "id": "analogia-preposiciones",
+  "momento": "explicacion",
+  "es": "Pensá en Katy y una caja: in es adentro, on es arriba, under es abajo, next to es al lado, behind es atrás e in front of es adelante."
+ },
+ {
+  "id": "explica-preposiciones-lugar",
+  "momento": "explicacion",
+  "es": "Cosa + is o are + preposición + lugar."
+ },
+ {
+  "id": "explica-preposiciones-atras-adelante",
+  "momento": "explicacion",
+  "es": "Behind es atrás; in front of es adelante (son tres palabras que van juntas)."
+ },
+ {
+  "id": "explica-preposiciones-preguntas",
+  "momento": "explicacion",
+  "es": "Where is…? o Where are…? Se contesta con la preposición."
+ },
+ {
+  "id": "regla-present-simple",
+  "momento": "explicacion",
+  "es": "Se usa para lo que pasa siempre o seguido. Con he, she o it el verbo lleva una s al final."
+ },
+ {
+  "id": "analogia-present-simple",
+  "momento": "explicacion",
+  "es": "He, she e it son como una puerta con timbre: cuando pasan por el verbo, suena una s. I play, pero she plays."
+ },
+ {
+  "id": "explica-present-simple-afirmativa",
+  "momento": "explicacion",
+  "es": "Sujeto + verbo. Si el sujeto es he, she o it, el verbo suma s (o es, o ies)."
+ },
+ {
+  "id": "explica-present-simple-negativa",
+  "momento": "explicacion",
+  "es": "Se usa don't, o doesn't con he, she e it. Con doesn't, el verbo pierde la s."
+ },
+ {
+  "id": "explica-present-simple-preguntas",
+  "momento": "explicacion",
+  "es": "La pregunta empieza con Do, o Does con he, she e it. El verbo vuelve a quedar sin s."
+ },
+ {
+  "id": "regla-to-be",
+  "momento": "explicacion",
+  "es": "To be es un solo verbo que en castellano vale por dos: ser y estar. Cambia según quién: I am, you are, he/she/it is."
+ },
+ {
+  "id": "analogia-to-be",
+  "momento": "explicacion",
+  "es": "To be es como una camiseta que cambia de color según quién se la pone: con I es am, con he, she o it es is, y con todos los demás es are."
+ },
+ {
+  "id": "explica-to-be-afirmativa",
+  "momento": "explicacion",
+  "es": "Primero va quién (el sujeto) y después am, is o are."
+ },
+ {
+  "id": "explica-to-be-negativa",
+  "momento": "explicacion",
+  "es": "Se agrega not después de am, is o are. Muchas veces se junta: isn't, aren't."
+ },
+ {
+  "id": "explica-to-be-preguntas",
+  "momento": "explicacion",
+  "es": "Para preguntar, am, is o are pasa adelante del sujeto."
+ },
+ {
+  "id": "pista-cn-c1",
+  "momento": "pista",
+  "es": "Después de can, el verbo va limpito: sin to y sin s."
+ },
+ {
+  "id": "pista-cn-c2",
+  "momento": "pista",
+  "es": "Una rana, ¿puede volar? Usá el no de can."
+ },
+ {
+  "id": "pista-cn-c3",
+  "momento": "pista",
+  "es": "Preguntás si sabe hacer algo."
+ },
+ {
+  "id": "pista-cn-o1",
+  "momento": "pista",
+  "es": "Can va justo antes del verbo verde."
+ },
+ {
+  "id": "pista-cn-o2",
+  "momento": "pista",
+  "es": "Quién, can't, qué cosa y dónde."
+ },
+ {
+  "id": "pista-cn-o3",
+  "momento": "pista",
+  "es": "La pregunta empieza con el bloque naranja."
+ },
+ {
+  "id": "pista-cn-e1",
+  "momento": "pista",
+  "es": "Mirá la palabra que va antes del verbo: ¿cambia según quién lo hace?"
+ },
+ {
+  "id": "pista-cn-e2",
+  "momento": "pista",
+  "es": "Mirá el verbo que viene después de can."
+ },
+ {
+  "id": "pista-cn-e3",
+  "momento": "pista",
+  "es": "En la pregunta también: después de can, el verbo va limpito."
+ },
+ {
+  "id": "pista-hg-c1",
+  "momento": "pista",
+  "es": "Katy es she. ¿De quién es la mochila?"
+ },
+ {
+  "id": "pista-hg-c2",
+  "momento": "pista",
+  "es": "Con I, ¿qué forma de tener va? Después sumale el no."
+ },
+ {
+  "id": "pista-hg-c3",
+  "momento": "pista",
+  "es": "Pensá qué forma va con I, you, we y they, y ponela adelante."
+ },
+ {
+  "id": "pista-hg-o1",
+  "momento": "pista",
+  "es": "Have y got van juntos, uno detrás del otro."
+ },
+ {
+  "id": "pista-hg-o2",
+  "momento": "pista",
+  "es": "Empezá por quién no tiene."
+ },
+ {
+  "id": "pista-hg-o3",
+  "momento": "pista",
+  "es": "En la pregunta, has va primero y got después del sujeto."
+ },
+ {
+  "id": "pista-hg-e1",
+  "momento": "pista",
+  "es": "My dog es it."
+ },
+ {
+  "id": "pista-hg-e2",
+  "momento": "pista",
+  "es": "They son varios. Has es solo para he, she o it."
+ },
+ {
+  "id": "pista-hg-e3",
+  "momento": "pista",
+  "es": "¿Qué forma va con she?"
+ },
+ {
+  "id": "pista-pl-c1",
+  "momento": "pista",
+  "es": "Son tres: hace falta la fotocopiadora."
+ },
+ {
+  "id": "pista-pl-c2",
+  "momento": "pista",
+  "es": "Box termina en x."
+ },
+ {
+  "id": "pista-pl-c3",
+  "momento": "pista",
+  "es": "Child es una palabra rebelde."
+ },
+ {
+  "id": "pista-pl-o1",
+  "momento": "pista",
+  "es": "Muchos gatos van con are."
+ },
+ {
+  "id": "pista-pl-o2",
+  "momento": "pista",
+  "es": "Quién, are, y cómo están."
+ },
+ {
+  "id": "pista-pl-o3",
+  "momento": "pista",
+  "es": "Feet ya es plural: son los dos pies."
+ },
+ {
+  "id": "pista-pl-e1",
+  "momento": "pista",
+  "es": "Mouse es rebelde: no usa s."
+ },
+ {
+  "id": "pista-pl-e2",
+  "momento": "pista",
+  "es": "Son muchas manzanas. ¿Qué forma de to be va?"
+ },
+ {
+  "id": "pista-pl-e3",
+  "momento": "pista",
+  "es": "En inglés, la palabra del color nunca lleva s."
+ },
+ {
+  "id": "pista-pr-c1",
+  "momento": "pista",
+  "es": "Katy se metió adentro de la caja."
+ },
+ {
+  "id": "pista-pr-c2",
+  "momento": "pista",
+  "es": "Los zapatos están abajo, en el piso."
+ },
+ {
+  "id": "pista-pr-c3",
+  "momento": "pista",
+  "es": "La ranita se escondió atrás."
+ },
+ {
+  "id": "pista-pr-o1",
+  "momento": "pista",
+  "es": "Qué cosa, is, y dónde está."
+ },
+ {
+  "id": "pista-pr-o2",
+  "momento": "pista",
+  "es": "Son varios perros: fijate qué forma de to be va."
+ },
+ {
+  "id": "pista-pr-o3",
+  "momento": "pista",
+  "es": "La pregunta empieza con dónde."
+ },
+ {
+  "id": "pista-pr-e1",
+  "momento": "pista",
+  "es": "La manzana está apoyada arriba, no adentro."
+ },
+ {
+  "id": "pista-pr-e2",
+  "momento": "pista",
+  "es": "Next siempre tiene una compañera."
+ },
+ {
+  "id": "pista-pr-e3",
+  "momento": "pista",
+  "es": "In front siempre termina con la misma palabra."
+ },
+ {
+  "id": "pista-ps-c1",
+  "momento": "pista",
+  "es": "My sister es she. Y go es de los que suman es."
+ },
+ {
+  "id": "pista-ps-c2",
+  "momento": "pista",
+  "es": "Con he, el no se dice con la forma que tiene s."
+ },
+ {
+  "id": "pista-ps-c3",
+  "momento": "pista",
+  "es": "La pregunta es para you, no para he, she o it."
+ },
+ {
+  "id": "pista-ps-o1",
+  "momento": "pista",
+  "es": "Quién, qué hace y después el resto."
+ },
+ {
+  "id": "pista-ps-o2",
+  "momento": "pista",
+  "es": "El bloque naranja (don't) va entre quién y el verbo."
+ },
+ {
+  "id": "pista-ps-o3",
+  "momento": "pista",
+  "es": "La pregunta arranca con el bloque naranja."
+ },
+ {
+  "id": "pista-ps-e1",
+  "momento": "pista",
+  "es": "Con she, el verbo hace sonar el timbre."
+ },
+ {
+  "id": "pista-ps-e2",
+  "momento": "pista",
+  "es": "Si ya está doesn't, ¿el verbo necesita s?"
+ },
+ {
+  "id": "pista-ps-e3",
+  "momento": "pista",
+  "es": "La pregunta es sobre she."
+ },
+ {
+  "id": "pista-tb-c1",
+  "momento": "pista",
+  "es": "¿Quién es? She. ¿Qué camiseta se pone she?"
+ },
+ {
+  "id": "pista-tb-c2",
+  "momento": "pista",
+  "es": "We son varios. Con varios, to be es…"
+ },
+ {
+  "id": "pista-tb-c3",
+  "momento": "pista",
+  "es": "I tiene su propia forma, que no usa nadie más."
+ },
+ {
+  "id": "pista-tb-o1",
+  "momento": "pista",
+  "es": "Empezá por quién: el bloque azul."
+ },
+ {
+  "id": "pista-tb-o2",
+  "momento": "pista",
+  "es": "Quién, después el verbo con not, y al final dónde."
+ },
+ {
+  "id": "pista-tb-o3",
+  "momento": "pista",
+  "es": "En las preguntas, to be pasa adelante."
+ },
+ {
+  "id": "pista-tb-e1",
+  "momento": "pista",
+  "es": "Mirá quién es el sujeto y qué forma de to be le toca."
+ },
+ {
+  "id": "pista-tb-e2",
+  "momento": "pista",
+  "es": "I siempre va con la misma forma."
+ },
+ {
+  "id": "pista-tb-e3",
+  "momento": "pista",
+  "es": "La pregunta es para you. ¿Qué forma va con you?"
+ },
+ {
+  "id": "consejo-th-suave",
+  "momento": "pronunciacion",
+  "es": "Sacá apenas la punta de la lengua entre los dientes de arriba y abajo y soplá despacito, sin voz. Es como la z de España."
+ },
+ {
+  "id": "consejo-th-sonora",
+  "momento": "pronunciacion",
+  "es": "Misma posición que la th suave, con la lengua entre los dientes, pero ahora con voz: tiene que vibrar un poquito."
+ },
+ {
+  "id": "consejo-v-b",
+  "momento": "pronunciacion",
+  "es": "Para la v, apoyá los dientes de arriba sobre el labio de abajo y hacé vibrar. Para la b, juntá los dos labios."
+ },
+ {
+  "id": "consejo-i-corta-larga",
+  "momento": "pronunciacion",
+  "es": "La i larga (sheep) es una sonrisa estirada y larga. La i corta (ship) es cortita y más relajada, casi entre i y e."
+ },
+ {
+  "id": "consejo-sh",
+  "momento": "pronunciacion",
+  "es": "Poné los labios hacia adelante como para pedir silencio (shhh) y soplá suave."
+ },
+ {
+  "id": "consejo-h-aspirada",
+  "momento": "pronunciacion",
+  "es": "Es solo aire, como cuando empañás un vidrio con el aliento: suave, sin raspar la garganta."
+ },
+ {
+  "id": "consejo-s-inicial",
+  "momento": "pronunciacion",
+  "es": "Empezá directo con la s, como una víbora: sssschool. Nada antes de la s."
+ },
+ {
+  "id": "consejo-finales",
+  "momento": "pronunciacion",
+  "es": "El final cambia el significado: cat no es lo mismo que cats. Terminá la palabra con fuerza, como si la cerraras con una tapa."
+ },
+ {
+  "id": "consejo-ed-pasado",
+  "momento": "pronunciacion",
+  "es": "Casi siempre la e no suena: played suena \"pleid\", jumped suena \"yampt\". Solo suena \"id\" después de t o d: wanted, needed."
+ },
+ {
+  "id": "consejo-schwa",
+  "momento": "pronunciacion",
+  "es": "En inglés muchas vocales sin fuerza suenan cortitas y flojas, como un \"eh\" sin ganas. En ba-NA-na, solo la del medio suena clara."
+ }
+]

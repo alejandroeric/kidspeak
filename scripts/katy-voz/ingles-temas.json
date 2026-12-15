@@ -1,0 +1,807 @@
+[
+ {
+  "id": "i-can-swim",
+  "momento": "ejemplo-can",
+  "en": "I can swim."
+ },
+ {
+  "id": "she-can-jump-high",
+  "momento": "ejemplo-can",
+  "en": "She can jump high."
+ },
+ {
+  "id": "birds-can-fly",
+  "momento": "ejemplo-can",
+  "en": "Birds can fly."
+ },
+ {
+  "id": "i-can-t-whistle",
+  "momento": "ejemplo-can",
+  "en": "I can't whistle."
+ },
+ {
+  "id": "fish-can-t-walk",
+  "momento": "ejemplo-can",
+  "en": "Fish can't walk."
+ },
+ {
+  "id": "can-you-ride-a-bike",
+  "momento": "ejemplo-can",
+  "en": "Can you ride a bike?"
+ },
+ {
+  "id": "yes-i-can",
+  "momento": "ejemplo-can",
+  "en": "Yes, I can."
+ },
+ {
+  "id": "no-i-can-t",
+  "momento": "ejemplo-can",
+  "en": "No, I can't."
+ },
+ {
+  "id": "i-have-got-a-dog",
+  "momento": "ejemplo-have-got",
+  "en": "I have got a dog."
+ },
+ {
+  "id": "she-has-got-long-hair",
+  "momento": "ejemplo-have-got",
+  "en": "She has got long hair."
+ },
+ {
+  "id": "we-ve-got-two-cats",
+  "momento": "ejemplo-have-got",
+  "en": "We've got two cats."
+ },
+ {
+  "id": "i-haven-t-got-a-bike",
+  "momento": "ejemplo-have-got",
+  "en": "I haven't got a bike."
+ },
+ {
+  "id": "he-hasn-t-got-a-pencil",
+  "momento": "ejemplo-have-got",
+  "en": "He hasn't got a pencil."
+ },
+ {
+  "id": "have-you-got-a-brother",
+  "momento": "ejemplo-have-got",
+  "en": "Have you got a brother?"
+ },
+ {
+  "id": "has-she-got-a-pet",
+  "momento": "ejemplo-have-got",
+  "en": "Has she got a pet?"
+ },
+ {
+  "id": "yes-she-has",
+  "momento": "ejemplo-have-got",
+  "en": "Yes, she has."
+ },
+ {
+  "id": "one-dog-three-dogs",
+  "momento": "ejemplo-plurales",
+  "en": "one dog, three dogs"
+ },
+ {
+  "id": "i-have-got-two-books",
+  "momento": "ejemplo-plurales",
+  "en": "I have got two books."
+ },
+ {
+  "id": "the-apples-are-red",
+  "momento": "ejemplo-plurales",
+  "en": "The apples are red."
+ },
+ {
+  "id": "one-box-two-boxes",
+  "momento": "ejemplo-plurales",
+  "en": "one box, two boxes"
+ },
+ {
+  "id": "one-bus-two-buses",
+  "momento": "ejemplo-plurales",
+  "en": "one bus, two buses"
+ },
+ {
+  "id": "one-baby-two-babies",
+  "momento": "ejemplo-plurales",
+  "en": "one baby, two babies"
+ },
+ {
+  "id": "one-child-two-children",
+  "momento": "ejemplo-plurales",
+  "en": "one child, two children"
+ },
+ {
+  "id": "one-mouse-two-mice",
+  "momento": "ejemplo-plurales",
+  "en": "one mouse, two mice"
+ },
+ {
+  "id": "one-foot-two-feet",
+  "momento": "ejemplo-plurales",
+  "en": "one foot, two feet"
+ },
+ {
+  "id": "the-cat-is-in-the-box",
+  "momento": "ejemplo-preposiciones",
+  "en": "The cat is in the box."
+ },
+ {
+  "id": "the-book-is-on-the-table",
+  "momento": "ejemplo-preposiciones",
+  "en": "The book is on the table."
+ },
+ {
+  "id": "the-ball-is-under-the-bed",
+  "momento": "ejemplo-preposiciones",
+  "en": "The ball is under the bed."
+ },
+ {
+  "id": "the-dog-is-next-to-the-door",
+  "momento": "ejemplo-preposiciones",
+  "en": "The dog is next to the door."
+ },
+ {
+  "id": "the-bag-is-behind-the-chair",
+  "momento": "ejemplo-preposiciones",
+  "en": "The bag is behind the chair."
+ },
+ {
+  "id": "the-tree-is-in-front-of-the-house",
+  "momento": "ejemplo-preposiciones",
+  "en": "The tree is in front of the house."
+ },
+ {
+  "id": "where-is-my-pencil",
+  "momento": "ejemplo-preposiciones",
+  "en": "Where is my pencil?"
+ },
+ {
+  "id": "it-s-on-the-desk",
+  "momento": "ejemplo-preposiciones",
+  "en": "It's on the desk."
+ },
+ {
+  "id": "i-play-football",
+  "momento": "ejemplo-present-simple",
+  "en": "I play football."
+ },
+ {
+  "id": "she-plays-the-piano",
+  "momento": "ejemplo-present-simple",
+  "en": "She plays the piano."
+ },
+ {
+  "id": "he-watches-tv",
+  "momento": "ejemplo-present-simple",
+  "en": "He watches TV."
+ },
+ {
+  "id": "my-cat-sleeps-a-lot",
+  "momento": "ejemplo-present-simple",
+  "en": "My cat sleeps a lot."
+ },
+ {
+  "id": "i-don-t-like-milk",
+  "momento": "ejemplo-present-simple",
+  "en": "I don't like milk."
+ },
+ {
+  "id": "she-doesn-t-eat-meat",
+  "momento": "ejemplo-present-simple",
+  "en": "She doesn't eat meat."
+ },
+ {
+  "id": "we-don-t-go-to-school-on-sunday",
+  "momento": "ejemplo-present-simple",
+  "en": "We don't go to school on Sunday."
+ },
+ {
+  "id": "do-you-like-apples",
+  "momento": "ejemplo-present-simple",
+  "en": "Do you like apples?"
+ },
+ {
+  "id": "does-he-play-tennis",
+  "momento": "ejemplo-present-simple",
+  "en": "Does he play tennis?"
+ },
+ {
+  "id": "yes-he-does",
+  "momento": "ejemplo-present-simple",
+  "en": "Yes, he does."
+ },
+ {
+  "id": "i-am-happy",
+  "momento": "ejemplo-to-be",
+  "en": "I am happy."
+ },
+ {
+  "id": "she-is-my-friend",
+  "momento": "ejemplo-to-be",
+  "en": "She is my friend."
+ },
+ {
+  "id": "we-are-in-the-park",
+  "momento": "ejemplo-to-be",
+  "en": "We are in the park."
+ },
+ {
+  "id": "it-is-a-cat",
+  "momento": "ejemplo-to-be",
+  "en": "It is a cat."
+ },
+ {
+  "id": "i-am-not-sad",
+  "momento": "ejemplo-to-be",
+  "en": "I am not sad."
+ },
+ {
+  "id": "he-isn-t-at-school",
+  "momento": "ejemplo-to-be",
+  "en": "He isn't at school."
+ },
+ {
+  "id": "they-aren-t-tall",
+  "momento": "ejemplo-to-be",
+  "en": "They aren't tall."
+ },
+ {
+  "id": "are-you-ok",
+  "momento": "ejemplo-to-be",
+  "en": "Are you OK?"
+ },
+ {
+  "id": "is-it-a-dog",
+  "momento": "ejemplo-to-be",
+  "en": "Is it a dog?"
+ },
+ {
+  "id": "yes-it-is",
+  "momento": "ejemplo-to-be",
+  "en": "Yes, it is."
+ },
+ {
+  "id": "penguins-can-swim-very-well",
+  "momento": "ejercicio-can",
+  "en": "Penguins can swim very well."
+ },
+ {
+  "id": "a-frog-can-t-fly",
+  "momento": "ejercicio-can",
+  "en": "A frog can't fly."
+ },
+ {
+  "id": "can-you-draw-a-cat",
+  "momento": "ejercicio-can",
+  "en": "Can you draw a cat?"
+ },
+ {
+  "id": "the-fox-can-run-very-fast",
+  "momento": "ejercicio-can",
+  "en": "The fox can run very fast."
+ },
+ {
+  "id": "i-can-t-climb-that-tree",
+  "momento": "ejercicio-can",
+  "en": "I can't climb that tree."
+ },
+ {
+  "id": "can-your-brother-sing",
+  "momento": "ejercicio-can",
+  "en": "Can your brother sing?"
+ },
+ {
+  "id": "she-can-dance",
+  "momento": "ejercicio-can",
+  "en": "She can dance."
+ },
+ {
+  "id": "my-dog-can-jump-high",
+  "momento": "ejercicio-can",
+  "en": "My dog can jump high."
+ },
+ {
+  "id": "can-she-swim",
+  "momento": "ejercicio-can",
+  "en": "Can she swim?"
+ },
+ {
+  "id": "katy-has-got-green-eyes",
+  "momento": "ejercicio-have-got",
+  "en": "Katy has got green eyes."
+ },
+ {
+  "id": "i-haven-t-got-a-brother",
+  "momento": "ejercicio-have-got",
+  "en": "I haven't got a brother."
+ },
+ {
+  "id": "have-you-got-a-pet",
+  "momento": "ejercicio-have-got",
+  "en": "Have you got a pet?"
+ },
+ {
+  "id": "we-have-got-a-big-garden",
+  "momento": "ejercicio-have-got",
+  "en": "We have got a big garden."
+ },
+ {
+  "id": "the-bunny-hasn-t-got-a-hat",
+  "momento": "ejercicio-have-got",
+  "en": "The bunny hasn't got a hat."
+ },
+ {
+  "id": "has-he-got-a-red-bike",
+  "momento": "ejercicio-have-got",
+  "en": "Has he got a red bike?"
+ },
+ {
+  "id": "my-dog-has-got-long-ears",
+  "momento": "ejercicio-have-got",
+  "en": "My dog has got long ears."
+ },
+ {
+  "id": "have-they-got-a-car",
+  "momento": "ejercicio-have-got",
+  "en": "Have they got a car?"
+ },
+ {
+  "id": "she-hasn-t-got-a-pencil",
+  "momento": "ejercicio-have-got",
+  "en": "She hasn't got a pencil."
+ },
+ {
+  "id": "i-have-got-three-dogs",
+  "momento": "ejercicio-plurales",
+  "en": "I have got three dogs."
+ },
+ {
+  "id": "there-are-two-boxes-on-the-shelf",
+  "momento": "ejercicio-plurales",
+  "en": "There are two boxes on the shelf."
+ },
+ {
+  "id": "the-children-are-in-the-park",
+  "momento": "ejercicio-plurales",
+  "en": "The children are in the park."
+ },
+ {
+  "id": "the-cats-are-black",
+  "momento": "ejercicio-plurales",
+  "en": "The cats are black."
+ },
+ {
+  "id": "the-babies-are-asleep",
+  "momento": "ejercicio-plurales",
+  "en": "The babies are asleep."
+ },
+ {
+  "id": "my-feet-are-cold",
+  "momento": "ejercicio-plurales",
+  "en": "My feet are cold."
+ },
+ {
+  "id": "i-can-see-two-mice",
+  "momento": "ejercicio-plurales",
+  "en": "I can see two mice."
+ },
+ {
+  "id": "i-have-got-two-blue-pencils",
+  "momento": "ejercicio-plurales",
+  "en": "I have got two blue pencils."
+ },
+ {
+  "id": "my-shoes-are-under-the-bed",
+  "momento": "ejercicio-preposiciones",
+  "en": "My shoes are under the bed."
+ },
+ {
+  "id": "the-frog-is-behind-the-tree",
+  "momento": "ejercicio-preposiciones",
+  "en": "The frog is behind the tree."
+ },
+ {
+  "id": "the-book-is-on-the-desk",
+  "momento": "ejercicio-preposiciones",
+  "en": "The book is on the desk."
+ },
+ {
+  "id": "the-dogs-are-next-to-the-door",
+  "momento": "ejercicio-preposiciones",
+  "en": "The dogs are next to the door."
+ },
+ {
+  "id": "where-is-my-bag",
+  "momento": "ejercicio-preposiciones",
+  "en": "Where is my bag?"
+ },
+ {
+  "id": "the-apple-is-on-the-table",
+  "momento": "ejercicio-preposiciones",
+  "en": "The apple is on the table."
+ },
+ {
+  "id": "the-bear-is-next-to-the-window",
+  "momento": "ejercicio-preposiciones",
+  "en": "The bear is next to the window."
+ },
+ {
+  "id": "the-car-is-in-front-of-the-house",
+  "momento": "ejercicio-preposiciones",
+  "en": "The car is in front of the house."
+ },
+ {
+  "id": "my-sister-goes-to-school-by-bus",
+  "momento": "ejercicio-present-simple",
+  "en": "My sister goes to school by bus."
+ },
+ {
+  "id": "he-doesn-t-like-carrots",
+  "momento": "ejercicio-present-simple",
+  "en": "He doesn't like carrots."
+ },
+ {
+  "id": "do-you-read-every-day",
+  "momento": "ejercicio-present-simple",
+  "en": "Do you read every day?"
+ },
+ {
+  "id": "katy-eats-fish-every-day",
+  "momento": "ejercicio-present-simple",
+  "en": "Katy eats fish every day."
+ },
+ {
+  "id": "we-don-t-watch-tv-at-night",
+  "momento": "ejercicio-present-simple",
+  "en": "We don't watch TV at night."
+ },
+ {
+  "id": "does-your-friend-play-the-guitar",
+  "momento": "ejercicio-present-simple",
+  "en": "Does your friend play the guitar?"
+ },
+ {
+  "id": "she-plays-with-her-dog",
+  "momento": "ejercicio-present-simple",
+  "en": "She plays with her dog."
+ },
+ {
+  "id": "he-doesn-t-like-milk",
+  "momento": "ejercicio-present-simple",
+  "en": "He doesn't like milk."
+ },
+ {
+  "id": "does-she-speak-english",
+  "momento": "ejercicio-present-simple",
+  "en": "Does she speak English?"
+ },
+ {
+  "id": "she-is-my-best-friend",
+  "momento": "ejercicio-to-be",
+  "en": "She is my best friend."
+ },
+ {
+  "id": "we-are-in-the-garden",
+  "momento": "ejercicio-to-be",
+  "en": "We are in the garden."
+ },
+ {
+  "id": "i-am-not-tired",
+  "momento": "ejercicio-to-be",
+  "en": "I am not tired."
+ },
+ {
+  "id": "the-cat-is-very-small",
+  "momento": "ejercicio-to-be",
+  "en": "The cat is very small."
+ },
+ {
+  "id": "they-aren-t-at-home",
+  "momento": "ejercicio-to-be",
+  "en": "They aren't at home."
+ },
+ {
+  "id": "is-your-dog-hungry",
+  "momento": "ejercicio-to-be",
+  "en": "Is your dog hungry?"
+ },
+ {
+  "id": "he-is-my-brother",
+  "momento": "ejercicio-to-be",
+  "en": "He is my brother."
+ },
+ {
+  "id": "i-am-ten-years-old",
+  "momento": "ejercicio-to-be",
+  "en": "I am ten years old."
+ },
+ {
+  "id": "are-you-happy",
+  "momento": "ejercicio-to-be",
+  "en": "Are you happy?"
+ },
+ {
+  "id": "three",
+  "momento": "sonido-th-suave",
+  "en": "three"
+ },
+ {
+  "id": "think",
+  "momento": "sonido-th-suave",
+  "en": "think"
+ },
+ {
+  "id": "thank-you",
+  "momento": "sonido-th-suave",
+  "en": "thank you"
+ },
+ {
+  "id": "bathroom",
+  "momento": "sonido-th-suave",
+  "en": "bathroom"
+ },
+ {
+  "id": "tree",
+  "momento": "sonido-th-suave",
+  "en": "tree"
+ },
+ {
+  "id": "sink",
+  "momento": "sonido-th-suave",
+  "en": "sink"
+ },
+ {
+  "id": "this",
+  "momento": "sonido-th-sonora",
+  "en": "this"
+ },
+ {
+  "id": "that",
+  "momento": "sonido-th-sonora",
+  "en": "that"
+ },
+ {
+  "id": "mother",
+  "momento": "sonido-th-sonora",
+  "en": "mother"
+ },
+ {
+  "id": "they",
+  "momento": "sonido-th-sonora",
+  "en": "they"
+ },
+ {
+  "id": "day",
+  "momento": "sonido-th-sonora",
+  "en": "day"
+ },
+ {
+  "id": "then",
+  "momento": "sonido-th-sonora",
+  "en": "then"
+ },
+ {
+  "id": "den",
+  "momento": "sonido-th-sonora",
+  "en": "den"
+ },
+ {
+  "id": "very",
+  "momento": "sonido-v-b",
+  "en": "very"
+ },
+ {
+  "id": "van",
+  "momento": "sonido-v-b",
+  "en": "van"
+ },
+ {
+  "id": "seven",
+  "momento": "sonido-v-b",
+  "en": "seven"
+ },
+ {
+  "id": "five",
+  "momento": "sonido-v-b",
+  "en": "five"
+ },
+ {
+  "id": "berry",
+  "momento": "sonido-v-b",
+  "en": "berry"
+ },
+ {
+  "id": "ban",
+  "momento": "sonido-v-b",
+  "en": "ban"
+ },
+ {
+  "id": "ship",
+  "momento": "sonido-i-corta-larga",
+  "en": "ship"
+ },
+ {
+  "id": "sheep",
+  "momento": "sonido-i-corta-larga",
+  "en": "sheep"
+ },
+ {
+  "id": "sit",
+  "momento": "sonido-i-corta-larga",
+  "en": "sit"
+ },
+ {
+  "id": "seat",
+  "momento": "sonido-i-corta-larga",
+  "en": "seat"
+ },
+ {
+  "id": "live",
+  "momento": "sonido-i-corta-larga",
+  "en": "live"
+ },
+ {
+  "id": "leave",
+  "momento": "sonido-i-corta-larga",
+  "en": "leave"
+ },
+ {
+  "id": "she",
+  "momento": "sonido-sh",
+  "en": "she"
+ },
+ {
+  "id": "shoes",
+  "momento": "sonido-sh",
+  "en": "shoes"
+ },
+ {
+  "id": "fish",
+  "momento": "sonido-sh",
+  "en": "fish"
+ },
+ {
+  "id": "shop",
+  "momento": "sonido-sh",
+  "en": "shop"
+ },
+ {
+  "id": "see",
+  "momento": "sonido-sh",
+  "en": "see"
+ },
+ {
+  "id": "choose",
+  "momento": "sonido-sh",
+  "en": "choose"
+ },
+ {
+  "id": "hello",
+  "momento": "sonido-h-aspirada",
+  "en": "hello"
+ },
+ {
+  "id": "house",
+  "momento": "sonido-h-aspirada",
+  "en": "house"
+ },
+ {
+  "id": "happy",
+  "momento": "sonido-h-aspirada",
+  "en": "happy"
+ },
+ {
+  "id": "have",
+  "momento": "sonido-h-aspirada",
+  "en": "have"
+ },
+ {
+  "id": "hat",
+  "momento": "sonido-h-aspirada",
+  "en": "hat"
+ },
+ {
+  "id": "at",
+  "momento": "sonido-h-aspirada",
+  "en": "at"
+ },
+ {
+  "id": "hear",
+  "momento": "sonido-h-aspirada",
+  "en": "hear"
+ },
+ {
+  "id": "ear",
+  "momento": "sonido-h-aspirada",
+  "en": "ear"
+ },
+ {
+  "id": "school",
+  "momento": "sonido-s-inicial",
+  "en": "school"
+ },
+ {
+  "id": "spain",
+  "momento": "sonido-s-inicial",
+  "en": "Spain"
+ },
+ {
+  "id": "star",
+  "momento": "sonido-s-inicial",
+  "en": "star"
+ },
+ {
+  "id": "small",
+  "momento": "sonido-s-inicial",
+  "en": "small"
+ },
+ {
+  "id": "plays",
+  "momento": "sonido-finales",
+  "en": "plays"
+ },
+ {
+  "id": "watched",
+  "momento": "sonido-finales",
+  "en": "watched"
+ },
+ {
+  "id": "cats",
+  "momento": "sonido-finales",
+  "en": "cats"
+ },
+ {
+  "id": "jumped",
+  "momento": "sonido-finales",
+  "en": "jumped"
+ },
+ {
+  "id": "cat",
+  "momento": "sonido-finales",
+  "en": "cat"
+ },
+ {
+  "id": "play",
+  "momento": "sonido-finales",
+  "en": "play"
+ },
+ {
+  "id": "played",
+  "momento": "sonido-finales",
+  "en": "played"
+ },
+ {
+  "id": "wanted",
+  "momento": "sonido-ed-pasado",
+  "en": "wanted"
+ },
+ {
+  "id": "needed",
+  "momento": "sonido-ed-pasado",
+  "en": "needed"
+ },
+ {
+  "id": "banana",
+  "momento": "sonido-schwa",
+  "en": "banana"
+ },
+ {
+  "id": "teacher",
+  "momento": "sonido-schwa",
+  "en": "teacher"
+ },
+ {
+  "id": "about",
+  "momento": "sonido-schwa",
+  "en": "about"
+ },
+ {
+  "id": "the",
+  "momento": "sonido-schwa",
+  "en": "the"
+ }
+]

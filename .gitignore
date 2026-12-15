@@ -23,3 +23,7 @@ Thumbs.db
 
 # Prompt original (con datos personales): queda solo en la carpeta local
 prompt ingles.docx
+
+# Voces de ElevenLabs: muestras y listas de candidatas (no van al repo)
+scripts/katy-voz/muestras/
+scripts/katy-voz/voces-*.json
