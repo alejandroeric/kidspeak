@@ -1,0 +1,133 @@
+import { UNIDAD, type EjercicioDeUnidad, type Unidad } from '../contenido/esquemas.ts'
+import type { TemaMapa } from '../curriculo/esquema.ts'
+
+// Controles del código sobre una unidad que armó la IA, ANTES de guardarla o mostrarla.
+// El esquema (Zod) revisa la forma; esto revisa lo que el esquema no puede ver.
+// Los ejercicios que fallan se descartan; si no quedan suficientes, la unidad no sirve.
+
+/** Por tipo de ejercicio: uno para "Practicá con ayuda" y otro para "Probá sola". */
+export const MINIMO_POR_TIPO = 2
+const TIPOS = ['completar', 'ordenar', 'encontrar-error'] as const
+const ORDEN_NIVEL = { preA1: 0, A1: 1, A2: 2 } as const
+
+/** Palabras que no pueden aparecer en contenido para chicos de primaria (en y es). */
+const NO_APTAS = [
+  'kill', 'killed', 'dead', 'die', 'blood', 'gun', 'guns', 'knife', 'war', 'beer', 'wine', 'drunk', 'cigarette',
+  'drugs', 'sexy', 'kiss', 'stupid', 'idiot', 'hate', 'devil', 'monster', 'scary', 'ghost',
+  'matar', 'muerto', 'muerte', 'sangre', 'pistola', 'cuchillo', 'guerra', 'cerveza', 'vino', 'borracho', 'cigarrillo',
+  'droga', 'drogas', 'beso', 'estúpido', 'estupido', 'idiota', 'odio', 'diablo', 'monstruo', 'fantasma',
+]
+
+/** Pasa a minúsculas, saca tildes y signos: para comparar oraciones sin que importe la forma. */
+export function normalizar(texto: string): string {
+  return texto
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9' ]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+const contieneFrase = (texto: string, frase: string) => ` ${normalizar(texto)} `.includes(` ${normalizar(frase)} `)
+
+/** La oración completa y correcta de un ejercicio, para compararla con la tarea. */
+export function oracionDe(e: EjercicioDeUnidad): string {
+  if (e.tipo === 'completar') return e.oracion.replace('___', e.respuestas[0])
+  if (e.tipo === 'ordenar') return e.bloques.map((b) => b.texto).join(' ')
+  return e.palabras.map((p, i) => (i === e.indiceError ? e.correccion : p)).join(' ')
+}
+
+/** Lo que la alumna tiene que poner: si aparece en la pista, la pista regala la respuesta. */
+function respuestasDe(e: EjercicioDeUnidad): string[] {
+  if (e.tipo === 'completar') return e.respuestas
+  if (e.tipo === 'encontrar-error') return [e.correccion]
+  return [oracionDe(e)]
+}
+
+export function pistaRegalaRespuesta(e: EjercicioDeUnidad): boolean {
+  return respuestasDe(e).some((r) => contieneFrase(e.pista, r))
+}
+
+/** Textos de toda la unidad, para buscar palabras no aptas. */
+function textosDe(u: Unidad): string[] {
+  const t = u.tema
+  return [
+    t.titulo, t.nombreEs, t.regla, t.analogia, t.trampaDelEspanol, ...t.vocabulario,
+    ...t.partes.flatMap((p) => [p.titulo, p.explicacion, ...p.ejemplos.flatMap((e) => [e.en, e.es])]),
+    ...t.excepciones.flatMap((e) => [e.en, e.es]),
+    ...t.erroresTipicos.flatMap((e) => [e.mal, e.bien, e.porque]),
+    ...u.estrategias.flatMap((e) => [e.texto, e.ejemplo?.en ?? '', e.ejemplo?.es ?? '']),
+  ]
+}
+
+function textosDeEjercicio(e: EjercicioDeUnidad): string[] {
+  return [oracionDe(e), e.pista, e.traduccion]
+}
+
+export function palabraNoApta(textos: string[]): string | undefined {
+  const palabras = new Set(textos.flatMap((t) => normalizar(t).split(' ')))
+  return NO_APTAS.find((p) => palabras.has(normalizar(p)))
+}
+
+export type ResultadoControl =
+  | { ok: true; unidad: Unidad; descartados: string[] }
+  | { ok: false; problemas: string[] }
+
+type Contexto = {
+  /** Mapa del currículo: el tema tiene que existir ahí. */
+  mapa: TemaMapa[]
+  /** El tema que se detectó al leer la tarea. */
+  temaEsperado: string
+  /** Oraciones de los ejercicios de la tarea (sin resolver): la unidad no las puede reusar. */
+  oracionesDeLaTarea: string[]
+}
+
+/**
+ * Revisa una unidad (todavía sin validar) y devuelve la versión limpia o la lista de problemas,
+ * escrita para mandársela a la IA en el reintento.
+ */
+export function controlarUnidad(datos: unknown, ctx: Contexto): ResultadoControl {
+  const forma = UNIDAD.safeParse(datos)
+  if (!forma.success) return { ok: false, problemas: forma.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`) }
+  const unidad = forma.data
+  const problemas: string[] = []
+
+  // Tema y nivel: tienen que coincidir con el mapa (la IA no inventa temas ni niveles).
+  const enMapa = ctx.mapa.find((t) => t.id === unidad.tema.id)
+  if (!enMapa) problemas.push(`El tema "${unidad.tema.id}" no está en el mapa del currículo.`)
+  else if (unidad.tema.nivel !== enMapa.nivel) problemas.push(`El nivel de "${enMapa.id}" es ${enMapa.nivel}, no ${unidad.tema.nivel}.`)
+  if (unidad.tema.id !== ctx.temaEsperado) problemas.push(`La unidad tiene que ser del tema "${ctx.temaEsperado}", no "${unidad.tema.id}".`)
+
+  const noApta = palabraNoApta(textosDe(unidad))
+  if (noApta) problemas.push(`La explicación usa "${noApta}", que no es apta para chicos.`)
+
+  // Ejercicios: se descartan los que fallan, con el motivo.
+  const tarea = new Set(ctx.oracionesDeLaTarea.map(normalizar))
+  const partes = new Set(unidad.tema.partes.map((p) => p.id))
+  const ids = new Set<string>()
+  const descartados: string[] = []
+  const ejercicios = unidad.ejercicios.filter((e) => {
+    const motivo =
+      ids.has(e.id) ? 'id repetido'
+      : e.tema !== unidad.tema.id ? 'es de otro tema'
+      : !partes.has(e.parte) ? `la parte "${e.parte}" no existe`
+      : ORDEN_NIVEL[e.nivel] > ORDEN_NIVEL[unidad.tema.nivel] ? 'es de un nivel más alto que el tema'
+      : pistaRegalaRespuesta(e) ? 'la pista regala la respuesta'
+      : tarea.has(normalizar(oracionDe(e))) ? 'copia una oración de la tarea'
+      : palabraNoApta(textosDeEjercicio(e)) ? 'usa una palabra no apta para chicos'
+      : undefined
+    ids.add(e.id)
+    if (motivo) descartados.push(`${e.id}: ${motivo}`)
+    return !motivo
+  })
+
+  for (const tipo of TIPOS) {
+    const cuantos = ejercicios.filter((e) => e.tipo === tipo).length
+    if (cuantos < MINIMO_POR_TIPO) problemas.push(`Faltan ejercicios válidos de tipo "${tipo}" (hay ${cuantos}, hacen falta ${MINIMO_POR_TIPO}).`)
+  }
+  if (problemas.length) return { ok: false, problemas: [...problemas, ...descartados.map((d) => `Descartado ${d}`)] }
+
+  const estrategias = unidad.estrategias.filter((e) => e.tema === unidad.tema.id)
+  return { ok: true, unidad: { ...unidad, ejercicios, estrategias }, descartados }
+}

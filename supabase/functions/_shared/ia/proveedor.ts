@@ -1,18 +1,31 @@
 import Anthropic from '@anthropic-ai/sdk'
+import { MAPA, NIVEL_CAMBRIDGE, PEDAGOGIA_BASE } from '../curriculo/index.ts'
 
 // Capa de proveedor de IA. Corre SOLO en el servidor (Edge Function): la clave nunca llega al navegador.
-// La app usa la IA para dos cosas, nada más:
-//   - leer-tarea: leer la foto o el texto de la tarea y armar la unidad de estudio.
+// La app usa la IA para esto, nada más:
+//   - leer-tarea: leer las fotos o el texto de la tarea y reconocer tema, nivel y vocabulario.
+//   - armar-unidad: armar la unidad completa de un tema que no está preparado.
+//   - ayuda-nueva: una ayuda más para "¿No entendí?" cuando se agotan las preparadas.
 //   - gemelos: ejercicios parecidos a los de la tarea, cuando el banco preparado no alcanza.
 // Los tests y la CI usan ProveedorFalso: nunca gastan tokens.
+
+/** Para el reintento: lo que devolvió antes y qué le encontró el código. */
+export type Correccion = { anterior: string; problemas: string[] }
 
 export type PedidoIA =
   | {
       tipo: 'leer-tarea'
-      /** Foto ya comprimida en el navegador (JPEG, lado mayor 1600 px). */
-      imagenBase64?: string
-      /** Texto pegado, o el que acompaña la foto. Ya sin nombres propios. */
+      /** Fotos ya comprimidas en el navegador (JPEG, lado mayor 1600 px). */
+      imagenesBase64?: string[]
+      /** Texto pegado, o el que acompaña las fotos. Ya sin nombres propios. */
       texto?: string
+      correccion?: Correccion
+    }
+  | {
+      tipo: 'armar-unidad' | 'ayuda-nueva'
+      /** Datos del pedido, ya calculados por el código (tema del mapa, nivel, vocabulario...), en JSON. */
+      contexto: string
+      correccion?: Correccion
     }
   | { tipo: 'gemelos'; tema: string; nivel: string; vocabulario: string[]; cantidad: number }
 
@@ -44,9 +57,9 @@ export interface ProveedorIA {
 export type ConfigAnthropic = {
   /** Cliente del SDK. En la Edge Function: new Anthropic({ apiKey: Deno.env.get('ANTHROPIC_API_KEY') }). */
   cliente: Pick<Anthropic, 'beta'>
-  /** AI_MODEL_SMART: lee fotos. */
+  /** AI_MODEL_SMART: lee la tarea y arma la unidad. */
   modeloInteligente?: string
-  /** AI_MODEL_FAST: genera gemelos. */
+  /** AI_MODEL_FAST: ayudas nuevas y gemelos. */
   modeloRapido?: string
 }
 
@@ -54,12 +67,52 @@ export type ConfigAnthropic = {
 export const SISTEMA: Record<PedidoIA['tipo'], string> = {
   'leer-tarea': [
     'Sos un asistente que ayuda a una alumna de primaria argentina a estudiar inglés.',
-    'Recibís la foto o el texto de su tarea de inglés. Tu trabajo es identificar qué tema gramatical practica,',
-    'el nivel (preA1, A1 o A2 de Cambridge Young Learners) y el vocabulario en inglés que aparece.',
-    'Temas posibles: to-be, present-simple, have-got, can, preposiciones, plurales, u otro.',
-    'NUNCA resuelvas los ejercicios ni copies las respuestas: la alumna los hace sola después.',
-    'No incluyas nombres de personas. Respondé solo con JSON con las claves:',
-    'tema, nivel, vocabulario (lista de palabras), consignas (lista de consignas en castellano, sin respuestas).',
+    'Recibís una o varias fotos, o el texto, de su tarea de inglés. Tu trabajo es reconocer qué tema practica',
+    'y qué vocabulario en inglés aparece.',
+    'El tema tiene que ser UNO de este mapa (id: título, nivel). Elegí el que más se practica en la tarea:',
+    ...MAPA.map((t) => `- ${t.id}: ${t.titulo}, ${t.nivel}`),
+    'Si no es una tarea de inglés o no coincide con ningún tema, usá "otro".',
+    'NUNCA resuelvas los ejercicios ni escribas respuestas: la alumna los hace sola después.',
+    'No escribas nombres de personas: si aparece uno, cambialo por "Mia".',
+    'Respondé solo con un objeto JSON, sin texto alrededor, con estas claves:',
+    '- tema: id del mapa, u "otro".',
+    '- vocabulario: palabras en inglés de la tarea (máximo 30).',
+    '- consignas: las consignas, en castellano (máximo 10).',
+    '- oraciones: las oraciones de los ejercicios tal como están, con los huecos sin completar (máximo 20).',
+    '- textoExtraido: el texto de la tarea, sin respuestas y sin nombres (máximo 3000 caracteres).',
+  ].join('\n'),
+  'armar-unidad': [
+    'Armás una unidad de inglés para una alumna de primaria argentina, sobre un tema de su tarea.',
+    `Nivel de Cambridge Young Learners: preA1 = ${NIVEL_CAMBRIDGE.preA1}, A1 = ${NIVEL_CAMBRIDGE.A1}, A2 = ${NIVEL_CAMBRIDGE.A2}.`,
+    'Explicaciones en castellano rioplatense (vos), cortas y para chicos; ejemplos en inglés con su traducción.',
+    'Contenido apto para chicos: sin violencia, miedo, romance, marcas ni personajes con derechos de autor.',
+    'Personajes: Katy (una gata) y sus amigos animales. Usá el vocabulario de la tarea en los ejemplos y ejercicios.',
+    'NUNCA copies las oraciones de los ejercicios de la tarea: la alumna los resuelve sola. Inventá otras parecidas.',
+    'Las pistas orientan sin decir la respuesta (nunca la palabra que va en el hueco ni la oración armada).',
+    '',
+    'Principios de enseñanza que seguís:',
+    ...PEDAGOGIA_BASE.principios.map((p) => `- ${p.principio}`),
+    'Escalera de ayudas para "¿No entendí?" (las estrategias siguen este orden):',
+    ...PEDAGOGIA_BASE.escalera.map((e) => `${e.orden}. ${e.nombre}: ${e.queHace}`),
+    '',
+    'Respondé solo con un objeto JSON, sin texto alrededor: { "tema": {...}, "ejercicios": [...], "estrategias": [...] }.',
+    'tema: id (el del pedido), titulo (en inglés), nombreEs, nivel (el del pedido), prerrequisitos (ids del pedido), regla (una frase),',
+    '  analogia, partes (1 a 4: id en minúsculas-con-guiones, titulo, explicacion, ejemplos: al menos 2 { en, es, clave: palabras que',
+    '  aparecen tal cual en "en" }), excepciones ([{ en, es }], puede ser vacía), erroresTipicos (al menos 2 { mal, bien, porque }),',
+    '  trampaDelEspanol, vocabulario (al menos 6 palabras en inglés).',
+    'ejercicios: de 6 a 9, tres por tipo. Todos con id (minúsculas-con-guiones, distintos), tema (el id), parte (id de una parte),',
+    '  nivel (el del tema o menor), tipo, pista y traduccion (en castellano). Según el tipo:',
+    '  - completar: oracion con un solo ___, respuestas (lista), opciones (2 a 4, incluyen una respuesta).',
+    '  - ordenar: bloques (3 a 7, en el orden correcto, cada uno { texto, funcion: sujeto | auxiliar | verbo | complemento }), cierre ("." o "?").',
+    '  - encontrar-error: palabras (sin el signo final), cierre, indiceError (posición de la palabra mal), correccion (la palabra bien).',
+    'estrategias: de 2 a 5 { id, tema, tipo: analogia | paso-a-paso | comparar-espanol | bloques-color | ejemplo-cotidiano, texto, ejemplo?: { en, es, clave } }.',
+  ].join('\n'),
+  'ayuda-nueva': [
+    'Sos Katy, una gata que ayuda a una alumna de primaria argentina con un ejercicio de inglés.',
+    'Ya le diste algunas ayudas y no alcanzaron. Dale UNA ayuda nueva, distinta de las anteriores, en castellano rioplatense (vos),',
+    'corta (máximo 2 oraciones) y concreta. NUNCA digas la respuesta ni la oración armada: que la descubra ella.',
+    'Podés sumar un ejemplo parecido (no el mismo ejercicio) en inglés con su traducción.',
+    'Respondé solo con un objeto JSON: { "texto": "...", "ejemplo"?: { "en": "...", "es": "...", "clave": ["..."] } }.',
   ].join('\n'),
   gemelos: [
     'Generás ejercicios de inglés para una alumna de primaria argentina, parecidos a los de su tarea.',
@@ -71,8 +124,8 @@ export const SISTEMA: Record<PedidoIA['tipo'], string> = {
 }
 
 // Topes por tipo de pedido. El modelo también piensa dentro de max_tokens, así que no van muy justos.
-const MAX_TOKENS: Record<PedidoIA['tipo'], number> = { 'leer-tarea': 8000, gemelos: 6000 }
-const ESFUERZO: Record<PedidoIA['tipo'], 'low' | 'medium'> = { 'leer-tarea': 'medium', gemelos: 'low' }
+const MAX_TOKENS: Record<PedidoIA['tipo'], number> = { 'leer-tarea': 8000, 'armar-unidad': 16000, 'ayuda-nueva': 2000, gemelos: 6000 }
+const ESFUERZO: Record<PedidoIA['tipo'], 'low' | 'medium'> = { 'leer-tarea': 'medium', 'armar-unidad': 'medium', 'ayuda-nueva': 'low', gemelos: 'low' }
 
 export class ProveedorAnthropic implements ProveedorIA {
   private readonly cliente: ConfigAnthropic['cliente']
@@ -80,10 +133,9 @@ export class ProveedorAnthropic implements ProveedorIA {
 
   constructor(config: ConfigAnthropic) {
     this.cliente = config.cliente
-    this.modelos = {
-      'leer-tarea': config.modeloInteligente || 'claude-opus-5-5',
-      gemelos: config.modeloRapido || 'claude-haiku-5-5',
-    }
+    const inteligente = config.modeloInteligente || 'claude-opus-5-5'
+    const rapido = config.modeloRapido || 'claude-haiku-5-5'
+    this.modelos = { 'leer-tarea': inteligente, 'armar-unidad': inteligente, 'ayuda-nueva': rapido, gemelos: rapido }
   }
 
   async generar(pedido: PedidoIA): Promise<RespuestaIA> {
@@ -118,7 +170,13 @@ export class ProveedorAnthropic implements ProveedorIA {
   }
 }
 
+function textoDeCorreccion(c: Correccion | undefined): string {
+  if (!c) return ''
+  return `\n\nTu respuesta anterior fue:\n${c.anterior}\n\nEl control encontró estos problemas. Devolvé el JSON completo corregido:\n${c.problemas.map((p) => `- ${p}`).join('\n')}`
+}
+
 function contenidoDe(pedido: PedidoIA): Anthropic.Beta.Messages.BetaContentBlockParam[] {
+  if ('contexto' in pedido) return [{ type: 'text', text: pedido.contexto + textoDeCorreccion(pedido.correccion) }]
   if (pedido.tipo === 'gemelos') {
     return [
       {
@@ -127,9 +185,11 @@ function contenidoDe(pedido: PedidoIA): Anthropic.Beta.Messages.BetaContentBlock
       },
     ]
   }
-  const bloques: Anthropic.Beta.Messages.BetaContentBlockParam[] = []
-  if (pedido.imagenBase64) bloques.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: pedido.imagenBase64 } })
-  bloques.push({ type: 'text', text: pedido.texto?.trim() || 'Esta es la foto de la tarea.' })
+  const bloques: Anthropic.Beta.Messages.BetaContentBlockParam[] = (pedido.imagenesBase64 ?? []).map((data) => ({
+    type: 'image',
+    source: { type: 'base64', media_type: 'image/jpeg', data },
+  }))
+  bloques.push({ type: 'text', text: (pedido.texto?.trim() || 'Estas son las fotos de la tarea.') + textoDeCorreccion(pedido.correccion) })
   return bloques
 }
 
@@ -145,10 +205,14 @@ function traducirError(error: unknown): ErrorIA {
 const RESPUESTAS_FIJAS: Record<PedidoIA['tipo'], string> = {
   'leer-tarea': JSON.stringify({
     tema: 'to-be',
-    nivel: 'preA1',
     vocabulario: ['happy', 'tall', 'friend'],
     consignas: ['Completá con am, is o are.'],
+    oraciones: ['My friend ___ tall.'],
+    textoExtraido: 'Complete with am, is or are. My friend ___ tall.',
   }),
+  // Los tests que la necesitan le pasan una unidad completa (ver unidad/deprueba.ts).
+  'armar-unidad': '{}',
+  'ayuda-nueva': JSON.stringify({ texto: 'Fijate quién hace la acción y pensá cómo cambia el verbo.' }),
   gemelos: JSON.stringify({
     ejercicios: [
       {
@@ -167,13 +231,17 @@ const RESPUESTAS_FIJAS: Record<PedidoIA['tipo'], string> = {
   }),
 }
 
-/** Respuestas fijas, sin red. Guarda los pedidos para que los tests puedan revisarlos. */
+/**
+ * Respuestas fijas, sin red. Guarda los pedidos para que los tests puedan revisarlos.
+ * Una respuesta puede ser una lista: se devuelven en orden (la última se repite), para probar reintentos.
+ */
 export class ProveedorFalso implements ProveedorIA {
   readonly pedidos: PedidoIA[] = []
-  private readonly respuestas: Record<PedidoIA['tipo'], string>
+  private readonly respuestas: Record<PedidoIA['tipo'], string | string[]>
+  private readonly vueltas: Partial<Record<PedidoIA['tipo'], number>> = {}
   private readonly fallarCon?: MotivoError
 
-  constructor(opciones: { respuestas?: Partial<Record<PedidoIA['tipo'], string>>; fallarCon?: MotivoError } = {}) {
+  constructor(opciones: { respuestas?: Partial<Record<PedidoIA['tipo'], string | string[]>>; fallarCon?: MotivoError } = {}) {
     this.respuestas = { ...RESPUESTAS_FIJAS, ...opciones.respuestas }
     this.fallarCon = opciones.fallarCon
   }
@@ -181,6 +249,10 @@ export class ProveedorFalso implements ProveedorIA {
   async generar(pedido: PedidoIA): Promise<RespuestaIA> {
     this.pedidos.push(pedido)
     if (this.fallarCon) throw new ErrorIA(this.fallarCon, 'Falla simulada.')
-    return { texto: this.respuestas[pedido.tipo], modelo: 'falso', tokensEntrada: 0, tokensSalida: 0 }
+    const vuelta = this.vueltas[pedido.tipo] ?? 0
+    this.vueltas[pedido.tipo] = vuelta + 1
+    const r = this.respuestas[pedido.tipo]
+    const texto = Array.isArray(r) ? r[Math.min(vuelta, r.length - 1)] : r
+    return { texto, modelo: 'falso', tokensEntrada: 0, tokensSalida: 0 }
   }
 }

@@ -1,6 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk'
 import { describe, expect, it, vi } from 'vitest'
-import { ErrorIA, ProveedorAnthropic, ProveedorFalso, type ConfigAnthropic } from './proveedor'
+import { ErrorIA, ProveedorAnthropic, ProveedorFalso, SISTEMA, type ConfigAnthropic } from './proveedor'
 
 // Sin red: el cliente del SDK se reemplaza por uno falso que solo registra lo que se le pide.
 function clienteFalso(respuesta: Partial<Anthropic.Beta.Messages.BetaMessage> = {}) {
@@ -18,13 +18,14 @@ describe('ProveedorAnthropic', () => {
   it('leer-tarea manda la foto, cachea el sistema y usa el modelo inteligente con respaldo', async () => {
     const { cliente, create } = clienteFalso()
     const ia = new ProveedorAnthropic({ cliente, modeloInteligente: 'claude-opus-5-5' })
-    const r = await ia.generar({ tipo: 'leer-tarea', imagenBase64: 'AAAA', texto: 'Complete with am, is, are.' })
+    const r = await ia.generar({ tipo: 'leer-tarea', imagenesBase64: ['AAAA', 'BBBB'], texto: 'Complete with am, is, are.' })
 
     const pedido = create.mock.calls[0][0]
     expect(pedido.model).toBe('claude-opus-5-5')
     expect(pedido.max_tokens).toBeLessThanOrEqual(8000)
     expect(pedido.system[0].cache_control).toEqual({ type: 'ephemeral' })
-    expect(pedido.messages[0].content[0]).toMatchObject({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg' } })
+    expect(pedido.messages[0].content[0]).toMatchObject({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: 'AAAA' } })
+    expect(pedido.messages[0].content[1]).toMatchObject({ type: 'image', source: { data: 'BBBB' } })
     expect(pedido.fallbacks).toBe('default')
     expect(r).toEqual({ texto: '{"tema":"to-be"}', modelo: 'claude-opus-5-5', tokensEntrada: 100, tokensSalida: 20 })
   })
@@ -52,9 +53,39 @@ describe('ProveedorAnthropic', () => {
       motivo: 'sin-conexion',
     })
   })
+
+  it('armar-unidad usa el modelo inteligente y el reintento le muestra los problemas', async () => {
+    const { cliente, create } = clienteFalso()
+    await new ProveedorAnthropic({ cliente }).generar({
+      tipo: 'armar-unidad',
+      contexto: '{"tema":"there-is"}',
+      correccion: { anterior: '{"tema":{}}', problemas: ['Faltan ejercicios'] },
+    })
+    const pedido = create.mock.calls[0][0]
+    expect(pedido.model).toBe('claude-opus-5-5')
+    expect(pedido.system[0].text).toMatch(/NUNCA copies las oraciones/)
+    expect(pedido.messages[0].content[0].text).toMatch(/- Faltan ejercicios/)
+  })
+
+  it('el sistema de leer-tarea lista los temas del mapa, para que no invente', () => {
+    expect(SISTEMA['leer-tarea']).toMatch(/- there-is: /)
+    expect(SISTEMA['leer-tarea']).toMatch(/NUNCA resuelvas/)
+  })
+
+  it('ayuda-nueva usa el modelo rápido', async () => {
+    const { cliente, create } = clienteFalso()
+    await new ProveedorAnthropic({ cliente }).generar({ tipo: 'ayuda-nueva', contexto: '{}' })
+    expect(create.mock.calls[0][0].model).toBe('claude-haiku-5-5')
+  })
 })
 
 describe('ProveedorFalso', () => {
+  it('con una lista de respuestas las devuelve en orden y repite la última', async () => {
+    const ia = new ProveedorFalso({ respuestas: { 'armar-unidad': ['uno', 'dos'] } })
+    const textos = []
+    for (let i = 0; i < 3; i++) textos.push((await ia.generar({ tipo: 'armar-unidad', contexto: '' })).texto)
+    expect(textos).toEqual(['uno', 'dos', 'dos'])
+  })
   it('devuelve respuestas fijas en JSON y registra los pedidos', async () => {
     const ia = new ProveedorFalso()
     const r = await ia.generar({ tipo: 'leer-tarea', texto: 'tarea' })

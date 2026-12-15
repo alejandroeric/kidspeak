@@ -1,3 +1,4 @@
+import { pistaRegalaRespuesta } from '../../supabase/functions/_shared/unidad/controles.ts'
 import { describe, expect, it } from 'vitest'
 import { plural } from './conjugador'
 import { prerrequisitosDe, ordenDeEstudio } from './grafo'
@@ -54,10 +55,8 @@ describe('ejercicios', () => {
     }
   })
   it('las pistas no dan la respuesta', () => {
-    for (const e of EJERCICIOS) {
-      const respuestas = e.tipo === 'completar' ? e.respuestas : e.tipo === 'encontrar-error' ? [e.correccion] : []
-      for (const r of respuestas) expect(e.pista.toLowerCase().split(/[^a-z']+/), e.id).not.toContain(r.toLowerCase())
-    }
+    // El mismo control que se le aplica a lo que arma la IA.
+    for (const e of EJERCICIOS) expect(pistaRegalaRespuesta(e), e.id).toBe(false)
   })
   it('los plurales de los ejercicios coinciden con el conjugador', () => {
     expect(plural('dog')).toBe('dogs')
