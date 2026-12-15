@@ -127,7 +127,9 @@ export function PantallaMision({ perfilId, preferencias, tema, onIntento, onTerm
         <img
           src={`${import.meta.env.BASE_URL}img/estaciones/${estacion.tipo}.webp`}
           alt=""
-          className="block aspect-[12/5] max-h-56 w-full object-cover object-top md:max-h-64"
+          width={1200}
+          height={500}
+          className="block h-auto w-full"
         />
         <div className="p-4 md:p-8">
           {estacion.tipo === 'explora' && <Explora tema={mision.tema} decir={decir} reproducir={reproducir} onSeguir={seguir} />}

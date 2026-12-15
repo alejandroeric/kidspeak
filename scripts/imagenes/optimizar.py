@@ -32,6 +32,7 @@ LISTA = [
     # Vichu, la amiga pingüina que dice el inglés: quieta y saludando (mientras habla)
     ("amigos de katy/amigo_pinguino.png", "amigos/vichu.webp", 300),
     ("amigos de katy/mov_pinguino_saluda.png", "amigos/vichu-habla.webp", 300),
+    ("amigos de katy/amigo_osito.png", "amigos/osito.webp", 300),
 ]
 
 

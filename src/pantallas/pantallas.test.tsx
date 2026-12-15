@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, within, render, screen, waitFor } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { perfilVacio } from '@/perfil/perfil'
 import { Candado } from './Candado'
@@ -75,7 +75,7 @@ describe('FormPerfil', () => {
     fireEvent.change(screen.getByLabelText('Apodo'), { target: { value: ' Lu ' } })
     fireEvent.change(screen.getByLabelText('Fecha de nacimiento'), { target: { value: '2016-05-01' } })
     fireEvent.change(screen.getByLabelText('Grado'), { target: { value: '4' } })
-    fireEvent.change(screen.getByLabelText('Leer'), { target: { value: 'A1' } })
+    fireEvent.click(within(screen.getByRole('group', { name: 'Leer' })).getByRole('radio', { name: /Básico/ }))
     fireEvent.click(screen.getByLabelText('animales'))
     fireEvent.click(screen.getByLabelText('Letra más grande'))
     fireEvent.click(screen.getByRole('button', { name: 'Crear perfil' }))

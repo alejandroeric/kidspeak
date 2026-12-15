@@ -120,7 +120,7 @@ export function AppConSesion({ usuarioId }: { usuarioId: string }) {
             onGuardar={guardar}
             onCancelar={perfil ? () => setVista('alumna') : undefined}
           />
-          <div className="mt-10 border-t-2 border-linea pt-6">
+          <div className="mt-10 border-t-2 border-oro-luz/25 pt-6">
             <Button variant="outline" onClick={() => void salir()}>
               Cerrar sesión en esta compu
             </Button>
