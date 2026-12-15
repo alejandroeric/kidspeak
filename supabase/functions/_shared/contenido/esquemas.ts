@@ -179,3 +179,5 @@ export const UNIDAD = z.object({
 })
 export type Unidad = z.infer<typeof UNIDAD>
 export type EjercicioDeUnidad = Unidad['ejercicios'][number]
+export type TemaDeUnidad = Unidad['tema']
+export type EstrategiaDeUnidad = Unidad['estrategias'][number]

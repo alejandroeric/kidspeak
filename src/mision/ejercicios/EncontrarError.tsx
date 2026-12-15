@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
-import type { Ejercicio } from '@/contenido'
+import type { EjercicioDeUnidad as Ejercicio } from '@/contenido'
 import { cn } from '@/lib/utils'
+import { useBanco } from '../contextoBanco'
 import { normalizar, opcionesDeCorreccion } from '../mision'
 
 type Props = {
@@ -12,6 +13,7 @@ type Props = {
 
 // Dos pasos: tocar la palabra que está mal y después elegir cómo va.
 export function EncontrarError({ ejercicio, resuelto, onIntento }: Props) {
+  const banco = useBanco()
   const [encontrada, setEncontrada] = useState(false)
   const [probadas, setProbadas] = useState<number[]>([])
   const [correccionesProbadas, setCorreccionesProbadas] = useState<string[]>([])
@@ -50,7 +52,11 @@ export function EncontrarError({ ejercicio, resuelto, onIntento }: Props) {
                 'min-h-12 rounded-lg border-2 px-3 font-titulo text-2xl text-tinta md:text-3xl',
                 marcada && resuelto && 'border-turquesa bg-turquesa-claro',
                 marcada && !resuelto && 'border-amarillo-borde bg-amarillo-claro',
-                !marcada && !yaProbada && !encontrada && !resuelto && 'border-tinta bg-superficie shadow-sticker active:translate-y-[3px] active:shadow-sticker-hundido',
+                !marcada &&
+                  !yaProbada &&
+                  !encontrada &&
+                  !resuelto &&
+                  'border-tinta bg-superficie shadow-sticker active:translate-y-[3px] active:shadow-sticker-hundido',
                 !marcada && (yaProbada || encontrada || resuelto) && 'border-transparent',
               )}
             >
@@ -65,7 +71,7 @@ export function EncontrarError({ ejercicio, resuelto, onIntento }: Props) {
 
       {encontrada && !resuelto && (
         <div role="group" aria-label="¿Cómo va bien?" className="flex flex-wrap gap-3">
-          {opcionesDeCorreccion(ejercicio).map((opcion) => {
+          {opcionesDeCorreccion(ejercicio, banco.ejercicios).map((opcion) => {
             const yaProbada = correccionesProbadas.includes(opcion)
             return (
               <Button

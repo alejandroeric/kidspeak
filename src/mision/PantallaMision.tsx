@@ -3,11 +3,11 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { MapaCamino } from '@/components/camino/MapaCamino'
 import type { Estacion as EstacionMapa } from '@/components/camino/tipos'
 import { Button } from '@/components/ui/button'
-import type { IdTema } from '@/contenido'
 import type { Preferencias } from '@/perfil/perfil'
 import type { EstacionConEjercicios, Intento } from '@/storage/repositorioIntentos'
 import { Explora, Mira, VolveATuTarea } from './Estaciones'
-import { agregarRepasoSiHaceFalta, armarMision, temaPorId, type Mision, type ResultadoEjercicio } from './mision'
+import { ContextoBanco } from './contextoBanco'
+import { agregarRepasoSiHaceFalta, esTemaPreparado, temaPorId, type Mision, type ResultadoEjercicio } from './mision'
 import { TarjetaEjercicio } from './TarjetaEjercicio'
 import { useVoz } from './useVoz'
 import { clipsDeKaty } from '@/voz/catalogo'
@@ -17,15 +17,17 @@ const CONSIGNA_KATY = { completar: 'consigna-completar', ordenar: 'consigna-orde
 type Props = {
   perfilId: string
   preferencias: Preferencias
-  tema: IdTema
+  /** La Misión ya armada: de un tema preparado (armarMision) o de una unidad generada (armarMisionDeUnidad). */
+  inicial: Mision
   onIntento: (intento: Intento) => void
-  onTerminar: (tema: IdTema) => void
+  /** Recibe el id del tema terminado. */
+  onTerminar: (tema: string) => void
   onSalir: () => void
 }
 
 // Una Misión: el camino arriba y, abajo, la estación actual como una hoja con una sola tarea.
-export function PantallaMision({ perfilId, preferencias, tema, onIntento, onTerminar, onSalir }: Props) {
-  const [mision, setMision] = useState<Mision>(() => armarMision(tema))
+export function PantallaMision({ perfilId, preferencias, inicial, onIntento, onTerminar, onSalir }: Props) {
+  const [mision, setMision] = useState<Mision>(inicial)
   const [actual, setActual] = useState(0)
   const [viendo, setViendo] = useState(0)
   const [ejercicio, setEjercicio] = useState(0)
@@ -138,23 +140,26 @@ export function PantallaMision({ perfilId, preferencias, tema, onIntento, onTerm
             <>
               {estacion.tipo === 'repaso' && (
                 <p className="mb-4 rounded-2xl bg-amarillo-claro p-3 text-lg">
-                  Antes de probar sola, repasemos un poquito <span lang="en">{temaPorId(estacion.tema).titulo}</span>. Te va a ayudar.
+                  Antes de probar sola, repasemos un poquito{' '}
+                  <span lang="en">{esTemaPreparado(estacion.tema) ? temaPorId(estacion.tema).titulo : mision.tema.titulo}</span>. Te va a ayudar.
                 </p>
               )}
-              <TarjetaEjercicio
-                key={`${estacion.id}-${ejercicio}`}
-                ejercicio={estacion.ejercicios[ejercicio]}
-                conAyuda={estacion.tipo !== 'proba'}
-                numero={ejercicio + 1}
-                total={estacion.ejercicios.length}
-                decir={decir}
-                reproducir={reproducir}
-                idiomaKaty={preferencias.idiomaKaty}
-                onTerminado={alTerminarEjercicio}
-              />
+              <ContextoBanco.Provider value={mision.banco}>
+                <TarjetaEjercicio
+                  key={`${estacion.id}-${ejercicio}`}
+                  ejercicio={estacion.ejercicios[ejercicio]}
+                  conAyuda={estacion.tipo !== 'proba'}
+                  numero={ejercicio + 1}
+                  total={estacion.ejercicios.length}
+                  decir={decir}
+                  reproducir={reproducir}
+                  idiomaKaty={preferencias.idiomaKaty}
+                  onTerminado={alTerminarEjercicio}
+                />
+              </ContextoBanco.Provider>
             </>
           )}
-          {estacion.tipo === 'tarea' && <VolveATuTarea tema={mision.tema} practicados={practicados} onTerminar={() => onTerminar(tema)} />}
+          {estacion.tipo === 'tarea' && <VolveATuTarea tema={mision.tema} practicados={practicados} onTerminar={() => onTerminar(mision.tema.id)} />}
         </div>
       </div>
     </div>

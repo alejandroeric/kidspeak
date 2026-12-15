@@ -6,7 +6,8 @@ import type { Emocion } from '@/components/katy/emociones'
 import { Button } from '@/components/ui/button'
 import { useVichu } from '@/components/vichu/useVichu'
 import { Vichu } from '@/components/vichu/Vichu'
-import { ESTRATEGIAS, type Ejercicio } from '@/contenido'
+import type { EjercicioDeUnidad as Ejercicio } from '@/contenido'
+import { useBanco } from './contextoBanco'
 import { cn } from '@/lib/utils'
 import { Completar } from './ejercicios/Completar'
 import { EncontrarError } from './ejercicios/EncontrarError'
@@ -47,7 +48,7 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
   const [ayudas, setAyudas] = useState(0)
   const [emocion, setEmocion] = useState<Emocion>('contenta')
 
-  const estrategias = ESTRATEGIAS.filter((e) => e.tema === ejercicio.tema)
+  const estrategias = useBanco().estrategias.filter((e) => e.tema === ejercicio.tema)
   const estrategia = ayudas > 0 ? estrategias[(ayudas - 1) % estrategias.length] : undefined
 
   function mostrarPista() {
@@ -141,7 +142,10 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
           {estrategia && <p>{estrategia.texto}</p>}
           {estrategia?.ejemplo && (
             <p lang="en" className="font-titulo text-lg">
-              {estrategia.ejemplo.en} <span lang="es" className="font-texto text-base text-tinta-suave">({estrategia.ejemplo.es})</span>
+              {estrategia.ejemplo.en}{' '}
+              <span lang="es" className="font-texto text-base text-tinta-suave">
+                ({estrategia.ejemplo.es})
+              </span>
             </p>
           )}
         </motion.aside>

@@ -1,7 +1,7 @@
 import { motion } from 'motion/react'
 import { useEffect, useMemo, useRef, useState, type DragEvent } from 'react'
 import { Button } from '@/components/ui/button'
-import type { Ejercicio } from '@/contenido'
+import type { EjercicioDeUnidad as Ejercicio } from '@/contenido'
 import { cn } from '@/lib/utils'
 import { corregirOrdenar, mezclarBloques, unirOracion } from '../mision'
 import { ESTILO_FUNCION } from './bloques'
@@ -115,7 +115,12 @@ export function Ordenar({ ejercicio, resuelto, onIntento }: Props) {
         )}
       </div>
       <p className="sr-only" aria-live="polite">
-        {armados.length > 0 ? `Llevás: ${unirOracion(armados.map((i) => mezclados[i].texto), '')}` : ''}
+        {armados.length > 0
+          ? `Llevás: ${unirOracion(
+              armados.map((i) => mezclados[i].texto),
+              '',
+            )}`
+          : ''}
       </p>
 
       {!resuelto && (

@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Button } from '@/components/ui/button'
-import type { Ejercicio } from '@/contenido'
+import type { EjercicioDeUnidad as Ejercicio } from '@/contenido'
 import { cn } from '@/lib/utils'
 import { corregirCompletar, normalizar, ordenEstable } from '../mision'
 

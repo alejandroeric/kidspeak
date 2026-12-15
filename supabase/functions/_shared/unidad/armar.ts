@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { NIVEL } from '../contenido/esquemas.ts'
-import { MAPA, PEDAGOGIA_BASE, type TemaMapa } from '../curriculo/index.ts'
+import { MAPA, PEDAGOGIA_BASE, temaPreparadoCercano, type TemaMapa } from '../curriculo/index.ts'
 import { ErrorIA, type MotivoError, type PedidoIA, type ProveedorIA } from '../ia/proveedor.ts'
 import { anonimizar } from './anonimizar.ts'
 import { controlarUnidad } from './controles.ts'
@@ -99,22 +99,6 @@ async function pedirControlado<T>(
   return null
 }
 
-/** El tema preparado más cercano: el mismo, o el prerrequisito preparado más próximo. */
-function temaPreparadoCercano(tema: TemaMapa, mapa: TemaMapa[]): string | undefined {
-  const visitados = new Set<string>()
-  const cola = [tema.id]
-  while (cola.length) {
-    const id = cola.shift()!
-    if (visitados.has(id)) continue
-    visitados.add(id)
-    const t = mapa.find((m) => m.id === id)
-    if (!t) continue
-    if (t.preparado) return t.id
-    cola.push(...t.prerrequisitos)
-  }
-  return undefined
-}
-
 export async function armarUnidad(carga: Carga, deps: Dependencias, mapa: TemaMapa[] = MAPA): Promise<ResultadoArmar> {
   const texto = anonimizar(carga.texto, [carga.apodo]).slice(0, 6000)
   const claveCache = await deps.hash([VERSION, texto, ...carga.imagenesBase64].join('\u0000'))
@@ -176,7 +160,7 @@ export async function armarUnidad(carga: Carga, deps: Dependencias, mapa: TemaMa
       const r = controlarUnidad(datos, { mapa, temaEsperado: temaMapa.id, oracionesDeLaTarea: oraciones })
       return r.ok ? { ok: true, valor: r.unidad } : r
     })
-    if (!unidad) return { estado: 'sin-unidad', tema: temaMapa.id, temaPreparado: temaPreparadoCercano(temaMapa, mapa) }
+    if (!unidad) return { estado: 'sin-unidad', tema: temaMapa.id, temaPreparado: temaPreparadoCercano(temaMapa.id, mapa) }
 
     const resultado: UnidadArmada = { ...base, origen: 'generado', unidad }
     await deps.cache.guardar(claveArmado, 'armar-unidad', resultado)

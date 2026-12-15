@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
-import { EJERCICIOS, type Ejercicio } from '@/contenido'
+import { EJERCICIOS, type Ejercicio, type EjercicioDeUnidad } from '@/contenido'
 import { PREFERENCIAS_INICIALES } from '@/perfil/perfil'
 import { armarMision, mezclarBloques, opcionesDeCorreccion } from './mision'
 import { PantallaMision } from './PantallaMision'
@@ -9,14 +9,18 @@ import { TarjetaEjercicio } from './TarjetaEjercicio'
 const boton = (nombre: string | RegExp) => screen.getByRole('button', { name: nombre })
 
 /** Resuelve bien el ejercicio que está en pantalla, como lo haría la alumna. */
-function resolverBien(e: Ejercicio) {
+function resolverBien(e: EjercicioDeUnidad) {
   if (e.tipo === 'completar') {
-    fireEvent.click(within(screen.getByRole('group', { name: 'Opciones' })).getByRole('button', { name: e.respuestas.find((r) => e.opciones.includes(r))! }))
+    fireEvent.click(
+      within(screen.getByRole('group', { name: 'Opciones' })).getByRole('button', { name: e.respuestas.find((r) => e.opciones.includes(r))! }),
+    )
   } else if (e.tipo === 'ordenar') {
     const mezclados = mezclarBloques(e.bloques, e.id)
     for (const b of e.bloques) {
       const i = mezclados.indexOf(b)
-      fireEvent.click(screen.getAllByRole('button', { name: new RegExp(`Tocá para ponerlo`) }).find((el) => el.textContent?.startsWith(mezclados[i].texto))!)
+      fireEvent.click(
+        screen.getAllByRole('button', { name: new RegExp(`Tocá para ponerlo`) }).find((el) => el.textContent?.startsWith(mezclados[i].texto))!,
+      )
     }
     fireEvent.click(boton('Comprobar la oración'))
   } else {
@@ -35,7 +39,18 @@ const completar = EJERCICIOS.find((e): e is Extract<Ejercicio, { tipo: 'completa
 describe('TarjetaEjercicio', () => {
   it('al equivocarse no castiga: avisa con calma y a los 2 errores muestra la pista', () => {
     const onTerminado = vi.fn()
-    render(<TarjetaEjercicio ejercicio={completar} conAyuda numero={1} total={3} decir={vi.fn()} reproducir={vi.fn()} idiomaKaty="ambos" onTerminado={onTerminado} />)
+    render(
+      <TarjetaEjercicio
+        ejercicio={completar}
+        conAyuda
+        numero={1}
+        total={3}
+        decir={vi.fn()}
+        reproducir={vi.fn()}
+        idiomaKaty="ambos"
+        onTerminado={onTerminado}
+      />,
+    )
     equivocarse(completar)
     expect(screen.getByRole('status')).toHaveTextContent('Casi. Probá otra vez.')
     expect(screen.queryByText(completar.pista)).toBeNull()
@@ -51,14 +66,36 @@ describe('TarjetaEjercicio', () => {
   })
 
   it('"¿No entendí?" muestra la pista y una ayuda de Katy', () => {
-    render(<TarjetaEjercicio ejercicio={completar} conAyuda numero={1} total={3} decir={vi.fn()} reproducir={vi.fn()} idiomaKaty="ambos" onTerminado={vi.fn()} />)
+    render(
+      <TarjetaEjercicio
+        ejercicio={completar}
+        conAyuda
+        numero={1}
+        total={3}
+        decir={vi.fn()}
+        reproducir={vi.fn()}
+        idiomaKaty="ambos"
+        onTerminado={vi.fn()}
+      />,
+    )
     fireEvent.click(boton('¿No entendí?'))
     expect(screen.getByText(completar.pista)).toBeInTheDocument()
   })
 
   it('en "Probá sola" no hay pistas, pero se puede pasar al siguiente', () => {
     const onTerminado = vi.fn()
-    render(<TarjetaEjercicio ejercicio={completar} conAyuda={false} numero={1} total={3} decir={vi.fn()} reproducir={vi.fn()} idiomaKaty="ambos" onTerminado={onTerminado} />)
+    render(
+      <TarjetaEjercicio
+        ejercicio={completar}
+        conAyuda={false}
+        numero={1}
+        total={3}
+        decir={vi.fn()}
+        reproducir={vi.fn()}
+        idiomaKaty="ambos"
+        onTerminado={onTerminado}
+      />,
+    )
     expect(screen.queryByRole('button', { name: '¿No entendí?' })).toBeNull()
     equivocarse(completar)
     fireEvent.click(boton('Pasar al siguiente'))
@@ -67,7 +104,9 @@ describe('TarjetaEjercicio', () => {
 
   it('ordenar: tocar un bloque lo sube y tocarlo de nuevo lo baja', () => {
     const e = EJERCICIOS.find((x) => x.tipo === 'ordenar')!
-    render(<TarjetaEjercicio ejercicio={e} conAyuda numero={1} total={3} decir={vi.fn()} reproducir={vi.fn()} idiomaKaty="ambos" onTerminado={vi.fn()} />)
+    render(
+      <TarjetaEjercicio ejercicio={e} conAyuda numero={1} total={3} decir={vi.fn()} reproducir={vi.fn()} idiomaKaty="ambos" onTerminado={vi.fn()} />,
+    )
     expect(boton('Comprobar la oración')).toBeDisabled()
     const primero = screen.getAllByRole('button', { name: /Tocá para ponerlo/ })[0]
     fireEvent.click(primero)
@@ -78,7 +117,9 @@ describe('TarjetaEjercicio', () => {
 
   it('encontrar el error: tocar una palabra correcta cuenta como intento y no se puede volver a tocar', () => {
     const e = EJERCICIOS.find((x): x is Extract<Ejercicio, { tipo: 'encontrar-error' }> => x.tipo === 'encontrar-error')!
-    render(<TarjetaEjercicio ejercicio={e} conAyuda numero={1} total={3} decir={vi.fn()} reproducir={vi.fn()} idiomaKaty="ambos" onTerminado={vi.fn()} />)
+    render(
+      <TarjetaEjercicio ejercicio={e} conAyuda numero={1} total={3} decir={vi.fn()} reproducir={vi.fn()} idiomaKaty="ambos" onTerminado={vi.fn()} />,
+    )
     const otra = e.indiceError === 0 ? 1 : 0
     const palabras = within(screen.getByRole('group', { name: 'Palabras de la oración' })).getAllByRole('button')
     fireEvent.click(palabras[otra])
@@ -93,7 +134,18 @@ describe('TarjetaEjercicio: lo que dice Katy', () => {
 
   it('anima al equivocarse, avisa la pista y festeja con la oración en inglés al final', () => {
     const reproducir = vi.fn()
-    render(<TarjetaEjercicio ejercicio={completar} conAyuda numero={1} total={3} decir={vi.fn()} reproducir={reproducir} idiomaKaty="ambos" onTerminado={vi.fn()} />)
+    render(
+      <TarjetaEjercicio
+        ejercicio={completar}
+        conAyuda
+        numero={1}
+        total={3}
+        decir={vi.fn()}
+        reproducir={reproducir}
+        idiomaKaty="ambos"
+        onTerminado={vi.fn()}
+      />,
+    )
     equivocarse(completar)
     fireEvent.change(screen.getByLabelText('O escribila'), { target: { value: 'zzz' } })
     fireEvent.click(boton('Comprobar'))
@@ -109,7 +161,18 @@ describe('TarjetaEjercicio: lo que dice Katy', () => {
 
   it('en castellano dice una sola frase y la pista se puede escuchar con su audio grabado', () => {
     const reproducir = vi.fn()
-    render(<TarjetaEjercicio ejercicio={completar} conAyuda numero={1} total={3} decir={vi.fn()} reproducir={reproducir} idiomaKaty="es" onTerminado={vi.fn()} />)
+    render(
+      <TarjetaEjercicio
+        ejercicio={completar}
+        conAyuda
+        numero={1}
+        total={3}
+        decir={vi.fn()}
+        reproducir={reproducir}
+        idiomaKaty="es"
+        onTerminado={vi.fn()}
+      />,
+    )
     fireEvent.click(boton('¿No entendí?'))
     expect(textos(reproducir)[0]).toEqual(['Te dejo una pista.'])
     fireEvent.click(boton('Escuchar la pista'))
@@ -121,7 +184,7 @@ describe('TarjetaEjercicio: lo que dice Katy', () => {
 describe('PantallaMision: Katy presenta cada estación', () => {
   it('habla sola al entrar, salvo en modo bajo estímulo', () => {
     const play = vi.spyOn(window.HTMLMediaElement.prototype, 'play')
-    const props = { perfilId: 'p1', tema: 'can' as const, onIntento: vi.fn(), onTerminar: vi.fn(), onSalir: vi.fn() }
+    const props = { perfilId: 'p1', inicial: armarMision('can'), onIntento: vi.fn(), onTerminar: vi.fn(), onSalir: vi.fn() }
     const { unmount } = render(<PantallaMision {...props} preferencias={{ ...PREFERENCIAS_INICIALES, bajoEstimulo: true }} />)
     expect(play).not.toHaveBeenCalled()
     unmount()
@@ -139,7 +202,7 @@ describe('PantallaMision (punta a punta, sin IA)', () => {
       <PantallaMision
         perfilId="p1"
         preferencias={PREFERENCIAS_INICIALES}
-        tema="can"
+        inicial={armarMision('can')}
         onIntento={onIntento}
         onTerminar={onTerminar}
         onSalir={vi.fn()}
@@ -170,7 +233,14 @@ describe('PantallaMision (punta a punta, sin IA)', () => {
 
   it('si "Practicá con ayuda" cuesta, suma un repaso de Verb To Be antes de "Probá sola"', () => {
     render(
-      <PantallaMision perfilId="p1" preferencias={PREFERENCIAS_INICIALES} tema="can" onIntento={vi.fn()} onTerminar={vi.fn()} onSalir={vi.fn()} />,
+      <PantallaMision
+        perfilId="p1"
+        preferencias={PREFERENCIAS_INICIALES}
+        inicial={armarMision('can')}
+        onIntento={vi.fn()}
+        onTerminar={vi.fn()}
+        onSalir={vi.fn()}
+      />,
     )
     fireEvent.click(boton('Seguir'))
     fireEvent.click(boton('Siguiente ejemplo'))
