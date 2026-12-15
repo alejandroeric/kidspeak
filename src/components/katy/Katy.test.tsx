@@ -10,22 +10,20 @@ describe('Katy', () => {
     expect(katy).toHaveAttribute('data-emocion', emocion)
   })
 
-  it('cada emoción se ve distinta (no son el mismo dibujo)', () => {
-    const dibujos = EMOCIONES.map((emocion) => {
-      const { container, unmount } = render(<Katy emocion={emocion} />)
-      const svg = container.querySelector('svg')!.cloneNode(true) as SVGElement
-      svg.removeAttribute('data-emocion')
-      svg.removeAttribute('aria-label')
+  it('cada emoción usa su propia ilustración', () => {
+    const imagenes = EMOCIONES.map((emocion) => {
+      const { unmount } = render(<Katy emocion={emocion} />)
+      const src = screen.getByRole('img').getAttribute('src')
       unmount()
-      return svg.innerHTML.replace(/_r_\w+_/g, '')
+      return src
     })
-    expect(new Set(dibujos).size).toBe(EMOCIONES.length)
+    expect(new Set(imagenes).size).toBe(EMOCIONES.length)
   })
 
   it('decorativa queda oculta para lectores de pantalla', () => {
     const { container } = render(<Katy emocion="contenta" decorativa />)
     expect(screen.queryByRole('img')).toBeNull()
-    expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
+    expect(container.querySelector('img')).toHaveAttribute('aria-hidden', 'true')
   })
 
   it('usa el tamaño pedido', () => {

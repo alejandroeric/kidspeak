@@ -1,10 +1,9 @@
-import { Check, Home } from 'lucide-react'
+import { Home } from 'lucide-react'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { MapaCamino } from '@/components/camino/MapaCamino'
 import type { Estacion as EstacionMapa } from '@/components/camino/tipos'
 import { Button } from '@/components/ui/button'
 import type { IdTema } from '@/contenido'
-import { cn } from '@/lib/utils'
 import type { Preferencias } from '@/perfil/perfil'
 import type { EstacionConEjercicios, Intento } from '@/storage/repositorioIntentos'
 import { Explora, Mira, VolveATuTarea } from './Estaciones'
@@ -98,6 +97,7 @@ export function PantallaMision({ perfilId, preferencias, tema, onIntento, onTerm
   const estacionesMapa: EstacionMapa[] = mision.estaciones.map((e, i) => ({
     id: e.id,
     titulo: e.titulo,
+    pin: e.tipo,
     estado: i < actual ? 'hecha' : i === actual ? 'actual' : 'bloqueada',
   }))
   const practicados = mision.estaciones.reduce((n, e) => n + e.ejercicios.length, 0)
@@ -114,59 +114,46 @@ export function PantallaMision({ perfilId, preferencias, tema, onIntento, onTerm
         </Button>
       </header>
 
-      {/* Notebook: el camino completo. Celular: una tira compacta, para que la hoja quede a la vista. */}
-      <div className="mt-2 hidden md:block">
+      <div className="mt-2">
         <MapaCamino estaciones={estacionesMapa} titulo={`Camino de la Misión ${mision.tema.titulo}`} onElegir={elegir} />
       </div>
-      <nav aria-label={`Camino de la Misión ${mision.tema.titulo}`} className="mt-3 md:hidden">
-        <ol className="flex items-center gap-1.5">
-          {estacionesMapa.map((e, i) => (
-            <li key={e.id} className="flex flex-1 items-center gap-1.5">
-              <span
-                aria-label={`Estación ${i + 1}: ${e.titulo}, ${e.estado === 'hecha' ? 'hecha' : e.estado === 'actual' ? 'te toca ahora' : 'todavía bloqueada'}`}
-                aria-current={e.estado === 'actual' ? 'step' : undefined}
-                className={cn(
-                  'grid size-8 shrink-0 place-items-center rounded-full border-2 font-titulo text-sm',
-                  e.estado === 'hecha' && 'border-tinta bg-turquesa text-white',
-                  e.estado === 'actual' && 'size-10 border-tinta bg-amarillo text-tinta',
-                  e.estado === 'bloqueada' && 'border-dashed border-bloqueado text-bloqueado',
-                )}
-              >
-                {e.estado === 'hecha' ? <Check aria-hidden="true" className="size-4" strokeWidth={3} /> : <span aria-hidden="true">{i + 1}</span>}
-              </span>
-              {i < estacionesMapa.length - 1 && <span aria-hidden="true" className="h-0.5 flex-1 border-t-2 border-dotted border-indigo" />}
-            </li>
-          ))}
-        </ol>
-        <p className="mt-2 font-titulo text-base">
-          Estación {viendo + 1} de {mision.estaciones.length}: {estacion.titulo}
-        </p>
-      </nav>
 
-      <div ref={hoja} tabIndex={-1} className="mt-4 rounded-3xl border-2 border-linea bg-papel p-4 outline-none md:mt-6 md:p-8">
-        {estacion.tipo === 'explora' && <Explora tema={mision.tema} decir={decir} reproducir={reproducir} onSeguir={seguir} />}
-        {estacion.tipo === 'mira' && <Mira tema={mision.tema} decir={decir} onSeguir={seguir} />}
-        {(estacion.tipo === 'practica' || estacion.tipo === 'proba' || estacion.tipo === 'repaso') && (
-          <>
-            {estacion.tipo === 'repaso' && (
-              <p className="mb-4 rounded-2xl bg-amarillo-claro p-3 text-lg">
-                Antes de probar sola, repasemos un poquito <span lang="en">{temaPorId(estacion.tema).titulo}</span>. Te va a ayudar.
-              </p>
-            )}
-            <TarjetaEjercicio
-              key={`${estacion.id}-${ejercicio}`}
-              ejercicio={estacion.ejercicios[ejercicio]}
-              conAyuda={estacion.tipo !== 'proba'}
-              numero={ejercicio + 1}
-              total={estacion.ejercicios.length}
-              decir={decir}
-              reproducir={reproducir}
-              idiomaKaty={preferencias.idiomaKaty}
-              onTerminado={alTerminarEjercicio}
-            />
-          </>
-        )}
-        {estacion.tipo === 'tarea' && <VolveATuTarea tema={mision.tema} practicados={practicados} onTerminar={() => onTerminar(tema)} />}
+      {/* La hoja de la estación: su ilustración arriba y el trabajo abajo, sobre papel claro. */}
+      <div
+        ref={hoja}
+        tabIndex={-1}
+        className="mt-2 overflow-hidden rounded-[1.75rem] border-[3px] border-oro-luz/70 bg-papel shadow-[0_0_48px_rgb(255_236_170/0.3),0_24px_50px_rgb(10_40_30/0.35)] outline-none"
+      >
+        <img
+          src={`${import.meta.env.BASE_URL}img/estaciones/${estacion.tipo}.webp`}
+          alt=""
+          className="block aspect-[12/5] max-h-56 w-full object-cover object-top md:max-h-64"
+        />
+        <div className="p-4 md:p-8">
+          {estacion.tipo === 'explora' && <Explora tema={mision.tema} decir={decir} reproducir={reproducir} onSeguir={seguir} />}
+          {estacion.tipo === 'mira' && <Mira tema={mision.tema} decir={decir} onSeguir={seguir} />}
+          {(estacion.tipo === 'practica' || estacion.tipo === 'proba' || estacion.tipo === 'repaso') && (
+            <>
+              {estacion.tipo === 'repaso' && (
+                <p className="mb-4 rounded-2xl bg-amarillo-claro p-3 text-lg">
+                  Antes de probar sola, repasemos un poquito <span lang="en">{temaPorId(estacion.tema).titulo}</span>. Te va a ayudar.
+                </p>
+              )}
+              <TarjetaEjercicio
+                key={`${estacion.id}-${ejercicio}`}
+                ejercicio={estacion.ejercicios[ejercicio]}
+                conAyuda={estacion.tipo !== 'proba'}
+                numero={ejercicio + 1}
+                total={estacion.ejercicios.length}
+                decir={decir}
+                reproducir={reproducir}
+                idiomaKaty={preferencias.idiomaKaty}
+                onTerminado={alTerminarEjercicio}
+              />
+            </>
+          )}
+          {estacion.tipo === 'tarea' && <VolveATuTarea tema={mision.tema} practicados={practicados} onTerminar={() => onTerminar(tema)} />}
+        </div>
       </div>
     </div>
   )

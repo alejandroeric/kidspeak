@@ -69,6 +69,11 @@ export function AppConSesion({ usuarioId }: { usuarioId: string }) {
   useEffect(() => {
     document.documentElement.classList.toggle('letra-grande', letraGrande)
   }, [letraGrande])
+  // Bajo estímulo: también frena las luciérnagas, la cinta de luz y las ondas (animaciones de CSS).
+  const bajoEstimulo = perfil?.preferencias.bajoEstimulo ?? false
+  useEffect(() => {
+    document.documentElement.classList.toggle('bajo-estimulo', bajoEstimulo)
+  }, [bajoEstimulo])
 
   const perfilId = perfil?.id
   // Lectura chica de localStorage: se hace en cada render y siempre está al día.

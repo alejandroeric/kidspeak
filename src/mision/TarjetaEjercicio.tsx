@@ -126,7 +126,7 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
               <strong>Pista:</strong> {ejercicio.pista}
             </p>
             <Button
-              variant="outline"
+              variant="medalla"
               size="icon-sm"
               aria-label="Escuchar la pista"
               onClick={() => reproducir([clipExplicacion(`pista-${ejercicio.id}`, ejercicio.pista)])}
@@ -156,7 +156,7 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
         {resuelto ? (
           <>
             <Button onClick={() => terminar(true)}>Siguiente</Button>
-            <Button variant="outline" onClick={() => decir(oracionCompleta(ejercicio))}>
+            <Button variant="medalla" onClick={() => decir(oracionCompleta(ejercicio))}>
               <Volume2 aria-hidden="true" />
               Escuchar la oración
             </Button>

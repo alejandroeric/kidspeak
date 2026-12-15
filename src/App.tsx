@@ -2,6 +2,7 @@ import { MotionConfig } from 'motion/react'
 import { pedirCodigo, verificarCodigo } from './auth/acciones'
 import { useSesion } from './auth/useSesion'
 import { AppConSesion } from './AppConSesion'
+import { FondoNoche } from './components/fondo/FondoNoche'
 import { Demo } from './pages/Demo'
 import { Ingresar } from './pantallas/Ingresar'
 import { Mensaje } from './pantallas/Mensaje'
@@ -21,6 +22,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <FondoNoche />
       {sesion === undefined ? (
         <Mensaje emocion="pensando" titulo="Preparando todo…" />
       ) : sesion === null ? (

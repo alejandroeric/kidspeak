@@ -37,7 +37,7 @@ function Encabezado({ children, katy = 'contenta' }: { children: ReactNode; katy
 }
 
 const BotonEscuchar = ({ onEscuchar, etiqueta }: { onEscuchar: () => void; etiqueta: string }) => (
-  <Button variant="outline" size="icon-sm" aria-label={etiqueta} className="shrink-0" onClick={onEscuchar}>
+  <Button variant="medalla" size="icon-sm" aria-label={etiqueta} className="shrink-0" onClick={onEscuchar}>
     <Volume2 aria-hidden="true" />
   </Button>
 )
@@ -119,11 +119,11 @@ export function Mira({ tema, decir, onSeguir }: { tema: Tema; decir: Decir; onSe
         <p className="text-lg text-tinta-suave">{ejemplo.es}</p>
       </div>
       <div className="flex flex-wrap gap-3">
-        <Button variant="outline" onClick={() => decir(ejemplo.en, 'normal')}>
+        <Button variant="medalla" onClick={() => decir(ejemplo.en, 'normal')}>
           <Volume2 aria-hidden="true" />
           Escuchar
         </Button>
-        <Button variant="outline" onClick={() => decir(ejemplo.en, 'lenta')}>
+        <Button variant="medalla" onClick={() => decir(ejemplo.en, 'lenta')}>
           <Snail aria-hidden="true" />
           Modo Tortuga
         </Button>

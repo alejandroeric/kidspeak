@@ -11,11 +11,11 @@ import { cn } from '@/lib/utils'
 // Página de demo de la Etapa 1: Katy, el camino y el tema. No es una pantalla de la app.
 
 const MISION: Estacion[] = [
-  { id: 'explora', titulo: 'Explorá', estado: 'hecha' },
-  { id: 'escucha', titulo: 'Mirá y escuchá', estado: 'hecha' },
-  { id: 'ayuda', titulo: 'Practicá con ayuda', estado: 'actual' },
-  { id: 'sola', titulo: 'Probá sola', estado: 'bloqueada' },
-  { id: 'tarea', titulo: 'Volvé a tu tarea', estado: 'bloqueada' },
+  { id: 'explora', titulo: 'Explorá', estado: 'hecha', pin: 'explora' },
+  { id: 'escucha', titulo: 'Mirá y escuchá', estado: 'hecha', pin: 'mira' },
+  { id: 'ayuda', titulo: 'Practicá con ayuda', estado: 'actual', pin: 'practica' },
+  { id: 'sola', titulo: 'Probá sola', estado: 'bloqueada', pin: 'proba' },
+  { id: 'tarea', titulo: 'Volvé a tu tarea', estado: 'bloqueada', pin: 'tarea' },
 ]
 
 const PALETA = [

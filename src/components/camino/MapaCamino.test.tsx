@@ -4,9 +4,9 @@ import { MapaCamino } from './MapaCamino'
 import type { Estacion } from './tipos'
 
 const ESTACIONES: Estacion[] = [
-  { id: 'a', titulo: 'Explorá', estado: 'hecha' },
-  { id: 'b', titulo: 'Practicá con ayuda', estado: 'actual' },
-  { id: 'c', titulo: 'Probá sola', estado: 'bloqueada' },
+  { id: 'a', titulo: 'Explorá', estado: 'hecha', pin: 'explora' },
+  { id: 'b', titulo: 'Practicá con ayuda', estado: 'actual', pin: 'practica' },
+  { id: 'c', titulo: 'Probá sola', estado: 'bloqueada', pin: 'proba' },
 ]
 
 describe('MapaCamino', () => {
@@ -43,5 +43,11 @@ describe('MapaCamino', () => {
   it('el mapa tiene nombre para lectores de pantalla', () => {
     render(<MapaCamino titulo="Camino de la Misión Verb To Be" estaciones={ESTACIONES} />)
     expect(screen.getByRole('navigation', { name: 'Camino de la Misión Verb To Be' })).toBeInTheDocument()
+  })
+
+  it('cada estación muestra su pin ilustrado', () => {
+    const { container } = render(<MapaCamino titulo="Misión" estaciones={ESTACIONES} />)
+    const pines = [...container.querySelectorAll('img[src*="img/pines/"]')].map((img) => img.getAttribute('src'))
+    expect(pines).toEqual(['/img/pines/explora.webp', '/img/pines/practica.webp', '/img/pines/proba.webp'])
   })
 })

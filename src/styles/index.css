@@ -6,10 +6,10 @@
 @import "@fontsource/fredoka/600.css";
 
 /*
-  Tema "Cuaderno de aventuras".
-  Colores planos, como lápices sobre papel. Sin rojo: el error se marca con la pista amarilla.
-  Contrastes medidos (WCAG 2.2): tinta/papel 13,4 · blanco/violeta 7,6 · tinta/amarillo 8,9 ·
-  blanco/turquesa 5,0 · tinta-suave/papel 6,2.
+  Tema "Claro mágico": la noche del bosque de las ilustraciones, que se aclara hacia abajo,
+  con hojas claras para leer. Sin rojo: el error se marca con la pista amarilla.
+  Sobre la noche, el texto es claro (crema 13,9 · oro-luz 11,2 sobre #123f36); dentro de las
+  superficies claras vuelve a la tinta (tinta/papel 13,4 · tinta-suave/papel 6,2).
 */
 @theme {
   --color-papel: #fbf6ec;
@@ -27,6 +27,13 @@
   --color-naranja-suave: #f2a65a;
   --color-linea: #e4dccb;
   --color-bloqueado: #8f8aa3;
+
+  /* Noche mágica */
+  --color-noche: #0c2c27;
+  --color-noche-media: #123f36;
+  --color-crema: #fdf6e3;
+  --color-oro-luz: #ffe39a;
+  --color-bosque: #1d4d40;
 
   /* Bloques de la oración: relleno claro + borde fuerte (≥ 3:1 sobre papel) + texto en tinta (≥ 11:1). */
   --color-sujeto: #dce8fb;
@@ -109,20 +116,118 @@
       font-size: 21px;
     }
   }
+  html {
+    background-color: var(--color-noche);
+  }
+  /* La noche arriba y más clara hacia abajo, como cuando sale la luna sobre el claro. */
   body {
-    @apply bg-background font-texto text-foreground antialiased;
+    @apply font-texto antialiased;
+    min-height: 100dvh;
     line-height: 1.55;
+    background: linear-gradient(180deg, #0c2c27 0, #123f36 26rem, #2b6a5b 40rem, #4f8e7a 56rem, #7fb59d 76rem, #a9d3bd 100%);
+    /* Sobre la noche: texto claro. */
+    color: var(--color-crema);
+    --color-titulo: var(--color-oro-luz);
+    --color-tinta-suave: #cfe3d8;
+  }
+  /* Contexto propio para que las estrellas (z negativo) queden sobre el degradé y debajo del contenido. */
+  #root {
+    position: relative;
+    isolation: isolate;
+    min-height: 100dvh;
+  }
+  /* Dentro de las superficies claras (hojas, tarjetas, formularios) vuelve la tinta. */
+  :where(.bg-superficie, .bg-papel, .bg-amarillo-claro, .bg-turquesa-claro, .superficie-clara) {
+    color: var(--color-tinta);
+    --color-titulo: var(--color-bosque);
+    --color-tinta-suave: #5e5878;
   }
   h1,
   h2,
   h3 {
-    @apply font-titulo text-indigo;
+    @apply font-titulo;
+    color: var(--color-titulo);
     line-height: 1.2;
     text-wrap: balance;
   }
-  /* Foco visible siempre que se navega con teclado. */
+  /* Foco visible siempre que se navega con teclado: borde oscuro + halo dorado, se ve sobre la
+     noche y sobre las hojas claras. */
   :focus-visible {
-    outline: 3px solid var(--color-indigo);
-    outline-offset: 3px;
+    outline: 3px solid var(--color-noche);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 7px var(--color-oro-luz);
   }
+  /* Bajo estímulo (perfil) o "reducir movimiento" (sistema): nada se mueve solo. */
+  html.bajo-estimulo *,
+  html.bajo-estimulo *::before,
+  html.bajo-estimulo *::after {
+    animation: none !important;
+  }
+}
+
+/* ---------- Claro mágico: luciérnagas, botones farol y medallas ---------- */
+@layer components {
+  .luciernaga {
+    position: absolute;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff6b0 0%, #ffd35a 40%, transparent 70%);
+    animation: luciernaga 9s ease-in-out infinite;
+  }
+  .estrella {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #fff;
+    animation: titila 3.5s ease-in-out infinite;
+  }
+  /* Ondas del parlante mientras suena */
+  [data-sonando="true"]::before,
+  [data-sonando="true"]::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 3px solid var(--color-oro-luz);
+    opacity: 0;
+    animation: onda 1.6s ease-out infinite;
+    pointer-events: none;
+  }
+  [data-sonando="true"]::after {
+    animation-delay: 0.8s;
+  }
+  /* Brillo de vidrio de los botones farol */
+  .brillo-farol::before {
+    content: "";
+    position: absolute;
+    inset-inline: 12%;
+    top: 4px;
+    height: 38%;
+    border-radius: 999px;
+    background: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0));
+    pointer-events: none;
+  }
+}
+
+@keyframes luciernaga {
+  0%, 100% { transform: translate(0, 0); opacity: 0.2; }
+  50% { transform: translate(30px, -40px); opacity: 1; }
+}
+@keyframes titila {
+  50% { opacity: 0.2; }
+}
+@keyframes onda {
+  0% { transform: scale(0.85); opacity: 0.8; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+@keyframes cinta-de-luz {
+  to { stroke-dashoffset: -28; }
+}
+@keyframes flota {
+  50% { transform: translateY(-6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
 }
