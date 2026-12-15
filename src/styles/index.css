@@ -136,11 +136,19 @@
     isolation: isolate;
     min-height: 100dvh;
   }
-  /* Dentro de las superficies claras (hojas, tarjetas, formularios) vuelve la tinta. */
-  :where(.bg-superficie, .bg-papel, .bg-amarillo-claro, .bg-turquesa-claro, .superficie-clara) {
-    color: var(--color-tinta);
+  /* Dentro de las superficies claras (hojas, tarjetas, formularios) vuelve la tinta. Sin :where:
+     tiene que ganarle al "button { color: inherit }" de la base de Tailwind, si no las tarjetas
+     que son botones heredan el texto claro de la noche. */
+  .bg-superficie,
+  .bg-papel,
+  .bg-amarillo-claro,
+  .bg-turquesa-claro,
+  .superficie-clara {
+    /* Verde de la noche sobre papel: 11,5 (texto) · 9,4 (títulos) · 6,3 (suave). */
+    color: var(--color-noche-media);
+    --color-tinta: var(--color-noche-media);
     --color-titulo: var(--color-bosque);
-    --color-tinta-suave: #5e5878;
+    --color-tinta-suave: #45665b;
   }
   h1,
   h2,
