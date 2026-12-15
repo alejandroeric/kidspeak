@@ -2,6 +2,8 @@ import { Snail, Volume2 } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Katy } from '@/components/katy/Katy'
 import { Button } from '@/components/ui/button'
+import { useVichu } from '@/components/vichu/useVichu'
+import { Vichu } from '@/components/vichu/Vichu'
 import type { Tema } from '@/contenido'
 import { clipExplicacion, type Clip } from '@/voz/catalogo'
 import { BotonAudio } from './BotonAudio'
@@ -37,11 +39,36 @@ function Encabezado({ children, katy = 'contenta' }: { children: ReactNode; katy
   )
 }
 
-const BotonEscuchar = ({ onEscuchar, etiqueta }: { onEscuchar: (alTerminar: () => void) => void; etiqueta: string }) => (
-  <BotonAudio size="icon-sm" aria-label={etiqueta} className="shrink-0" onEscuchar={onEscuchar}>
+const BotonEscuchar = ({
+  onEscuchar,
+  etiqueta,
+  onSonando,
+}: {
+  onEscuchar: (alTerminar: () => void) => void
+  etiqueta: string
+  onSonando?: (sonando: boolean) => void
+}) => (
+  <BotonAudio size="icon-sm" aria-label={etiqueta} className="shrink-0" onEscuchar={onEscuchar} onSonando={onSonando}>
     <Volume2 aria-hidden="true" />
   </BotonAudio>
 )
+
+/** Un ejemplo en inglés que dice Vichu: ella, su parlante y la oración. */
+function EjemploDeVichu({ ejemplo, decir }: { ejemplo: Tema['partes'][number]['ejemplos'][number]; decir: Decir }) {
+  const [hablando, avisar] = useVichu()
+  return (
+    <div className="mt-3 flex items-center gap-2">
+      <Vichu hablando={hablando} tamano={52} className="shrink-0" />
+      <BotonEscuchar onEscuchar={(fin) => decir(ejemplo.en, undefined, fin)} onSonando={avisar} etiqueta={`Escuchar a Vichu decir: ${ejemplo.en}`} />
+      <p className="ml-1">
+        <span lang="en" className="font-titulo text-xl">
+          <Resaltado texto={ejemplo.en} claves={ejemplo.clave} />
+        </span>{' '}
+        <span className="text-tinta-suave">({ejemplo.es})</span>
+      </p>
+    </div>
+  )
+}
 
 // 1. Explorá: la regla en una frase, la analogía y cada parte con un ejemplo.
 export function Explora({ tema, decir, reproducir, onSeguir }: { tema: Tema; decir: Decir; reproducir: Reproducir; onSeguir: () => void }) {
@@ -77,15 +104,7 @@ export function Explora({ tema, decir, reproducir, onSeguir }: { tema: Tema; dec
                   etiqueta={`Escuchar a Katy explicar: ${parte.titulo}`}
                 />
               </div>
-              <div className="mt-3 flex items-center gap-3">
-                <BotonEscuchar onEscuchar={(fin) => decir(ejemplo.en, undefined, fin)} etiqueta={`Escuchar: ${ejemplo.en}`} />
-                <p>
-                  <span lang="en" className="font-titulo text-xl">
-                    <Resaltado texto={ejemplo.en} claves={ejemplo.clave} />
-                  </span>{' '}
-                  <span className="text-tinta-suave">({ejemplo.es})</span>
-                </p>
-              </div>
+              <EjemploDeVichu ejemplo={ejemplo} decir={decir} />
             </li>
           )
         })}
@@ -103,6 +122,7 @@ export function Mira({ tema, decir, onSeguir }: { tema: Tema; decir: Decir; onSe
   const [i, setI] = useState(0)
   const ejemplo = ejemplos[i]
   const ultimo = i === ejemplos.length - 1
+  const [hablando, avisar] = useVichu()
   return (
     <section aria-labelledby="titulo-estacion" className="flex flex-col gap-6">
       <Encabezado>
@@ -113,18 +133,19 @@ export function Mira({ tema, decir, onSeguir }: { tema: Tema; decir: Decir; onSe
           Mirá y escuchá
         </h2>
       </Encabezado>
-      <div className="flex flex-col items-center gap-3 rounded-2xl border-[3px] border-linea bg-superficie px-4 py-10 text-center">
+      <div className="relative flex flex-col items-center gap-3 rounded-2xl border-[3px] border-linea bg-superficie px-4 pt-6 pb-10 text-center">
+        <Vichu hablando={hablando} tamano={88} />
         <p lang="en" aria-live="polite" className="font-titulo text-4xl leading-tight md:text-5xl">
           <Resaltado texto={ejemplo.en} claves={ejemplo.clave} />
         </p>
         <p className="text-lg text-tinta-suave">{ejemplo.es}</p>
       </div>
       <div className="flex flex-wrap gap-3">
-        <BotonAudio onEscuchar={(fin) => decir(ejemplo.en, 'normal', fin)}>
+        <BotonAudio onEscuchar={(fin) => decir(ejemplo.en, 'normal', fin)} onSonando={avisar}>
           <Volume2 aria-hidden="true" />
           Escuchar
         </BotonAudio>
-        <BotonAudio onEscuchar={(fin) => decir(ejemplo.en, 'lenta', fin)}>
+        <BotonAudio onEscuchar={(fin) => decir(ejemplo.en, 'lenta', fin)} onSonando={avisar}>
           <Snail aria-hidden="true" />
           Modo Tortuga
         </BotonAudio>

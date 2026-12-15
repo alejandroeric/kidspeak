@@ -4,6 +4,8 @@ import { useState } from 'react'
 import { Katy } from '@/components/katy/Katy'
 import type { Emocion } from '@/components/katy/emociones'
 import { Button } from '@/components/ui/button'
+import { useVichu } from '@/components/vichu/useVichu'
+import { Vichu } from '@/components/vichu/Vichu'
 import { ESTRATEGIAS, type Ejercicio } from '@/contenido'
 import { cn } from '@/lib/utils'
 import { Completar } from './ejercicios/Completar'
@@ -37,6 +39,7 @@ type Props = {
 // Equivocarse nunca se marca en rojo: Katy piensa y aparece la pista amarilla.
 export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, reproducir, idiomaKaty, onTerminado }: Props) {
   const [intentos, setIntentos] = useState(0)
+  const [vichuHabla, avisarVichu] = useVichu()
   const [errores, setErrores] = useState(0)
   const [resuelto, setResuelto] = useState(false)
   const [pistaVisible, setPistaVisible] = useState(false)
@@ -157,10 +160,13 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
         {resuelto ? (
           <>
             <Button onClick={() => terminar(true)}>Siguiente</Button>
-            <BotonAudio onEscuchar={(fin) => decir(oracionCompleta(ejercicio), undefined, fin)}>
-              <Volume2 aria-hidden="true" />
-              Escuchar la oración
-            </BotonAudio>
+            <span className="flex items-center gap-2">
+              <BotonAudio onEscuchar={(fin) => decir(oracionCompleta(ejercicio), undefined, fin)} onSonando={avisarVichu}>
+                <Volume2 aria-hidden="true" />
+                Escuchar la oración
+              </BotonAudio>
+              <Vichu hablando={vichuHabla} tamano={52} />
+            </span>
           </>
         ) : (
           <>
