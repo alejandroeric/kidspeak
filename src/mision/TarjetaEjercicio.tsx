@@ -9,6 +9,8 @@ import { cn } from '@/lib/utils'
 import { Completar } from './ejercicios/Completar'
 import { EncontrarError } from './ejercicios/EncontrarError'
 import { Ordenar } from './ejercicios/Ordenar'
+import { BotonAudio } from './BotonAudio'
+import type { Velocidad } from './useVoz'
 import { oracionCompleta, type ResultadoEjercicio } from './mision'
 import { ANIMOS, clipExplicacion, clipIngles, clipsDeKaty, FESTEJOS, turnar, type Clip, type IdiomaKaty } from '@/voz/catalogo'
 
@@ -24,8 +26,8 @@ type Props = {
   conAyuda: boolean
   numero: number
   total: number
-  decir: (texto: string) => void
-  reproducir: (clips: Clip[], opciones?: { auto?: boolean }) => void
+  decir: (texto: string, velocidad?: Velocidad, alTerminar?: () => void) => void
+  reproducir: (clips: Clip[], opciones?: { auto?: boolean; alTerminar?: () => void }) => void
   idiomaKaty: IdiomaKaty
   /** `intentos`: cuántas veces probó en total (para el registro). */
   onTerminado: (resultado: ResultadoEjercicio, intentos: number) => void
@@ -125,14 +127,13 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
             <p className="flex-1">
               <strong>Pista:</strong> {ejercicio.pista}
             </p>
-            <Button
-              variant="medalla"
+            <BotonAudio
               size="icon-sm"
               aria-label="Escuchar la pista"
-              onClick={() => reproducir([clipExplicacion(`pista-${ejercicio.id}`, ejercicio.pista)])}
+              onEscuchar={(alTerminar) => reproducir([clipExplicacion(`pista-${ejercicio.id}`, ejercicio.pista)], { alTerminar })}
             >
               <Volume2 aria-hidden="true" />
-            </Button>
+            </BotonAudio>
           </div>
           {estrategia && <p>{estrategia.texto}</p>}
           {estrategia?.ejemplo && (
@@ -156,10 +157,10 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
         {resuelto ? (
           <>
             <Button onClick={() => terminar(true)}>Siguiente</Button>
-            <Button variant="medalla" onClick={() => decir(oracionCompleta(ejercicio))}>
+            <BotonAudio onEscuchar={(fin) => decir(oracionCompleta(ejercicio), undefined, fin)}>
               <Volume2 aria-hidden="true" />
               Escuchar la oración
-            </Button>
+            </BotonAudio>
           </>
         ) : (
           <>

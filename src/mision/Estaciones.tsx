@@ -4,10 +4,11 @@ import { Katy } from '@/components/katy/Katy'
 import { Button } from '@/components/ui/button'
 import type { Tema } from '@/contenido'
 import { clipExplicacion, type Clip } from '@/voz/catalogo'
+import { BotonAudio } from './BotonAudio'
 import type { Velocidad } from './useVoz'
 
-type Decir = (texto: string, velocidad?: Velocidad) => void
-type Reproducir = (clips: Clip[]) => void
+type Decir = (texto: string, velocidad?: Velocidad, alTerminar?: () => void) => void
+type Reproducir = (clips: Clip[], opciones?: { alTerminar?: () => void }) => void
 
 /** Marca en amarillo las palabras clave del ejemplo. */
 export function Resaltado({ texto, claves }: { texto: string; claves: readonly string[] }) {
@@ -36,16 +37,16 @@ function Encabezado({ children, katy = 'contenta' }: { children: ReactNode; katy
   )
 }
 
-const BotonEscuchar = ({ onEscuchar, etiqueta }: { onEscuchar: () => void; etiqueta: string }) => (
-  <Button variant="medalla" size="icon-sm" aria-label={etiqueta} className="shrink-0" onClick={onEscuchar}>
+const BotonEscuchar = ({ onEscuchar, etiqueta }: { onEscuchar: (alTerminar: () => void) => void; etiqueta: string }) => (
+  <BotonAudio size="icon-sm" aria-label={etiqueta} className="shrink-0" onEscuchar={onEscuchar}>
     <Volume2 aria-hidden="true" />
-  </Button>
+  </BotonAudio>
 )
 
 // 1. Explorá: la regla en una frase, la analogía y cada parte con un ejemplo.
 export function Explora({ tema, decir, reproducir, onSeguir }: { tema: Tema; decir: Decir; reproducir: Reproducir; onSeguir: () => void }) {
   // Las explicaciones las lee Katy solo cuando ella toca el parlante.
-  const leer = (id: string, texto: string) => () => reproducir([clipExplicacion(id, texto)])
+  const leer = (id: string, texto: string) => (alTerminar: () => void) => reproducir([clipExplicacion(id, texto)], { alTerminar })
   return (
     <section aria-labelledby="titulo-estacion" className="flex flex-col gap-6">
       <Encabezado>
@@ -77,7 +78,7 @@ export function Explora({ tema, decir, reproducir, onSeguir }: { tema: Tema; dec
                 />
               </div>
               <div className="mt-3 flex items-center gap-3">
-                <BotonEscuchar onEscuchar={() => decir(ejemplo.en)} etiqueta={`Escuchar: ${ejemplo.en}`} />
+                <BotonEscuchar onEscuchar={(fin) => decir(ejemplo.en, undefined, fin)} etiqueta={`Escuchar: ${ejemplo.en}`} />
                 <p>
                   <span lang="en" className="font-titulo text-xl">
                     <Resaltado texto={ejemplo.en} claves={ejemplo.clave} />
@@ -119,14 +120,14 @@ export function Mira({ tema, decir, onSeguir }: { tema: Tema; decir: Decir; onSe
         <p className="text-lg text-tinta-suave">{ejemplo.es}</p>
       </div>
       <div className="flex flex-wrap gap-3">
-        <Button variant="medalla" onClick={() => decir(ejemplo.en, 'normal')}>
+        <BotonAudio onEscuchar={(fin) => decir(ejemplo.en, 'normal', fin)}>
           <Volume2 aria-hidden="true" />
           Escuchar
-        </Button>
-        <Button variant="medalla" onClick={() => decir(ejemplo.en, 'lenta')}>
+        </BotonAudio>
+        <BotonAudio onEscuchar={(fin) => decir(ejemplo.en, 'lenta', fin)}>
           <Snail aria-hidden="true" />
           Modo Tortuga
-        </Button>
+        </BotonAudio>
         <Button onClick={() => (ultimo ? onSeguir() : setI(i + 1))}>{ultimo ? 'Seguir' : 'Siguiente ejemplo'}</Button>
       </div>
     </section>

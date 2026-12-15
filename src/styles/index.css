@@ -198,7 +198,8 @@
     position: absolute;
     inset: -6px;
     border-radius: 50%;
-    border: 3px solid var(--color-oro-luz);
+    /* Oro oscuro: se ve sobre el papel claro y sobre la noche. */
+    border: 3px solid #d08a12;
     opacity: 0;
     animation: onda 1.6s ease-out infinite;
     pointer-events: none;

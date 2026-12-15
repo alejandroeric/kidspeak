@@ -8,7 +8,8 @@ const TASA_AUDIO_LENTO = 0.7
 
 export type Reproductor = {
   /** `acento`: la voz de la compu preferida para el inglés (en-US o en-GB), si hace falta. */
-  reproducir: (clips: Clip[], acento: string) => void
+  /** `alTerminar`: se llama una vez, cuando termina la lista o cuando otra reproducción la corta. */
+  reproducir: (clips: Clip[], acento: string, alTerminar?: () => void) => void
   parar: () => void
 }
 
@@ -22,6 +23,13 @@ export function crearReproductor(): Reproductor {
   let cola: Clip[] = []
   // Cada reproducción nueva corta la anterior; este número evita que una vieja siga sonando.
   let turno = 0
+  let avisarFin: (() => void) | undefined
+
+  function terminar() {
+    const avisar = avisarFin
+    avisarFin = undefined
+    avisar?.()
+  }
 
   function hablarConLaCompu(clip: Clip, alTerminar: () => void) {
     if (!hayVozDeLaCompu()) return alTerminar()
@@ -35,13 +43,14 @@ export function crearReproductor(): Reproductor {
     if (voz) frase.voice = voz
     frase.rate = clip.lento ? TASA_COMPU.lenta : TASA_COMPU.normal
     frase.onend = alTerminar
+    frase.onerror = alTerminar
     speechSynthesis.speak(frase)
   }
 
   function siguiente(miTurno: number) {
     if (miTurno !== turno) return
     const clip = cola.shift()
-    if (!clip) return
+    if (!clip) return terminar()
     const seguir = () => siguiente(miTurno)
     const respaldo = () => {
       if (miTurno === turno) hablarConLaCompu(clip, seguir)
@@ -67,12 +76,14 @@ export function crearReproductor(): Reproductor {
     cola = []
     audio?.pause()
     if (hayVozDeLaCompu()) speechSynthesis.cancel()
+    terminar()
   }
 
   return {
     parar,
-    reproducir(clips, acentoPreferido) {
+    reproducir(clips, acentoPreferido, alTerminar) {
       parar()
+      avisarFin = alTerminar
       acento = acentoPreferido
       cola = [...clips]
       siguiente(turno)

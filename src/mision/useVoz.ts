@@ -10,6 +10,8 @@ export type Velocidad = 'normal' | 'lenta'
 type Opciones = {
   /** Lo dice sola (sin que la alumna toque nada): no suena en modo bajo estímulo. */
   auto?: boolean
+  /** Cuando termina de sonar (o lo corta otro audio): apaga las ondas del parlante. */
+  alTerminar?: () => void
 }
 
 export function useVoz(preferencias: Pick<Preferencias, 'voz' | 'velocidad' | 'bajoEstimulo'>) {
@@ -18,16 +20,17 @@ export function useVoz(preferencias: Pick<Preferencias, 'voz' | 'velocidad' | 'b
 
   /** Reproduce una lista de tramos en orden, cortando lo que estuviera sonando. */
   const reproducir = useCallback(
-    (clips: Clip[], { auto = false }: Opciones = {}) => {
-      if (auto && preferencias.bajoEstimulo) return
-      reproductor.reproducir(clips, preferencias.voz)
+    (clips: Clip[], { auto = false, alTerminar }: Opciones = {}) => {
+      if (auto && preferencias.bajoEstimulo) return alTerminar?.()
+      reproductor.reproducir(clips, preferencias.voz, alTerminar)
     },
     [reproductor, preferencias.bajoEstimulo, preferencias.voz],
   )
 
   /** Una oración en inglés. "lenta" es el Modo Tortuga. */
   const decir = useCallback(
-    (texto: string, velocidad: Velocidad = preferencias.velocidad) => reproducir([clipIngles(texto, velocidad === 'lenta')]),
+    (texto: string, velocidad: Velocidad = preferencias.velocidad, alTerminar?: () => void) =>
+      reproducir([clipIngles(texto, velocidad === 'lenta')], { alTerminar }),
     [reproducir, preferencias.velocidad],
   )
 
