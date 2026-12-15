@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 import { ProveedorFalso, type PedidoIA } from '../ia/proveedor.ts'
-import { armarUnidad, extraerJson, type Dependencias } from './armar.ts'
+import { armarUnidad, extraerJson, oracionesDelTexto, rearmarConNivel, type Dependencias } from './armar.ts'
 import { unidadDePrueba } from './deprueba.ts'
 
 // "there-is" no está preparado: la IA tiene que armar la unidad. Se usa la de prueba de "can"
@@ -26,7 +26,9 @@ const lectura = (tema: string) =>
     textoExtraido: `Complete: There ___ a dog in the park. ${APODO} has a tree.`,
   })
 
-function armar(opciones: { respuestas?: NonNullable<ConstructorParameters<typeof ProveedorFalso>[0]>['respuestas']; tope?: number; fallar?: 'limite' } = {}) {
+type Opciones = { respuestas?: NonNullable<ConstructorParameters<typeof ProveedorFalso>[0]>['respuestas']; tope?: number; fallar?: 'limite' }
+
+function depsDePrueba(opciones: Opciones) {
   const ia = new ProveedorFalso({ respuestas: opciones.respuestas, fallarCon: opciones.fallar })
   const cache = new Map<string, unknown>()
   let llamadas = 0
@@ -36,8 +38,13 @@ function armar(opciones: { respuestas?: NonNullable<ConstructorParameters<typeof
     sumarLlamada: async () => ++llamadas <= (opciones.tope ?? 20),
     hash: async (t) => createHash('sha256').update(t).digest('hex'),
   }
+  return { ia, deps, cargas: () => llamadas }
+}
+
+function armar(opciones: Opciones = {}) {
+  const { ia, deps, cargas } = depsDePrueba(opciones)
   const carga = { imagenesBase64: ['FOTO'], texto: `Tarea de ${APODO}: there is / there are`, apodo: APODO }
-  return { ia, cargas: () => llamadas, correr: () => armarUnidad(carga, deps) }
+  return { ia, cargas, correr: () => armarUnidad(carga, deps) }
 }
 
 const tipos = (pedidos: PedidoIA[]) => pedidos.map((p) => p.tipo)
@@ -102,7 +109,9 @@ describe('armarUnidad', () => {
   it('el reintento corregido se acepta', async () => {
     const mala = unidadThereIs()
     mala.tema.nivel = 'A2'
-    const { ia, correr } = armar({ respuestas: { 'leer-tarea': lectura('there-is'), 'armar-unidad': [JSON.stringify(mala), JSON.stringify(unidadThereIs())] } })
+    const { ia, correr } = armar({
+      respuestas: { 'leer-tarea': lectura('there-is'), 'armar-unidad': [JSON.stringify(mala), JSON.stringify(unidadThereIs())] },
+    })
     expect(await correr()).toMatchObject({ estado: 'lista', origen: 'generado' })
     expect((ia.pedidos[2] as { correccion?: { problemas: string[] } }).correccion?.problemas.join(' ')).toMatch(/El nivel de "there-is" es preA1/)
   })
@@ -115,6 +124,80 @@ describe('armarUnidad', () => {
   it('si la IA falla (por ejemplo, demasiados pedidos), devuelve el motivo sin romperse', async () => {
     const { correr } = armar({ fallar: 'limite' })
     expect(await correr()).toEqual({ estado: 'error', motivo: 'limite' })
+  })
+})
+
+// El adulto cambia el nivel de "there-is" (preA1 en el mapa) a A1.
+function unidadThereIsA1() {
+  const u = unidadThereIs()
+  u.tema.nivel = 'A1'
+  return u
+}
+
+function rearmar(opciones: Opciones & { nivel?: 'preA1' | 'A1' | 'A2' } = {}) {
+  const { ia, deps, cargas } = depsDePrueba(opciones)
+  const guardada = {
+    tema: 'there-is',
+    nivel: opciones.nivel ?? ('A1' as const),
+    vocabulario: ['dog', 'park', 'tree'],
+    textoExtraido: `Complete: There ___ a dog in the park.\n2. ${APODO} has a big tree.`,
+    claveCache: 'c'.repeat(64),
+    apodo: APODO,
+  }
+  return { ia, cargas, correr: () => rearmarConNivel(guardada, deps) }
+}
+
+describe('rearmarConNivel', () => {
+  it('arma el mismo tema con el nivel nuevo, sin volver a leer la tarea', async () => {
+    const { ia, correr } = rearmar({ respuestas: { 'armar-unidad': JSON.stringify(unidadThereIsA1()) } })
+    const r = await correr()
+    expect(r).toMatchObject({ estado: 'lista', tema: 'there-is', nivel: 'A1', origen: 'generado', claveCache: 'c'.repeat(64) })
+    expect(tipos(ia.pedidos)).toEqual(['armar-unidad'])
+    const contexto = JSON.parse((ia.pedidos[0] as { contexto: string }).contexto)
+    expect(contexto.tema.nivel).toBe('A1')
+    expect(contexto.oracionesDeLaTareaQueNoPodesCopiar).toContain('There ___ a dog in the park.')
+    expect(JSON.stringify(ia.pedidos)).not.toMatch(new RegExp(APODO, 'i'))
+  })
+
+  it('si la IA la arma con el nivel del mapa en vez del elegido, no la acepta', async () => {
+    const { ia, correr } = rearmar({ respuestas: { 'armar-unidad': JSON.stringify(unidadThereIs()) } })
+    expect(await correr()).toMatchObject({ estado: 'sin-unidad', tema: 'there-is' })
+    expect(ia.pedidos).toHaveLength(2)
+    expect(JSON.stringify(ia.pedidos[1])).toContain('es A1, no preA1')
+  })
+
+  it('ningún ejercicio queda por encima del nivel elegido', async () => {
+    const u = unidadThereIs()
+    for (const tipo of ['completar', 'ordenar', 'encontrar-error']) {
+      const e = u.ejercicios.find((x) => x.tipo === tipo)
+      if (e) e.nivel = 'A1'
+    }
+    const { correr } = rearmar({ nivel: 'preA1', respuestas: { 'armar-unidad': JSON.stringify(u) } })
+    const r = await correr()
+    expect(r.estado).toBe('lista')
+    if (r.estado === 'lista') expect(r.unidad?.ejercicios.every((e) => e.nivel === 'preA1')).toBe(true)
+  })
+
+  it('repetir el mismo cambio no llama a la IA; al llegar al tope responde "tope"', async () => {
+    const { ia, correr, cargas } = rearmar({ respuestas: { 'armar-unidad': JSON.stringify(unidadThereIsA1()) } })
+    await correr()
+    await correr()
+    expect(ia.pedidos).toHaveLength(1)
+    expect(cargas()).toBe(1)
+
+    const sinCupo = rearmar({ tope: 0 })
+    expect(await sinCupo.correr()).toEqual({ estado: 'tope' })
+    expect(sinCupo.ia.pedidos).toHaveLength(0)
+  })
+})
+
+describe('oracionesDelTexto', () => {
+  it('separa por renglón y por punto, y saca la numeración', () => {
+    expect(oracionesDelTexto('Complete: There ___ a cat.\n1. ___ three books here. Look at me')).toEqual([
+      'There ___ a cat.',
+      '___ three books here.',
+      'Look at me',
+    ])
   })
 })
 

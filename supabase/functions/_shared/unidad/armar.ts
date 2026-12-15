@@ -1,10 +1,9 @@
 import { z } from 'zod'
-import { NIVEL } from '../contenido/esquemas.ts'
+import { NIVEL, type Unidad } from '../contenido/esquemas.ts'
 import { MAPA, PEDAGOGIA_BASE, temaPreparadoCercano, type TemaMapa } from '../curriculo/index.ts'
 import { ErrorIA, type MotivoError, type PedidoIA, type ProveedorIA } from '../ia/proveedor.ts'
 import { anonimizar } from './anonimizar.ts'
 import { controlarUnidad } from './controles.ts'
-import type { Unidad } from '../contenido/esquemas.ts'
 
 // Arma la unidad de estudio a partir de lo que cargó la alumna. Sin Deno ni Supabase: recibe todo
 // lo de afuera (IA, caché, tope) como dependencias, así se prueba entero con la IA falsa.
@@ -38,7 +37,7 @@ export type Carga = {
 export type UnidadArmada = {
   estado: 'lista'
   tema: string
-  nivel: z.infer<typeof NIVEL>
+  nivel: Nivel
   origen: 'preparado' | 'generado'
   vocabulario: string[]
   textoExtraido: string
@@ -58,6 +57,8 @@ export type ResultadoArmar =
 
 /** Versión del armado: si cambian los prompts o los controles, sube y la caché vieja no se usa. */
 const VERSION = 'v1'
+
+type Nivel = z.infer<typeof NIVEL>
 
 const LECTURA = z.object({
   tema: z.string(),
@@ -97,6 +98,33 @@ async function pedirControlado<T>(
     actual = { ...pedido, correccion: { anterior: texto.slice(0, 20000), problemas: r.problemas.slice(0, 30) } } as PedidoIA
   }
   return null
+}
+
+type DatosDeLaTarea = { vocabulario: string[]; consignas: string[]; oraciones: string[] }
+
+/** Pide la unidad de un tema del mapa con un nivel dado y la controla (paso 6). null si no pasó los controles. */
+function armarDelTema(ia: ProveedorIA, mapa: TemaMapa[], temaMapa: TemaMapa, nivel: Nivel, tarea: DatosDeLaTarea) {
+  const contexto = JSON.stringify({
+    tema: {
+      id: temaMapa.id,
+      titulo: temaMapa.titulo,
+      nombreEs: temaMapa.nombreEs,
+      nivel,
+      prerrequisitos: temaMapa.prerrequisitos,
+      ideaClave: temaMapa.ideaClave,
+      enfoque: temaMapa.enfoque,
+      trampaDelEspanol: temaMapa.trampaDelEspanol,
+      ejemplosModelo: temaMapa.ejemplos,
+    },
+    tiposDeError: PEDAGOGIA_BASE.tiposDeError.map((t) => t.nombre),
+    vocabularioDeLaTarea: tarea.vocabulario,
+    consignasDeLaTarea: tarea.consignas,
+    oracionesDeLaTareaQueNoPodesCopiar: tarea.oraciones,
+  })
+  return pedirControlado(ia, { tipo: 'armar-unidad', contexto }, (datos) => {
+    const r = controlarUnidad(datos, { mapa, temaEsperado: temaMapa.id, oracionesDeLaTarea: tarea.oraciones, nivelEsperado: nivel })
+    return r.ok ? { ok: true, valor: r.unidad } : r
+  })
 }
 
 export async function armarUnidad(carga: Carga, deps: Dependencias, mapa: TemaMapa[] = MAPA): Promise<ResultadoArmar> {
@@ -139,31 +167,74 @@ export async function armarUnidad(carga: Carga, deps: Dependencias, mapa: TemaMa
     }
 
     // 6. Armar la unidad.
-    const contexto = JSON.stringify({
-      tema: {
-        id: temaMapa.id,
-        titulo: temaMapa.titulo,
-        nombreEs: temaMapa.nombreEs,
-        nivel: temaMapa.nivel,
-        prerrequisitos: temaMapa.prerrequisitos,
-        ideaClave: temaMapa.ideaClave,
-        enfoque: temaMapa.enfoque,
-        trampaDelEspanol: temaMapa.trampaDelEspanol,
-        ejemplosModelo: temaMapa.ejemplos,
-      },
-      tiposDeError: PEDAGOGIA_BASE.tiposDeError.map((t) => t.nombre),
-      vocabularioDeLaTarea: base.vocabulario,
-      consignasDeLaTarea: lectura.consignas,
-      oracionesDeLaTareaQueNoPodesCopiar: oraciones,
-    })
-    const unidad = await pedirControlado(deps.ia, { tipo: 'armar-unidad', contexto }, (datos) => {
-      const r = controlarUnidad(datos, { mapa, temaEsperado: temaMapa.id, oracionesDeLaTarea: oraciones })
-      return r.ok ? { ok: true, valor: r.unidad } : r
+    const unidad = await armarDelTema(deps.ia, mapa, temaMapa, temaMapa.nivel, {
+      vocabulario: base.vocabulario,
+      consignas: lectura.consignas,
+      oraciones,
     })
     if (!unidad) return { estado: 'sin-unidad', tema: temaMapa.id, temaPreparado: temaPreparadoCercano(temaMapa.id, mapa) }
 
     const resultado: UnidadArmada = { ...base, origen: 'generado', unidad }
     await deps.cache.guardar(claveArmado, 'armar-unidad', resultado)
+    return resultado
+  } catch (error) {
+    if (error instanceof ErrorIA) return { estado: 'error', motivo: error.motivo }
+    throw error
+  }
+}
+
+/** Una unidad ya guardada que el adulto quiere con otro nivel. Se rearma desde lo que se leyó de la tarea. */
+export type Rearmado = {
+  tema: string
+  nivel: Nivel
+  vocabulario: string[]
+  textoExtraido: string
+  /** La clave de la carga original: la fila guardada sigue siendo la misma. */
+  claveCache: string
+  apodo: string
+}
+
+/** Oraciones del texto leído (una por renglón o por punto, sin numeración): la unidad nueva tampoco las puede copiar. */
+export function oracionesDelTexto(texto: string): string[] {
+  return texto
+    .split(/\n+|(?<=[.?!:])\s+/)
+    .map((o) => o.replace(/^\s*(\d+|[a-z])[.)]\s+/i, '').trim())
+    .filter((o) => o.split(/\s+/).length >= 3)
+}
+
+/**
+ * Vuelve a armar la unidad de un tema con el nivel que eligió el adulto, sin volver a leer la tarea.
+ * Igual que al armarla: caché, tope, controles (ahora con ese nivel) y un reintento.
+ */
+export async function rearmarConNivel(r: Rearmado, deps: Dependencias, mapa: TemaMapa[] = MAPA): Promise<ResultadoArmar> {
+  const temaMapa = mapa.find((t) => t.id === r.tema)
+  if (!temaMapa) return { estado: 'tema-desconocido' }
+  const textoExtraido = anonimizar(r.textoExtraido, [r.apodo])
+  const clave = await deps.hash(['rearmar', VERSION, r.tema, r.nivel, textoExtraido, ...r.vocabulario].join('\u0000'))
+
+  const guardada = await deps.cache.leer(clave)
+  if (guardada) return { ...(guardada as UnidadArmada), claveCache: r.claveCache }
+
+  if (!(await deps.sumarLlamada())) return { estado: 'tope' }
+
+  try {
+    const unidad = await armarDelTema(deps.ia, mapa, temaMapa, r.nivel, {
+      vocabulario: r.vocabulario,
+      consignas: [],
+      oraciones: oracionesDelTexto(textoExtraido),
+    })
+    if (!unidad) return { estado: 'sin-unidad', tema: temaMapa.id, temaPreparado: temaPreparadoCercano(temaMapa.id, mapa) }
+    const resultado: UnidadArmada = {
+      estado: 'lista',
+      tema: temaMapa.id,
+      nivel: r.nivel,
+      origen: 'generado',
+      vocabulario: r.vocabulario,
+      textoExtraido,
+      unidad,
+      claveCache: r.claveCache,
+    }
+    await deps.cache.guardar(clave, 'armar-unidad', resultado)
     return resultado
   } catch (error) {
     if (error instanceof ErrorIA) return { estado: 'error', motivo: error.motivo }

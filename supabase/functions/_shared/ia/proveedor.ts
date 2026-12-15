@@ -84,6 +84,7 @@ export const SISTEMA: Record<PedidoIA['tipo'], string> = {
   'armar-unidad': [
     'Armás una unidad de inglés para una alumna de primaria argentina, sobre un tema de su tarea.',
     `Nivel de Cambridge Young Learners: preA1 = ${NIVEL_CAMBRIDGE.preA1}, A1 = ${NIVEL_CAMBRIDGE.A1}, A2 = ${NIVEL_CAMBRIDGE.A2}.`,
+    'La dificultad sigue el nivel del pedido (largo de las oraciones, vocabulario y tiempos verbales), aunque el tema sea de otro nivel.',
     'Explicaciones en castellano rioplatense (vos), cortas y para chicos; ejemplos en inglés con su traducción.',
     'Contenido apto para chicos: sin violencia, miedo, romance, marcas ni personajes con derechos de autor.',
     'Personajes: Katy (una gata) y sus amigos animales. Usá el vocabulario de la tarea en los ejemplos y ejercicios.',

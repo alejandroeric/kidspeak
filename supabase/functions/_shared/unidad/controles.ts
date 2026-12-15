@@ -81,6 +81,8 @@ type Contexto = {
   temaEsperado: string
   /** Oraciones de los ejercicios de la tarea (sin resolver): la unidad no las puede reusar. */
   oracionesDeLaTarea: string[]
+  /** Si el adulto eligió otro nivel para el tema: la unidad tiene que ser de ese y no del del mapa. */
+  nivelEsperado?: Unidad['tema']['nivel']
 }
 
 /**
@@ -96,7 +98,8 @@ export function controlarUnidad(datos: unknown, ctx: Contexto): ResultadoControl
   // Tema y nivel: tienen que coincidir con el mapa (la IA no inventa temas ni niveles).
   const enMapa = ctx.mapa.find((t) => t.id === unidad.tema.id)
   if (!enMapa) problemas.push(`El tema "${unidad.tema.id}" no está en el mapa del currículo.`)
-  else if (unidad.tema.nivel !== enMapa.nivel) problemas.push(`El nivel de "${enMapa.id}" es ${enMapa.nivel}, no ${unidad.tema.nivel}.`)
+  else if (unidad.tema.nivel !== (ctx.nivelEsperado ?? enMapa.nivel))
+    problemas.push(`El nivel de "${enMapa.id}" es ${ctx.nivelEsperado ?? enMapa.nivel}, no ${unidad.tema.nivel}.`)
   if (unidad.tema.id !== ctx.temaEsperado) problemas.push(`La unidad tiene que ser del tema "${ctx.temaEsperado}", no "${unidad.tema.id}".`)
 
   const noApta = palabraNoApta(textosDe(unidad))

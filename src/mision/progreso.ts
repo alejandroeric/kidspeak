@@ -17,3 +17,8 @@ export function marcarTemaHecho(perfilId: string, tema: string): string[] {
   localStorage.setItem(clave(perfilId), JSON.stringify(hechos))
   return hechos
 }
+
+/** Cuando el tema cambia (por ejemplo, otro nivel), su Misión vuelve a empezar. */
+export function desmarcarTemaHecho(perfilId: string, tema: string): void {
+  localStorage.setItem(clave(perfilId), JSON.stringify(leerTemasHechos(perfilId).filter((t) => t !== tema)))
+}

@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { supabase } from '@/lib/supabase'
 import { PantallaMision } from '@/mision/PantallaMision'
 import { armarMision, armarMisionDeUnidad, esTemaPreparado, type Mision } from '@/mision/mision'
-import { leerTemasHechos, marcarTemaHecho } from '@/mision/progreso'
+import { desmarcarTemaHecho, leerTemasHechos, marcarTemaHecho } from '@/mision/progreso'
 import { perfilVacio, type DatosPerfil, type Perfil } from '@/perfil/perfil'
 import { Candado } from '@/pantallas/Candado'
 import { CargarTarea } from '@/pantallas/CargarTarea'
@@ -175,6 +175,14 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
                   const ok = await unidadesSrv.borrar(id)
                   if (ok) await cargarUnidades(perfil.id)
                   return ok
+                }}
+                onCambiarNivel={async (id, nivel) => {
+                  const r = await unidadesSrv.cambiarNivel(id, nivel)
+                  if (r.estado === 'lista') {
+                    desmarcarTemaHecho(perfil.id, r.tema)
+                    await cargarUnidades(perfil.id)
+                  }
+                  return r
                 }}
               />
             </div>
