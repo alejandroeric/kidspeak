@@ -13,6 +13,24 @@ export type Reproductor = {
   parar: () => void
 }
 
+// Katy y Vichu son chicas: de las voces de la compu se prefiere una de mujer. Los nombres son
+// los de Windows, macOS, Android, iOS y Chrome; "Google ..." sin "Male" también es de mujer.
+const MUJER =
+  /\b(sabina|helena|laura|elvira|dalia|paloma|elena|paulina|m[oó]nica|marisol|soledad|ximena|luc[ií]a|zira|aria|jenny|michelle|samantha|karen|moira|tessa|susan|hazel|libby|sonia|serena|fiona|victoria|female)\b|^google (?!.*male)/i
+const VARON = /\b(ra[uú]l|pablo|jorge|juan|diego|[aá]lvaro|david|mark|daniel|alex|fred|guy|george|ryan|thomas|male)\b/i
+
+/** Voz de la compu para un idioma: primero de mujer; después, la variante preferida del idioma. */
+export function elegirVoz(voces: readonly SpeechSynthesisVoice[], idioma: 'es' | 'en', acento: string): SpeechSynthesisVoice | undefined {
+  const variantes = idioma === 'en' ? [acento.toLowerCase()] : ['es-ar', 'es-419', 'es-us', 'es-mx']
+  const delIdioma = voces.filter((v) => v.lang.toLowerCase().startsWith(idioma))
+  const genero = (v: SpeechSynthesisVoice) => (MUJER.test(v.name) ? 0 : VARON.test(v.name) ? 2 : 1)
+  const variante = (v: SpeechSynthesisVoice) => {
+    const i = variantes.indexOf(v.lang.toLowerCase().replace('_', '-'))
+    return i === -1 ? variantes.length : i
+  }
+  return [...delIdioma].sort((a, b) => genero(a) - genero(b) || variante(a) - variante(b))[0]
+}
+
 function hayVozDeLaCompu(): boolean {
   return typeof window !== 'undefined' && 'speechSynthesis' in window
 }
@@ -34,10 +52,7 @@ export function crearReproductor(): Reproductor {
   function hablarConLaCompu(clip: Clip, alTerminar: () => void) {
     if (!hayVozDeLaCompu()) return alTerminar()
     const voces = speechSynthesis.getVoices()
-    const voz =
-      clip.idioma === 'en'
-        ? (voces.find((v) => v.lang === acento) ?? voces.find((v) => v.lang.toLowerCase().startsWith('en')))
-        : (voces.find((v) => v.lang === 'es-AR') ?? voces.find((v) => v.lang.toLowerCase().startsWith('es')))
+    const voz = elegirVoz(voces, clip.idioma === 'en' ? 'en' : 'es', acento)
     const frase = new SpeechSynthesisUtterance(clip.texto)
     frase.lang = voz?.lang ?? (clip.idioma === 'en' ? acento : 'es-AR')
     if (voz) frase.voice = voz

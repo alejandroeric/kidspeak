@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { crearReproductor } from './reproductor'
+import { crearReproductor, elegirVoz } from './reproductor'
 
 // Un <audio> de mentira, para ver qué se pidió y disparar el final o un error a mano.
 class AudioFalso {
@@ -101,5 +101,33 @@ describe('reproductor', () => {
     r.parar()
     expect(primero).toHaveBeenCalledTimes(1)
     expect(segundo).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('elegirVoz', () => {
+  const voz = (name: string, lang: string) => ({ name, lang }) as SpeechSynthesisVoice
+  // Las voces de Windows con Chrome, en el orden en que aparecen.
+  const windows = [
+    voz('Microsoft David - English (United States)', 'en-US'),
+    voz('Microsoft Mark - English (United States)', 'en-US'),
+    voz('Microsoft Zira - English (United States)', 'en-US'),
+    voz('Microsoft Raul - Spanish (Mexico)', 'es-MX'),
+    voz('Microsoft Sabina - Spanish (Mexico)', 'es-MX'),
+    voz('Google UK English Male', 'en-GB'),
+  ]
+
+  it('en castellano prefiere la voz de mujer aunque la de hombre aparezca primero', () => {
+    expect(elegirVoz(windows, 'es', 'en-US')?.name).toMatch(/Sabina/)
+  })
+
+  it('en inglés también; con acento británico, una de mujer antes que el británico de hombre', () => {
+    expect(elegirVoz(windows, 'en', 'en-US')?.name).toMatch(/Zira/)
+    expect(elegirVoz(windows, 'en', 'en-GB')?.name).toMatch(/Zira/)
+    expect(elegirVoz([...windows, voz('Google UK English Female', 'en-GB')], 'en', 'en-GB')?.name).toBe('Google UK English Female')
+  })
+
+  it('si solo hay voces de hombre, usa una igual; si no hay del idioma, ninguna', () => {
+    expect(elegirVoz([voz('Microsoft Raul - Spanish (Mexico)', 'es-MX')], 'es', 'en-US')?.name).toMatch(/Raul/)
+    expect(elegirVoz([voz('Microsoft David', 'en-US')], 'es', 'en-US')).toBeUndefined()
   })
 })
