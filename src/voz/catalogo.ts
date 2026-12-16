@@ -67,6 +67,9 @@ export function archivosDelCatalogo(): string[] {
 }
 
 // Frases de festejo y de ánimo: se van turnando para que Katy no repita siempre lo mismo.
+/** Lo que dice Katy al empezar cada tipo de ejercicio. */
+export const CONSIGNA_KATY = { completar: 'consigna-completar', ordenar: 'consigna-ordenar', 'encontrar-error': 'consigna-error' } as const
+
 export const FESTEJOS = [
   'bien-lograste',
   'genial',

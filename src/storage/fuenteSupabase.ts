@@ -2,6 +2,8 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { PREFERENCIAS_INICIALES, type Nivel, type Perfil, type Preferencias } from '@/perfil/perfil'
 import type { FuentePerfiles } from './repositorioPerfiles'
 import type { FuenteIntentos, Intento } from './repositorioIntentos'
+import { idDe, type ItemCuaderno } from '@/cuaderno/cuaderno'
+import type { FuenteCuaderno } from './repositorioCuaderno'
 
 // Traduce entre la tabla kidspeak.perfiles (snake_case) y el Perfil de la app.
 
@@ -91,6 +93,66 @@ export function crearFuenteIntentosSupabase(cliente: SupabaseClient<any, any, an
     async subir(intentos) {
       // ignoreDuplicates: si un intento ya había subido (corte a mitad de camino), se saltea.
       const { error } = await cliente.from('intentos').upsert(intentos.map(intentoAFila), { ignoreDuplicates: true })
+      if (error) throw error
+    },
+  }
+}
+
+// ---------- Cuaderno de repaso (kidspeak.cuaderno) ----------
+
+type FilaCuaderno = {
+  perfil_id: string
+  tipo: ItemCuaderno['tipo']
+  tema: string
+  clave: string
+  caja: number
+  proximo: string
+  aprendido: boolean
+  ultimo_ejercicio: string
+  actualizado_en: string
+}
+
+export function filaAItemCuaderno(f: FilaCuaderno): ItemCuaderno {
+  return {
+    id: idDe(f.perfil_id, f.tipo, f.tema, f.clave),
+    perfilId: f.perfil_id,
+    tipo: f.tipo,
+    tema: f.tema,
+    clave: f.clave,
+    caja: f.caja,
+    proximo: f.proximo,
+    aprendido: f.aprendido,
+    ultimoEjercicio: f.ultimo_ejercicio,
+    actualizadoEn: new Date(f.actualizado_en).toISOString(),
+  }
+}
+
+export function itemCuadernoAFila(i: ItemCuaderno): FilaCuaderno {
+  return {
+    perfil_id: i.perfilId,
+    tipo: i.tipo,
+    tema: i.tema,
+    clave: i.clave,
+    caja: i.caja,
+    proximo: i.proximo,
+    aprendido: i.aprendido,
+    ultimo_ejercicio: i.ultimoEjercicio,
+    actualizado_en: i.actualizadoEn,
+  }
+}
+
+export function crearFuenteCuadernoSupabase(cliente: SupabaseClient<any, any, any>): FuenteCuaderno {
+  return {
+    async traer() {
+      const { data, error } = await cliente
+        .from('cuaderno')
+        .select('perfil_id, tipo, tema, clave, caja, proximo, aprendido, ultimo_ejercicio, actualizado_en')
+      if (error) throw error
+      return (data as FilaCuaderno[]).map(filaAItemCuaderno)
+    },
+    async subir(items) {
+      // adulto_id lo completa la base con auth.uid(); RLS controla que el perfil sea suyo.
+      const { error } = await cliente.from('cuaderno').upsert(items.map(itemCuadernoAFila), { onConflict: 'perfil_id,tipo,tema,clave' })
       if (error) throw error
     },
   }

@@ -231,6 +231,8 @@ describe('PantallaMision (punta a punta, sin IA)', () => {
     expect(onIntento).toHaveBeenCalledTimes(6)
     expect(onIntento.mock.calls.every(([i]) => i.perfilId === 'p1' && i.aciertoPrimerIntento && i.resuelto)).toBe(true)
     expect(onIntento.mock.calls.map(([i]) => i.estacion)).toEqual(['practica', 'practica', 'practica', 'proba', 'proba', 'proba'])
+    // Con el ejercicio entero, para que el cuaderno anote su estructura y su palabra.
+    expect(onIntento.mock.calls.every(([i, e]) => i.ejercicioId === e.id)).toBe(true)
 
     fireEvent.click(boton('Terminar la Misión'))
     expect(onTerminar).toHaveBeenCalledWith('can')

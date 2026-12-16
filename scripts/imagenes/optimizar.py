@@ -19,7 +19,7 @@ LISTA = [
     # Pines del camino (se ven de ~110 px; el doble para pantallas nítidas)
     *[(f"{EST}/pin_{n}.png", f"pines/{d}.webp", 240) for n, d in [
         ("explorar", "explora"), ("mirar", "mira"), ("practica_ayuda", "practica"),
-        ("proba_sola", "proba"), ("repaso", "repaso"), ("volve_tarea", "tarea"), ("cuento", "cuento"),
+        ("proba_sola", "proba"), ("repaso", "repaso"), ("volve_tarea", "tarea"), ("cuento_transparente", "cuento"),
     ]],
     # Fondos de cada estación (cabecera de la hoja)
     *[(f"{EST}/{o}.jpg", f"estaciones/{d}.webp", 1200) for o, d in [

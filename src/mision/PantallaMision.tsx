@@ -3,6 +3,7 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { MapaCamino } from '@/components/camino/MapaCamino'
 import type { Estacion as EstacionMapa } from '@/components/camino/tipos'
 import { Button } from '@/components/ui/button'
+import type { EjercicioDeUnidad } from '@/contenido'
 import type { Preferencias } from '@/perfil/perfil'
 import type { EstacionConEjercicios, Intento } from '@/storage/repositorioIntentos'
 import { Explora, Mira, VolveATuTarea } from './Estaciones'
@@ -11,16 +12,16 @@ import { EstacionCuento } from './Cuento'
 import { agregarRepasoSiHaceFalta, esTemaPreparado, temaPorId, type Mision, type ResultadoEjercicio } from './mision'
 import { TarjetaEjercicio } from './TarjetaEjercicio'
 import { useVoz } from './useVoz'
-import { clipsDeKaty } from '@/voz/catalogo'
+import { clipsDeKaty, CONSIGNA_KATY } from '@/voz/catalogo'
 
-const CONSIGNA_KATY = { completar: 'consigna-completar', ordenar: 'consigna-ordenar', 'encontrar-error': 'consigna-error' } as const
 
 type Props = {
   perfilId: string
   preferencias: Preferencias
   /** La Misión ya armada: de un tema preparado (armarMision) o de una unidad generada (armarMisionDeUnidad). */
   inicial: Mision
-  onIntento: (intento: Intento) => void
+  /** Cada ejercicio terminado. Va con el ejercicio entero, para anotar en el cuaderno lo que le costó. */
+  onIntento: (intento: Intento, ejercicio: EjercicioDeUnidad) => void
   /** Recibe el id del tema terminado. */
   onTerminar: (tema: string) => void
   onSalir: () => void
@@ -62,18 +63,21 @@ export function PantallaMision({ perfilId, preferencias, inicial, onIntento, onT
 
   function alTerminarEjercicio(resultado: ResultadoEjercicio, intentos: number) {
     const e = estacion.ejercicios[ejercicio]
-    onIntento({
-      id: crypto.randomUUID(),
-      perfilId,
-      ejercicioId: e.id,
-      tema: e.tema,
-      estacion: estacion.tipo as EstacionConEjercicios,
-      aciertoPrimerIntento: resultado.aciertoPrimerIntento,
-      intentos,
-      pistasUsadas: resultado.pistasUsadas,
-      resuelto: resultado.resuelto,
-      creadoEn: new Date().toISOString(),
-    })
+    onIntento(
+      {
+        id: crypto.randomUUID(),
+        perfilId,
+        ejercicioId: e.id,
+        tema: e.tema,
+        estacion: estacion.tipo as EstacionConEjercicios,
+        aciertoPrimerIntento: resultado.aciertoPrimerIntento,
+        intentos,
+        pistasUsadas: resultado.pistasUsadas,
+        resuelto: resultado.resuelto,
+        creadoEn: new Date().toISOString(),
+      },
+      e,
+    )
     const deEstaEstacion = [...resultados, resultado]
     if (ejercicio < estacion.ejercicios.length - 1) {
       setResultados(deEstaEstacion)

@@ -1,4 +1,4 @@
-import { Camera, Check, Cloud, CloudOff, Info, LoaderCircle, Settings } from 'lucide-react'
+import { BookOpen, Camera, Check, Cloud, CloudOff, Info, LoaderCircle, Settings } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Katy } from '@/components/katy/Katy'
 import { Button } from '@/components/ui/button'
@@ -25,6 +25,9 @@ type Props = {
   misTemas: readonly MiTema[]
   onElegirMiTema: (id: string) => void
   onCargarTarea: () => void
+  /** "Mi cuaderno de repaso": cuántas cosas tocan hoy, o null si el cuaderno está vacío. */
+  paraRepasarHoy: number | null
+  onRepasar: () => void
 }
 
 export type MiTema = { id: string; tema: string; titulo: string; nombreEs: string }
@@ -66,7 +69,18 @@ function TarjetaTema({
 }
 
 // Pantalla de inicio de la alumna: lo primero es cargar la tarea; abajo, sus temas y los de siempre.
-export function Inicio({ perfil, estadoNube, onModoAdulto, temasHechos, onElegirTema, misTemas, onElegirMiTema, onCargarTarea }: Props) {
+export function Inicio({
+  perfil,
+  estadoNube,
+  onModoAdulto,
+  temasHechos,
+  onElegirTema,
+  misTemas,
+  onElegirMiTema,
+  onCargarTarea,
+  paraRepasarHoy,
+  onRepasar,
+}: Props) {
   const Icono = estadoNube === 'guardado' ? Cloud : estadoNube === 'sincronizando' ? LoaderCircle : CloudOff
   return (
     <div className="mx-auto flex min-h-dvh max-w-3xl flex-col px-4 py-6 md:px-8">
@@ -94,6 +108,25 @@ export function Inicio({ perfil, estadoNube, onModoAdulto, temasHechos, onElegir
           <Camera aria-hidden="true" />
           Cargar mi tarea
         </Button>
+
+        {paraRepasarHoy !== null && (
+          <section aria-labelledby="mi-cuaderno" className="flex flex-col gap-2 rounded-3xl border-2 border-oro-luz/50 bg-noche/30 p-4">
+            <h2 id="mi-cuaderno" className="flex items-center gap-2 text-2xl">
+              <BookOpen aria-hidden="true" className="size-6" />
+              Mi cuaderno de repaso
+            </h2>
+            {paraRepasarHoy > 0 ? (
+              <>
+                <p className="text-lg">Hoy {paraRepasarHoy === 1 ? 'tenés 1 cosa' : `tenés ${paraRepasarHoy} cosas`} para repasar. Es un ratito.</p>
+                <Button variant="outline" onClick={onRepasar} className="self-start">
+                  Repasar ahora
+                </Button>
+              </>
+            ) : (
+              <p className="text-lg">Hoy no toca nada. Lo que practicaste vuelve en unos días.</p>
+            )}
+          </section>
+        )}
 
         {misTemas.length > 0 && (
           <section aria-labelledby="mis-temas" className="flex flex-col gap-3">

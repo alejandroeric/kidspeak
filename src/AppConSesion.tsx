@@ -1,10 +1,13 @@
 import { MotionConfig } from 'motion/react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { salir } from '@/auth/acciones'
+import { anotar, EJERCICIOS_SIN_RELOJ, elegirEjercicios, leCostoEjercicio, tocanHoy, type ItemCuaderno } from '@/cuaderno/cuaderno'
+import { PantallaCuaderno } from '@/cuaderno/PantallaCuaderno'
+import type { EjercicioDeUnidad } from '@/contenido'
 import { Button } from '@/components/ui/button'
 import { supabase } from '@/lib/supabase'
 import { PantallaMision } from '@/mision/PantallaMision'
-import { armarMision, armarMisionDeUnidad, esTemaPreparado, type Mision } from '@/mision/mision'
+import { armarMision, armarMisionDeUnidad, BANCO_PREPARADO, esTemaPreparado, type Banco, type Mision } from '@/mision/mision'
 import { desmarcarTemaHecho, leerTemasHechos, marcarTemaHecho } from '@/mision/progreso'
 import { perfilVacio, type DatosPerfil, type Perfil } from '@/perfil/perfil'
 import { Candado } from '@/pantallas/Candado'
@@ -14,13 +17,14 @@ import { nombreEsDeUnidad, tituloDeUnidad } from '@/unidades/titulos'
 import { FormPerfil } from '@/pantallas/FormPerfil'
 import { Inicio, type EstadoNube } from '@/pantallas/Inicio'
 import { Mensaje } from '@/pantallas/Mensaje'
-import { crearFuenteIntentosSupabase, crearFuenteSupabase } from '@/storage/fuenteSupabase'
+import { crearFuenteCuadernoSupabase, crearFuenteIntentosSupabase, crearFuenteSupabase } from '@/storage/fuenteSupabase'
+import { crearRepositorioCuaderno } from '@/storage/repositorioCuaderno'
 import { crearRepositorioIntentos, type Intento } from '@/storage/repositorioIntentos'
 import { crearRepositorioPerfiles } from '@/storage/repositorioPerfiles'
 import { crearServicioUnidades, type ServicioUnidades, type UnidadGuardada } from '@/unidades/servicio'
 
 type Acceso = 'verificando' | 'si' | 'no'
-type Vista = 'alumna' | 'candado' | 'adulto' | 'cargar'
+type Vista = 'alumna' | 'candado' | 'adulto' | 'cargar' | 'cuaderno'
 
 const claveMiembro = (id: string) => `kidspeak-miembro-${id}`
 
@@ -42,6 +46,7 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
   const unidadesSrv = useMemo(() => servicioUnidades ?? crearServicioUnidades(supabase), [servicioUnidades])
   const repo = useMemo(() => crearRepositorioPerfiles(usuarioId, crearFuenteSupabase(supabase)), [usuarioId])
   const repoIntentos = useMemo(() => crearRepositorioIntentos(usuarioId, crearFuenteIntentosSupabase(supabase)), [usuarioId])
+  const repoCuaderno = useMemo(() => crearRepositorioCuaderno(usuarioId, crearFuenteCuadernoSupabase(supabase)), [usuarioId])
   const [acceso, setAcceso] = useState<Acceso>('verificando')
   const [perfil, setPerfil] = useState<Perfil | null | undefined>(undefined)
   const [nube, setNube] = useState<EstadoNube>('sincronizando')
@@ -49,15 +54,22 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
   const [mision, setMision] = useState<{ clave: string; mision: Mision } | null>(null)
   /** null mientras no hay conexión (y nada guardado). */
   const [unidades, setUnidades] = useState<UnidadGuardada[] | null>(null)
+  /** "Mi cuaderno de repaso" del perfil: la copia de la compu, al día después de sincronizar. */
+  const [cuaderno, setCuaderno] = useState<ItemCuaderno[]>([])
+  /** El entrenamiento en curso: se arma al abrirlo y no cambia mientras dura. */
+  const [entrenamiento, setEntrenamiento] = useState<{ ejercicios: EjercicioDeUnidad[]; pendientes: ItemCuaderno[]; banco: Banco } | null>(null)
 
   const sincronizar = useCallback(async () => {
     setNube('sincronizando')
     const r = await repo.sincronizar()
     const ri = await repoIntentos.sincronizar()
-    setPerfil(await repo.obtener())
-    const pendientes = (await repo.cantidadPendientes()) + (await repoIntentos.cantidadPendientes())
-    setNube(r === 'ok' && ri === 'ok' && pendientes === 0 ? 'guardado' : 'sin-conexion')
-  }, [repo, repoIntentos])
+    const rc = await repoCuaderno.sincronizar()
+    const p = await repo.obtener()
+    setPerfil(p)
+    if (p) setCuaderno(await repoCuaderno.obtener(p.id))
+    const pendientes = (await repo.cantidadPendientes()) + (await repoIntentos.cantidadPendientes()) + (await repoCuaderno.cantidadPendientes())
+    setNube(r === 'ok' && ri === 'ok' && rc === 'ok' && pendientes === 0 ? 'guardado' : 'sin-conexion')
+  }, [repo, repoIntentos, repoCuaderno])
 
   useEffect(() => {
     let vigente = true
@@ -66,7 +78,10 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
       setAcceso(ok ? 'si' : 'no')
       if (!ok) return
       const local = await repo.obtener() // primero lo local: la app arranca aunque no haya internet
-      if (vigente && local) setPerfil(local)
+      if (vigente && local) {
+        setPerfil(local)
+        setCuaderno(await repoCuaderno.obtener(local.id))
+      }
       await sincronizar()
     })
     const alVolver = () => void sincronizar()
@@ -75,7 +90,7 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
       vigente = false
       window.removeEventListener('online', alVolver)
     }
-  }, [usuarioId, repo, sincronizar])
+  }, [usuarioId, repo, repoCuaderno, sincronizar])
 
   // Preferencias que afectan a toda la app.
   const letraGrande = perfil?.preferencias.letraGrande ?? false
@@ -126,9 +141,34 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
   // Lectura chica de localStorage: se hace en cada render y siempre está al día.
   const temasHechos = perfilId ? leerTemasHechos(perfilId) : []
 
-  // Cada intento se guarda primero en la compu; después se intenta subir.
-  async function registrarIntento(intento: Intento) {
+  /** Todo lo que se puede practicar: lo preparado y lo de las tareas cargadas. */
+  function bancoCompleto(): Banco {
+    const generadas = (unidades ?? []).flatMap((u) => (u.unidad ? [u.unidad] : []))
+    return {
+      ejercicios: [...BANCO_PREPARADO.ejercicios, ...generadas.flatMap((u) => u.ejercicios)],
+      estrategias: [...BANCO_PREPARADO.estrategias, ...generadas.flatMap((u) => u.estrategias)],
+    }
+  }
+
+  function abrirCuaderno() {
+    const pendientes = tocanHoy(cuaderno)
+    const banco = bancoCompleto()
+    const maximo = perfil?.preferencias.relojRepaso ? Infinity : EJERCICIOS_SIN_RELOJ
+    setEntrenamiento({ ejercicios: elegirEjercicios(pendientes, banco.ejercicios, maximo), pendientes, banco })
+    setVista('cuaderno')
+  }
+
+  /** Guarda en el cuaderno (en la compu primero) y lo deja al día en pantalla. */
+  async function guardarEnCuaderno(cambios: ItemCuaderno[]) {
+    if (cambios.length === 0) return
+    await repoCuaderno.guardar(cambios)
+    setCuaderno((antes) => [...antes.filter((i) => !cambios.some((c) => c.id === i.id)), ...cambios])
+  }
+
+  // Cada intento se guarda primero en la compu; después se intenta subir. Si le costó, va al cuaderno.
+  async function registrarIntento(intento: Intento, ejercicio: EjercicioDeUnidad) {
     await repoIntentos.registrar(intento)
+    if (leCostoEjercicio(intento)) await guardarEnCuaderno(anotar(cuaderno, ejercicio, intento.perfilId))
     void sincronizar()
   }
 
@@ -203,12 +243,26 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
           perfilId={perfil.id}
           preferencias={perfil.preferencias}
           inicial={mision.mision}
-          onIntento={(i) => void registrarIntento(i)}
+          onIntento={(i, e) => void registrarIntento(i, e)}
           onTerminar={(t) => {
             marcarTemaHecho(perfil.id, t)
             setMision(null)
           }}
           onSalir={() => setMision(null)}
+        />
+      )
+    if (vista === 'cuaderno' && entrenamiento)
+      return (
+        <PantallaCuaderno
+          preferencias={perfil.preferencias}
+          {...entrenamiento}
+          onRepasado={(cambios) => {
+            void guardarEnCuaderno(cambios).then(() => sincronizar())
+          }}
+          onSalir={() => {
+            setEntrenamiento(null)
+            setVista('alumna')
+          }}
         />
       )
     if (vista === 'cargar')
@@ -242,6 +296,8 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
           if (u) abrirMision(misionDe(u), u.id)
         }}
         onCargarTarea={() => setVista('cargar')}
+        paraRepasarHoy={cuaderno.some((i) => !i.aprendido) ? tocanHoy(cuaderno).length : null}
+        onRepasar={abrirCuaderno}
       />
     )
   })()

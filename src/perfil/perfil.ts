@@ -34,7 +34,12 @@ export type Preferencias = {
   velocidad: 'normal' | 'lenta'
   bajoEstimulo: boolean
   letraGrande: boolean
+  /** Reloj del Entrenamiento Rápido del cuaderno, en minutos. 0: sin reloj (hasta 6 ejercicios). */
+  relojRepaso: RelojRepaso
 }
+
+export const OPCIONES_RELOJ = [0, 3, 5, 10] as const
+export type RelojRepaso = (typeof OPCIONES_RELOJ)[number]
 
 export type Perfil = {
   id: string
@@ -55,6 +60,7 @@ export const PREFERENCIAS_INICIALES: Preferencias = {
   velocidad: 'normal',
   bajoEstimulo: false,
   letraGrande: false,
+  relojRepaso: 0,
 }
 
 export type DatosPerfil = Omit<Perfil, 'id' | 'actualizadoEn'>

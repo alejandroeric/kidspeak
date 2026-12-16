@@ -13,10 +13,12 @@ import {
   INTERESES,
   NIVELES,
   NOMBRE_NIVEL,
+  OPCIONES_RELOJ,
   validarPerfil,
   type DatosPerfil,
   type ErroresPerfil,
   type Habilidad,
+  type RelojRepaso,
 } from '@/perfil/perfil'
 
 const NOMBRE_HABILIDAD: Record<Habilidad, string> = {
@@ -201,6 +203,22 @@ export function FormPerfil({ inicial, titulo, textoGuardar, onGuardar, onCancela
               >
                 <option value="normal">Normal</option>
                 <option value="lenta">Lenta (Tortuga)</option>
+              </select>
+            )}
+          </Campo>
+          <Campo id="reloj" etiqueta="Reloj del cuaderno de repaso" ayuda="Sin reloj, el repaso tiene hasta 6 ejercicios.">
+            {(p) => (
+              <select
+                {...p}
+                value={datos.preferencias.relojRepaso}
+                onChange={(e) => cambiar('preferencias', { ...datos.preferencias, relojRepaso: Number(e.target.value) as RelojRepaso })}
+                className={claseControl}
+              >
+                {OPCIONES_RELOJ.map((m) => (
+                  <option key={m} value={m}>
+                    {m === 0 ? 'Sin reloj' : `${m} minutos`}
+                  </option>
+                ))}
               </select>
             )}
           </Campo>
