@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { crearReproductor, elegirVoz } from './reproductor'
+import { crearReproductor, elegirVoz, paraLaVozEnCastellano } from './reproductor'
 
 // Un <audio> de mentira, para ver qué se pidió y disparar el final o un error a mano.
 class AudioFalso {
@@ -129,5 +129,15 @@ describe('elegirVoz', () => {
   it('si solo hay voces de hombre, usa una igual; si no hay del idioma, ninguna', () => {
     expect(elegirVoz([voz('Microsoft Raul - Spanish (Mexico)', 'es-MX')], 'es', 'en-US')?.name).toMatch(/Raul/)
     expect(elegirVoz([voz('Microsoft David', 'en-US')], 'es', 'en-US')).toBeUndefined()
+  })
+})
+
+describe('paraLaVozEnCastellano', () => {
+  it('"usás" y "usá" no se leen como la sigla USA; el resto queda igual', () => {
+    expect(paraLaVozEnCastellano('Cuando hay UNA cosa (a, an, one), usás there is.')).toBe('Cuando hay UNA cosa (a, an, one), uzás there is.')
+    expect(paraLaVozEnCastellano('Usá there are.')).toBe('Uzá there are.')
+    expect(paraLaVozEnCastellano('Se usa para lo que pasa siempre. Causás, usamos, músas.')).toBe(
+      'Se usa para lo que pasa siempre. Causás, usamos, músas.',
+    )
   })
 })

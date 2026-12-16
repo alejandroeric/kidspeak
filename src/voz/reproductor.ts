@@ -19,6 +19,15 @@ const MUJER =
   /\b(sabina|helena|laura|elvira|dalia|paloma|elena|paulina|m[oó]nica|marisol|soledad|ximena|luc[ií]a|zira|aria|jenny|michelle|samantha|karen|moira|tessa|susan|hazel|libby|sonia|serena|fiona|victoria|female)\b|^google (?!.*male)/i
 const VARON = /\b(ra[uú]l|pablo|jorge|juan|diego|[aá]lvaro|david|mark|daniel|alex|fred|guy|george|ryan|thomas|male)\b/i
 
+/**
+ * Palabras en castellano que las voces "multilingües" de la compu confunden con una sigla y deletrean
+ * ("usás" parece "USA" + s). Se le dicen escritas de otra forma que suena igual; en pantalla no cambian.
+ */
+const DECIR_ASI: [RegExp, string][] = [[/(?<!\p{L})(u)s(á|ás)(?!\p{L})/giu, '$1z$2']]
+
+/** El texto tal como se lo damos a la voz en castellano. */
+export const paraLaVozEnCastellano = (texto: string) => DECIR_ASI.reduce((t, [patron, cambio]) => t.replace(patron, cambio), texto)
+
 /** Voz de la compu para un idioma: primero de mujer; después, la variante preferida del idioma. */
 export function elegirVoz(voces: readonly SpeechSynthesisVoice[], idioma: 'es' | 'en', acento: string): SpeechSynthesisVoice | undefined {
   const variantes = idioma === 'en' ? [acento.toLowerCase()] : ['es-ar', 'es-419', 'es-us', 'es-mx']
@@ -53,7 +62,7 @@ export function crearReproductor(): Reproductor {
     if (!hayVozDeLaCompu()) return alTerminar()
     const voces = speechSynthesis.getVoices()
     const voz = elegirVoz(voces, clip.idioma === 'en' ? 'en' : 'es', acento)
-    const frase = new SpeechSynthesisUtterance(clip.texto)
+    const frase = new SpeechSynthesisUtterance(clip.idioma === 'en' ? clip.texto : paraLaVozEnCastellano(clip.texto))
     frase.lang = voz?.lang ?? (clip.idioma === 'en' ? acento : 'es-AR')
     if (voz) frase.voice = voz
     frase.rate = clip.lento ? TASA_COMPU.lenta : TASA_COMPU.normal
