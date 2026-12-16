@@ -1,5 +1,5 @@
 import type { EjercicioDeUnidad, EstrategiaDeUnidad, TemaDeUnidad } from '@/contenido'
-import { oracionCompleta } from '@/mision/mision'
+import { oracionCompleta, otraFormaDe } from '@/mision/mision'
 import { PEDAGOGIA_BASE } from '../../supabase/functions/_shared/curriculo/index.ts'
 
 // Katy adaptativa (Etapa 7): qué ayuda da "¿No entendí?" y en qué orden. Todo lo decide el código
@@ -81,16 +81,12 @@ function distancia(a: string, b: string): number {
 }
 
 /** Misma raíz, otra terminación: play / plays, swim / swims, watch / watches. */
-const otraTerminacion = (dada: string, bien: string) => {
-  const [corta, larga] = dada.length < bien.length ? [dada, bien] : [bien, dada]
-  return corta.length >= 2 && larga.startsWith(corta) && /^(s|es|ing|ed|d)$/.test(larga.slice(corta.length))
-}
 
 function errorDePalabra(dada: string, correctas: string[], opciones: string[] = []): TipoError | undefined {
   const d = sinTilde(dada)
   if (!d) return undefined
   const bien = correctas.map(sinTilde)
-  if (bien.some((b) => otraTerminacion(d, b))) return 'forma-del-verbo'
+  if (bien.some((b) => otraFormaDe(d, b))) return 'forma-del-verbo'
   // "Casi" escrita: 1 letra de diferencia (2 en palabras largas). Así "am" por "is" no cuenta como ortografía.
   if (bien.some((b) => distancia(d, b) <= Math.max(1, Math.floor(b.length / 4)))) return 'ortografia'
   if (opciones.map(sinTilde).includes(d)) return 'palabra-equivocada'

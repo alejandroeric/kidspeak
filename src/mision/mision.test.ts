@@ -84,7 +84,23 @@ describe('corrección', () => {
       const opciones = opcionesDeCorreccion(e)
       expect(opciones, e.id).toContain(e.correccion)
       expect(opciones.map((o) => o.toLowerCase()), e.id).not.toContain(e.palabras[e.indiceError].toLowerCase())
+      expect(new Set(opciones.map((o) => o.toLowerCase())).size, e.id).toBe(opciones.length)
+      // 4 opciones, salvo que el tema no tenga más palabras que no puedan ir bien también (preposiciones).
+      expect(opciones.length, e.id).toBeGreaterThanOrEqual(e.tema === 'preposiciones' ? 3 : 4)
+      expect(opciones.length, e.id).toBeLessThanOrEqual(4)
     }
+  })
+  it('las opciones son formas de la misma palabra y nunca otra que también iría bien', () => {
+    const buscar = (id: string) => EJERCICIOS.find((e) => e.id === id) as Extract<(typeof EJERCICIOS)[number], { tipo: 'encontrar-error' }>
+    // He are my brother → is: las otras formas de to be, pero no "isn't" (también iría bien).
+    expect([...opcionesDeCorreccion(buscar('tb-e1'))].sort()).toEqual(['am', "aren't", 'be', 'is'])
+    // Has they got a car? → Have: en mayúscula como la correcta, y sin "Haven't".
+    const hg = opcionesDeCorreccion(buscar('hg-e2'))
+    expect(hg).toContain('Have')
+    expect(hg.every((o) => /^[A-Z]/.test(o))).toBe(true)
+    expect(hg).not.toContain("Haven't")
+    // The apple is in the table → on: "under" también iría bien ("is under the" en otro ejercicio).
+    expect(opcionesDeCorreccion(buscar('pr-e1'))).not.toContain('under')
   })
 })
 

@@ -1,8 +1,9 @@
-import { useState, type FormEvent } from 'react'
+import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import type { EjercicioDeUnidad as Ejercicio } from '@/contenido'
 import { cn } from '@/lib/utils'
 import { corregirCompletar, normalizar, ordenEstable } from '../mision'
+import { OEscribila } from './OEscribila'
 
 type Props = {
   ejercicio: Extract<Ejercicio, { tipo: 'completar' }>
@@ -14,7 +15,6 @@ type Props = {
 // Oración con un hueco: se toca una opción o se escribe la palabra.
 export function Completar({ ejercicio, resuelto, onIntento }: Props) {
   const [probadas, setProbadas] = useState<string[]>([])
-  const [escrita, setEscrita] = useState('')
   const [antes, despues] = ejercicio.oracion.split('___')
   const opciones = ordenEstable(ejercicio.opciones, ejercicio.id)
   const respuesta = ejercicio.respuestas[0]
@@ -23,11 +23,6 @@ export function Completar({ ejercicio, resuelto, onIntento }: Props) {
     const correcto = corregirCompletar(ejercicio.respuestas, texto)
     if (!correcto) setProbadas((p) => [...p, normalizar(texto)])
     onIntento(correcto, texto)
-  }
-
-  function alEscribir(e: FormEvent) {
-    e.preventDefault()
-    if (escrita.trim()) probar(escrita)
   }
 
   return (
@@ -66,23 +61,7 @@ export function Completar({ ejercicio, resuelto, onIntento }: Props) {
               )
             })}
           </div>
-          <form onSubmit={alEscribir} className="flex flex-wrap items-end gap-3">
-            <label className="flex flex-col gap-1 text-sm text-tinta-suave">
-              O escribila
-              <input
-                value={escrita}
-                onChange={(e) => setEscrita(e.target.value)}
-                lang="en"
-                autoComplete="off"
-                autoCapitalize="none"
-                spellCheck={false}
-                className="h-12 w-40 rounded-lg border-2 border-tinta bg-superficie px-3 font-titulo text-lg text-tinta focus-visible:ring-4 focus-visible:ring-amarillo focus-visible:outline-none"
-              />
-            </label>
-            <Button type="submit" variant="secondary" size="sm" disabled={!escrita.trim()}>
-              Comprobar
-            </Button>
-          </form>
+          <OEscribila onEscribir={probar} />
         </>
       )}
     </div>

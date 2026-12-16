@@ -127,6 +127,28 @@ describe('TarjetaEjercicio', () => {
     expect(palabras[otra]).toBeDisabled()
     expect(opcionesDeCorreccion(e)).toContain(e.correccion)
   })
+
+  it('encontrar el error: muestra 4 opciones y la corrección también se puede escribir', () => {
+    const e = EJERCICIOS.find((x): x is Extract<Ejercicio, { tipo: 'encontrar-error' }> => x.tipo === 'encontrar-error')!
+    const onTerminado = vi.fn()
+    render(
+      <TarjetaEjercicio
+        ejercicio={e}
+        conAyuda
+        numero={1}
+        total={3}
+        decir={vi.fn()}
+        reproducir={vi.fn()}
+        idiomaKaty="ambos"
+        onTerminado={onTerminado}
+      />,
+    )
+    fireEvent.click(within(screen.getByRole('group', { name: 'Palabras de la oración' })).getAllByRole('button')[e.indiceError])
+    expect(within(screen.getByRole('group', { name: '¿Cómo va bien?' })).getAllByRole('button')).toHaveLength(4)
+    fireEvent.change(screen.getByLabelText('O escribila'), { target: { value: ` ${e.correccion.toUpperCase()} ` } })
+    fireEvent.click(screen.getByRole('button', { name: 'Comprobar' }))
+    expect(screen.getByText('Así queda bien.')).toBeInTheDocument()
+  })
 })
 
 describe('TarjetaEjercicio: lo que dice Katy', () => {

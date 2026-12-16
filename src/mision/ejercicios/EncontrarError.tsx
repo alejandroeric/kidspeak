@@ -4,6 +4,7 @@ import type { EjercicioDeUnidad as Ejercicio } from '@/contenido'
 import { cn } from '@/lib/utils'
 import { useBanco } from '../contextoBanco'
 import { normalizar, opcionesDeCorreccion } from '../mision'
+import { OEscribila } from './OEscribila'
 
 type Props = {
   ejercicio: Extract<Ejercicio, { tipo: 'encontrar-error' }>
@@ -12,7 +13,7 @@ type Props = {
   onIntento: (correcto: boolean, respuesta?: string) => void
 }
 
-// Dos pasos: tocar la palabra que está mal y después elegir cómo va.
+// Dos pasos: tocar la palabra que está mal y después elegir (o escribir) cómo va.
 export function EncontrarError({ ejercicio, resuelto, onIntento }: Props) {
   const banco = useBanco()
   const [encontrada, setEncontrada] = useState(false)
@@ -30,7 +31,7 @@ export function EncontrarError({ ejercicio, resuelto, onIntento }: Props) {
 
   function corregir(opcion: string) {
     const correcto = normalizar(opcion) === normalizar(ejercicio.correccion)
-    if (!correcto) setCorreccionesProbadas((p) => [...p, opcion])
+    if (!correcto) setCorreccionesProbadas((p) => [...p, normalizar(opcion)])
     onIntento(correcto, opcion)
   }
 
@@ -71,24 +72,27 @@ export function EncontrarError({ ejercicio, resuelto, onIntento }: Props) {
       </div>
 
       {encontrada && !resuelto && (
-        <div role="group" aria-label="¿Cómo va bien?" className="flex flex-wrap gap-3">
-          {opcionesDeCorreccion(ejercicio, banco.ejercicios).map((opcion) => {
-            const yaProbada = correccionesProbadas.includes(opcion)
-            return (
-              <Button
-                key={opcion}
-                variant="outline"
-                size="lg"
-                lang="en"
-                disabled={yaProbada}
-                onClick={() => corregir(opcion)}
-                className={cn('min-w-24', yaProbada && 'border-dashed shadow-none')}
-              >
-                {opcion}
-              </Button>
-            )
-          })}
-        </div>
+        <>
+          <div role="group" aria-label="¿Cómo va bien?" className="flex flex-wrap gap-3">
+            {opcionesDeCorreccion(ejercicio, banco.ejercicios).map((opcion) => {
+              const yaProbada = correccionesProbadas.includes(normalizar(opcion))
+              return (
+                <Button
+                  key={opcion}
+                  variant="outline"
+                  size="lg"
+                  lang="en"
+                  disabled={yaProbada}
+                  onClick={() => corregir(opcion)}
+                  className={cn('min-w-24', yaProbada && 'border-dashed shadow-none')}
+                >
+                  {opcion}
+                </Button>
+              )
+            })}
+          </div>
+          <OEscribila onEscribir={corregir} />
+        </>
       )}
     </div>
   )

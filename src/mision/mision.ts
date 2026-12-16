@@ -147,18 +147,86 @@ export function corregirOrdenar(correctos: readonly string[], armados: readonly 
 }
 
 /** Opciones para corregir la palabra con error: la corrección y otras formas del mismo tema. */
+/** Misma raíz, otra terminación: play / plays / playing / played, go / goes. */
+export function otraFormaDe(a: string, b: string): boolean {
+  const [corta, larga] = a.length < b.length ? [a, b] : [b, a]
+  return corta.length >= 2 && larga.startsWith(corta) && /^(s|es|ing|ed|d)$/.test(larga.slice(corta.length))
+}
+
+/** Las formas de to be: entre sí son "otra forma de la misma palabra" (la negación de la correcta se saca aparte). */
+const TO_BE = ['am', 'is', 'are', 'be', "isn't", "aren't"]
+
+const palabrasDe = (e: EjercicioDeUnidad): string[] =>
+  e.tipo === 'completar'
+    ? [...e.opciones, ...e.respuestas]
+    : e.tipo === 'encontrar-error'
+      ? [...e.palabras, e.correccion]
+      : e.bloques.flatMap((b) => b.texto.split(' '))
+
+/** La palabra de antes y la de después del hueco (o de la palabra con error), para comparar oraciones. */
+function contextoDelHueco(e: EjercicioDeUnidad): string | undefined {
+  // am, is y are cuentan igual: "is ___ the" y "are ___ the" son el mismo lugar para una preposición.
+  const comoPalabra = (p: string) => (TO_BE.includes(p) ? 'be' : p)
+  const palabras = (t: string) =>
+    t
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((p) => comoPalabra(normalizar(p.replace(/[.,!?]/g, ''))))
+  if (e.tipo === 'completar') {
+    const [antes, despues] = e.oracion.split('___')
+    return `${palabras(antes).at(-1) ?? ''}|${palabras(despues)[0] ?? ''}`
+  }
+  if (e.tipo === 'encontrar-error') {
+    const p = e.palabras.map((x) => comoPalabra(normalizar(x)))
+    return `${p[e.indiceError - 1] ?? ''}|${p[e.indiceError + 1] ?? ''}`
+  }
+  return undefined
+}
+
+/**
+ * Las 4 opciones para corregir la palabra equivocada: la correcta y 3 que se le parecen.
+ * Primero otras formas de la misma palabra que aparezcan en el banco (plays → play, playing);
+ * después palabras del mismo tema que el contenido ya usa como respuesta equivocada (las opciones
+ * incorrectas de completar y las palabras con error), salvo las que son correctas en otro ejercicio
+ * con las mismas palabras alrededor: así ninguna opción puede ser también correcta.
+ * Nunca la palabra equivocada de la oración. Sin azar: el mismo ejercicio muestra siempre las mismas.
+ */
 export function opcionesDeCorreccion(
   ejercicio: Extract<EjercicioDeUnidad, { tipo: 'encontrar-error' }>,
   banco: readonly EjercicioDeUnidad[] = BANCO_PREPARADO.ejercicios,
 ): string[] {
   const malo = normalizar(ejercicio.palabras[ejercicio.indiceError])
   const bueno = normalizar(ejercicio.correccion)
-  const delTema = banco.filter((e) => e.tema === ejercicio.tema && e.tipo === 'completar').flatMap((e) => (e.tipo === 'completar' ? e.opciones : []))
-  const distractores = [...new Set(delTema.map(normalizar))].filter((o) => o !== bueno && o !== malo)
-  // Siempre la misma opción para el mismo ejercicio (sin azar): elegida por largo parecido.
-  const distractor = distractores.sort((a, b) => Math.abs(a.length - bueno.length) - Math.abs(b.length - bueno.length))[0]
-  const opciones = distractor ? [ejercicio.correccion, distractor] : [ejercicio.correccion]
-  return ordenEstable(opciones, ejercicio.id)
+  // La forma contraria también podría ir bien (hasn't / has, can / can't): nunca como opción.
+  const sinNegar = (o: string) => (o === "can't" ? 'can' : o.replace(/n't$/, ''))
+  const util = (o: string) => /^[a-z']+$/.test(o) && o !== bueno && o !== malo && sinNegar(o) !== sinNegar(bueno)
+  const porLargo = (lista: string[]) =>
+    lista.sort((a, b) => Math.abs(a.length - bueno.length) - Math.abs(b.length - bueno.length) || a.localeCompare(b))
+
+  const todas = [...new Set(banco.flatMap(palabrasDe).map(normalizar))]
+  const deToBe = TO_BE.includes(bueno) ? TO_BE : []
+  const formas = porLargo([...new Set([...todas, ...deToBe])].filter((o) => util(o) && (otraFormaDe(o, bueno) || deToBe.includes(o))))
+  const delTema = banco
+    .filter((e) => e.tema === ejercicio.tema)
+    .flatMap((e) =>
+      e.tipo === 'completar' ? e.opciones.filter((o) => !e.respuestas.includes(o)) : e.tipo === 'encontrar-error' ? [e.palabras[e.indiceError]] : [],
+    )
+  // Lo que en otro ejercicio del tema es correcto con las mismas palabras alrededor del hueco
+  // podría ir bien también acá ("is ___ the table": under). Con otras palabras alrededor, no ("in front ___").
+  const alrededor = contextoDelHueco(ejercicio)
+  const correctasAca = new Set(
+    banco
+      .filter((e) => e.tema === ejercicio.tema && contextoDelHueco(e) === alrededor)
+      .flatMap((e) => (e.tipo === 'completar' ? e.respuestas : e.tipo === 'encontrar-error' ? [e.correccion] : []))
+      .map(normalizar),
+  )
+  const parecidas = porLargo([...new Set(delTema.map(normalizar))].filter((o) => util(o) && !correctasAca.has(o)))
+
+  const distractores = [...new Set([...formas, ...parecidas])].slice(0, 3)
+  // Si la correcta va en mayúscula (principio de oración), las otras también: que no se delate.
+  const mayuscula = /^[A-Z]/.test(ejercicio.correccion)
+  const comoLaCorrecta = (o: string) => (mayuscula ? o[0].toUpperCase() + o.slice(1) : o)
+  return ordenEstable([ejercicio.correccion, ...distractores.map(comoLaCorrecta)], ejercicio.id)
 }
 
 /** Mezcla determinista: el mismo ejercicio siempre muestra el mismo orden (los tests lo pueden prever). */
