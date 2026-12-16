@@ -2176,5 +2176,40 @@
       "es": "audio/katy/es/tema-previo.mp3",
       "en": "audio/katy/en/tema-previo.mp3"
     }
+  },
+  "como-tarea": {
+    "momento": "como-funciona",
+    "es": "Le sacás una foto a tu tarea de inglés y yo armo todo con ese tema.",
+    "archivos": {
+      "es": "audio/katy/es/como-tarea.mp3"
+    }
+  },
+  "como-mision": {
+    "momento": "como-funciona",
+    "es": "Después hacés la Misión: seis paradas para aprender el tema paso a paso.",
+    "archivos": {
+      "es": "audio/katy/es/como-mision.mp3"
+    }
+  },
+  "como-ayuda": {
+    "momento": "como-funciona",
+    "es": "Si algo no se entiende, tocás ¿No entendí? y te lo explico de otra forma.",
+    "archivos": {
+      "es": "audio/katy/es/como-ayuda.mp3"
+    }
+  },
+  "como-cuaderno": {
+    "momento": "como-funciona",
+    "es": "Lo que te costó vuelve a tu cuaderno otro día, hasta que te salga solito.",
+    "archivos": {
+      "es": "audio/katy/es/como-cuaderno.mp3"
+    }
+  },
+  "como-suena": {
+    "momento": "como-funciona",
+    "es": "Muy pronto vas a poder grabarte y escuchar cómo suena tu inglés.",
+    "archivos": {
+      "es": "audio/katy/es/como-suena.mp3"
+    }
   }
 }

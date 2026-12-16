@@ -22,5 +22,11 @@
   { "id": "te-ayudo", "momento": "ayuda", "es": "¿Te ayudo un poquito?", "en": "Shall I help you a little?" },
   { "id": "te-sirvio", "momento": "ayuda", "es": "¿Te sirvió?", "en": "Did that help?" },
   { "id": "ayuda-nueva", "momento": "ayuda", "es": "Pensé otra forma de explicártelo.", "en": "I thought of another way to explain it." },
-  { "id": "tema-previo", "momento": "ayuda", "es": "Esto se apoya en otro tema. Después lo repasamos juntas.", "en": "This builds on another topic. We'll review it together later." }
+  { "id": "tema-previo", "momento": "ayuda", "es": "Esto se apoya en otro tema. Después lo repasamos juntas.", "en": "This builds on another topic. We'll review it together later." },
+
+  { "id": "como-tarea", "momento": "como-funciona", "es": "Le sacás una foto a tu tarea de inglés y yo armo todo con ese tema." },
+  { "id": "como-mision", "momento": "como-funciona", "es": "Después hacés la Misión: seis paradas para aprender el tema paso a paso." },
+  { "id": "como-ayuda", "momento": "como-funciona", "es": "Si algo no se entiende, tocás ¿No entendí? y te lo explico de otra forma." },
+  { "id": "como-cuaderno", "momento": "como-funciona", "es": "Lo que te costó vuelve a tu cuaderno otro día, hasta que te salga solito." },
+  { "id": "como-suena", "momento": "como-funciona", "es": "Muy pronto vas a poder grabarte y escuchar cómo suena tu inglés." }
 ]

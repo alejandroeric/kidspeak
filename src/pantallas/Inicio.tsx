@@ -19,6 +19,8 @@ type Props = {
   perfil: Perfil
   estadoNube: EstadoNube
   onModoAdulto: () => void
+  /** El botón "i": abre "¿Cómo funciona?". */
+  onComoFunciona: () => void
   temasHechos: readonly string[]
   onElegirTema: (tema: IdTema) => void
   /** Temas que cargó la alumna (uno por tema, el más nuevo). */
@@ -73,6 +75,7 @@ export function Inicio({
   perfil,
   estadoNube,
   onModoAdulto,
+  onComoFunciona,
   temasHechos,
   onElegirTema,
   misTemas,
@@ -89,10 +92,15 @@ export function Inicio({
           <Icono aria-hidden="true" className="size-5" />
           {TEXTO_NUBE[estadoNube]}
         </p>
-        <Button variant="ghost" size="sm" onClick={onModoAdulto}>
-          <Settings aria-hidden="true" />
-          Modo adulto
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button variant="outline" size="icon" onClick={onComoFunciona} aria-label="¿Cómo funciona?" title="¿Cómo funciona?">
+            <Info aria-hidden="true" />
+          </Button>
+          <Button variant="ghost" size="sm" onClick={onModoAdulto}>
+            <Settings aria-hidden="true" />
+            Modo adulto
+          </Button>
+        </div>
       </header>
 
       <main className="flex flex-1 flex-col gap-8 py-8">
