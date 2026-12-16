@@ -2131,5 +2131,50 @@
       "es": "audio/katy/es/estacion-cuento.mp3",
       "en": "audio/katy/en/estacion-cuento.mp3"
     }
+  },
+  "que-parte": {
+    "momento": "ayuda",
+    "es": "¿Qué parte no entendiste?",
+    "en": "Which part didn't you get?",
+    "archivos": {
+      "es": "audio/katy/es/que-parte.mp3",
+      "en": "audio/katy/en/que-parte.mp3"
+    }
+  },
+  "te-ayudo": {
+    "momento": "ayuda",
+    "es": "¿Te ayudo un poquito?",
+    "en": "Shall I help you a little?",
+    "archivos": {
+      "es": "audio/katy/es/te-ayudo.mp3",
+      "en": "audio/katy/en/te-ayudo.mp3"
+    }
+  },
+  "te-sirvio": {
+    "momento": "ayuda",
+    "es": "¿Te sirvió?",
+    "en": "Did that help?",
+    "archivos": {
+      "es": "audio/katy/es/te-sirvio.mp3",
+      "en": "audio/katy/en/te-sirvio.mp3"
+    }
+  },
+  "ayuda-nueva": {
+    "momento": "ayuda",
+    "es": "Pensé otra forma de explicártelo.",
+    "en": "I thought of another way to explain it.",
+    "archivos": {
+      "es": "audio/katy/es/ayuda-nueva.mp3",
+      "en": "audio/katy/en/ayuda-nueva.mp3"
+    }
+  },
+  "tema-previo": {
+    "momento": "ayuda",
+    "es": "Esto se apoya en otro tema. Después lo repasamos juntas.",
+    "en": "This builds on another topic. We'll review it together later.",
+    "archivos": {
+      "es": "audio/katy/es/tema-previo.mp3",
+      "en": "audio/katy/en/tema-previo.mp3"
+    }
   }
 }

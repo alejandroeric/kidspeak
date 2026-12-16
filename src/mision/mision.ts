@@ -27,9 +27,9 @@ export type Estacion = {
   ejercicios: EjercicioDeUnidad[]
 }
 
-/** Ejercicios y ayudas de donde sale la Misión: lo preparado, más lo de la unidad si es generada. */
-export type Banco = { ejercicios: readonly EjercicioDeUnidad[]; estrategias: readonly EstrategiaDeUnidad[] }
-export const BANCO_PREPARADO: Banco = { ejercicios: EJERCICIOS, estrategias: ESTRATEGIAS }
+/** Ejercicios, ayudas y temas de donde sale la Misión: lo preparado, más lo de la unidad si es generada. */
+export type Banco = { ejercicios: readonly EjercicioDeUnidad[]; estrategias: readonly EstrategiaDeUnidad[]; temas: readonly TemaDeUnidad[] }
+export const BANCO_PREPARADO: Banco = { ejercicios: EJERCICIOS, estrategias: ESTRATEGIAS, temas: TEMAS }
 
 /** Un tema preparado (los 6 escritos a mano) o uno de una unidad que armó el servidor. Sin cuento, no hay estación de cuento. */
 export type Mision = { tema: TemaDeUnidad; estaciones: Estacion[]; banco: Banco; cuento?: CuentoDeUnidad }
@@ -90,7 +90,7 @@ export function armarMision(id: IdTema): Mision {
 export function armarMisionDeUnidad(unidad: Unidad): Mision {
   return misionCon(
     unidad.tema,
-    { ejercicios: [...EJERCICIOS, ...unidad.ejercicios], estrategias: [...ESTRATEGIAS, ...unidad.estrategias] },
+    { ejercicios: [...EJERCICIOS, ...unidad.ejercicios], estrategias: [...ESTRATEGIAS, ...unidad.estrategias], temas: [...TEMAS, unidad.tema] },
     unidad.cuento,
   )
 }

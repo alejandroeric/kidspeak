@@ -4,6 +4,8 @@ import type { FuentePerfiles } from './repositorioPerfiles'
 import type { FuenteIntentos, Intento } from './repositorioIntentos'
 import { idDe, type ItemCuaderno } from '@/cuaderno/cuaderno'
 import type { FuenteCuaderno } from './repositorioCuaderno'
+import type { Fuente } from './repositorioSincronizado'
+import { idDeAyuda, type AyudaQueSirve } from '@/katy/ayudasQueSirven'
 
 // Traduce entre la tabla kidspeak.perfiles (snake_case) y el Perfil de la app.
 
@@ -153,6 +155,50 @@ export function crearFuenteCuadernoSupabase(cliente: SupabaseClient<any, any, an
     async subir(items) {
       // adulto_id lo completa la base con auth.uid(); RLS controla que el perfil sea suyo.
       const { error } = await cliente.from('cuaderno').upsert(items.map(itemCuadernoAFila), { onConflict: 'perfil_id,tipo,tema,clave' })
+      if (error) throw error
+    },
+  }
+}
+
+// ---------- Ayudas de Katy que le sirvieron (kidspeak.ayudas_que_sirven) ----------
+
+type FilaAyuda = {
+  perfil_id: string
+  tema: string
+  tipo_error: AyudaQueSirve['tipoError']
+  escalon: AyudaQueSirve['escalon']
+  veces: number
+  actualizado_en: string
+}
+
+export const filaAAyuda = (f: FilaAyuda): AyudaQueSirve => ({
+  id: idDeAyuda(f.perfil_id, f.tema, f.tipo_error, f.escalon),
+  perfilId: f.perfil_id,
+  tema: f.tema,
+  tipoError: f.tipo_error,
+  escalon: f.escalon,
+  veces: f.veces,
+  actualizadoEn: new Date(f.actualizado_en).toISOString(),
+})
+
+export const ayudaAFila = (a: AyudaQueSirve): FilaAyuda => ({
+  perfil_id: a.perfilId,
+  tema: a.tema,
+  tipo_error: a.tipoError,
+  escalon: a.escalon,
+  veces: a.veces,
+  actualizado_en: a.actualizadoEn,
+})
+
+export function crearFuenteAyudasSupabase(cliente: SupabaseClient<any, any, any>): Fuente<AyudaQueSirve> {
+  return {
+    async traer() {
+      const { data, error } = await cliente.from('ayudas_que_sirven').select('perfil_id, tema, tipo_error, escalon, veces, actualizado_en')
+      if (error) throw error
+      return (data as FilaAyuda[]).map(filaAAyuda)
+    },
+    async subir(items) {
+      const { error } = await cliente.from('ayudas_que_sirven').upsert(items.map(ayudaAFila), { onConflict: 'perfil_id,tema,tipo_error,escalon' })
       if (error) throw error
     },
   }

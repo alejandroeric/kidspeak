@@ -9,7 +9,8 @@ import { ESTILO_FUNCION } from './bloques'
 type Props = {
   ejercicio: Extract<Ejercicio, { tipo: 'ordenar' }>
   resuelto: boolean
-  onIntento: (correcto: boolean) => void
+  /** `respuesta`: lo que eligió o escribió, para que Katy sepa qué tipo de error fue. */
+  onIntento: (correcto: boolean, respuesta?: string) => void
 }
 
 const TIPO_ARRASTRE = 'application/x-bloque'

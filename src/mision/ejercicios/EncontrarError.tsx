@@ -8,7 +8,8 @@ import { normalizar, opcionesDeCorreccion } from '../mision'
 type Props = {
   ejercicio: Extract<Ejercicio, { tipo: 'encontrar-error' }>
   resuelto: boolean
-  onIntento: (correcto: boolean) => void
+  /** `respuesta`: lo que eligió o escribió, para que Katy sepa qué tipo de error fue. */
+  onIntento: (correcto: boolean, respuesta?: string) => void
 }
 
 // Dos pasos: tocar la palabra que está mal y después elegir cómo va.
@@ -30,7 +31,7 @@ export function EncontrarError({ ejercicio, resuelto, onIntento }: Props) {
   function corregir(opcion: string) {
     const correcto = normalizar(opcion) === normalizar(ejercicio.correccion)
     if (!correcto) setCorreccionesProbadas((p) => [...p, opcion])
-    onIntento(correcto)
+    onIntento(correcto, opcion)
   }
 
   return (

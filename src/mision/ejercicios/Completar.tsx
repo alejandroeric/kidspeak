@@ -7,7 +7,8 @@ import { corregirCompletar, normalizar, ordenEstable } from '../mision'
 type Props = {
   ejercicio: Extract<Ejercicio, { tipo: 'completar' }>
   resuelto: boolean
-  onIntento: (correcto: boolean) => void
+  /** `respuesta`: lo que eligió o escribió, para que Katy sepa qué tipo de error fue. */
+  onIntento: (correcto: boolean, respuesta?: string) => void
 }
 
 // Oración con un hueco: se toca una opción o se escribe la palabra.
@@ -21,7 +22,7 @@ export function Completar({ ejercicio, resuelto, onIntento }: Props) {
   function probar(texto: string) {
     const correcto = corregirCompletar(ejercicio.respuestas, texto)
     if (!correcto) setProbadas((p) => [...p, normalizar(texto)])
-    onIntento(correcto)
+    onIntento(correcto, texto)
   }
 
   function alEscribir(e: FormEvent) {

@@ -1,6 +1,6 @@
-import { Lightbulb, Volume2 } from 'lucide-react'
+import { Frown, Lightbulb, Meh, MessageCircleQuestion, Smile, Volume2 } from 'lucide-react'
 import { motion } from 'motion/react'
-import { useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { Katy } from '@/components/katy/Katy'
 import type { Emocion } from '@/components/katy/emociones'
 import { Button } from '@/components/ui/button'
@@ -14,7 +14,22 @@ import { EncontrarError } from './ejercicios/EncontrarError'
 import { Ordenar } from './ejercicios/Ordenar'
 import { BotonAudio } from './BotonAudio'
 import type { Velocidad } from './useVoz'
-import { oracionCompleta, type ResultadoEjercicio } from './mision'
+import { oracionCompleta, temaAnteriorPreparado, temaPorId, type ResultadoEjercicio } from './mision'
+import type { ErrorAnotado } from '@/katy/ayudasQueSirven'
+import { useKaty } from '@/katy/contextoKaty'
+import {
+  ayudaDe,
+  CLIP_DE_ESCALON,
+  clasificarError,
+  escalonesDisponibles,
+  escalonParaError,
+  PARTES_DUDA,
+  siguienteEscalon,
+  type Ayuda,
+  type Escalon,
+  type PedidoAyuda,
+  type TipoError,
+} from '@/katy/escalera'
 import { ANIMOS, clipExplicacion, clipIngles, clipsDeKaty, FESTEJOS, turnar, type Clip, type IdiomaKaty } from '@/voz/catalogo'
 
 const CONSIGNA: Record<Ejercicio['tipo'], string> = {
@@ -36,6 +51,9 @@ type Props = {
   onTerminado: (resultado: ResultadoEjercicio, intentos: number) => void
 }
 
+/** Si se queda quieta este tiempo, Katy le ofrece ayuda sola. */
+export const ESPERA_PARA_OFRECER_MS = 45_000
+
 // Un ejercicio con todo lo que lo rodea: consigna, Katy, pista, aviso y "Siguiente".
 // Equivocarse nunca se marca en rojo: Katy piensa y aparece la pista amarilla.
 export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, reproducir, idiomaKaty, onTerminado }: Props) {
@@ -45,20 +63,97 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
   const [resuelto, setResuelto] = useState(false)
   const [pistaVisible, setPistaVisible] = useState(false)
   const [pistasUsadas, setPistasUsadas] = useState(0)
-  const [ayudas, setAyudas] = useState(0)
   const [emocion, setEmocion] = useState<Emocion>('contenta')
+  // Katy adaptativa: el panel "¿Qué parte no entendiste?", las ayudas dadas y qué tipo de error fue.
+  const [panelAbierto, setPanelAbierto] = useState(false)
+  const [dados, setDados] = useState<Escalon[]>([])
+  const [ayuda, setAyuda] = useState<Ayuda | null>(null)
+  const [calificada, setCalificada] = useState(false)
+  const [pensando, setPensando] = useState(false)
+  const [sinMasAyudas, setSinMasAyudas] = useState(false)
+  const [tipoError, setTipoError] = useState<TipoError>()
+  const [actividad, setActividad] = useState(0)
+  const textosDados = useRef<string[]>([])
+  const anotada = useRef<Escalon | null>(null)
 
-  const estrategias = useBanco().estrategias.filter((e) => e.tema === ejercicio.tema)
-  const estrategia = ayudas > 0 ? estrategias[(ayudas - 1) % estrategias.length] : undefined
+  const banco = useBanco()
+  const katy = useKaty()
+  const fuentes = { tema: banco.temas.find((t) => t.id === ejercicio.tema), estrategias: banco.estrategias, ejercicios: banco.ejercicios }
+  const errorAnotado: ErrorAnotado = tipoError ?? 'general'
 
   function mostrarPista() {
-    if (!pistaVisible) setPistasUsadas((n) => n + 1)
+    if (!pistaVisible) {
+      setPistasUsadas((n) => n + 1)
+      setDados((d) => [...d, 'pista'])
+      textosDados.current.push(ejercicio.pista)
+    }
     setPistaVisible(true)
   }
 
-  function onIntento(correcto: boolean) {
+  /** Anota que esta ayuda le sirvió (una sola vez por ayuda). Las de la IA no se anotan: no se repiten. */
+  function anotarSirvio(a: Ayuda | null) {
+    if (!a || a.escalon === 'ia' || anotada.current === a.escalon) return
+    anotada.current = a.escalon
+    katy.anotarQueSirvio(ejercicio.tema, errorAnotado, a.escalon)
+  }
+
+  function mostrarAyuda(a: Ayuda, clip: string) {
+    setAyuda(a)
+    setCalificada(false)
+    setPistasUsadas((n) => n + 1)
+    textosDados.current.push(a.texto)
+    setEmocion('contenta')
+    reproducir(clipsDeKaty(clip, idiomaKaty))
+  }
+
+  /** Sube un escalón (o el de su botón). Sin ayudas preparadas: una nueva de la IA; si tampoco, el tema previo. */
+  async function darAyuda(pedido: PedidoAyuda) {
+    setPanelAbierto(false)
+    const preferido = katy.preferida(ejercicio.tema, errorAnotado) ?? escalonParaError(tipoError)
+    const siguiente = siguienteEscalon(escalonesDisponibles(ejercicio, fuentes), dados, pedido, preferido)
+    if (siguiente === 'pista') return mostrarPista()
+    if (siguiente) {
+      setDados((d) => [...d, siguiente])
+      return mostrarAyuda(ayudaDe(siguiente, ejercicio, fuentes)!, CLIP_DE_ESCALON[siguiente])
+    }
+    if (sinMasAyudas) return
+    setPensando(true)
+    setEmocion('pensando')
+    const nueva = await katy.pedirAyudaNueva(ejercicio, textosDados.current)
+    setPensando(false)
+    if (nueva) return mostrarAyuda(nueva, 'ayuda-nueva')
+    setSinMasAyudas(true)
+    setAyuda(null)
+    reproducir(clipsDeKaty('tema-previo', idiomaKaty))
+  }
+
+  function calificar(como: 'si' | 'mas-o-menos' | 'no') {
+    setCalificada(true)
+    if (como === 'si') {
+      anotarSirvio(ayuda)
+      setEmocion('celebrando')
+    }
+    if (como === 'no') void darAyuda({})
+  }
+
+  // Si se queda quieta, Katy le ofrece ayuda sola (una vez por cada rato sin tocar nada).
+  const sinOfrecer = !conAyuda || resuelto || panelAbierto || pensando
+  const ofrecer = useEffectEvent(() => {
+    setPanelAbierto(true)
+    setEmocion('contenta')
+    reproducir(clipsDeKaty('te-ayudo', idiomaKaty))
+  })
+  useEffect(() => {
+    if (sinOfrecer) return
+    const espera = setTimeout(ofrecer, ESPERA_PARA_OFRECER_MS)
+    return () => clearTimeout(espera)
+  }, [sinOfrecer, actividad])
+
+  function onIntento(correcto: boolean, respuesta?: string) {
     setIntentos((n) => n + 1)
     if (correcto) {
+      anotarSirvio(ayuda) // acertó después de una ayuda: le sirvió
+      setPanelAbierto(false)
       setResuelto(true)
       setEmocion('celebrando')
       // Katy festeja (a la primera, o con una frase que va cambiando) y después suena la oración.
@@ -68,8 +163,12 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
     }
     const nuevos = errores + 1
     setErrores(nuevos)
+    setTipoError(clasificarError(ejercicio, respuesta) ?? tipoError)
     setEmocion('pensando')
-    if (conAyuda && nuevos >= 2) mostrarPista()
+    if (conAyuda && nuevos >= 2) {
+      mostrarPista()
+      setPanelAbierto(true) // falló dos veces: Katy le ofrece ayuda sola
+    }
     reproducir(clipsDeKaty(fraseDeAnimo(nuevos), idiomaKaty), { auto: true })
   }
 
@@ -80,11 +179,14 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
     return turnar(ANIMOS, nuevos)
   }
 
+  /** La primera vez deja la pista; siempre abre "¿Qué parte no entendiste?". */
   function noEntendi() {
-    setAyudas((n) => n + 1)
     setEmocion('confundida')
-    mostrarPista()
-    reproducir(clipsDeKaty(ayudas === 0 ? 'ayuda-pista' : 'otra-forma', idiomaKaty))
+    setPanelAbierto(true)
+    if (!pistaVisible) {
+      mostrarPista()
+      reproducir(clipsDeKaty('ayuda-pista', idiomaKaty))
+    } else reproducir(clipsDeKaty('que-parte', idiomaKaty))
   }
 
   const terminar = (resueltoFinal: boolean) =>
@@ -95,7 +197,12 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
   else if (errores > 0) aviso = conAyuda ? 'Casi. Probá otra vez.' : 'Casi. Probá otra vez o pasá al siguiente.'
 
   return (
-    <section aria-labelledby="consigna" className="flex flex-col gap-6">
+    <section
+      aria-labelledby="consigna"
+      className="flex flex-col gap-6"
+      onPointerDown={() => setActividad((n) => n + 1)}
+      onKeyDown={() => setActividad((n) => n + 1)}
+    >
       <div className="flex items-center gap-4">
         <motion.div key={emocion} initial={{ scale: 0.85 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 400, damping: 15 }}>
           <Katy emocion={emocion} tamano={88} decorativa />
@@ -139,16 +246,88 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
               <Volume2 aria-hidden="true" />
             </BotonAudio>
           </div>
-          {estrategia && <p>{estrategia.texto}</p>}
-          {estrategia?.ejemplo && (
+        </motion.aside>
+      )}
+
+      {ayuda && !resuelto && (
+        <motion.aside
+          key={ayuda.texto}
+          aria-label="Ayuda de Katy"
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="flex flex-col gap-3 rounded-2xl border-2 border-turquesa bg-superficie p-4"
+        >
+          <div className="flex items-start gap-2">
+            <p className="flex-1">{ayuda.texto}</p>
+            <BotonAudio
+              size="icon-sm"
+              aria-label="Escuchar la ayuda"
+              onEscuchar={(alTerminar) =>
+                reproducir(
+                  [clipExplicacion(`ayuda-${ayuda.escalon}-${ejercicio.id}`, ayuda.texto), ...(ayuda.ejemplo ? [clipIngles(ayuda.ejemplo.en)] : [])],
+                  {
+                    alTerminar,
+                  },
+                )
+              }
+            >
+              <Volume2 aria-hidden="true" />
+            </BotonAudio>
+          </div>
+          {ayuda.ejemplo && (
             <p lang="en" className="font-titulo text-lg">
-              {estrategia.ejemplo.en}{' '}
+              {ayuda.ejemplo.en}{' '}
               <span lang="es" className="font-texto text-base text-tinta-suave">
-                ({estrategia.ejemplo.es})
+                ({ayuda.ejemplo.es})
               </span>
             </p>
           )}
+          {!calificada && (
+            <div role="group" aria-label="¿Te sirvió?" className="flex flex-wrap items-center gap-2">
+              <span className="font-titulo">¿Te sirvió?</span>
+              {(
+                [
+                  ['si', 'Sí, me sirvió', Smile],
+                  ['mas-o-menos', 'Más o menos', Meh],
+                  ['no', 'No me sirvió', Frown],
+                ] as const
+              ).map(([como, texto, Carita]) => (
+                <Button key={como} variant="ghost" size="icon" aria-label={texto} title={texto} onClick={() => calificar(como)}>
+                  <Carita aria-hidden="true" className="size-7" />
+                </Button>
+              ))}
+            </div>
+          )}
         </motion.aside>
+      )}
+
+      {pensando && <p className="text-lg">Katy está pensando otra forma de explicártelo…</p>}
+
+      {sinMasAyudas && !resuelto && <TemaPrevio tema={ejercicio.tema} />}
+
+      {panelAbierto && !resuelto && (
+        <motion.div
+          role="group"
+          aria-labelledby="que-parte"
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="flex flex-col gap-3 rounded-2xl border-2 border-linea bg-superficie p-4"
+        >
+          <p id="que-parte" className="flex items-center gap-2 font-titulo text-xl">
+            <MessageCircleQuestion aria-hidden="true" className="size-6" />
+            ¿Qué parte no entendiste?
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {PARTES_DUDA.map((p) => (
+              <Button key={p.id} variant="outline" onClick={() => void darAyuda({ parte: p.id })}>
+                {p.texto}
+              </Button>
+            ))}
+          </div>
+          <Button variant="secondary" className="self-start" onClick={() => void darAyuda({})}>
+            Explicámelo de otra forma
+          </Button>
+        </motion.div>
       )}
 
       {resuelto && (
@@ -189,5 +368,21 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
         )}
       </div>
     </section>
+  )
+}
+
+/** Cuando ya no quedan ayudas: Katy sugiere repasar el tema en que se apoya este. */
+function TemaPrevio({ tema }: { tema: string }) {
+  const previo = temaAnteriorPreparado(tema)
+  return (
+    <p className="rounded-2xl bg-amarillo-claro p-4 text-lg">
+      {previo ? (
+        <>
+          Esto se apoya en <span lang="en">{temaPorId(previo).titulo}</span>. Después lo repasamos juntas y vas a ver que sale.
+        </>
+      ) : (
+        'Por hoy ya te di todas las ayudas que tengo. Probá con calma: vos podés.'
+      )}
+    </p>
   )
 }

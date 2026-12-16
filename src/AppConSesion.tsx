@@ -17,7 +17,11 @@ import { nombreEsDeUnidad, tituloDeUnidad } from '@/unidades/titulos'
 import { FormPerfil } from '@/pantallas/FormPerfil'
 import { Inicio, type EstadoNube } from '@/pantallas/Inicio'
 import { Mensaje } from '@/pantallas/Mensaje'
-import { crearFuenteCuadernoSupabase, crearFuenteIntentosSupabase, crearFuenteSupabase } from '@/storage/fuenteSupabase'
+import { anotarQueSirvio, ayudaPreferida, type AyudaQueSirve } from '@/katy/ayudasQueSirven'
+import { ContextoKaty, type ServicioKaty } from '@/katy/contextoKaty'
+import { crearPedirAyudaNueva } from '@/katy/servicioAyuda'
+import { crearFuenteAyudasSupabase, crearFuenteCuadernoSupabase, crearFuenteIntentosSupabase, crearFuenteSupabase } from '@/storage/fuenteSupabase'
+import { crearRepositorioSincronizado } from '@/storage/repositorioSincronizado'
 import { crearRepositorioCuaderno } from '@/storage/repositorioCuaderno'
 import { crearRepositorioIntentos, type Intento } from '@/storage/repositorioIntentos'
 import { crearRepositorioPerfiles } from '@/storage/repositorioPerfiles'
@@ -47,6 +51,10 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
   const repo = useMemo(() => crearRepositorioPerfiles(usuarioId, crearFuenteSupabase(supabase)), [usuarioId])
   const repoIntentos = useMemo(() => crearRepositorioIntentos(usuarioId, crearFuenteIntentosSupabase(supabase)), [usuarioId])
   const repoCuaderno = useMemo(() => crearRepositorioCuaderno(usuarioId, crearFuenteCuadernoSupabase(supabase)), [usuarioId])
+  const repoAyudas = useMemo(
+    () => crearRepositorioSincronizado(usuarioId, crearFuenteAyudasSupabase(supabase), 'ayudas', 'ayudasPendientes'),
+    [usuarioId],
+  )
   const [acceso, setAcceso] = useState<Acceso>('verificando')
   const [perfil, setPerfil] = useState<Perfil | null | undefined>(undefined)
   const [nube, setNube] = useState<EstadoNube>('sincronizando')
@@ -56,6 +64,8 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
   const [unidades, setUnidades] = useState<UnidadGuardada[] | null>(null)
   /** "Mi cuaderno de repaso" del perfil: la copia de la compu, al día después de sincronizar. */
   const [cuaderno, setCuaderno] = useState<ItemCuaderno[]>([])
+  /** Qué ayudas de Katy le sirvieron al perfil, para usarlas primero. */
+  const [ayudas, setAyudas] = useState<AyudaQueSirve[]>([])
   /** El entrenamiento en curso: se arma al abrirlo y no cambia mientras dura. */
   const [entrenamiento, setEntrenamiento] = useState<{ ejercicios: EjercicioDeUnidad[]; pendientes: ItemCuaderno[]; banco: Banco } | null>(null)
 
@@ -64,12 +74,20 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
     const r = await repo.sincronizar()
     const ri = await repoIntentos.sincronizar()
     const rc = await repoCuaderno.sincronizar()
+    const ra = await repoAyudas.sincronizar()
     const p = await repo.obtener()
     setPerfil(p)
-    if (p) setCuaderno(await repoCuaderno.obtener(p.id))
-    const pendientes = (await repo.cantidadPendientes()) + (await repoIntentos.cantidadPendientes()) + (await repoCuaderno.cantidadPendientes())
-    setNube(r === 'ok' && ri === 'ok' && rc === 'ok' && pendientes === 0 ? 'guardado' : 'sin-conexion')
-  }, [repo, repoIntentos, repoCuaderno])
+    if (p) {
+      setCuaderno(await repoCuaderno.obtener(p.id))
+      setAyudas(await repoAyudas.obtener(p.id))
+    }
+    const pendientes =
+      (await repo.cantidadPendientes()) +
+      (await repoIntentos.cantidadPendientes()) +
+      (await repoCuaderno.cantidadPendientes()) +
+      (await repoAyudas.cantidadPendientes())
+    setNube(r === 'ok' && ri === 'ok' && rc === 'ok' && ra === 'ok' && pendientes === 0 ? 'guardado' : 'sin-conexion')
+  }, [repo, repoIntentos, repoCuaderno, repoAyudas])
 
   useEffect(() => {
     let vigente = true
@@ -81,6 +99,7 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
       if (vigente && local) {
         setPerfil(local)
         setCuaderno(await repoCuaderno.obtener(local.id))
+        setAyudas(await repoAyudas.obtener(local.id))
       }
       await sincronizar()
     })
@@ -90,7 +109,7 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
       vigente = false
       window.removeEventListener('online', alVolver)
     }
-  }, [usuarioId, repo, repoCuaderno, sincronizar])
+  }, [usuarioId, repo, repoCuaderno, repoAyudas, sincronizar])
 
   // Preferencias que afectan a toda la app.
   const letraGrande = perfil?.preferencias.letraGrande ?? false
@@ -147,6 +166,7 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
     return {
       ejercicios: [...BANCO_PREPARADO.ejercicios, ...generadas.flatMap((u) => u.ejercicios)],
       estrategias: [...BANCO_PREPARADO.estrategias, ...generadas.flatMap((u) => u.estrategias)],
+      temas: [...BANCO_PREPARADO.temas, ...generadas.map((u) => u.tema)],
     }
   }
 
@@ -156,6 +176,19 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
     const maximo = perfil?.preferencias.relojRepaso ? Infinity : EJERCICIOS_SIN_RELOJ
     setEntrenamiento({ ejercicios: elegirEjercicios(pendientes, banco.ejercicios, maximo), pendientes, banco })
     setVista('cuaderno')
+  }
+
+  // Katy adaptativa: recuerda qué ayuda le sirvió (en la compu primero) y pide ayudas nuevas al servidor.
+  const pedirAyudaNueva = useMemo(() => crearPedirAyudaNueva(supabase), [])
+  const servicioKaty: ServicioKaty = {
+    preferida: (tema, tipoError) => ayudaPreferida(ayudas, tema, tipoError),
+    anotarQueSirvio(tema, tipoError, escalon) {
+      if (!perfil) return
+      const cambio = anotarQueSirvio(ayudas, perfil.id, tema, tipoError, escalon)
+      setAyudas((antes) => [...antes.filter((a) => a.id !== cambio.id), cambio])
+      void repoAyudas.guardar([cambio]).then(() => sincronizar())
+    },
+    pedirAyudaNueva,
   }
 
   /** Guarda en el cuaderno (en la compu primero) y lo deja al día en pantalla. */
@@ -302,5 +335,9 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
     )
   })()
 
-  return <MotionConfig reducedMotion={perfil?.preferencias.bajoEstimulo ? 'always' : 'user'}>{contenido}</MotionConfig>
+  return (
+    <MotionConfig reducedMotion={perfil?.preferencias.bajoEstimulo ? 'always' : 'user'}>
+      <ContextoKaty.Provider value={servicioKaty}>{contenido}</ContextoKaty.Provider>
+    </MotionConfig>
+  )
 }
