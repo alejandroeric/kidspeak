@@ -1,4 +1,4 @@
-import { UNIDAD, type EjercicioDeUnidad, type Unidad } from '../contenido/esquemas.ts'
+import { CUENTO_DE_UNIDAD, UNIDAD, type CuentoDeUnidad, type EjercicioDeUnidad, type Unidad } from '../contenido/esquemas.ts'
 import type { TemaMapa } from '../curriculo/esquema.ts'
 
 // Controles del código sobre una unidad que armó la IA, ANTES de guardarla o mostrarla.
@@ -70,6 +70,60 @@ export function palabraNoApta(textos: string[]): string | undefined {
   return NO_APTAS.find((p) => palabras.has(normalizar(p)))
 }
 
+/**
+ * ¿Es esta oración del cuento una de la tarea? Las de la tarea vienen con huecos (___): se aceptan
+ * con cualquier cosa corta en el hueco, para encontrar también la oración ya resuelta.
+ */
+export function copiaDeLaTarea(oracion: string, oracionesDeLaTarea: string[]): boolean {
+  const cuento = normalizar(oracion)
+  return oracionesDeLaTarea.some((t) => {
+    const partes = t.split(/_{2,}/).map((p) => normalizar(p).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+    if (partes.join('').trim().length === 0) return false
+    return new RegExp(`^${partes.join(' ?[a-z0-9\' ]{0,25} ?')}$`).test(cuento)
+  })
+}
+
+/** Palabras que no ayudan a ubicar una respuesta en el cuento. */
+const VACIAS = new Set(['the', 'and', 'yes', 'not', 'are', 'is', 'has', 'have', 'does', 'his', 'her', 'its', 'with', 'for'])
+
+/** En las preguntas de opciones, la respuesta correcta tiene que estar en la oración que se cita. */
+function respuestaEnLaOracion(c: CuentoDeUnidad): string | undefined {
+  for (const [i, p] of c.preguntas.entries()) {
+    if (p.tipo !== 'opciones') continue
+    const oracion = new Set(normalizar(c.oraciones[p.oracion].en).split(' '))
+    const clave = normalizar(p.opciones[p.correcta])
+      .split(' ')
+      .filter((w) => w.length >= 3 && !VACIAS.has(w))
+    if (clave.length && !clave.some((w) => oracion.has(w))) return `la respuesta de la pregunta ${i + 1} no está en la oración que cita`
+  }
+}
+
+/**
+ * Revisa el cuento que escribió la IA. El código le pone id, tema y nivel (la IA no los decide).
+ * Devuelve el cuento limpio o el motivo por el que no sirve; un cuento que no sirve no tira la unidad.
+ */
+export function controlarCuento(
+  datos: unknown,
+  unidad: Pick<Unidad, 'tema'>,
+  oracionesDeLaTarea: string[],
+): { cuento: CuentoDeUnidad } | { motivo: string } {
+  if (typeof datos !== 'object' || datos === null) return { motivo: 'no vino' }
+  const forma = CUENTO_DE_UNIDAD.safeParse({ ...datos, id: `cuento-${unidad.tema.id}`, tema: unidad.tema.id, nivel: unidad.tema.nivel })
+  if (!forma.success) return { motivo: forma.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ') }
+  const c = forma.data
+  const textos = [
+    c.titulo, c.tituloEs, ...c.oraciones.flatMap((o) => [o.en, o.es]), ...c.glosario.map((g) => g.es),
+    ...c.preguntas.flatMap((p) => (p.tipo === 'opciones' ? [p.pregunta, p.preguntaEs, ...p.opciones] : [p.afirmacion, p.afirmacionEs])),
+  ]
+  const noApta = palabraNoApta(textos)
+  if (noApta) return { motivo: `usa "${noApta}", que no es apta para chicos` }
+  const copiada = c.oraciones.find((o) => copiaDeLaTarea(o.en, oracionesDeLaTarea))
+  if (copiada) return { motivo: `copia una oración de la tarea: "${copiada.en}"` }
+  const sinRespuesta = respuestaEnLaOracion(c)
+  if (sinRespuesta) return { motivo: sinRespuesta }
+  return { cuento: c }
+}
+
 export type ResultadoControl =
   | { ok: true; unidad: Unidad; descartados: string[] }
   | { ok: false; problemas: string[] }
@@ -90,7 +144,9 @@ type Contexto = {
  * escrita para mandársela a la IA en el reintento.
  */
 export function controlarUnidad(datos: unknown, ctx: Contexto): ResultadoControl {
-  const forma = UNIDAD.safeParse(datos)
+  // El cuento se revisa aparte: si falla, la unidad sigue sin él.
+  const { cuento: cuentoCrudo, ...resto } = typeof datos === 'object' && datos !== null ? (datos as Record<string, unknown>) : {}
+  const forma = UNIDAD.safeParse(typeof datos === 'object' && datos !== null ? resto : datos)
   if (!forma.success) return { ok: false, problemas: forma.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`) }
   const unidad = forma.data
   const problemas: string[] = []
@@ -132,5 +188,7 @@ export function controlarUnidad(datos: unknown, ctx: Contexto): ResultadoControl
   if (problemas.length) return { ok: false, problemas: [...problemas, ...descartados.map((d) => `Descartado ${d}`)] }
 
   const estrategias = unidad.estrategias.filter((e) => e.tema === unidad.tema.id)
-  return { ok: true, unidad: { ...unidad, ejercicios, estrategias }, descartados }
+  const cuento = controlarCuento(cuentoCrudo, unidad, ctx.oracionesDeLaTarea)
+  if ('motivo' in cuento) descartados.push(`cuento: ${cuento.motivo}`)
+  return { ok: true, unidad: { ...unidad, ejercicios, estrategias, ...('cuento' in cuento && { cuento: cuento.cuento }) }, descartados }
 }

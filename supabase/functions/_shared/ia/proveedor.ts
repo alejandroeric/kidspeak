@@ -96,7 +96,7 @@ export const SISTEMA: Record<PedidoIA['tipo'], string> = {
     'Escalera de ayudas para "¿No entendí?" (las estrategias siguen este orden):',
     ...PEDAGOGIA_BASE.escalera.map((e) => `${e.orden}. ${e.nombre}: ${e.queHace}`),
     '',
-    'Respondé solo con un objeto JSON, sin texto alrededor: { "tema": {...}, "ejercicios": [...], "estrategias": [...] }.',
+    'Respondé solo con un objeto JSON, sin texto alrededor: { "tema": {...}, "ejercicios": [...], "estrategias": [...], "cuento": {...} }.',
     'tema: id (el del pedido), titulo (en inglés), nombreEs, nivel (el del pedido), prerrequisitos (ids del pedido), regla (una frase),',
     '  analogia, partes (1 a 4: id en minúsculas-con-guiones, titulo, explicacion, ejemplos: al menos 2 { en, es, clave: palabras que',
     '  aparecen tal cual en "en" }), excepciones ([{ en, es }], puede ser vacía), erroresTipicos (al menos 2 { mal, bien, porque }),',
@@ -107,6 +107,13 @@ export const SISTEMA: Record<PedidoIA['tipo'], string> = {
     '  - ordenar: bloques (3 a 7, en el orden correcto, cada uno { texto, funcion: sujeto | auxiliar | verbo | complemento }), cierre ("." o "?").',
     '  - encontrar-error: palabras (sin el signo final), cierre, indiceError (posición de la palabra mal), correccion (la palabra bien).',
     'estrategias: de 2 a 5 { id, tema, tipo: analogia | paso-a-paso | comparar-espanol | bloques-color | ejemplo-cotidiano, texto, ejemplo?: { en, es, clave } }.',
+    'cuento: un cuento corto con Katy o sus amigos que use el tema varias veces, con oraciones nuevas (nunca las de la tarea).',
+    '  titulo (en inglés), tituloEs, oraciones (de 6 a 14 { en, es }, cortas y del nivel del pedido), palabrasClave (al menos 2: formas',
+    '  del tema que aparecen en el cuento), glosario (TODAS las palabras del cuento, una vez cada una, en minúsculas y sin signos,',
+    "  como aparecen: \"can't\", \"katy's\"; { en, es } con su significado en ese cuento) y preguntas: exactamente 5, primero 3",
+    '  { tipo: "opciones", pregunta, preguntaEs, opciones (3 distintas y cortas), correcta (0 a 2), oracion } y después 2',
+    '  { tipo: "vf", afirmacion, afirmacionEs, verdadera, oracion }. oracion es el número (desde 0) de la oración del cuento que',
+    '  tiene la respuesta, y la respuesta correcta usa palabras de esa oración. Una sola opción correcta; las otras, claramente falsas.',
   ].join('\n'),
   'ayuda-nueva': [
     'Sos Katy, una gata que ayuda a una alumna de primaria argentina con un ejercicio de inglés.',
@@ -125,7 +132,8 @@ export const SISTEMA: Record<PedidoIA['tipo'], string> = {
 }
 
 // Topes por tipo de pedido. El modelo también piensa dentro de max_tokens, así que no van muy justos.
-const MAX_TOKENS: Record<PedidoIA['tipo'], number> = { 'leer-tarea': 8000, 'armar-unidad': 16000, 'ayuda-nueva': 2000, gemelos: 6000 }
+// Sin streaming, el SDK no acepta más de ~21.000: armar-unidad (con el cuento) queda debajo.
+const MAX_TOKENS: Record<PedidoIA['tipo'], number> = { 'leer-tarea': 8000, 'armar-unidad': 20000, 'ayuda-nueva': 2000, gemelos: 6000 }
 const ESFUERZO: Record<PedidoIA['tipo'], 'low' | 'medium'> = { 'leer-tarea': 'medium', 'armar-unidad': 'medium', 'ayuda-nueva': 'low', gemelos: 'low' }
 
 export class ProveedorAnthropic implements ProveedorIA {

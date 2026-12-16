@@ -55,8 +55,8 @@ export type ResultadoArmar =
   | { estado: 'sin-unidad'; tema: string; temaPreparado?: string }
   | { estado: 'error'; motivo: MotivoError }
 
-/** Versión del armado: si cambian los prompts o los controles, sube y la caché vieja no se usa. */
-const VERSION = 'v1'
+/** Versión del armado: si cambian los prompts o los controles, sube y la caché vieja no se usa. v2: con cuento. */
+const VERSION = 'v2'
 
 type Nivel = z.infer<typeof NIVEL>
 

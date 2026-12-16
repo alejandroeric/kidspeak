@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { EJERCICIOS } from '@/contenido'
+import { unidadDePrueba } from '../../supabase/functions/_shared/unidad/deprueba.ts'
 import {
   agregarRepasoSiHaceFalta,
   armarMision,
+  armarMisionDeUnidad,
   corregirCompletar,
   corregirOrdenar,
   leCosto,
@@ -27,6 +29,17 @@ describe('armarMision', () => {
     expect(practica.map((e) => e.tipo)).toEqual(['completar', 'ordenar', 'encontrar-error'])
     expect(proba.map((e) => e.tipo)).toEqual(['completar', 'ordenar', 'encontrar-error'])
     expect(practica.map((e) => e.id).some((id) => proba.some((p) => p.id === id))).toBe(false)
+  })
+})
+
+describe('Misión de una unidad armada por la IA', () => {
+  it('si la unidad trae cuento, suma la estación antes de volver a la tarea', () => {
+    const tipos = armarMisionDeUnidad(unidadDePrueba()).estaciones.map((e) => e.tipo)
+    expect(tipos.slice(-2)).toEqual(['cuento', 'tarea'])
+  })
+  it('una unidad sin cuento (las viejas, o si el cuento no pasó los controles) no tiene esa estación', () => {
+    const { cuento: _, ...u } = unidadDePrueba()
+    expect(armarMisionDeUnidad(u).estaciones.map((e) => e.tipo)).not.toContain('cuento')
   })
 })
 

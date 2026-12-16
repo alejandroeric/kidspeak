@@ -3,7 +3,7 @@ import {
   EJERCICIOS,
   ESTRATEGIAS,
   TEMAS,
-  type Cuento,
+  type CuentoDeUnidad,
   type EjercicioDeUnidad,
   type EstrategiaDeUnidad,
   type IdTema,
@@ -32,7 +32,7 @@ export type Banco = { ejercicios: readonly EjercicioDeUnidad[]; estrategias: rea
 export const BANCO_PREPARADO: Banco = { ejercicios: EJERCICIOS, estrategias: ESTRATEGIAS }
 
 /** Un tema preparado (los 6 escritos a mano) o uno de una unidad que armó el servidor. Sin cuento, no hay estación de cuento. */
-export type Mision = { tema: TemaDeUnidad; estaciones: Estacion[]; banco: Banco; cuento?: Cuento }
+export type Mision = { tema: TemaDeUnidad; estaciones: Estacion[]; banco: Banco; cuento?: CuentoDeUnidad }
 
 const TIPOS_EJERCICIO = ['completar', 'ordenar', 'encontrar-error'] as const
 
@@ -61,7 +61,7 @@ export function temaAnteriorPreparado(id: string): IdTema | undefined {
   return previo && esTemaPreparado(previo) ? previo : undefined
 }
 
-function misionCon(tema: TemaDeUnidad, banco: Banco, cuento?: Cuento): Mision {
+function misionCon(tema: TemaDeUnidad, banco: Banco, cuento?: CuentoDeUnidad): Mision {
   const id = tema.id
   return {
     tema,
@@ -88,10 +88,11 @@ export function armarMision(id: IdTema): Mision {
 
 /** Misión de una unidad generada. Su banco suma lo preparado, para el repaso del tema anterior. */
 export function armarMisionDeUnidad(unidad: Unidad): Mision {
-  return misionCon(unidad.tema, {
-    ejercicios: [...EJERCICIOS, ...unidad.ejercicios],
-    estrategias: [...ESTRATEGIAS, ...unidad.estrategias],
-  })
+  return misionCon(
+    unidad.tema,
+    { ejercicios: [...EJERCICIOS, ...unidad.ejercicios], estrategias: [...ESTRATEGIAS, ...unidad.estrategias] },
+    unidad.cuento,
+  )
 }
 
 /** Resultado de un ejercicio, para decidir si hace falta repasar el tema anterior. */

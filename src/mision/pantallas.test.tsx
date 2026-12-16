@@ -4,6 +4,7 @@ import { EJERCICIOS, type Ejercicio, type EjercicioDeUnidad } from '@/contenido'
 import { PREFERENCIAS_INICIALES } from '@/perfil/perfil'
 import { armarMision, mezclarBloques, opcionesDeCorreccion } from './mision'
 import { PantallaMision } from './PantallaMision'
+import { contestarBienElCuento } from './pruebasCuento'
 import { TarjetaEjercicio } from './TarjetaEjercicio'
 
 const boton = (nombre: string | RegExp) => screen.getByRole('button', { name: nombre })
@@ -224,12 +225,7 @@ describe('PantallaMision (punta a punta, sin IA)', () => {
 
     // Cuento: sus 5 preguntas, respondidas bien.
     expect(screen.getByRole('heading', { name: mision.cuento!.titulo })).toBeInTheDocument()
-    fireEvent.click(boton('Ir a las preguntas'))
-    mision.cuento!.preguntas.forEach((p, i) => {
-      const correcta = p.tipo === 'opciones' ? p.opciones[p.correcta] : p.verdadera ? 'True' : 'False'
-      fireEvent.click(within(screen.getByRole('group', { name: 'Respuestas' })).getByRole('button', { name: new RegExp(`^${correcta}`) }))
-      fireEvent.click(boton(i === 4 ? 'Terminé el cuento' : 'Siguiente pregunta'))
-    })
+    contestarBienElCuento(mision.cuento!)
 
     expect(screen.getByRole('heading', { name: /Ahora hacé tu tarea vos sola/ })).toBeInTheDocument()
     expect(onIntento).toHaveBeenCalledTimes(6)

@@ -3,12 +3,21 @@
 import tema from '../../../../knowledge/can.json' with { type: 'json' }
 import ejercicios from '../../../../content/ejercicios/can.json' with { type: 'json' }
 import estrategias from '../../../../content/estrategias.json' with { type: 'json' }
+import cuentos from '../../../../content/cuentos.json' with { type: 'json' }
 import type { Unidad } from '../contenido/esquemas.ts'
+
+/** El cuento como lo manda la IA: sin id, tema ni nivel (esos los pone el código). */
+export function cuentoDePrueba(tema = 'can') {
+  const { id: _id, tema: _tema, nivel: _nivel, ...cuento } = cuentos.find((c) => c.tema === tema)!
+  return structuredClone(cuento)
+}
 
 export function unidadDePrueba(): Unidad {
   return structuredClone({
     tema,
     ejercicios,
     estrategias: estrategias.filter((e) => e.tema === 'can'),
+    // Como queda guardada: con id, tema y nivel, que le pone el control.
+    cuento: cuentos.find((c) => c.tema === 'can'),
   }) as Unidad
 }

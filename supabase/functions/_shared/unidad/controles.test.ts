@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { MAPA } from '../curriculo/index.ts'
-import { controlarUnidad, pistaRegalaRespuesta } from './controles.ts'
-import { unidadDePrueba } from './deprueba.ts'
+import cuentos from '../../../../content/cuentos.json' with { type: 'json' }
+import { controlarCuento, controlarUnidad, copiaDeLaTarea, pistaRegalaRespuesta } from './controles.ts'
+import { cuentoDePrueba, unidadDePrueba } from './deprueba.ts'
 
 const ctx = { mapa: MAPA, temaEsperado: 'can', oracionesDeLaTarea: [] as string[] }
 
@@ -78,5 +79,70 @@ describe('controlarUnidad', () => {
     const u = unidadDePrueba()
     u.tema.analogia = 'Can es como una pistola de agua que siempre funciona.'
     expect(problemasDe(u).join(' ')).toMatch(/"pistola", que no es apta/)
+  })
+})
+
+describe('controlarCuento', () => {
+  const unidad = unidadDePrueba()
+  const motivo = (datos: unknown, tarea: string[] = []) => {
+    const r = controlarCuento(datos, unidad, tarea)
+    return 'motivo' in r ? r.motivo : undefined
+  }
+
+  it('el código le pone id, tema y nivel de la unidad', () => {
+    const r = controlarCuento({ ...cuentoDePrueba(), tema: 'otro', nivel: 'A2' }, unidad, [])
+    expect('cuento' in r && [r.cuento.id, r.cuento.tema, r.cuento.nivel]).toEqual(['cuento-can', 'can', unidad.tema.nivel])
+  })
+
+  it('los 6 cuentos escritos a mano pasan (el control no frena cuentos buenos)', () => {
+    for (const c of cuentos) {
+      const r = controlarCuento(cuentoDePrueba(c.tema), { tema: { ...unidad.tema, id: c.tema } }, [])
+      expect('motivo' in r ? `${c.id}: ${r.motivo}` : 'ok').toBe('ok')
+    }
+  })
+
+  it('frena un cuento sin la palabra en el glosario o con preguntas de más', () => {
+    const c = cuentoDePrueba()
+    c.glosario = c.glosario.filter((g) => g.en !== 'frog')
+    expect(motivo(c)).toMatch(/Faltan en el glosario: frog/)
+    const d = cuentoDePrueba()
+    d.preguntas = [...d.preguntas, d.preguntas[0]]
+    expect(motivo(d)).toMatch(/preguntas/)
+  })
+
+  it('frena palabras no aptas, también en castellano', () => {
+    const c = cuentoDePrueba()
+    c.oraciones[0].es = 'Hoy es el show de los fantasma.'
+    expect(motivo(c)).toMatch(/fantasma/)
+  })
+
+  it('frena un cuento que copia una oración de la tarea, aunque la tarea tenga el hueco', () => {
+    expect(motivo(cuentoDePrueba(), ['The frog ___ jump very high.'])).toMatch(/copia una oración de la tarea/)
+    expect(copiaDeLaTarea('The fox can run very fast.', ['The fox can run very fast'])).toBe(true)
+    expect(copiaDeLaTarea('The fox can run very fast.', ['The fox ___ swim.'])).toBe(false)
+    expect(copiaDeLaTarea('Katy can draw.', ['___'])).toBe(false)
+  })
+
+  it('frena una pregunta cuya respuesta no está en la oración que cita', () => {
+    const c = cuentoDePrueba()
+    const p = c.preguntas[0]
+    if (p.tipo === 'opciones') p.oracion = 0 // "Today is the talent show." no dice qué hace la rana
+    expect(motivo(c)).toMatch(/respuesta de la pregunta 1/)
+  })
+
+  it('un cuento malo no tira la unidad: queda sin cuento y se avisa por qué', () => {
+    const u = unidadDePrueba()
+    u.cuento!.preguntas = []
+    const r = controlarUnidad(u, ctx)
+    expect(r.ok).toBe(true)
+    if (r.ok) {
+      expect(r.unidad.cuento).toBeUndefined()
+      expect(r.descartados.join(' ')).toMatch(/^cuento: preguntas/)
+    }
+  })
+
+  it('una unidad sin cuento (como las viejas) sigue pasando', () => {
+    const { cuento: _, ...u } = unidadDePrueba()
+    expect(controlarUnidad(u, ctx).ok).toBe(true)
   })
 })

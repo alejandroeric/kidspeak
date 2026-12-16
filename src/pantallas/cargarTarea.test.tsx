@@ -10,6 +10,7 @@ import type { Carga, RespuestaArmar } from '@/unidades/servicio'
 import { ProveedorFalso } from '../../supabase/functions/_shared/ia/proveedor.ts'
 import { armarUnidad } from '../../supabase/functions/_shared/unidad/armar.ts'
 import { unidadDePrueba } from '../../supabase/functions/_shared/unidad/deprueba.ts'
+import { contestarBienElCuento } from '@/mision/pruebasCuento'
 import { CargarTarea } from './CargarTarea'
 
 const boton = (nombre: string | RegExp) => screen.getByRole('button', { name: nombre })
@@ -124,6 +125,9 @@ describe('Cargar mi tarea (punta a punta, con la IA falsa)', () => {
         fireEvent.click(boton('Siguiente'))
       }
     }
+    // El cuento que escribió la IA, ya controlado (le puso el tema de la tarea).
+    expect(screen.getByRole('heading', { name: mision.cuento!.titulo })).toBeInTheDocument()
+    contestarBienElCuento(mision.cuento!)
     fireEvent.click(boton('Terminar la Misión'))
     expect(onTerminar).toHaveBeenCalledWith('there-is')
   })
