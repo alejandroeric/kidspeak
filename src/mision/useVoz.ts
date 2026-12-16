@@ -34,5 +34,5 @@ export function useVoz(preferencias: Pick<Preferencias, 'voz' | 'velocidad' | 'b
     [reproducir, preferencias.velocidad],
   )
 
-  return { decir, reproducir }
+  return { decir, reproducir, parar: reproductor.parar }
 }

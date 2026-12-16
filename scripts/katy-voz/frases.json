@@ -11,6 +11,7 @@
   { "id": "estacion-practica", "momento": "estacion", "es": "Practiquemos juntas. Si necesitás ayuda, tocá: ¿No entendí?", "en": "Let's practise together. If you need help, tap: I don't understand." },
   { "id": "estacion-repaso", "momento": "estacion", "es": "Antes de seguir, repasemos un poquito. Te va a ayudar.", "en": "Before we go on, let's review a little. It will help you." },
   { "id": "estacion-proba", "momento": "estacion", "es": "Ahora probá vos sola. ¡Yo sé que podés!", "en": "Now try it on your own. I know you can do it!" },
+  { "id": "estacion-cuento", "momento": "estacion", "es": "¡Hora del cuento! Leelo o escuchalo, y después contestá las preguntas.", "en": "Story time! Read it or listen to it, and then answer the questions." },
   { "id": "estacion-tarea", "momento": "estacion", "es": "Ahora hacé tu tarea vos sola. Ya sabés cómo.", "en": "Now do your homework on your own. You know how." },
   { "id": "mision-terminada", "momento": "estacion", "es": "¡Terminaste la Misión! Estoy muy orgullosa de vos.", "en": "You finished the mission! I'm so proud of you." },
 

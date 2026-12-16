@@ -1,7 +1,7 @@
 export type EstadoEstacion = 'hecha' | 'actual' | 'bloqueada'
 
 /** Qué pin ilustrado lleva la estación (public/img/pines). */
-export type PinEstacion = 'explora' | 'mira' | 'practica' | 'proba' | 'repaso' | 'tarea'
+export type PinEstacion = 'explora' | 'mira' | 'practica' | 'proba' | 'repaso' | 'cuento' | 'tarea'
 
 export type Estacion = {
   id: string

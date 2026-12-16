@@ -1,7 +1,9 @@
 import {
+  CUENTOS,
   EJERCICIOS,
   ESTRATEGIAS,
   TEMAS,
+  type Cuento,
   type EjercicioDeUnidad,
   type EstrategiaDeUnidad,
   type IdTema,
@@ -15,7 +17,7 @@ import { temaPreparadoCercano } from '../../supabase/functions/_shared/curriculo
 // Lógica de la Misión, sin pantallas: qué estaciones tiene, qué ejercicios van en cada una
 // y cómo se corrige cada tipo. Todo calculado por el código, sin IA.
 
-export type TipoEstacion = 'explora' | 'mira' | 'practica' | 'repaso' | 'proba' | 'tarea'
+export type TipoEstacion = 'explora' | 'mira' | 'practica' | 'repaso' | 'proba' | 'cuento' | 'tarea'
 
 export type Estacion = {
   id: string
@@ -29,8 +31,8 @@ export type Estacion = {
 export type Banco = { ejercicios: readonly EjercicioDeUnidad[]; estrategias: readonly EstrategiaDeUnidad[] }
 export const BANCO_PREPARADO: Banco = { ejercicios: EJERCICIOS, estrategias: ESTRATEGIAS }
 
-/** Un tema preparado (los 6 escritos a mano) o uno de una unidad que armó el servidor. */
-export type Mision = { tema: TemaDeUnidad; estaciones: Estacion[]; banco: Banco }
+/** Un tema preparado (los 6 escritos a mano) o uno de una unidad que armó el servidor. Sin cuento, no hay estación de cuento. */
+export type Mision = { tema: TemaDeUnidad; estaciones: Estacion[]; banco: Banco; cuento?: Cuento }
 
 const TIPOS_EJERCICIO = ['completar', 'ordenar', 'encontrar-error'] as const
 
@@ -59,23 +61,29 @@ export function temaAnteriorPreparado(id: string): IdTema | undefined {
   return previo && esTemaPreparado(previo) ? previo : undefined
 }
 
-function misionCon(tema: TemaDeUnidad, banco: Banco): Mision {
+function misionCon(tema: TemaDeUnidad, banco: Banco, cuento?: Cuento): Mision {
   const id = tema.id
   return {
     tema,
     banco,
+    cuento,
     estaciones: [
       { id: 'explora', tipo: 'explora', titulo: 'Explorá', tema: id, ejercicios: [] },
       { id: 'mira', tipo: 'mira', titulo: 'Mirá y escuchá', tema: id, ejercicios: [] },
       { id: 'practica', tipo: 'practica', titulo: 'Practicá con ayuda', tema: id, ejercicios: vueltaDeEjercicios(banco, id, 0) },
       { id: 'proba', tipo: 'proba', titulo: 'Probá sola', tema: id, ejercicios: vueltaDeEjercicios(banco, id, 1) },
+      ...(cuento ? [{ id: 'cuento', tipo: 'cuento' as const, titulo: 'Cuento', tema: id, ejercicios: [] }] : []),
       { id: 'tarea', tipo: 'tarea', titulo: 'Volvé a tu tarea', tema: id, ejercicios: [] },
     ],
   }
 }
 
 export function armarMision(id: IdTema): Mision {
-  return misionCon(temaPorId(id), BANCO_PREPARADO)
+  return misionCon(
+    temaPorId(id),
+    BANCO_PREPARADO,
+    CUENTOS.find((c) => c.tema === id),
+  )
 }
 
 /** Misión de una unidad generada. Su banco suma lo preparado, para el repaso del tema anterior. */

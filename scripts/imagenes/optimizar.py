@@ -5,7 +5,7 @@ Solo copia lo que está en la lista: nunca imágenes con datos personales.
 """
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageChops
 
 RAIZ = Path(__file__).resolve().parents[2]
 ORIGEN = RAIZ / "imagenes"
@@ -19,12 +19,13 @@ LISTA = [
     # Pines del camino (se ven de ~110 px; el doble para pantallas nítidas)
     *[(f"{EST}/pin_{n}.png", f"pines/{d}.webp", 240) for n, d in [
         ("explorar", "explora"), ("mirar", "mira"), ("practica_ayuda", "practica"),
-        ("proba_sola", "proba"), ("repaso", "repaso"), ("volve_tarea", "tarea"),
+        ("proba_sola", "proba"), ("repaso", "repaso"), ("volve_tarea", "tarea"), ("cuento", "cuento"),
     ]],
     # Fondos de cada estación (cabecera de la hoja)
     *[(f"{EST}/{o}.jpg", f"estaciones/{d}.webp", 1200) for o, d in [
         ("explorar_con_fondo", "explora"), ("mirar_con_fondo", "mira"), ("practica_con_ayuda_fondo", "practica"),
         ("proba_sola_con_fondo", "proba"), ("repaso_con_fondo", "repaso"), ("volve_a_tu_tarea_con_fondo", "tarea"),
+        ("cuento_confondo", "cuento"),
     ]],
     # Katy: las expresiones que usa la app (se ven hasta ~200 px)
     *[(f"{KATY}/katy_{e}.png", f"katy/{e}.webp", 400) for e in
@@ -36,10 +37,43 @@ LISTA = [
 ]
 
 
+# Cuánto magenta tiene que tener un píxel para empezar a volverse transparente, y para serlo del todo.
+MAGENTA_DESDE, MAGENTA_HASTA = 60, 160
+
+
+def sin_fondo_magenta(imagen: Image.Image) -> Image.Image:
+    """Algunos dibujos llegan sin transparencia, sobre fondo magenta: lo vuelve transparente.
+
+    "Magenta" es cuánto le ganan el rojo y el azul al verde. Ningún color de los dibujos (dorado,
+    verde, azul noche, rojo de los hongos) lo tiene alto. En el borde se le baja el magenta que
+    quedó pegado, para que no aparezca un halo rosa.
+    """
+    r, g, b = imagen.convert("RGB").split()
+    magenta = ImageChops.subtract(ImageChops.darker(r, b), g)
+    paso = 255 / (MAGENTA_HASTA - MAGENTA_DESDE)
+    alfa = magenta.point(lambda m: 255 - max(0, min(255, round((m - MAGENTA_DESDE) * paso))))
+    tope = g.point(lambda v: min(255, v + MAGENTA_DESDE))
+    limpio = Image.merge("RGB", (ImageChops.darker(r, tope), g, ImageChops.darker(b, tope)))
+    borde = alfa.point(lambda a: 255 if a < 255 else 0)
+    resultado = Image.composite(limpio, imagen.convert("RGB"), borde)
+    resultado.putalpha(alfa)
+    return resultado
+
+
+def es_fondo_magenta(imagen: Image.Image) -> bool:
+    """Sin transparencia y con la esquina magenta."""
+    if imagen.mode == "RGBA":
+        return False
+    r, g, b = imagen.convert("RGB").getpixel((2, 2))
+    return min(r, b) - g > MAGENTA_HASTA
+
+
 def main() -> None:
     total = 0
     for origen, destino, ancho in LISTA:
         imagen = Image.open(ORIGEN / origen)
+        if es_fondo_magenta(imagen):
+            imagen = sin_fondo_magenta(imagen)
         if imagen.width > ancho:
             imagen = imagen.resize((ancho, round(imagen.height * ancho / imagen.width)), Image.LANCZOS)
         salida = DESTINO / destino

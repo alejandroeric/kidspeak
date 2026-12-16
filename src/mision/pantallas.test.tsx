@@ -195,7 +195,7 @@ describe('PantallaMision: Katy presenta cada estación', () => {
 })
 
 describe('PantallaMision (punta a punta, sin IA)', () => {
-  it('recorre las 5 estaciones, guarda un intento por ejercicio y termina', () => {
+  it('recorre las 6 estaciones (con el cuento), guarda un intento por ejercicio y termina', () => {
     const onIntento = vi.fn()
     const onTerminar = vi.fn()
     render(
@@ -221,6 +221,15 @@ describe('PantallaMision (punta a punta, sin IA)', () => {
         fireEvent.click(boton('Siguiente'))
       }
     }
+
+    // Cuento: sus 5 preguntas, respondidas bien.
+    expect(screen.getByRole('heading', { name: mision.cuento!.titulo })).toBeInTheDocument()
+    fireEvent.click(boton('Ir a las preguntas'))
+    mision.cuento!.preguntas.forEach((p, i) => {
+      const correcta = p.tipo === 'opciones' ? p.opciones[p.correcta] : p.verdadera ? 'True' : 'False'
+      fireEvent.click(within(screen.getByRole('group', { name: 'Respuestas' })).getByRole('button', { name: new RegExp(`^${correcta}`) }))
+      fireEvent.click(boton(i === 4 ? 'Terminé el cuento' : 'Siguiente pregunta'))
+    })
 
     expect(screen.getByRole('heading', { name: /Ahora hacé tu tarea vos sola/ })).toBeInTheDocument()
     expect(onIntento).toHaveBeenCalledTimes(6)

@@ -7,6 +7,7 @@ import type { Preferencias } from '@/perfil/perfil'
 import type { EstacionConEjercicios, Intento } from '@/storage/repositorioIntentos'
 import { Explora, Mira, VolveATuTarea } from './Estaciones'
 import { ContextoBanco } from './contextoBanco'
+import { EstacionCuento } from './Cuento'
 import { agregarRepasoSiHaceFalta, esTemaPreparado, temaPorId, type Mision, type ResultadoEjercicio } from './mision'
 import { TarjetaEjercicio } from './TarjetaEjercicio'
 import { useVoz } from './useVoz'
@@ -32,7 +33,7 @@ export function PantallaMision({ perfilId, preferencias, inicial, onIntento, onT
   const [viendo, setViendo] = useState(0)
   const [ejercicio, setEjercicio] = useState(0)
   const [resultados, setResultados] = useState<ResultadoEjercicio[]>([])
-  const { decir, reproducir } = useVoz(preferencias)
+  const { decir, reproducir, parar } = useVoz(preferencias)
   const hoja = useRef<HTMLDivElement>(null)
 
   const estacion = mision.estaciones[viendo]
@@ -158,6 +159,16 @@ export function PantallaMision({ perfilId, preferencias, inicial, onIntento, onT
                 />
               </ContextoBanco.Provider>
             </>
+          )}
+          {estacion.tipo === 'cuento' && mision.cuento && (
+            <EstacionCuento
+              cuento={mision.cuento}
+              acento={preferencias.voz}
+              idiomaKaty={preferencias.idiomaKaty}
+              reproducir={reproducir}
+              pararVoz={parar}
+              onSeguir={seguir}
+            />
           )}
           {estacion.tipo === 'tarea' && <VolveATuTarea tema={mision.tema} practicados={practicados} onTerminar={() => onTerminar(mision.tema.id)} />}
         </div>

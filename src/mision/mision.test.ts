@@ -16,8 +16,9 @@ const bien = { aciertoPrimerIntento: true, pistasUsadas: 0, resuelto: true }
 const conPista = { aciertoPrimerIntento: false, pistasUsadas: 1, resuelto: true }
 
 describe('armarMision', () => {
-  it('tiene las 5 estaciones en orden', () => {
-    expect(armarMision('can').estaciones.map((e) => e.tipo)).toEqual(['explora', 'mira', 'practica', 'proba', 'tarea'])
+  it('tiene las 6 estaciones en orden, con el cuento antes de volver a la tarea', () => {
+    expect(armarMision('can').estaciones.map((e) => e.tipo)).toEqual(['explora', 'mira', 'practica', 'proba', 'cuento', 'tarea'])
+    expect(armarMision('can').cuento?.tema).toBe('can')
   })
   it('práctica y prueba traen un ejercicio de cada tipo, sin repetir', () => {
     const m = armarMision('present-simple')
@@ -36,18 +37,18 @@ describe('repaso del prerrequisito', () => {
   })
   it('si le costó, agrega un repaso de Verb To Be antes de Probá sola', () => {
     const m = agregarRepasoSiHaceFalta(armarMision('have-got'), [conPista, conPista, bien])
-    expect(m.estaciones.map((e) => e.tipo)).toEqual(['explora', 'mira', 'practica', 'repaso', 'proba', 'tarea'])
+    expect(m.estaciones.map((e) => e.tipo)).toEqual(['explora', 'mira', 'practica', 'repaso', 'proba', 'cuento', 'tarea'])
     const repaso = m.estaciones.find((e) => e.tipo === 'repaso')!
     expect(repaso.tema).toBe('to-be')
     expect(repaso.ejercicios.every((e) => e.tema === 'to-be')).toBe(true)
   })
   it('si le fue bien, o el tema no tiene prerrequisito, no cambia', () => {
-    expect(agregarRepasoSiHaceFalta(armarMision('can'), [bien, bien, bien]).estaciones).toHaveLength(5)
-    expect(agregarRepasoSiHaceFalta(armarMision('to-be'), [conPista, conPista, conPista]).estaciones).toHaveLength(5)
+    expect(agregarRepasoSiHaceFalta(armarMision('can'), [bien, bien, bien]).estaciones).toHaveLength(6)
+    expect(agregarRepasoSiHaceFalta(armarMision('to-be'), [conPista, conPista, conPista]).estaciones).toHaveLength(6)
   })
   it('no agrega dos repasos', () => {
     const una = agregarRepasoSiHaceFalta(armarMision('can'), [conPista, conPista])
-    expect(agregarRepasoSiHaceFalta(una, [conPista, conPista]).estaciones).toHaveLength(6)
+    expect(agregarRepasoSiHaceFalta(una, [conPista, conPista]).estaciones).toHaveLength(7)
   })
 })
 

@@ -2122,5 +2122,14 @@
     "archivos": {
       "es": "audio/katy/es/trampa-fechas.mp3"
     }
+  },
+  "estacion-cuento": {
+    "momento": "estacion",
+    "es": "¡Hora del cuento! Leelo o escuchalo, y después contestá las preguntas.",
+    "en": "Story time! Read it or listen to it, and then answer the questions.",
+    "archivos": {
+      "es": "audio/katy/es/estacion-cuento.mp3",
+      "en": "audio/katy/en/estacion-cuento.mp3"
+    }
   }
 }

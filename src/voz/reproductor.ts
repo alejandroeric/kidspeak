@@ -3,8 +3,8 @@ import type { Clip } from './catalogo'
 // Reproduce tramos en orden. Primero el audio grabado; si no hay o no carga, la voz del navegador
 // (speechSynthesis). Así los temas nuevos que arme la IA también se escuchan, aunque no tengan audio.
 
-const TASA_COMPU = { normal: 0.95, lenta: 0.65 }
-const TASA_AUDIO_LENTO = 0.7
+export const TASA_COMPU = { normal: 0.95, lenta: 0.65 }
+export const TASA_AUDIO_LENTO = 0.7
 
 export type Reproductor = {
   /** `acento`: la voz de la compu preferida para el inglés (en-US o en-GB), si hace falta. */

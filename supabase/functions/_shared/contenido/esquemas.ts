@@ -138,19 +138,66 @@ export type Estrategia = z.infer<typeof ESTRATEGIA>
 
 // ---------- Cuentos (content/cuentos) ----------
 
-export const CUENTO = z.object({
-  id: z.string().regex(/^[a-z0-9-]+$/),
-  tema: ID_TEMA,
-  nivel: NIVEL,
-  titulo: textoEn,
-  tituloEs: textoEs,
-  oraciones: z
-    .array(z.object({ en: textoEn, es: textoEs }))
-    .min(6)
-    .max(14),
-  /** Estructuras del tema que aparecen en el cuento. */
-  palabrasClave: z.array(textoEn).min(2),
-})
+/**
+ * Las palabras de un texto en inglés, en orden (con sus apóstrofos: isn't, penguin's). La usan el
+ * resaltado karaoke, el glosario y el script que graba los cuentos: los tres cuentan igual.
+ */
+export const PALABRA_EN = /[A-Za-z0-9]+(?:'[A-Za-z]+)?/g
+export function palabrasDe(texto: string): string[] {
+  return texto.match(PALABRA_EN) ?? []
+}
+
+/** Pregunta de comprensión: de 3 opciones o de verdadero o falso. `oracion` es dónde está la respuesta. */
+export const PREGUNTA_CUENTO = z.discriminatedUnion('tipo', [
+  z.object({
+    tipo: z.literal('opciones'),
+    pregunta: textoEn,
+    preguntaEs: textoEs,
+    opciones: z.array(textoEn).length(3),
+    correcta: z.number().int().min(0).max(2),
+    oracion: z.number().int().min(0),
+  }),
+  z.object({
+    tipo: z.literal('vf'),
+    afirmacion: textoEn,
+    afirmacionEs: textoEs,
+    verdadera: z.boolean(),
+    oracion: z.number().int().min(0),
+  }),
+])
+export type PreguntaCuento = z.infer<typeof PREGUNTA_CUENTO>
+
+export const CUENTO = z
+  .object({
+    id: z.string().regex(/^[a-z0-9-]+$/),
+    tema: ID_TEMA,
+    nivel: NIVEL,
+    titulo: textoEn,
+    tituloEs: textoEs,
+    oraciones: z
+      .array(z.object({ en: textoEn, es: textoEs }))
+      .min(6)
+      .max(14),
+    /** Estructuras del tema que aparecen en el cuento. */
+    palabrasClave: z.array(textoEn).min(2),
+    /** Significado de cada palabra del cuento (en minúsculas), para tocarla y entenderla. */
+    glosario: z.array(z.object({ en: z.string().regex(/^[a-z0-9']+$/), es: z.string().trim().min(1) })),
+    /** 3 de opciones y 2 de verdadero o falso. */
+    preguntas: z.array(PREGUNTA_CUENTO).length(5),
+  })
+  .superRefine((c, ctx) => {
+    const opciones = c.preguntas.filter((p) => p.tipo === 'opciones')
+    if (opciones.length !== 3) ctx.addIssue({ code: 'custom', path: ['preguntas'], message: 'Van 3 de opciones y 2 de verdadero o falso.' })
+    c.preguntas.forEach((p, i) => {
+      if (p.oracion >= c.oraciones.length)
+        ctx.addIssue({ code: 'custom', path: ['preguntas', i, 'oracion'], message: 'No hay oración con ese número.' })
+      if (p.tipo === 'opciones' && new Set(p.opciones.map((o) => o.toLowerCase())).size !== 3)
+        ctx.addIssue({ code: 'custom', path: ['preguntas', i, 'opciones'], message: 'Las 3 opciones tienen que ser distintas.' })
+    })
+    const enGlosario = new Set(c.glosario.map((g) => g.en))
+    const faltan = [...new Set(c.oraciones.flatMap((o) => palabrasDe(o.en)).map((p) => p.toLowerCase()))].filter((p) => !enGlosario.has(p))
+    if (faltan.length) ctx.addIssue({ code: 'custom', path: ['glosario'], message: `Faltan en el glosario: ${faltan.join(', ')}.` })
+  })
 export type Cuento = z.infer<typeof CUENTO>
 
 // ---------- Trabalenguas (content/trabalenguas) ----------
