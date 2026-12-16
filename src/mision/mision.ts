@@ -69,7 +69,7 @@ function misionCon(tema: TemaDeUnidad, banco: Banco, cuento?: CuentoDeUnidad): M
     cuento,
     estaciones: [
       { id: 'explora', tipo: 'explora', titulo: 'Explorá', tema: id, ejercicios: [] },
-      { id: 'mira', tipo: 'mira', titulo: 'Mirá y escuchá', tema: id, ejercicios: [] },
+      { id: 'mira', tipo: 'mira', titulo: 'Escuchá y mirá', tema: id, ejercicios: [] },
       { id: 'practica', tipo: 'practica', titulo: 'Practicá con ayuda', tema: id, ejercicios: vueltaDeEjercicios(banco, id, 0) },
       { id: 'proba', tipo: 'proba', titulo: 'Probá sola', tema: id, ejercicios: vueltaDeEjercicios(banco, id, 1) },
       ...(cuento ? [{ id: 'cuento', tipo: 'cuento' as const, titulo: 'Cuento', tema: id, ejercicios: [] }] : []),

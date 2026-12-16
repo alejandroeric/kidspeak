@@ -214,7 +214,7 @@ describe('PantallaMision (punta a punta, sin IA)', () => {
     fireEvent.click(boton('Seguir')) // Explorá
     fireEvent.click(boton('Siguiente ejemplo'))
     fireEvent.click(boton('Siguiente ejemplo'))
-    fireEvent.click(boton('Seguir')) // Mirá y escuchá
+    fireEvent.click(boton('Seguir')) // Escuchá y mirá
 
     for (const estacion of mision.estaciones.filter((e) => e.ejercicios.length)) {
       for (const e of estacion.ejercicios) {

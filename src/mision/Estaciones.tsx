@@ -53,14 +53,25 @@ const BotonEscuchar = ({
   </BotonAudio>
 )
 
-/** Un ejemplo en inglés que dice Vichu: ella, su parlante y la oración. */
+/** Un ejemplo en inglés que dice Vichu: ella, sus parlantes (normal y Tortuga) y la oración. */
 function EjemploDeVichu({ ejemplo, decir }: { ejemplo: Tema['partes'][number]['ejemplos'][number]; decir: Decir }) {
   const [hablando, avisar] = useVichu()
   return (
-    <div className="mt-3 flex items-center gap-2">
+    <div className="mt-3 flex flex-wrap items-center gap-2">
       <Vichu hablando={hablando} tamano={52} className="shrink-0" />
       <BotonEscuchar onEscuchar={(fin) => decir(ejemplo.en, undefined, fin)} onSonando={avisar} etiqueta={`Escuchar a Vichu decir: ${ejemplo.en}`} />
-      <p className="ml-1">
+      <BotonAudio
+        size="icon-sm"
+        aria-label={`Escuchar en modo Tortuga: ${ejemplo.en}`}
+        title="Modo Tortuga"
+        className="shrink-0"
+        onEscuchar={(fin) => decir(ejemplo.en, 'lenta', fin)}
+        onSonando={avisar}
+      >
+        <Snail aria-hidden="true" />
+      </BotonAudio>
+      {/* Si no entra al lado de los parlantes (celular), la oración baja entera a la línea de abajo. */}
+      <p className="ml-1 min-w-48 flex-1">
         <span lang="en" className="font-titulo text-xl">
           <Resaltado texto={ejemplo.en} claves={ejemplo.clave} />
         </span>{' '}
@@ -116,7 +127,7 @@ export function Explora({ tema, decir, reproducir, onSeguir }: { tema: Tema; dec
   )
 }
 
-// 2. Mirá y escuchá: tres ejemplos grandes, uno por vez.
+// 2. Escuchá y mirá: tres ejemplos grandes, uno por vez.
 export function Mira({ tema, decir, onSeguir }: { tema: Tema; decir: Decir; onSeguir: () => void }) {
   const ejemplos = tema.partes.flatMap((p) => p.ejemplos).slice(0, 3)
   const [i, setI] = useState(0)
@@ -130,7 +141,7 @@ export function Mira({ tema, decir, onSeguir }: { tema: Tema; decir: Decir; onSe
           Ejemplo {i + 1} de {ejemplos.length}
         </p>
         <h2 id="titulo-estacion" className="text-2xl md:text-3xl">
-          Mirá y escuchá
+          Escuchá y mirá
         </h2>
       </Encabezado>
       <div className="relative flex flex-col items-center gap-3 rounded-2xl border-[3px] border-linea bg-superficie px-4 pt-6 pb-10 text-center">

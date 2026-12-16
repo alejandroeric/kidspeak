@@ -4,7 +4,7 @@ import { BotonAudio } from '@/mision/BotonAudio'
 import { useVichu } from './useVichu'
 import { Vichu } from './Vichu'
 
-// Vichu con dos parlantes, como en Mirá y escuchá (Escuchar y Modo Tortuga).
+// Vichu con dos parlantes, como en Escuchá y mirá (Escuchar y Modo Tortuga).
 function DosParlantes({ fines }: { fines: (() => void)[] }) {
   const [hablando, avisar] = useVichu()
   return (

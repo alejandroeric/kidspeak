@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils'
 
 const MISION: Estacion[] = [
   { id: 'explora', titulo: 'Explorá', estado: 'hecha', pin: 'explora' },
-  { id: 'escucha', titulo: 'Mirá y escuchá', estado: 'hecha', pin: 'mira' },
+  { id: 'escucha', titulo: 'Escuchá y mirá', estado: 'hecha', pin: 'mira' },
   { id: 'ayuda', titulo: 'Practicá con ayuda', estado: 'actual', pin: 'practica' },
   { id: 'sola', titulo: 'Probá sola', estado: 'bloqueada', pin: 'proba' },
   { id: 'tarea', titulo: 'Volvé a tu tarea', estado: 'bloqueada', pin: 'tarea' },

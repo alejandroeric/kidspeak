@@ -23,7 +23,7 @@ LISTA = [
     ]],
     # Fondos de cada estación (cabecera de la hoja)
     *[(f"{EST}/{o}.jpg", f"estaciones/{d}.webp", 1200) for o, d in [
-        ("explorar_con_fondo", "explora"), ("mirar_con_fondo", "mira"), ("practica_con_ayuda_fondo", "practica"),
+        ("explorar_con_fondo", "explora"), ("mirar y escuchar_confondo", "mira"), ("practica_con_ayuda_fondo", "practica"),
         ("proba_sola_con_fondo", "proba"), ("repaso_con_fondo", "repaso"), ("volve_a_tu_tarea_con_fondo", "tarea"),
         ("cuento_confondo", "cuento"),
     ]],

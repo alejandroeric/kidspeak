@@ -84,7 +84,8 @@ export function EstacionCuento({ cuento, acento, idiomaKaty, reproducir, pararVo
                 <Button
                   key={v}
                   size="sm"
-                  variant={velocidad === v ? 'secondary' : 'ghost'}
+                  // La velocidad elegida brilla en dorado, como los demás botones de audio.
+                  variant={velocidad === v ? 'medalla' : 'outline'}
                   aria-pressed={velocidad === v}
                   onClick={() => {
                     setVelocidad(v)
@@ -96,7 +97,7 @@ export function EstacionCuento({ cuento, acento, idiomaKaty, reproducir, pararVo
                 </Button>
               ))}
             </div>
-            <Button size="sm" variant="ghost" aria-pressed={castellano} onClick={() => setCastellano(!castellano)}>
+            <Button size="sm" variant={castellano ? 'secondary' : 'outline'} aria-pressed={castellano} onClick={() => setCastellano(!castellano)}>
               <Languages aria-hidden />
               {castellano ? 'Ocultar castellano' : 'Ver en castellano'}
             </Button>
