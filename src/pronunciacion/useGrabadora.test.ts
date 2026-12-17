@@ -1,0 +1,78 @@
+import { act, renderHook } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { useGrabadora } from './useGrabadora'
+
+// MediaRecorder y el micrófono de mentira: jsdom no los tiene.
+class GrabadorFalso {
+  static ultimo: GrabadorFalso
+  state: 'inactive' | 'recording' = 'inactive'
+  mimeType = 'audio/webm'
+  ondataavailable: ((e: { data: Blob }) => void) | null = null
+  onstop: (() => void) | null = null
+  stream: { getTracks: () => { stop: () => void }[] }
+  constructor(stream: { getTracks: () => { stop: () => void }[] }) {
+    this.stream = stream
+    GrabadorFalso.ultimo = this
+  }
+  start() {
+    this.state = 'recording'
+  }
+  stop() {
+    this.state = 'inactive'
+    this.ondataavailable?.({ data: new Blob(['x']) })
+    this.onstop?.()
+  }
+}
+
+const pista = { stop: vi.fn() }
+const pedirMicrofono = vi.fn()
+
+beforeEach(() => {
+  vi.stubGlobal('MediaRecorder', GrabadorFalso)
+  Object.defineProperty(navigator, 'mediaDevices', { value: { getUserMedia: pedirMicrofono }, configurable: true })
+  pedirMicrofono.mockResolvedValue({ getTracks: () => [pista] })
+  URL.createObjectURL = vi.fn(() => 'blob:grabacion')
+  URL.revokeObjectURL = vi.fn()
+  pista.stop.mockClear()
+})
+afterEach(() => vi.unstubAllGlobals())
+
+describe('useGrabadora', () => {
+  it('graba, para y deja la grabación lista para escucharse; el micrófono se apaga', async () => {
+    const { result } = renderHook(() => useGrabadora(4))
+    expect(result.current.estado).toBe('lista')
+    await act(() => result.current.grabar())
+    expect(result.current.estado).toBe('grabando')
+    act(() => result.current.parar())
+    expect(result.current.estado).toBe('grabada')
+    expect(result.current.url).toBe('blob:grabacion')
+    expect(pista.stop).toHaveBeenCalled()
+  })
+
+  it('corta sola al llegar al máximo de segundos', async () => {
+    vi.useFakeTimers()
+    const { result } = renderHook(() => useGrabadora(4))
+    await act(() => result.current.grabar())
+    act(() => vi.advanceTimersByTime(4000))
+    expect(result.current.estado).toBe('grabada')
+    vi.useRealTimers()
+  })
+
+  it('"olvidar" tira lo que estaba grabando y borra la grabación de la memoria', async () => {
+    const { result } = renderHook(() => useGrabadora(4))
+    await act(() => result.current.grabar())
+    act(() => result.current.parar())
+    await act(() => result.current.grabar())
+    act(() => result.current.olvidar())
+    expect(result.current.estado).toBe('lista')
+    expect(result.current.url).toBeUndefined()
+    expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:grabacion')
+  })
+
+  it('sin permiso o sin micrófono, pasa al modo con caritas', async () => {
+    pedirMicrofono.mockRejectedValue(new DOMException('no', 'NotAllowedError'))
+    const { result } = renderHook(() => useGrabadora(4))
+    await act(() => result.current.grabar())
+    expect(result.current.estado).toBe('sin-microfono')
+  })
+})

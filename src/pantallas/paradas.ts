@@ -6,6 +6,9 @@ export const PARADAS = [
   { id: 'como-mision', titulo: 'Hacés la Misión', texto: 'Después hacés la Misión: seis paradas para aprender el tema paso a paso.' },
   { id: 'como-ayuda', titulo: 'Si no entendés, me llamás', texto: 'Si algo no se entiende, tocás ¿No entendí? y te lo explico de otra forma.' },
   { id: 'como-cuaderno', titulo: 'Repasás en tu cuaderno', texto: 'Lo que te costó vuelve a tu cuaderno otro día, hasta que te salga solito.' },
-  // PRONTO: cuando esté la Etapa 8 (pronunciación), sacarle `pronto` y cambiar el texto.
-  { id: 'como-suena', titulo: 'Practicás cómo suena', texto: 'Muy pronto vas a poder grabarte y escuchar cómo suena tu inglés.', pronto: true },
+  {
+    id: 'como-suena-grabar',
+    titulo: 'Practicás cómo suena',
+    texto: 'Grabate y escuchá cómo suena tu inglés. Si un sonido te cuesta, te doy un consejo.',
+  },
 ] as const

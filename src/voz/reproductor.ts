@@ -3,8 +3,9 @@ import type { Clip } from './catalogo'
 // Reproduce tramos en orden. Primero el audio grabado; si no hay o no carga, la voz del navegador
 // (speechSynthesis). Así los temas nuevos que arme la IA también se escuchan, aunque no tengan audio.
 
-export const TASA_COMPU = { normal: 0.95, lenta: 0.65 }
+export const TASA_COMPU = { normal: 0.95, lenta: 0.65, rapida: 1.25 }
 export const TASA_AUDIO_LENTO = 0.7
+export const TASA_AUDIO_RAPIDO = 1.3
 
 export type Reproductor = {
   /** `acento`: la voz de la compu preferida para el inglés (en-US o en-GB), si hace falta. */
@@ -65,7 +66,7 @@ export function crearReproductor(): Reproductor {
     const frase = new SpeechSynthesisUtterance(clip.idioma === 'en' ? clip.texto : paraLaVozEnCastellano(clip.texto))
     frase.lang = voz?.lang ?? (clip.idioma === 'en' ? acento : 'es-AR')
     if (voz) frase.voice = voz
-    frase.rate = clip.lento ? TASA_COMPU.lenta : TASA_COMPU.normal
+    frase.rate = clip.lento ? TASA_COMPU.lenta : clip.rapido ? TASA_COMPU.rapida : TASA_COMPU.normal
     frase.onend = alTerminar
     frase.onerror = alTerminar
     speechSynthesis.speak(frase)
@@ -85,10 +86,10 @@ export function crearReproductor(): Reproductor {
     audio.onended = seguir
     audio.onerror = respaldo
     audio.src = `${import.meta.env.BASE_URL}${clip.archivo}`
-    const tasa = clip.lento ? TASA_AUDIO_LENTO : 1
+    const tasa = clip.lento ? TASA_AUDIO_LENTO : clip.rapido ? TASA_AUDIO_RAPIDO : 1
     audio.defaultPlaybackRate = tasa
     audio.playbackRate = tasa
-    audio.preservesPitch = true // más despacio, pero sin que la voz se ponga grave
+    audio.preservesPitch = true // más despacio o más rápido, pero sin que cambie el tono
     audio.play()?.catch((e: unknown) => {
       // Cortarla a propósito (otra reproducción) no es un error; si no pudo sonar, la voz de la compu.
       if (!(e instanceof DOMException && e.name === 'AbortError')) respaldo()

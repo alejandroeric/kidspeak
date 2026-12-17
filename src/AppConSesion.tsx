@@ -13,6 +13,7 @@ import { perfilVacio, type DatosPerfil, type Perfil } from '@/perfil/perfil'
 import { Candado } from '@/pantallas/Candado'
 import { CargarTarea } from '@/pantallas/CargarTarea'
 import { ComoFunciona } from '@/pantallas/ComoFunciona'
+import { PantallaPronunciacion } from '@/pronunciacion/PantallaPronunciacion'
 import { TemasCargados } from '@/pantallas/TemasCargados'
 import { nombreEsDeUnidad, tituloDeUnidad } from '@/unidades/titulos'
 import { FormPerfil } from '@/pantallas/FormPerfil'
@@ -29,7 +30,7 @@ import { crearRepositorioPerfiles } from '@/storage/repositorioPerfiles'
 import { crearServicioUnidades, type ServicioUnidades, type UnidadGuardada } from '@/unidades/servicio'
 
 type Acceso = 'verificando' | 'si' | 'no'
-type Vista = 'alumna' | 'candado' | 'adulto' | 'cargar' | 'cuaderno' | 'como-funciona'
+type Vista = 'alumna' | 'candado' | 'adulto' | 'cargar' | 'cuaderno' | 'como-funciona' | 'pronunciar'
 
 const claveMiembro = (id: string) => `kidspeak-miembro-${id}`
 
@@ -299,6 +300,14 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
           }}
         />
       )
+    if (vista === 'pronunciar')
+      return (
+        <PantallaPronunciacion
+          preferencias={perfil.preferencias}
+          temas={[...temasHechos, ...(unidades ?? []).map((u) => u.tema)]}
+          onSalir={() => setVista('alumna')}
+        />
+      )
     if (vista === 'como-funciona') return <ComoFunciona preferencias={perfil.preferencias} onVolver={() => setVista('alumna')} />
     if (vista === 'cargar')
       return (
@@ -334,6 +343,7 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
         onCargarTarea={() => setVista('cargar')}
         paraRepasarHoy={cuaderno.some((i) => !i.aprendido) ? tocanHoy(cuaderno).length : null}
         onRepasar={abrirCuaderno}
+        onPronunciar={() => setVista('pronunciar')}
       />
     )
   })()

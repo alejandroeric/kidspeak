@@ -2205,11 +2205,116 @@
       "es": "audio/katy/es/como-cuaderno.mp3"
     }
   },
-  "como-suena": {
+  "como-suena-grabar": {
     "momento": "como-funciona",
-    "es": "Muy pronto vas a poder grabarte y escuchar cómo suena tu inglés.",
+    "es": "Grabate y escuchá cómo suena tu inglés. Si un sonido te cuesta, te doy un consejo.",
     "archivos": {
-      "es": "audio/katy/es/como-suena.mp3"
+      "es": "audio/katy/es/como-suena-grabar.mp3"
+    }
+  },
+  "sonido-th-suave": {
+    "momento": "pronunciacion",
+    "es": "Sacá apenas la punta de la lengua entre los dientes de arriba y abajo y soplá despacito, sin voz. Es como la z de España.",
+    "archivos": {
+      "es": "audio/katy/es/sonido-th-suave.mp3"
+    }
+  },
+  "sonido-th-sonora": {
+    "momento": "pronunciacion",
+    "es": "Misma posición que la th suave, con la lengua entre los dientes, pero ahora con voz: tiene que vibrar un poquito.",
+    "archivos": {
+      "es": "audio/katy/es/sonido-th-sonora.mp3"
+    }
+  },
+  "sonido-v-b": {
+    "momento": "pronunciacion",
+    "es": "Para la v, apoyá los dientes de arriba sobre el labio de abajo y hacé vibrar. Para la b, juntá los dos labios.",
+    "archivos": {
+      "es": "audio/katy/es/sonido-v-b.mp3"
+    }
+  },
+  "sonido-i-corta-larga": {
+    "momento": "pronunciacion",
+    "es": "La i larga (sheep) es una sonrisa estirada y larga. La i corta (ship) es cortita y más relajada, casi entre i y e.",
+    "archivos": {
+      "es": "audio/katy/es/sonido-i-corta-larga.mp3"
+    }
+  },
+  "sonido-sh": {
+    "momento": "pronunciacion",
+    "es": "Poné los labios hacia adelante como para pedir silencio (shhh) y soplá suave.",
+    "archivos": {
+      "es": "audio/katy/es/sonido-sh.mp3"
+    }
+  },
+  "sonido-h-aspirada": {
+    "momento": "pronunciacion",
+    "es": "Es solo aire, como cuando empañás un vidrio con el aliento: suave, sin raspar la garganta.",
+    "archivos": {
+      "es": "audio/katy/es/sonido-h-aspirada.mp3"
+    }
+  },
+  "sonido-s-inicial": {
+    "momento": "pronunciacion",
+    "es": "Empezá directo con la s, como una víbora: sssschool. Nada antes de la s.",
+    "archivos": {
+      "es": "audio/katy/es/sonido-s-inicial.mp3"
+    }
+  },
+  "sonido-finales": {
+    "momento": "pronunciacion",
+    "es": "El final cambia el significado: cat no es lo mismo que cats. Terminá la palabra con fuerza, como si la cerraras con una tapa.",
+    "archivos": {
+      "es": "audio/katy/es/sonido-finales.mp3"
+    }
+  },
+  "sonido-ed-pasado": {
+    "momento": "pronunciacion",
+    "es": "Casi siempre la e no suena: played suena \"pleid\", jumped suena \"yampt\". Solo suena \"id\" después de t o d: wanted, needed.",
+    "archivos": {
+      "es": "audio/katy/es/sonido-ed-pasado.mp3"
+    }
+  },
+  "sonido-schwa": {
+    "momento": "pronunciacion",
+    "es": "En inglés muchas vocales sin fuerza suenan cortitas y flojas, como un \"eh\" sin ganas. En ba-NA-na, solo la del medio suena clara.",
+    "archivos": {
+      "es": "audio/katy/es/sonido-schwa.mp3"
+    }
+  },
+  "trabalenguas-sh-s": {
+    "momento": "pronunciacion",
+    "es": "En she y shiny poné los labios redondos como para pedir silencio; en sees y six, sonreí un poco.",
+    "archivos": {
+      "es": "audio/katy/es/trabalenguas-sh-s.mp3"
+    }
+  },
+  "trabalenguas-th": {
+    "momento": "pronunciacion",
+    "es": "Sacá apenas la puntita de la lengua entre los dientes y soplá. No es t ni s.",
+    "archivos": {
+      "es": "audio/katy/es/trabalenguas-th.mp3"
+    }
+  },
+  "trabalenguas-v-b": {
+    "momento": "pronunciacion",
+    "es": "Para la v, apoyá los dientes de arriba en el labio de abajo y que vibre. Para la b, juntá los labios.",
+    "archivos": {
+      "es": "audio/katy/es/trabalenguas-v-b.mp3"
+    }
+  },
+  "trabalenguas-i-ee": {
+    "momento": "pronunciacion",
+    "es": "En sheep estirá la i como una sonrisa larga; en ship decila cortita y relajada.",
+    "archivos": {
+      "es": "audio/katy/es/trabalenguas-i-ee.mp3"
+    }
+  },
+  "trabalenguas-h": {
+    "momento": "pronunciacion",
+    "es": "La h no es j: es aire suave, como cuando empañás un vidrio. Haaa.",
+    "archivos": {
+      "es": "audio/katy/es/trabalenguas-h.mp3"
     }
   }
 }

@@ -24,14 +24,11 @@ const pin = (nombre: string) => `${import.meta.env.BASE_URL}img/pines/${nombre}.
 const ESTACIONES = armarMision(TEMAS[0].id).estaciones.map((e) => ({ titulo: e.titulo, pin: e.tipo }))
 
 /** Ícono redondo para las paradas que todavía no tienen pin ilustrado. */
-function Medallon({ children, apagado = false }: { children: ReactNode; apagado?: boolean }) {
+function Medallon({ children }: { children: ReactNode }) {
   return (
     <span
       aria-hidden="true"
-      className={
-        'flex size-14 shrink-0 items-center justify-center rounded-full border-[3px] border-oro-luz bg-amarillo-claro text-tinta shadow-sticker md:size-20 [&_svg]:size-7 md:[&_svg]:size-9 ' +
-        (apagado ? 'opacity-60 grayscale' : '')
-      }
+      className="flex size-14 shrink-0 items-center justify-center rounded-full border-[3px] border-oro-luz bg-amarillo-claro text-tinta shadow-sticker md:size-20 [&_svg]:size-7 md:[&_svg]:size-9"
     >
       {children}
     </span>
@@ -54,8 +51,8 @@ export function ComoFunciona({ preferencias, onVolver }: Props) {
         <BookOpen />
       </Medallon>
     ),
-    'como-suena': (
-      <Medallon apagado>
+    'como-suena-grabar': (
+      <Medallon>
         <Mic />
       </Medallon>
     ),
@@ -86,21 +83,14 @@ export function ComoFunciona({ preferencias, onVolver }: Props) {
             className="absolute top-8 bottom-8 left-7 w-0 border-l-[5px] border-dotted border-oro-luz/60 md:top-10 md:bottom-10 md:left-10"
           />
           {PARADAS.map((p, i) => {
-            const pronto = 'pronto' in p && p.pronto
             return (
               <li key={p.id} className="relative flex items-start gap-3 md:gap-4">
                 {imagenDe[p.id]}
-                <div
-                  className={
-                    'flex flex-1 flex-col gap-2 rounded-3xl border-[3px] border-tinta bg-superficie p-4 text-tinta shadow-sticker ' +
-                    (pronto ? 'border-dashed opacity-80 shadow-none' : '')
-                  }
-                >
+                <div className="flex flex-1 flex-col gap-2 rounded-3xl border-[3px] border-tinta bg-superficie p-4 text-tinta shadow-sticker">
                   <div className="flex items-start justify-between gap-3">
                     <h2 className="text-xl md:text-2xl">
                       <span className="sr-only">Parada {i + 1}: </span>
                       {p.titulo}
-                      {pronto && <span className="ml-2 inline-block rounded-full bg-tinta px-2 py-0.5 align-middle text-sm text-white">Pronto</span>}
                     </h2>
                     <BotonAudio
                       size="icon-sm"
@@ -198,6 +188,13 @@ function ParaElAdulto() {
             minutos) o no tenerlo; se elige en el Modo adulto.
           </p>
         </Apartado>
+        <Apartado titulo="Practicá cómo suena">
+          <p>
+            Desde el inicio, practica en voz alta los sonidos difíciles para hispanohablantes de los temas que trabajó (por ejemplo, la th de this y
+            that) y 5 trabalenguas. Escucha el modelo en Tortuga, Normal o Conejo, recibe un consejo de Katy, se graba, se escucha y elige con una
+            carita cómo le salió. La grabación queda solo en la memoria del navegador: no se sube a ningún lado y se borra al seguir.
+          </p>
+        </Apartado>
         <Apartado titulo="Lo que se puede ajustar en el Modo adulto">
           <p>
             En qué idioma habla Katy (inglés, castellano o los dos), la voz en inglés (Estados Unidos o Gran Bretaña), la velocidad, el modo de bajo
@@ -207,9 +204,9 @@ function ParaElAdulto() {
         <Apartado titulo="Lo que viene">
           <ul className="ml-5 list-disc">
             <li>
-              <strong>Pronunciación:</strong> escuchar el modelo, grabarse con un botón grande y ver cada palabra en verde, amarillo o naranja suave,
-              con un consejo. Nunca un puntaje bajo ni rojo. Las palabras difíciles van al cuaderno. Si el micrófono no anda, se usa un modo con
-              caritas.
+              <strong>Pronunciación con colores:</strong> en Chrome, después de grabarse, cada palabra se pinta verde, amarillo o naranja suave, con
+              un consejo. La voz se reconoce dentro de la compu, sin mandarla a ningún lado. Nunca un puntaje bajo ni rojo. Las palabras que le
+              cuestan van al cuaderno.
             </li>
             <li>
               <strong>Revisión final:</strong> accesibilidad (teclado, contraste, lector de pantalla), pruebas del recorrido completo y mejores avisos

@@ -71,6 +71,12 @@ describe('reproductor', () => {
     expect(AudioFalso.ultimo.preservesPitch).toBe(true)
   })
 
+  it('el Modo Conejo sube la velocidad sin cambiar el tono', () => {
+    crearReproductor().reproducir([{ texto: 'I can swim.', idioma: 'en', archivo: 'audio/ingles/en/i-can-swim.mp3', rapido: true }], 'en-US')
+    expect(AudioFalso.ultimo.playbackRate).toBeGreaterThan(1)
+    expect(AudioFalso.ultimo.preservesPitch).toBe(true)
+  })
+
   it('una reproducción nueva corta la anterior: lo viejo no sigue sonando', () => {
     const r = crearReproductor()
     r.reproducir(

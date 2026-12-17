@@ -7,7 +7,7 @@ import { Inicio } from './Inicio'
 import { PARADAS } from './paradas'
 
 describe('¿Cómo funciona?', () => {
-  it('muestra el camino con sus paradas, las 6 estaciones de la Misión y la pronunciación como "Pronto"', () => {
+  it('muestra el camino con sus paradas y las 6 estaciones de la Misión', () => {
     render(<ComoFunciona preferencias={PREFERENCIAS_INICIALES} onVolver={vi.fn()} />)
     const camino = screen.getByRole('list', { name: 'El camino de English Adventure' })
     expect(
@@ -19,7 +19,7 @@ describe('¿Cómo funciona?', () => {
       'Parada 2: Hacés la Misión',
       'Parada 3: Si no entendés, me llamás',
       'Parada 4: Repasás en tu cuaderno',
-      'Parada 5: Practicás cómo suenaPronto',
+      'Parada 5: Practicás cómo suena',
     ])
     const mision = screen.getByRole('list', { name: 'Las paradas de la Misión' })
     expect(
@@ -61,6 +61,7 @@ describe('Inicio: el botón "i"', () => {
         onCargarTarea={vi.fn()}
         paraRepasarHoy={null}
         onRepasar={vi.fn()}
+        onPronunciar={vi.fn()}
       />,
     )
     fireEvent.click(screen.getByRole('button', { name: '¿Cómo funciona?' }))

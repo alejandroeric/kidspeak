@@ -2868,5 +2868,40 @@
     "archivos": {
       "en": "audio/ingles/en/it-is-cold-in-july.mp3"
     }
+  },
+  "she-sees-six-shiny-shells": {
+    "momento": "trabalenguas",
+    "en": "She sees six shiny shells.",
+    "archivos": {
+      "en": "audio/ingles/en/she-sees-six-shiny-shells.mp3"
+    }
+  },
+  "three-thin-cats-think": {
+    "momento": "trabalenguas",
+    "en": "Three thin cats think.",
+    "archivos": {
+      "en": "audio/ingles/en/three-thin-cats-think.mp3"
+    }
+  },
+  "vicky-has-a-very-big-van": {
+    "momento": "trabalenguas",
+    "en": "Vicky has a very big van.",
+    "archivos": {
+      "en": "audio/ingles/en/vicky-has-a-very-big-van.mp3"
+    }
+  },
+  "the-sheep-is-on-the-ship": {
+    "momento": "trabalenguas",
+    "en": "The sheep is on the ship.",
+    "archivos": {
+      "en": "audio/ingles/en/the-sheep-is-on-the-ship.mp3"
+    }
+  },
+  "a-happy-hen-has-a-hat": {
+    "momento": "trabalenguas",
+    "en": "A happy hen has a hat.",
+    "archivos": {
+      "en": "audio/ingles/en/a-happy-hen-has-a-hat.mp3"
+    }
   }
 }

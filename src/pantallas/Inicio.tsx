@@ -1,4 +1,4 @@
-import { BookOpen, Camera, Check, Cloud, CloudOff, Info, LoaderCircle, Settings } from 'lucide-react'
+import { BookOpen, Camera, Check, Cloud, CloudOff, Info, LoaderCircle, Mic, Settings } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Katy } from '@/components/katy/Katy'
 import { Button } from '@/components/ui/button'
@@ -30,6 +30,8 @@ type Props = {
   /** "Mi cuaderno de repaso": cuántas cosas tocan hoy, o null si el cuaderno está vacío. */
   paraRepasarHoy: number | null
   onRepasar: () => void
+  /** "Practicá cómo suena". */
+  onPronunciar: () => void
 }
 
 export type MiTema = { id: string; tema: string; titulo: string; nombreEs: string }
@@ -83,6 +85,7 @@ export function Inicio({
   onCargarTarea,
   paraRepasarHoy,
   onRepasar,
+  onPronunciar,
 }: Props) {
   const Icono = estadoNube === 'guardado' ? Cloud : estadoNube === 'sincronizando' ? LoaderCircle : CloudOff
   return (
@@ -135,6 +138,17 @@ export function Inicio({
             )}
           </section>
         )}
+
+        <section aria-labelledby="como-suena" className="flex flex-col gap-2 rounded-3xl border-2 border-oro-luz/50 bg-noche/30 p-4">
+          <h2 id="como-suena" className="flex items-center gap-2 text-2xl">
+            <Mic aria-hidden="true" className="size-6" />
+            Practicá cómo suena
+          </h2>
+          <p className="text-lg">Palabras de tus temas y trabalenguas para decir en voz alta.</p>
+          <Button variant="outline" onClick={onPronunciar} className="self-start">
+            Practicar
+          </Button>
+        </section>
 
         {misTemas.length > 0 && (
           <section aria-labelledby="mis-temas" className="flex flex-col gap-3">

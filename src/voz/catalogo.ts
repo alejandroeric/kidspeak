@@ -19,6 +19,8 @@ export type Clip = {
   archivo?: string
   /** Modo Tortuga: el mismo audio, más despacio. */
   lento?: boolean
+  /** Modo Conejo (solo en pronunciación): el mismo audio, más rápido. */
+  rapido?: boolean
 }
 
 /** La misma clave que usa el script para nombrar los audios en inglés (ver katy-voz). */
