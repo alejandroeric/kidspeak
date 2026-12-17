@@ -37,6 +37,17 @@ describe('Misión de una unidad armada por la IA', () => {
     const tipos = armarMisionDeUnidad(unidadDePrueba()).estaciones.map((e) => e.tipo)
     expect(tipos.slice(-2)).toEqual(['cuento', 'tarea'])
   })
+  it('en un tema escrito a mano armado desde la tarea, la explicación y los ejercicios son los de la unidad', () => {
+    const u = unidadDePrueba()
+    u.tema.nombreEs = 'Mi rutina'
+    const m = armarMisionDeUnidad(u)
+    expect(m.tema.nombreEs).toBe('Mi rutina')
+    const ids = new Set(u.ejercicios.map((e) => e.id))
+    const deEstaciones = m.estaciones.flatMap((e) => e.ejercicios)
+    expect(deEstaciones.length).toBeGreaterThan(0)
+    expect(deEstaciones.every((e) => ids.has(e.id))).toBe(true)
+    expect(m.banco.temas.find((t) => t.id === 'can')?.nombreEs).toBe('Mi rutina')
+  })
   it('una unidad sin cuento (las viejas, o si el cuento no pasó los controles) no tiene esa estación', () => {
     const { cuento: _, ...u } = unidadDePrueba()
     expect(armarMisionDeUnidad(u).estaciones.map((e) => e.tipo)).not.toContain('cuento')

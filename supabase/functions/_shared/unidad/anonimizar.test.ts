@@ -14,4 +14,16 @@ describe('anonimizar', () => {
     const texto = 'Complete the sentences. On Monday I speak English with Katy.\nWrite the answers.'
     expect(anonimizar(texto)).toBe(texto)
   })
+
+  it('no toca las listas de vocabulario: después de coma, paréntesis o salto de renglón no hay nombres', () => {
+    const texto =
+      '1. Vocabulario clave (Actions)\nPor la mañana (In the morning): Wake up (Despertarse), Get up (Levantarse), Brush my teeth (Cepillarme los dientes).\nPor la tarde: Have lunch, Do my homework.'
+    expect(anonimizar(texto)).toBe(texto)
+  })
+
+  it('en una lista igual cambia el apodo y los nombres en medio de una oración', () => {
+    expect(anonimizar('Activities: Wake up, Get up.\nMy friend Juli gets up at 7. Pupi too.', ['Pupi'])).toBe(
+      'Activities: Wake up, Get up.\nMy friend Leo gets up at 7. Mia too.',
+    )
+  })
 })

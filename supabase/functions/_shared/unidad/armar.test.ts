@@ -24,6 +24,7 @@ const lectura = (tema: string) =>
     consignas: ['Completá con there is o there are.'],
     oraciones: ['There ___ a dog in the park.', 'penguins can swim very well.'],
     textoExtraido: `Complete: There ___ a dog in the park. ${APODO} has a tree.`,
+    situacion: 'los animales del parque',
   })
 
 type Opciones = { respuestas?: NonNullable<ConstructorParameters<typeof ProveedorFalso>[0]>['respuestas']; tope?: number; fallar?: 'limite' }
@@ -54,11 +55,23 @@ function armar(opciones: Opciones = {}) {
 const tipos = (pedidos: PedidoIA[]) => pedidos.map((p) => p.tipo)
 
 describe('armarUnidad', () => {
-  it('si el tema está preparado, lo usa sin pedirle a la IA que arme nada', async () => {
-    const { ia, correr } = armar({ respuestas: { 'leer-tarea': lectura('can') } })
+  it('también en un tema escrito a mano la IA arma la unidad desde la tarea (situación y vocabulario)', async () => {
+    const { ia, correr } = armar({ respuestas: { 'leer-tarea': lectura('can'), 'armar-unidad': JSON.stringify(unidadDePrueba()) } })
     const r = await correr()
-    expect(r).toMatchObject({ estado: 'lista', tema: 'can', nivel: 'preA1', origen: 'preparado' })
-    expect(tipos(ia.pedidos)).toEqual(['leer-tarea'])
+    expect(r).toMatchObject({ estado: 'lista', tema: 'can', nivel: 'preA1', origen: 'generado' })
+    if (r.estado === 'lista') expect(r.unidad?.tema.id).toBe('can')
+    expect(tipos(ia.pedidos)).toEqual(['leer-tarea', 'armar-unidad'])
+    const contexto = JSON.parse((ia.pedidos[1] as { contexto: string }).contexto)
+    expect(contexto.situacionDeLaTarea).toBe('los animales del parque')
+    expect(contexto.vocabularioDeLaTarea).toEqual(['dog', 'park', 'tree'])
+  })
+
+  it('si la IA no logra armar un tema escrito a mano, usa ese contenido de respaldo (sin guardarlo en la caché)', async () => {
+    const { ia, correr } = armar({ respuestas: { 'leer-tarea': lectura('can'), 'armar-unidad': ['no es json', 'tampoco'] } })
+    expect(await correr()).toMatchObject({ estado: 'lista', tema: 'can', origen: 'preparado' })
+    expect(tipos(ia.pedidos)).toEqual(['leer-tarea', 'armar-unidad', 'armar-unidad'])
+    await correr()
+    expect(tipos(ia.pedidos).filter((t) => t === 'leer-tarea')).toHaveLength(2)
   })
 
   it('si no está preparado, la IA arma la unidad y el código la controla', async () => {

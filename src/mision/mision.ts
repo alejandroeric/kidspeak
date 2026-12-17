@@ -36,10 +36,10 @@ export type Mision = { tema: TemaDeUnidad; estaciones: Estacion[]; banco: Banco;
 
 const TIPOS_EJERCICIO = ['completar', 'ordenar', 'encontrar-error'] as const
 
-/** Ejercicios del banco de un tema: el n-ésimo de cada tipo (uno de completar, uno de ordenar, uno de error). */
-function vueltaDeEjercicios(banco: Banco, tema: string, vuelta: number): EjercicioDeUnidad[] {
+/** Ejercicios de un tema: el n-ésimo de cada tipo (uno de completar, uno de ordenar, uno de error). */
+function vueltaDeEjercicios(ejercicios: readonly EjercicioDeUnidad[], tema: string, vuelta: number): EjercicioDeUnidad[] {
   return TIPOS_EJERCICIO.flatMap((tipo) => {
-    const delTipo = banco.ejercicios.filter((e) => e.tema === tema && e.tipo === tipo)
+    const delTipo = ejercicios.filter((e) => e.tema === tema && e.tipo === tipo)
     return delTipo.length ? [delTipo[vuelta % delTipo.length]] : []
   })
 }
@@ -61,7 +61,8 @@ export function temaAnteriorPreparado(id: string): IdTema | undefined {
   return previo && esTemaPreparado(previo) ? previo : undefined
 }
 
-function misionCon(tema: TemaDeUnidad, banco: Banco, cuento?: CuentoDeUnidad): Mision {
+/** Los ejercicios de las estaciones salen de "ejercicios" (en una unidad, solo los suyos); el banco es para ayudas y repasos. */
+function misionCon(tema: TemaDeUnidad, banco: Banco, cuento?: CuentoDeUnidad, ejercicios = banco.ejercicios): Mision {
   const id = tema.id
   return {
     tema,
@@ -70,8 +71,8 @@ function misionCon(tema: TemaDeUnidad, banco: Banco, cuento?: CuentoDeUnidad): M
     estaciones: [
       { id: 'explora', tipo: 'explora', titulo: 'Explorá', tema: id, ejercicios: [] },
       { id: 'mira', tipo: 'mira', titulo: 'Escuchá y mirá', tema: id, ejercicios: [] },
-      { id: 'practica', tipo: 'practica', titulo: 'Practicá con ayuda', tema: id, ejercicios: vueltaDeEjercicios(banco, id, 0) },
-      { id: 'proba', tipo: 'proba', titulo: 'Probá sola', tema: id, ejercicios: vueltaDeEjercicios(banco, id, 1) },
+      { id: 'practica', tipo: 'practica', titulo: 'Practicá con ayuda', tema: id, ejercicios: vueltaDeEjercicios(ejercicios, id, 0) },
+      { id: 'proba', tipo: 'proba', titulo: 'Probá sola', tema: id, ejercicios: vueltaDeEjercicios(ejercicios, id, 1) },
       ...(cuento ? [{ id: 'cuento', tipo: 'cuento' as const, titulo: 'Cuento', tema: id, ejercicios: [] }] : []),
       { id: 'tarea', tipo: 'tarea', titulo: 'Volvé a tu tarea', tema: id, ejercicios: [] },
     ],
@@ -86,12 +87,20 @@ export function armarMision(id: IdTema): Mision {
   )
 }
 
-/** Misión de una unidad generada. Su banco suma lo preparado, para el repaso del tema anterior. */
+/**
+ * Misión de una unidad generada. Su banco suma lo preparado, para el repaso del tema anterior; pero los
+ * ejercicios y la explicación son los de la unidad, aunque el tema sea uno de los escritos a mano: la tarea manda.
+ */
 export function armarMisionDeUnidad(unidad: Unidad): Mision {
   return misionCon(
     unidad.tema,
-    { ejercicios: [...EJERCICIOS, ...unidad.ejercicios], estrategias: [...ESTRATEGIAS, ...unidad.estrategias], temas: [...TEMAS, unidad.tema] },
+    {
+      ejercicios: [...unidad.ejercicios, ...EJERCICIOS],
+      estrategias: [...unidad.estrategias, ...ESTRATEGIAS],
+      temas: [unidad.tema, ...TEMAS.filter((t) => t.id !== unidad.tema.id)],
+    },
     unidad.cuento,
+    unidad.ejercicios,
   )
 }
 
@@ -119,7 +128,7 @@ export function agregarRepasoSiHaceFalta(mision: Mision, resultadosPractica: Res
     tipo: 'repaso',
     titulo: `Repaso: ${temaPorId(previo).titulo}`,
     tema: previo,
-    ejercicios: vueltaDeEjercicios(BANCO_PREPARADO, previo, 2).slice(0, 2),
+    ejercicios: vueltaDeEjercicios(BANCO_PREPARADO.ejercicios, previo, 2).slice(0, 2),
   }
   const i = mision.estaciones.findIndex((e) => e.tipo === 'proba')
   return { ...mision, estaciones: [...mision.estaciones.slice(0, i), repaso, ...mision.estaciones.slice(i)] }

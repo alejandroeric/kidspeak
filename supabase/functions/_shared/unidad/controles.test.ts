@@ -4,7 +4,11 @@ import cuentos from '../../../../content/cuentos.json' with { type: 'json' }
 import { controlarCuento, controlarUnidad, copiaDeLaTarea, pistaRegalaRespuesta } from './controles.ts'
 import { cuentoDePrueba, unidadDePrueba } from './deprueba.ts'
 
-const ctx = { mapa: MAPA, temaEsperado: 'can', oracionesDeLaTarea: [] as string[] }
+const ctx: { mapa: typeof MAPA; temaEsperado: string; oracionesDeLaTarea: string[]; vocabularioDeLaTarea?: string[] } = {
+  mapa: MAPA,
+  temaEsperado: 'can',
+  oracionesDeLaTarea: [],
+}
 
 function problemasDe(datos: unknown, contexto = ctx): string[] {
   const r = controlarUnidad(datos, contexto)
@@ -73,6 +77,18 @@ describe('controlarUnidad', () => {
     const r = controlarUnidad(u, { ...ctx, oracionesDeLaTarea: tarea })
     expect(r.ok).toBe(true)
     if (r.ok) expect(r.descartados).toEqual(['cn-c1: copia una oración de la tarea'])
+  })
+
+  it('frena una unidad que no usa el vocabulario de la tarea (la tarea manda)', () => {
+    const rutina = ['wake up', 'get up', 'brush my teeth', 'have breakfast', 'go to school', 'do my homework']
+    const problemas = problemasDe(unidadDePrueba(), { ...ctx, vocabularioDeLaTarea: rutina })
+    expect(problemas.join(' ')).toMatch(/de \d+ ejemplos usan el vocabulario de la tarea/)
+    expect(problemas.join(' ')).toMatch(/de \d+ ejercicios usan el vocabulario de la tarea/)
+  })
+
+  it('pasa si usa el vocabulario de la tarea, también conjugado; con poco vocabulario no se controla', () => {
+    expect(problemasDe(unidadDePrueba(), { ...ctx, vocabularioDeLaTarea: ['swim', 'fly', 'jumps', 'running', 'dance', 'climb'] })).toEqual([])
+    expect(problemasDe(unidadDePrueba(), { ...ctx, vocabularioDeLaTarea: ['wake up', 'teeth'] })).toEqual([])
   })
 
   it('frena palabras no aptas para chicos', () => {

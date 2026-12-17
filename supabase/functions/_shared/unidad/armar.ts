@@ -12,8 +12,9 @@ import { controlarUnidad } from './controles.ts'
 //   2. Si esta misma carga ya se armó, la devuelve de la caché: no llama a la IA ni cuenta para el tope.
 //   3. Cuenta la carga para el tope diario; si se pasó, responde con amabilidad.
 //   4. La IA lee la tarea: tema del mapa, vocabulario y oraciones (que la unidad no puede copiar).
-//   5. Si el tema está preparado (los 6 escritos a mano), se usa ese contenido: no hace falta armar.
-//   6. Si no, la IA arma la unidad; el código la controla y, si falla, reintenta una vez con los problemas.
+//   5. La IA arma la unidad con la situación y el vocabulario de la tarea, también en los 6 temas escritos
+//      a mano: la tarea manda. El código la controla y, si falla, reintenta una vez con los problemas.
+//   6. Si tampoco sale y el tema es de los 6 escritos a mano, se usa ese contenido como respaldo.
 
 /** Cada uno tiene su tope diario: las tareas (caras) y las ayudas nuevas (casi gratis). */
 export type TipoTope = 'tarea' | 'ayuda'
@@ -44,7 +45,7 @@ export type UnidadArmada = {
   origen: 'preparado' | 'generado'
   vocabulario: string[]
   textoExtraido: string
-  /** Solo si origen es "generado": la unidad controlada. Los temas preparados ya están en la app. */
+  /** Solo si origen es "generado": la unidad controlada. "preparado" es el respaldo: el contenido escrito a mano. */
   unidad?: Unidad
   claveCache: string
 }
@@ -58,8 +59,11 @@ export type ResultadoArmar =
   | { estado: 'sin-unidad'; tema: string; temaPreparado?: string }
   | { estado: 'error'; motivo: MotivoError }
 
-/** Versión del armado: si cambian los prompts o los controles, sube y la caché vieja no se usa. v2: con cuento. */
-const VERSION = 'v2'
+/**
+ * Versión del armado: si cambian los prompts o los controles, sube y la caché vieja no se usa.
+ * v2: con cuento. v3: los temas escritos a mano también se arman desde la tarea.
+ */
+const VERSION = 'v3'
 
 type Nivel = z.infer<typeof NIVEL>
 
@@ -69,6 +73,8 @@ const LECTURA = z.object({
   consignas: z.array(z.string()).max(10).default([]),
   oraciones: z.array(z.string()).max(20).default([]),
   textoExtraido: z.string().max(3000).default(''),
+  /** De qué trata la tarea, en castellano ("la rutina diaria"): la unidad entera gira alrededor de eso. */
+  situacion: z.string().max(120).default(''),
 })
 
 /** El modelo a veces envuelve el JSON en ```json ... ```; se toma desde la primera { hasta la última }. */
@@ -103,7 +109,7 @@ async function pedirControlado<T>(
   return null
 }
 
-type DatosDeLaTarea = { vocabulario: string[]; consignas: string[]; oraciones: string[] }
+type DatosDeLaTarea = { vocabulario: string[]; consignas: string[]; oraciones: string[]; situacion?: string }
 
 /** Pide la unidad de un tema del mapa con un nivel dado y la controla (paso 6). null si no pasó los controles. */
 function armarDelTema(ia: ProveedorIA, mapa: TemaMapa[], temaMapa: TemaMapa, nivel: Nivel, tarea: DatosDeLaTarea) {
@@ -120,12 +126,19 @@ function armarDelTema(ia: ProveedorIA, mapa: TemaMapa[], temaMapa: TemaMapa, niv
       ejemplosModelo: temaMapa.ejemplos,
     },
     tiposDeError: PEDAGOGIA_BASE.tiposDeError.map((t) => t.nombre),
+    situacionDeLaTarea: tarea.situacion || undefined,
     vocabularioDeLaTarea: tarea.vocabulario,
     consignasDeLaTarea: tarea.consignas,
     oracionesDeLaTareaQueNoPodesCopiar: tarea.oraciones,
   })
   return pedirControlado(ia, { tipo: 'armar-unidad', contexto }, (datos) => {
-    const r = controlarUnidad(datos, { mapa, temaEsperado: temaMapa.id, oracionesDeLaTarea: tarea.oraciones, nivelEsperado: nivel })
+    const r = controlarUnidad(datos, {
+      mapa,
+      temaEsperado: temaMapa.id,
+      oracionesDeLaTarea: tarea.oraciones,
+      nivelEsperado: nivel,
+      vocabularioDeLaTarea: tarea.vocabulario,
+    })
     return r.ok ? { ok: true, valor: r.unidad } : r
   })
 }
@@ -162,19 +175,15 @@ export async function armarUnidad(carga: Carga, deps: Dependencias, mapa: TemaMa
       claveCache,
     }
 
-    // 5. Tema preparado: listo, sin armar nada.
-    if (temaMapa.preparado) {
-      const resultado: UnidadArmada = { ...base, origen: 'preparado' }
-      await deps.cache.guardar(claveArmado, 'armar-unidad', resultado)
-      return resultado
-    }
-
-    // 6. Armar la unidad.
+    // 5. Armar la unidad desde la tarea, sea cual sea el tema.
     const unidad = await armarDelTema(deps.ia, mapa, temaMapa, temaMapa.nivel, {
       vocabulario: base.vocabulario,
       consignas: lectura.consignas,
       oraciones,
+      situacion: lectura.situacion,
     })
+    // 6. Si no salió: en los temas escritos a mano, ese contenido (sin guardarlo en la caché, así se puede volver a probar).
+    if (!unidad && temaMapa.preparado) return { ...base, origen: 'preparado' }
     if (!unidad) return { estado: 'sin-unidad', tema: temaMapa.id, temaPreparado: temaPreparadoCercano(temaMapa.id, mapa) }
 
     const resultado: UnidadArmada = { ...base, origen: 'generado', unidad }

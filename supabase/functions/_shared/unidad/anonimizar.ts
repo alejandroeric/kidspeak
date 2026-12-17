@@ -1,10 +1,12 @@
 // Saca nombres propios del texto de la tarea ANTES de mandarlo a la IA y de guardarlo.
 // Lo hace el código, no la IA. Dos reglas:
 //   1. Los nombres conocidos (el apodo del perfil) se reemplazan siempre, estén donde estén.
-//   2. Una palabra con mayúscula que no está al principio de la oración y no es una palabra que
-//      va con mayúscula en inglés (I, días, meses, idiomas) se toma como nombre.
+//   2. Una palabra con mayúscula EN MEDIO de una oración (justo después de una palabra en minúscula,
+//      en el mismo renglón) y que no va con mayúscula en inglés (I, días, meses, idiomas) se toma como nombre.
+//      Después de una coma, un paréntesis, dos puntos o un salto de renglón no: ahí empiezan los ítems de las
+//      listas de vocabulario ("Wake up, Get up, Brush my teeth"), que no son nombres.
 // Cada nombre se cambia siempre por el mismo nombre ficticio, así las oraciones siguen teniendo sentido.
-// No es perfecto (un nombre al principio de la oración se escapa de la regla 2): por eso además
+// No es perfecto (un nombre al principio de la oración o después de una coma se escapa de la regla 2): por eso además
 // se le pide a la IA que no devuelva nombres, y la foto nunca se guarda.
 
 const FICTICIOS = ['Mia', 'Leo', 'Zoe', 'Max', 'Lola', 'Teo', 'Nina', 'Sam']
@@ -34,8 +36,8 @@ export function anonimizar(texto: string, nombresConocidos: string[] = []): stri
     resultado = resultado.replace(new RegExp(`(?<![\\p{L}])${escapar(nombre)}(?![\\p{L}])`, 'giu'), () => ficticio(nombre))
   }
 
-  // Palabra con mayúscula precedida por algo que no es inicio de oración (. ! ? : salto de línea).
-  return resultado.replace(/(?<=[\p{L}\d,;'")]\s+)(\p{Lu}[\p{Ll}]+)/gu, (palabra) =>
+  // Palabra con mayúscula que viene después de una palabra en minúscula, en el mismo renglón.
+  return resultado.replace(/(?<=\p{Ll}[ \t]+)(\p{Lu}[\p{Ll}]+)/gu, (palabra) =>
     VAN_CON_MAYUSCULA.has(palabra.toLowerCase()) ? palabra : ficticio(palabra),
   )
 }

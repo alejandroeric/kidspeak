@@ -137,6 +137,33 @@ type Contexto = {
   oracionesDeLaTarea: string[]
   /** Si el adulto eligió otro nivel para el tema: la unidad tiene que ser de ese y no del del mapa. */
   nivelEsperado?: Unidad['tema']['nivel']
+  /** Palabras de la tarea: los ejemplos y los ejercicios tienen que usarlas (la unidad es sobre la tarea). */
+  vocabularioDeLaTarea?: string[]
+}
+
+/** Palabras que no dicen de qué trata la tarea: no cuentan para saber si la unidad usa su vocabulario. */
+const SIN_CONTENIDO = new Set(['the', 'and', 'you', 'your', 'his', 'her', 'its', 'our', 'their', 'are', 'is', 'am', 'do', 'does', 'for', 'with'])
+
+/** Cuántas oraciones tienen que usar el vocabulario de la tarea: una de cada tres, como mínimo. */
+const PARTE_CON_VOCABULARIO = 1 / 3
+
+/** Las raíces de las palabras de la tarea ("brush my teeth" → brush, teeth). Con menos de 4, no se controla. */
+function raicesDeLaTarea(vocabulario: string[]): string[] {
+  const raices = new Set(
+    vocabulario
+      .flatMap((v) => normalizar(v).split(' '))
+      .filter((p) => p.length >= 3 && !SIN_CONTENIDO.has(p))
+      .map((p) => p.replace(/(ies|es|s)$/, '').slice(0, 6)),
+  )
+  return raices.size >= 4 ? [...raices] : []
+}
+
+/** Si la oración usa alguna palabra de la tarea, también conjugada (brush → brushes, study → studies). */
+function usaLaTarea(oracion: string, raices: string[]): boolean {
+  const prefijos = raices.map((r) => (r.length >= 4 ? r.slice(0, -1) : r))
+  return normalizar(oracion)
+    .split(' ')
+    .some((p) => prefijos.some((r) => p.startsWith(r)))
 }
 
 /**
@@ -180,6 +207,19 @@ export function controlarUnidad(datos: unknown, ctx: Contexto): ResultadoControl
     if (motivo) descartados.push(`${e.id}: ${motivo}`)
     return !motivo
   })
+
+  // La unidad es sobre la tarea: sus ejemplos y ejercicios usan su vocabulario.
+  const raices = raicesDeLaTarea(ctx.vocabularioDeLaTarea ?? [])
+  if (raices.length) {
+    const listas = { ejemplos: unidad.tema.partes.flatMap((p) => p.ejemplos.map((e) => e.en)), ejercicios: ejercicios.map(oracionDe) }
+    for (const [que, lista] of Object.entries(listas)) {
+      const usan = lista.filter((o) => usaLaTarea(o, raices)).length
+      if (usan < Math.ceil(lista.length * PARTE_CON_VOCABULARIO))
+        problemas.push(
+          `Solo ${usan} de ${lista.length} ${que} usan el vocabulario de la tarea (${(ctx.vocabularioDeLaTarea ?? []).slice(0, 12).join(', ')}): la unidad tiene que tratar de la tarea.`,
+        )
+    }
+  }
 
   for (const tipo of TIPOS) {
     const cuantos = ejercicios.filter((e) => e.tipo === tipo).length
