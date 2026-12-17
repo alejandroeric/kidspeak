@@ -128,7 +128,7 @@ export function PantallaMision({ perfilId, preferencias, inicial, onIntento, onT
       <div
         ref={hoja}
         tabIndex={-1}
-        className="mt-2 overflow-hidden rounded-[1.75rem] border-[3px] border-oro-luz/70 bg-papel shadow-[0_0_48px_rgb(255_236_170/0.3),0_24px_50px_rgb(10_40_30/0.35)] outline-none"
+        className="mt-2 overflow-hidden rounded-[1.75rem] marco-dorado outline-none"
       >
         <img
           src={`${import.meta.env.BASE_URL}img/estaciones/${estacion.tipo}.webp`}

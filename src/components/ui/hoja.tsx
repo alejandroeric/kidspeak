@@ -6,7 +6,7 @@ export function Hoja({ id, titulo, dibujo, children }: { id: string; titulo: str
   return (
     <section
       aria-labelledby={id}
-      className="rounded-[1.75rem] border-[3px] border-oro-luz/70 bg-papel p-5 shadow-[0_0_36px_rgb(255_236_170/0.2),0_18px_40px_rgb(10_40_30/0.3)] md:p-7"
+      className="rounded-[1.75rem] marco-dorado p-5 md:p-7"
     >
       <div className="mb-5 flex items-center gap-3">
         <span className="grid size-16 shrink-0 place-items-center rounded-full bg-amarillo-claro ring-2 ring-oro-luz">{dibujo}</span>

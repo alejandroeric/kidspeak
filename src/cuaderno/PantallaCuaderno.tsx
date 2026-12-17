@@ -103,7 +103,7 @@ export function PantallaCuaderno({ preferencias, ejercicios, pendientes, banco, 
       <div
         ref={hoja}
         tabIndex={-1}
-        className="mt-4 overflow-hidden rounded-[1.75rem] border-[3px] border-oro-luz/70 bg-papel p-4 shadow-[0_0_48px_rgb(255_236_170/0.3),0_24px_50px_rgb(10_40_30/0.35)] outline-none md:p-8"
+        className="mt-4 overflow-hidden rounded-[1.75rem] marco-dorado p-4 outline-none md:p-8"
       >
         {terminado ? (
           <section aria-labelledby="fin-repaso" className="flex flex-col items-center gap-4 py-6 text-center">

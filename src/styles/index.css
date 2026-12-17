@@ -12,7 +12,7 @@
   superficies claras vuelve a la tinta (tinta/papel 13,4 · tinta-suave/papel 6,2).
 */
 @theme {
-  --color-papel: #fbf6ec;
+  --color-papel: #f6dc86;
   --color-superficie: #fffdf8;
   --color-tinta: #2a2350;
   --color-tinta-suave: #5e5878;
@@ -141,6 +141,7 @@
      que son botones heredan el texto claro de la noche. */
   .bg-superficie,
   .bg-papel,
+  .marco-dorado,
   .bg-amarillo-claro,
   .bg-turquesa-claro,
   .superficie-clara {
@@ -175,6 +176,47 @@
 
 /* ---------- Claro mágico: luciérnagas, botones farol y medallas ---------- */
 @layer components {
+  /*
+   * Marco de las hojas: oro con relieve, que contiene al papel. El borde es un degradé de oro con
+   * reflejos de luz (los tramos casi blancos), con un filo oscuro por fuera y, por dentro (::after,
+   * encima del contenido), una sombra que hunde el papel en el marco.
+   */
+  .marco-dorado {
+    position: relative;
+    border: 7px solid transparent;
+    background:
+      linear-gradient(var(--color-papel), var(--color-papel)) padding-box,
+      linear-gradient(
+          135deg,
+          #fff4bd 0%,
+          #e6b02a 12%,
+          #9a670b 28%,
+          #e8b941 40%,
+          #fffbe3 48%,
+          #f2c94c 54%,
+          #a8730f 70%,
+          #d9a12a 82%,
+          #fff0a8 92%,
+          #c48a12 100%
+        )
+        border-box;
+    box-shadow:
+      0 0 0 1.5px #6b4504,
+      0 0 44px rgb(255 220 120 / 0.32),
+      0 22px 48px rgb(10 40 30 / 0.38);
+  }
+  .marco-dorado::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: calc(1.75rem - 7px);
+    pointer-events: none;
+    box-shadow:
+      inset 0 0 0 1.5px rgb(107 69 4 / 0.85),
+      inset 0 5px 10px rgb(90 58 0 / 0.35),
+      inset 0 -3px 8px rgb(255 244 200 / 0.55);
+  }
+
   .luciernaga {
     position: absolute;
     width: 0.5rem;
