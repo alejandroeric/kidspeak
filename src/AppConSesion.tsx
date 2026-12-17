@@ -286,6 +286,7 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
           perfilId={perfil.id}
           preferencias={perfil.preferencias}
           inicial={mision.mision}
+          terminada={temasHechos.includes(mision.mision.tema.id)}
           onIntento={(i, e) => void registrarIntento(i, e)}
           onTerminar={(t) => {
             marcarTemaHecho(perfil.id, t)

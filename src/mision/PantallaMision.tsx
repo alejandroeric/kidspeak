@@ -1,4 +1,4 @@
-import { Home } from 'lucide-react'
+import { Home, RotateCcw } from 'lucide-react'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { MapaCamino } from '@/components/camino/MapaCamino'
 import type { Estacion as EstacionMapa } from '@/components/camino/tipos'
@@ -24,11 +24,15 @@ type Props = {
   /** Recibe el id del tema terminado. */
   onTerminar: (tema: string) => void
   onSalir: () => void
+  /** El tema ya se terminó alguna vez: el mapa se abre libre, para ir directo a cualquier estación. */
+  terminada?: boolean
 }
 
 // Una Misión: el camino arriba y, abajo, la estación actual como una hoja con una sola tarea.
-export function PantallaMision({ perfilId, preferencias, inicial, onIntento, onTerminar, onSalir }: Props) {
+export function PantallaMision({ perfilId, preferencias, inicial, onIntento, onTerminar, onSalir, terminada = false }: Props) {
   const [mision, setMision] = useState<Mision>(inicial)
+  // Libre: todas las estaciones se pueden abrir y "Seguir" pasa a la siguiente. Solo en un tema ya terminado.
+  const [libre, setLibre] = useState(terminada)
   const [actual, setActual] = useState(0)
   const [viendo, setViendo] = useState(0)
   const [ejercicio, setEjercicio] = useState(0)
@@ -54,6 +58,7 @@ export function PantallaMision({ perfilId, preferencias, inicial, onIntento, onT
   }, [viendo, ejercicio])
 
   function avanzar(conMision = mision) {
+    if (libre) return irA(Math.min(viendo + 1, conMision.estaciones.length - 1))
     const siguiente = Math.min(actual + 1, conMision.estaciones.length - 1)
     setActual(siguiente)
     setViendo(siguiente)
@@ -83,28 +88,44 @@ export function PantallaMision({ perfilId, preferencias, inicial, onIntento, onT
       setEjercicio(ejercicio + 1)
       return
     }
-    // Fin de la estación. Si "Practicá con ayuda" costó, se suma un repaso del tema anterior.
-    const nueva = estacion.tipo === 'practica' ? agregarRepasoSiHaceFalta(mision, deEstaEstacion) : mision
+    // Fin de la estación. Si "Practicá con ayuda" costó, se suma un repaso del tema anterior (no al repasar un tema terminado).
+    const nueva = estacion.tipo === 'practica' && !libre ? agregarRepasoSiHaceFalta(mision, deEstaEstacion) : mision
     setMision(nueva)
     setResultados([])
     avanzar(nueva)
   }
 
+  function irA(i: number) {
+    setViendo(i)
+    setEjercicio(0)
+    setResultados([])
+  }
+
+  /** Deja el mapa como la primera vez: desde Explorá, de a una estación. */
+  function empezarDeNuevo() {
+    setLibre(false)
+    setMision(inicial)
+    setActual(0)
+    irA(0)
+  }
+
   // Desde el mapa se puede volver a leer Explorá o Mirá; el resto lleva a la estación actual.
+  // En un tema terminado, cualquier estación.
   function elegir(id: string) {
     const i = mision.estaciones.findIndex((e) => e.id === id)
+    if (libre) return irA(i)
     const tipo = mision.estaciones[i]?.tipo
     setViendo(i < actual && (tipo === 'explora' || tipo === 'mira') ? i : actual)
   }
 
   // Si está releyendo una estación ya hecha, "Seguir" la devuelve adonde estaba.
-  const seguir = () => (viendo < actual ? setViendo(actual) : avanzar())
+  const seguir = () => (viendo < actual && !libre ? setViendo(actual) : avanzar())
 
   const estacionesMapa: EstacionMapa[] = mision.estaciones.map((e, i) => ({
     id: e.id,
     titulo: e.titulo,
     pin: e.tipo,
-    estado: i < actual ? 'hecha' : i === actual ? 'actual' : 'bloqueada',
+    estado: libre ? (i === viendo ? 'actual' : 'hecha') : i < actual ? 'hecha' : i === actual ? 'actual' : 'bloqueada',
   }))
   const practicados = mision.estaciones.reduce((n, e) => n + e.ejercicios.length, 0)
 
@@ -123,6 +144,15 @@ export function PantallaMision({ perfilId, preferencias, inicial, onIntento, onT
       <div className="mt-2">
         <MapaCamino estaciones={estacionesMapa} titulo={`Camino de la Misión ${mision.tema.titulo}`} onElegir={elegir} />
       </div>
+      {libre && (
+        <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
+          <p className="text-crema/85">Ya terminaste este tema: tocá la estación que quieras repasar.</p>
+          <Button variant="outline" size="sm" onClick={empezarDeNuevo}>
+            <RotateCcw aria-hidden="true" />
+            Empezar de nuevo
+          </Button>
+        </div>
+      )}
 
       {/* La hoja de la estación: su ilustración arriba y el trabajo abajo, sobre papel claro. */}
       <div

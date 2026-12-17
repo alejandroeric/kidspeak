@@ -242,6 +242,30 @@ describe('PantallaMision: Katy presenta cada estación', () => {
   })
 })
 
+describe('PantallaMision en un tema ya terminado', () => {
+  it('el mapa se abre libre: se va directo al cuento, y "Empezar de nuevo" vuelve a bloquear', () => {
+    const mision = armarMision('can')
+    render(
+      <PantallaMision
+        perfilId="p1"
+        preferencias={PREFERENCIAS_INICIALES}
+        inicial={mision}
+        terminada
+        onIntento={vi.fn()}
+        onTerminar={vi.fn()}
+        onSalir={vi.fn()}
+      />,
+    )
+    expect(screen.queryByRole('button', { name: /bloqueada/ })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: /Cuento/ }))
+    expect(screen.getByRole('heading', { name: mision.cuento!.titulo })).toBeInTheDocument()
+
+    fireEvent.click(boton('Empezar de nuevo'))
+    expect(screen.getAllByRole('button', { name: /bloqueada/ }).length).toBeGreaterThan(0)
+    expect(screen.queryByRole('button', { name: 'Empezar de nuevo' })).toBeNull()
+  })
+})
+
 describe('PantallaMision (punta a punta, sin IA)', () => {
   it('recorre las 6 estaciones (con el cuento), guarda un intento por ejercicio y termina', () => {
     const onIntento = vi.fn()
