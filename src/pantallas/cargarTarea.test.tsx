@@ -9,7 +9,7 @@ import { PREFERENCIAS_INICIALES } from '@/perfil/perfil'
 import type { Carga, RespuestaArmar } from '@/unidades/servicio'
 import { ProveedorFalso } from '../../supabase/functions/_shared/ia/proveedor.ts'
 import { armarUnidad } from '../../supabase/functions/_shared/unidad/armar.ts'
-import { unidadDePrueba } from '../../supabase/functions/_shared/unidad/deprueba.ts'
+import { respuestasDeUnidad, unidadDePrueba } from '../../supabase/functions/_shared/unidad/deprueba.ts'
 import { contestarBienElCuento } from '@/mision/pruebasCuento'
 import { CargarTarea } from './CargarTarea'
 
@@ -30,7 +30,7 @@ function servidorFalso() {
   const ia = new ProveedorFalso({
     respuestas: {
       'leer-tarea': JSON.stringify({ tema: 'there-is', vocabulario: ['park'], consignas: [], oraciones: [], textoExtraido: 'There is a park.' }),
-      'armar-unidad': JSON.stringify(unidadThereIs()),
+      ...respuestasDeUnidad(unidadThereIs()),
     },
   })
   const cache = new Map<string, unknown>()
@@ -110,12 +110,12 @@ describe('Cargar mi tarea (punta a punta, con la IA falsa)', () => {
 
     expect(await screen.findByRole('heading', { name: /Misión: .*Can/ })).toBeInTheDocument()
     // Se mandó la foto comprimida; la unidad la armó la IA y la controló el código.
-    expect(ia.pedidos.map((p) => p.tipo)).toEqual(['leer-tarea', 'armar-unidad'])
+    expect(ia.pedidos.map((p) => p.tipo)).toEqual(['leer-tarea', 'armar-tema', 'armar-ejercicios', 'armar-cuento'])
     expect(ia.pedidos[0]).toMatchObject({ imagenesBase64: ['FOTO'] })
 
     fireEvent.click(boton('Seguir'))
-    fireEvent.click(boton('Siguiente ejemplo'))
-    fireEvent.click(boton('Siguiente ejemplo'))
+    // Escuchá y mirá: 6 ejemplos (o los que haya).
+    for (let i = 1; i < 6 && screen.queryByRole('button', { name: 'Siguiente ejemplo' }); i++) fireEvent.click(boton('Siguiente ejemplo'))
     fireEvent.click(boton('Seguir'))
     const mision = armarMisionDeUnidad(unidadThereIs())
     for (const estacion of mision.estaciones.filter((e) => e.ejercicios.length)) {

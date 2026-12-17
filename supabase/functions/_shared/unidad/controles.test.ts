@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { MAPA } from '../curriculo/index.ts'
 import cuentos from '../../../../content/cuentos.json' with { type: 'json' }
-import { controlarCuento, controlarUnidad, copiaDeLaTarea, pistaRegalaRespuesta } from './controles.ts'
+import { controlarCuento, controlarEjercicios, controlarUnidad, copiaDeLaTarea, pistaRegalaRespuesta } from './controles.ts'
 import { cuentoDePrueba, unidadDePrueba } from './deprueba.ts'
 
 const ctx: { mapa: typeof MAPA; temaEsperado: string; oracionesDeLaTarea: string[]; vocabularioDeLaTarea?: string[] } = {
@@ -81,14 +81,23 @@ describe('controlarUnidad', () => {
 
   it('frena una unidad que no usa el vocabulario de la tarea (la tarea manda)', () => {
     const rutina = ['wake up', 'get up', 'brush my teeth', 'have breakfast', 'go to school', 'do my homework']
-    const problemas = problemasDe(unidadDePrueba(), { ...ctx, vocabularioDeLaTarea: rutina })
-    expect(problemas.join(' ')).toMatch(/de \d+ ejemplos usan el vocabulario de la tarea/)
-    expect(problemas.join(' ')).toMatch(/de \d+ ejercicios usan el vocabulario de la tarea/)
+    const u = unidadDePrueba()
+    expect(problemasDe(u, { ...ctx, vocabularioDeLaTarea: rutina }).join(' ')).toMatch(/de \d+ ejemplos usan el vocabulario de la tarea/)
+    const ejercicios = controlarEjercicios({ ejercicios: u.ejercicios }, u.tema, { ...ctx, vocabularioDeLaTarea: rutina })
+    expect(ejercicios.ok ? [] : ejercicios.problemas.join(' ')).toMatch(/de \d+ ejercicios usan el vocabulario de la tarea/)
   })
 
   it('pasa si usa el vocabulario de la tarea, también conjugado; con poco vocabulario no se controla', () => {
     expect(problemasDe(unidadDePrueba(), { ...ctx, vocabularioDeLaTarea: ['swim', 'fly', 'jumps', 'running', 'dance', 'climb'] })).toEqual([])
     expect(problemasDe(unidadDePrueba(), { ...ctx, vocabularioDeLaTarea: ['wake up', 'teeth'] })).toEqual([])
+  })
+
+  it('descarta los "Completá" que no tienen 4 opciones', () => {
+    const u = unidadDePrueba()
+    const c = u.ejercicios.find((e) => e.tipo === 'completar')!
+    if (c.tipo === 'completar') c.opciones = c.opciones.slice(0, 3)
+    const r = controlarUnidad(u, ctx)
+    expect(r.ok && r.descartados).toEqual([`${c.id}: tiene que tener 4 opciones`])
   })
 
   it('frena palabras no aptas para chicos', () => {

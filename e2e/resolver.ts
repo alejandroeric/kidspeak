@@ -33,7 +33,7 @@ export function crearResolvedor(unidad: Unidad) {
   async function cual(page: Page): Promise<Ejercicio> {
     const v = await leer(page)
     const e = todos.find((x) => {
-      if (x.tipo === 'completar') return v.opciones.length > 0 && mismos(x.opciones, v.opciones) && igual(x.oracion, v.oracion)
+      if (x.tipo === 'completar') return v.opciones.length > 0 && igual(x.oracion, v.oracion)
       if (x.tipo === 'ordenar')
         return (
           v.bloques.length > 0 &&

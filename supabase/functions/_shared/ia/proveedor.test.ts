@@ -54,10 +54,10 @@ describe('ProveedorAnthropic', () => {
     })
   })
 
-  it('armar-unidad usa el modelo inteligente y el reintento le muestra los problemas', async () => {
+  it('cada paso del armado usa el modelo inteligente y el reintento le muestra los problemas', async () => {
     const { cliente, create } = clienteFalso()
     await new ProveedorAnthropic({ cliente }).generar({
-      tipo: 'armar-unidad',
+      tipo: 'armar-tema',
       contexto: '{"tema":"there-is"}',
       correccion: { anterior: '{"tema":{}}', problemas: ['Faltan ejercicios'] },
     })
@@ -81,9 +81,9 @@ describe('ProveedorAnthropic', () => {
 
 describe('ProveedorFalso', () => {
   it('con una lista de respuestas las devuelve en orden y repite la última', async () => {
-    const ia = new ProveedorFalso({ respuestas: { 'armar-unidad': ['uno', 'dos'] } })
+    const ia = new ProveedorFalso({ respuestas: { 'armar-tema': ['uno', 'dos'] } })
     const textos = []
-    for (let i = 0; i < 3; i++) textos.push((await ia.generar({ tipo: 'armar-unidad', contexto: '' })).texto)
+    for (let i = 0; i < 3; i++) textos.push((await ia.generar({ tipo: 'armar-tema', contexto: '' })).texto)
     expect(textos).toEqual(['uno', 'dos', 'dos'])
   })
   it('devuelve respuestas fijas en JSON y registra los pedidos', async () => {

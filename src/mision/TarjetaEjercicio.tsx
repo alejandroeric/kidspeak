@@ -14,7 +14,7 @@ import { EncontrarError } from './ejercicios/EncontrarError'
 import { Ordenar } from './ejercicios/Ordenar'
 import { BotonAudio } from './BotonAudio'
 import type { Velocidad } from './useVoz'
-import { oracionCompleta, temaAnteriorPreparado, temaPorId, type ResultadoEjercicio } from './mision'
+import { opcionesDeCompletar, oracionCompleta, temaAnteriorPreparado, temaPorId, type ResultadoEjercicio } from './mision'
 import type { ErrorAnotado } from '@/katy/ayudasQueSirven'
 import { useKaty } from '@/katy/contextoKaty'
 import {
@@ -231,7 +231,13 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
       </div>
 
       <div ref={caja} className={cn('rounded-2xl border-[3px] bg-superficie p-4 md:p-6', resuelto ? 'border-turquesa' : 'border-linea')}>
-        {ejercicio.tipo === 'completar' && <Completar ejercicio={ejercicio} resuelto={resuelto} onIntento={onIntento} />}
+        {ejercicio.tipo === 'completar' && (
+          <Completar
+            ejercicio={{ ...ejercicio, opciones: opcionesDeCompletar(ejercicio, banco.ejercicios) }}
+            resuelto={resuelto}
+            onIntento={onIntento}
+          />
+        )}
         {ejercicio.tipo === 'ordenar' && <Ordenar ejercicio={ejercicio} resuelto={resuelto} onIntento={onIntento} />}
         {ejercicio.tipo === 'encontrar-error' && <EncontrarError ejercicio={ejercicio} resuelto={resuelto} onIntento={onIntento} />}
       </div>

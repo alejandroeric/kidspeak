@@ -1,4 +1,4 @@
-import { CUENTO_DE_UNIDAD, UNIDAD, type CuentoDeUnidad, type EjercicioDeUnidad, type Unidad } from '../contenido/esquemas.ts'
+import { CUENTO_DE_UNIDAD, EJERCICIOS_DE_UNIDAD, TEORIA_DE_UNIDAD, type CuentoDeUnidad, type EjercicioDeUnidad, type Unidad } from '../contenido/esquemas.ts'
 import type { TemaMapa } from '../curriculo/esquema.ts'
 
 // Controles del código sobre una unidad que armó la IA, ANTES de guardarla o mostrarla.
@@ -7,6 +7,8 @@ import type { TemaMapa } from '../curriculo/esquema.ts'
 
 /** Por tipo de ejercicio: uno para "Practicá con ayuda" y otro para "Probá sola". */
 export const MINIMO_POR_TIPO = 2
+/** Opciones de "Completá": con 4, acertar de casualidad es difícil. */
+export const OPCIONES_COMPLETAR = 4
 const TIPOS = ['completar', 'ordenar', 'encontrar-error'] as const
 const ORDEN_NIVEL = { preA1: 0, A1: 1, A2: 2 } as const
 
@@ -50,7 +52,7 @@ export function pistaRegalaRespuesta(e: EjercicioDeUnidad): boolean {
 }
 
 /** Textos de toda la unidad, para buscar palabras no aptas. */
-function textosDe(u: Unidad): string[] {
+function textosDe(u: Pick<Unidad, 'tema' | 'estrategias'>): string[] {
   const t = u.tema
   return [
     t.titulo, t.nombreEs, t.regla, t.analogia, t.trampaDelEspanol, ...t.vocabulario,
@@ -166,39 +168,60 @@ function usaLaTarea(oracion: string, raices: string[]): boolean {
     .some((p) => prefijos.some((r) => p.startsWith(r)))
 }
 
-/**
- * Revisa una unidad (todavía sin validar) y devuelve la versión limpia o la lista de problemas,
- * escrita para mandársela a la IA en el reintento.
- */
-export function controlarUnidad(datos: unknown, ctx: Contexto): ResultadoControl {
-  // El cuento se revisa aparte: si falla, la unidad sigue sin él.
-  const { cuento: cuentoCrudo, ...resto } = typeof datos === 'object' && datos !== null ? (datos as Record<string, unknown>) : {}
-  const forma = UNIDAD.safeParse(typeof datos === 'object' && datos !== null ? resto : datos)
-  if (!forma.success) return { ok: false, problemas: forma.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`) }
-  const unidad = forma.data
+const problemasDeForma = (error: { issues: { path: PropertyKey[]; message: string }[] }) =>
+  error.issues.map((i) => `${i.path.map(String).join('.')}: ${i.message}`)
+
+/** Si menos de un tercio de las oraciones usa el vocabulario de la tarea, el problema para el reintento. */
+function problemaDeVocabulario(que: string, oraciones: string[], ctx: Contexto): string | undefined {
+  const raices = raicesDeLaTarea(ctx.vocabularioDeLaTarea ?? [])
+  if (!raices.length) return
+  const usan = oraciones.filter((o) => usaLaTarea(o, raices)).length
+  if (usan >= Math.ceil(oraciones.length * PARTE_CON_VOCABULARIO)) return
+  return `Solo ${usan} de ${oraciones.length} ${que} usan el vocabulario de la tarea (${(ctx.vocabularioDeLaTarea ?? []).slice(0, 12).join(', ')}): la unidad tiene que tratar de la tarea.`
+}
+
+export type Teoria = Pick<Unidad, 'tema' | 'estrategias'>
+export type ResultadoParte<T> = { ok: true; valor: T; descartados: string[] } | { ok: false; problemas: string[] }
+
+/** Primer paso del armado: el tema (teoría y ejemplos) y las ayudas de "¿No entendí?". */
+export function controlarTeoria(datos: unknown, ctx: Contexto): ResultadoParte<Teoria> {
+  const forma = TEORIA_DE_UNIDAD.safeParse(datos)
+  if (!forma.success) return { ok: false, problemas: problemasDeForma(forma.error) }
+  const { tema, estrategias } = forma.data
   const problemas: string[] = []
 
   // Tema y nivel: tienen que coincidir con el mapa (la IA no inventa temas ni niveles).
-  const enMapa = ctx.mapa.find((t) => t.id === unidad.tema.id)
-  if (!enMapa) problemas.push(`El tema "${unidad.tema.id}" no está en el mapa del currículo.`)
-  else if (unidad.tema.nivel !== (ctx.nivelEsperado ?? enMapa.nivel))
-    problemas.push(`El nivel de "${enMapa.id}" es ${ctx.nivelEsperado ?? enMapa.nivel}, no ${unidad.tema.nivel}.`)
-  if (unidad.tema.id !== ctx.temaEsperado) problemas.push(`La unidad tiene que ser del tema "${ctx.temaEsperado}", no "${unidad.tema.id}".`)
+  const enMapa = ctx.mapa.find((t) => t.id === tema.id)
+  if (!enMapa) problemas.push(`El tema "${tema.id}" no está en el mapa del currículo.`)
+  else if (tema.nivel !== (ctx.nivelEsperado ?? enMapa.nivel)) problemas.push(`El nivel de "${enMapa.id}" es ${ctx.nivelEsperado ?? enMapa.nivel}, no ${tema.nivel}.`)
+  if (tema.id !== ctx.temaEsperado) problemas.push(`La unidad tiene que ser del tema "${ctx.temaEsperado}", no "${tema.id}".`)
 
-  const noApta = palabraNoApta(textosDe(unidad))
+  const noApta = palabraNoApta(textosDe({ tema, estrategias }))
   if (noApta) problemas.push(`La explicación usa "${noApta}", que no es apta para chicos.`)
+  const vocabulario = problemaDeVocabulario('ejemplos', tema.partes.flatMap((p) => p.ejemplos.map((e) => e.en)), ctx)
+  if (vocabulario) problemas.push(vocabulario)
+  if (problemas.length) return { ok: false, problemas }
 
-  // Ejercicios: se descartan los que fallan, con el motivo.
+  return { ok: true, valor: { tema, estrategias: estrategias.filter((e) => e.tema === tema.id) }, descartados: [] }
+}
+
+/** Segundo paso: los ejercicios, sobre la teoría ya controlada. Los que fallan se descartan, con el motivo. */
+export function controlarEjercicios(datos: unknown, tema: Unidad['tema'], ctx: Contexto): ResultadoParte<EjercicioDeUnidad[]> {
+  const forma = EJERCICIOS_DE_UNIDAD.safeParse(datos)
+  if (!forma.success) return { ok: false, problemas: problemasDeForma(forma.error) }
+  const problemas: string[] = []
+
   const tarea = new Set(ctx.oracionesDeLaTarea.map(normalizar))
-  const partes = new Set(unidad.tema.partes.map((p) => p.id))
+  const partes = new Set(tema.partes.map((p) => p.id))
   const ids = new Set<string>()
   const descartados: string[] = []
-  const ejercicios = unidad.ejercicios.filter((e) => {
+  const ejercicios = forma.data.ejercicios.filter((e) => {
     const motivo =
       ids.has(e.id) ? 'id repetido'
-      : e.tema !== unidad.tema.id ? 'es de otro tema'
+      : e.tema !== tema.id ? 'es de otro tema'
       : !partes.has(e.parte) ? `la parte "${e.parte}" no existe`
-      : ORDEN_NIVEL[e.nivel] > ORDEN_NIVEL[unidad.tema.nivel] ? 'es de un nivel más alto que el tema'
+      : ORDEN_NIVEL[e.nivel] > ORDEN_NIVEL[tema.nivel] ? 'es de un nivel más alto que el tema'
+      : e.tipo === 'completar' && e.opciones.length !== OPCIONES_COMPLETAR ? `tiene que tener ${OPCIONES_COMPLETAR} opciones`
       : pistaRegalaRespuesta(e) ? 'la pista regala la respuesta'
       : tarea.has(normalizar(oracionDe(e))) ? 'copia una oración de la tarea'
       : palabraNoApta(textosDeEjercicio(e)) ? 'usa una palabra no apta para chicos'
@@ -208,27 +231,29 @@ export function controlarUnidad(datos: unknown, ctx: Contexto): ResultadoControl
     return !motivo
   })
 
-  // La unidad es sobre la tarea: sus ejemplos y ejercicios usan su vocabulario.
-  const raices = raicesDeLaTarea(ctx.vocabularioDeLaTarea ?? [])
-  if (raices.length) {
-    const listas = { ejemplos: unidad.tema.partes.flatMap((p) => p.ejemplos.map((e) => e.en)), ejercicios: ejercicios.map(oracionDe) }
-    for (const [que, lista] of Object.entries(listas)) {
-      const usan = lista.filter((o) => usaLaTarea(o, raices)).length
-      if (usan < Math.ceil(lista.length * PARTE_CON_VOCABULARIO))
-        problemas.push(
-          `Solo ${usan} de ${lista.length} ${que} usan el vocabulario de la tarea (${(ctx.vocabularioDeLaTarea ?? []).slice(0, 12).join(', ')}): la unidad tiene que tratar de la tarea.`,
-        )
-    }
-  }
-
+  // La unidad es sobre la tarea: sus ejercicios usan su vocabulario.
+  const vocabulario = problemaDeVocabulario('ejercicios', ejercicios.map(oracionDe), ctx)
+  if (vocabulario) problemas.push(vocabulario)
   for (const tipo of TIPOS) {
     const cuantos = ejercicios.filter((e) => e.tipo === tipo).length
     if (cuantos < MINIMO_POR_TIPO) problemas.push(`Faltan ejercicios válidos de tipo "${tipo}" (hay ${cuantos}, hacen falta ${MINIMO_POR_TIPO}).`)
   }
   if (problemas.length) return { ok: false, problemas: [...problemas, ...descartados.map((d) => `Descartado ${d}`)] }
+  return { ok: true, valor: ejercicios, descartados }
+}
 
-  const estrategias = unidad.estrategias.filter((e) => e.tema === unidad.tema.id)
-  const cuento = controlarCuento(cuentoCrudo, unidad, ctx.oracionesDeLaTarea)
+/**
+ * Revisa una unidad entera (todavía sin validar): teoría, ejercicios y cuento, con los mismos controles
+ * que se usan paso a paso al armarla. Devuelve la versión limpia o la lista de problemas.
+ */
+export function controlarUnidad(datos: unknown, ctx: Contexto): ResultadoControl {
+  const { ejercicios: crudos, cuento: cuentoCrudo, ...resto } = typeof datos === 'object' && datos !== null ? (datos as Record<string, unknown>) : {}
+  const teoria = controlarTeoria(typeof datos === 'object' && datos !== null ? resto : datos, ctx)
+  if (!teoria.ok) return teoria
+  const ejercicios = controlarEjercicios({ ejercicios: crudos }, teoria.valor.tema, ctx)
+  if (!ejercicios.ok) return ejercicios
+  const descartados = [...ejercicios.descartados]
+  const cuento = controlarCuento(cuentoCrudo, teoria.valor, ctx.oracionesDeLaTarea)
   if ('motivo' in cuento) descartados.push(`cuento: ${cuento.motivo}`)
-  return { ok: true, unidad: { ...unidad, ejercicios, estrategias, ...('cuento' in cuento && { cuento: cuento.cuento }) }, descartados }
+  return { ok: true, unidad: { ...teoria.valor, ejercicios: ejercicios.valor, ...('cuento' in cuento && { cuento: cuento.cuento }) }, descartados }
 }

@@ -36,12 +36,23 @@ export type Mision = { tema: TemaDeUnidad; estaciones: Estacion[]; banco: Banco;
 
 const TIPOS_EJERCICIO = ['completar', 'ordenar', 'encontrar-error'] as const
 
-/** Ejercicios de un tema: el n-ésimo de cada tipo (uno de completar, uno de ordenar, uno de error). */
+/** Ejercicios de cada tipo por estación: con una unidad de 18 (seis por tipo), 9 en "Practicá con ayuda" y 9 en "Probá sola". */
+export const POR_TIPO = 3
+
+/**
+ * Ejercicios de un tema para una vuelta (0: con ayuda, 1: sola, 2: repaso): de cada tipo, la mitad de los que hay
+ * (hasta POR_TIPO), intercalados (completar, ordenar, error, completar...). Si una vuelta se queda sin, repite uno.
+ */
 function vueltaDeEjercicios(ejercicios: readonly EjercicioDeUnidad[], tema: string, vuelta: number): EjercicioDeUnidad[] {
-  return TIPOS_EJERCICIO.flatMap((tipo) => {
+  const porTipo = TIPOS_EJERCICIO.map((tipo) => {
     const delTipo = ejercicios.filter((e) => e.tema === tema && e.tipo === tipo)
-    return delTipo.length ? [delTipo[vuelta % delTipo.length]] : []
+    if (!delTipo.length) return []
+    const k = Math.max(1, Math.min(POR_TIPO, Math.floor(delTipo.length / 2)))
+    const tocan = delTipo.slice(vuelta * k, (vuelta + 1) * k)
+    return tocan.length ? tocan : [delTipo[vuelta % delTipo.length]]
   })
+  const largo = Math.max(...porTipo.map((l) => l.length))
+  return Array.from({ length: largo }, (_, i) => porTipo.flatMap((l) => (l[i] ? [l[i]] : []))).flat()
 }
 
 export function temaPorId(id: IdTema): Tema {
@@ -252,6 +263,47 @@ export function ordenEstable<T>(lista: readonly T[], semilla: string): T[] {
 }
 
 /** Bloques mezclados para ordenar, sin que queden por casualidad ya en el orden correcto. */
+/** Ejemplos grandes de "Escuchá y mirá". */
+export const EJEMPLOS_MIRA = 6
+
+/** Los ejemplos de "Escuchá y mirá": uno de cada parte por vuelta, así se ven todas las partes del tema. */
+export function ejemplosParaMirar(tema: TemaDeUnidad): TemaDeUnidad['partes'][number]['ejemplos'] {
+  const vueltas = Math.max(...tema.partes.map((p) => p.ejemplos.length))
+  return Array.from({ length: vueltas }, (_, i) => tema.partes.flatMap((p) => (p.ejemplos[i] ? [p.ejemplos[i]] : [])))
+    .flat()
+    .slice(0, EJEMPLOS_MIRA)
+}
+
+/** Opciones de "Completá": siempre 4, así acertar de casualidad es difícil. */
+export const OPCIONES_COMPLETAR = 4
+
+/**
+ * Las opciones de un "Completá". Las unidades nuevas ya traen 4; a las viejas (o con menos) se les suman
+ * opciones de otros "Completá" del mismo tema que acá no pueden ir bien (no son respuesta de un ejercicio
+ * con las mismas palabras alrededor del hueco). Lo calcula el código, sin IA.
+ */
+export function opcionesDeCompletar(
+  ejercicio: Extract<EjercicioDeUnidad, { tipo: 'completar' }>,
+  banco: readonly EjercicioDeUnidad[] = BANCO_PREPARADO.ejercicios,
+): string[] {
+  if (ejercicio.opciones.length >= OPCIONES_COMPLETAR) return ejercicio.opciones
+  const alrededor = contextoDelHueco(ejercicio)
+  const delTema = banco.filter((e): e is typeof ejercicio => e.tema === ejercicio.tema && e.tipo === 'completar' && e.id !== ejercicio.id)
+  const noVan = new Set(
+    [...ejercicio.respuestas, ...ejercicio.opciones, ...delTema.filter((e) => contextoDelHueco(e) === alrededor).flatMap((e) => e.respuestas)].map(
+      normalizar,
+    ),
+  )
+  const extra: string[] = []
+  for (const o of delTema.flatMap((e) => [...e.opciones, ...e.respuestas])) {
+    if (ejercicio.opciones.length + extra.length >= OPCIONES_COMPLETAR) break
+    if (noVan.has(normalizar(o))) continue
+    noVan.add(normalizar(o))
+    extra.push(o)
+  }
+  return [...ejercicio.opciones, ...extra]
+}
+
 export function mezclarBloques<T>(bloques: readonly T[], semilla: string): T[] {
   const mezcla = ordenEstable(bloques, semilla)
   const igual = mezcla.every((b, i) => b === bloques[i])

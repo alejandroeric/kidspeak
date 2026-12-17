@@ -228,12 +228,15 @@ export type Trabalenguas = z.infer<typeof TRABALENGUAS>
  */
 export const UNIDAD = z.object({
   tema: esquemaTema(ID_TEMA_MAPA),
-  ejercicios: z.array(EJERCICIO_DE_UNIDAD).min(6).max(12),
+  ejercicios: z.array(EJERCICIO_DE_UNIDAD).min(6).max(24),
   estrategias: z.array(esquemaEstrategia(ID_TEMA_MAPA)).min(2).max(8),
   /** Etapa 5b. Opcional: si el cuento no pasa los controles, la unidad sigue sin él. */
   cuento: CUENTO_DE_UNIDAD.optional(),
 })
 export type Unidad = z.infer<typeof UNIDAD>
+/** Los pasos del armado (Etapa 9): primero la teoría y las ayudas; después los ejercicios y el cuento. */
+export const TEORIA_DE_UNIDAD = UNIDAD.pick({ tema: true, estrategias: true })
+export const EJERCICIOS_DE_UNIDAD = z.object({ ejercicios: z.array(EJERCICIO_DE_UNIDAD).min(1).max(24) })
 export type EjercicioDeUnidad = Unidad['ejercicios'][number]
 export type TemaDeUnidad = Unidad['tema']
 export type EstrategiaDeUnidad = Unidad['estrategias'][number]

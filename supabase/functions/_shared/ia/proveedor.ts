@@ -4,7 +4,8 @@ import { MAPA, NIVEL_CAMBRIDGE, PEDAGOGIA_BASE } from '../curriculo/index.ts'
 // Capa de proveedor de IA. Corre SOLO en el servidor (Edge Function): la clave nunca llega al navegador.
 // La app usa la IA para esto, nada más:
 //   - leer-tarea: leer las fotos o el texto de la tarea y reconocer tema, nivel y vocabulario.
-//   - armar-unidad: armar la unidad completa de un tema que no está preparado.
+//   - armar-tema, armar-ejercicios, armar-cuento: armar la unidad desde la tarea, en tres pasos (primero la
+//     teoría; después, a la vez, los ejercicios y el cuento), así ninguno tarda demasiado.
 //   - ayuda-nueva: una ayuda más para "¿No entendí?" cuando se agotan las preparadas.
 //   - gemelos: ejercicios parecidos a los de la tarea, cuando el banco preparado no alcanza.
 // Los tests y la CI usan ProveedorFalso: nunca gastan tokens.
@@ -22,7 +23,7 @@ export type PedidoIA =
       correccion?: Correccion
     }
   | {
-      tipo: 'armar-unidad' | 'ayuda-nueva'
+      tipo: 'armar-tema' | 'armar-ejercicios' | 'armar-cuento' | 'ayuda-nueva'
       /** Datos del pedido, ya calculados por el código (tema del mapa, nivel, vocabulario...), en JSON. */
       contexto: string
       correccion?: Correccion
@@ -64,6 +65,20 @@ export type ConfigAnthropic = {
 }
 
 // Prompts de sistema fijos (no cambian entre pedidos), así se pueden cachear.
+/** Lo que comparten los tres pasos del armado de la unidad (teoría, ejercicios y cuento). */
+const COMUN = [
+  'Armás una parte de una unidad de inglés para una alumna de primaria argentina, sobre el tema de su tarea.',
+  `Nivel de Cambridge Young Learners: preA1 = ${NIVEL_CAMBRIDGE.preA1}, A1 = ${NIVEL_CAMBRIDGE.A1}, A2 = ${NIVEL_CAMBRIDGE.A2}.`,
+  'La dificultad sigue el nivel del pedido (largo de las oraciones, vocabulario y tiempos verbales), aunque el tema sea de otro nivel.',
+  'Explicaciones en castellano rioplatense (vos), claras y para chicos; ejemplos en inglés con su traducción.',
+  'Contenido apto para chicos: sin violencia, miedo, romance, marcas ni personajes con derechos de autor.',
+  'Personajes: Katy (una gata) y sus amigos animales.',
+  'La tarea es el centro de la unidad: todo trata de la situación de la tarea (situacionDeLaTarea: si es la rutina diaria,',
+  '  todo habla de rutinas) y usa su vocabulario (vocabularioDeLaTarea). Los ejemplosModelo del tema son solo una guía de',
+  '  estilo: no los copies.',
+  'NUNCA copies las oraciones de los ejercicios de la tarea: la alumna los resuelve sola. Inventá otras parecidas.',
+]
+
 export const SISTEMA: Record<PedidoIA['tipo'], string> = {
   'leer-tarea': [
     'Sos un asistente que ayuda a una alumna de primaria argentina a estudiar inglés.',
@@ -82,36 +97,52 @@ export const SISTEMA: Record<PedidoIA['tipo'], string> = {
     '- textoExtraido: el texto de la tarea, sin respuestas y sin nombres (máximo 3000 caracteres).',
     '- situacion: de qué trata la tarea, en castellano y en pocas palabras (por ejemplo "la rutina diaria", "los animales de la granja").',
   ].join('\n'),
-  'armar-unidad': [
-    'Armás una unidad de inglés para una alumna de primaria argentina, sobre un tema de su tarea.',
-    `Nivel de Cambridge Young Learners: preA1 = ${NIVEL_CAMBRIDGE.preA1}, A1 = ${NIVEL_CAMBRIDGE.A1}, A2 = ${NIVEL_CAMBRIDGE.A2}.`,
-    'La dificultad sigue el nivel del pedido (largo de las oraciones, vocabulario y tiempos verbales), aunque el tema sea de otro nivel.',
-    'Explicaciones en castellano rioplatense (vos), cortas y para chicos; ejemplos en inglés con su traducción.',
-    'Contenido apto para chicos: sin violencia, miedo, romance, marcas ni personajes con derechos de autor.',
-    'Personajes: Katy (una gata) y sus amigos animales.',
-    'La tarea es el centro de la unidad: los ejemplos de cada parte, los ejercicios, las estrategias y el cuento tratan de la',
-    '  situación de la tarea (situacionDeLaTarea: si es la rutina diaria, todos hablan de rutinas) y usan su vocabulario',
-    '  (vocabularioDeLaTarea). Los ejemplosModelo del tema son solo una guía de estilo: no los copies.',
-    'NUNCA copies las oraciones de los ejercicios de la tarea: la alumna los resuelve sola. Inventá otras parecidas.',
-    'Las pistas orientan sin decir la respuesta (nunca la palabra que va en el hueco ni la oración armada).',
+  'armar-tema': [
+    ...COMUN,
     '',
     'Principios de enseñanza que seguís:',
     ...PEDAGOGIA_BASE.principios.map((p) => `- ${p.principio}`),
     'Escalera de ayudas para "¿No entendí?" (las estrategias siguen este orden):',
     ...PEDAGOGIA_BASE.escalera.map((e) => `${e.orden}. ${e.nombre}: ${e.queHace}`),
     '',
-    'Respondé solo con un objeto JSON, sin texto alrededor: { "tema": {...}, "ejercicios": [...], "estrategias": [...], "cuento": {...} }.',
-    'tema: id (el del pedido), titulo (en inglés), nombreEs, nivel (el del pedido), prerrequisitos (ids del pedido), regla (una frase),',
-    '  analogia, partes (1 a 4: id en minúsculas-con-guiones, titulo, explicacion, ejemplos: al menos 2 { en, es, clave: palabras que',
-    '  aparecen tal cual en "en" }), excepciones ([{ en, es }], puede ser vacía), erroresTipicos (al menos 2 { mal, bien, porque }),',
-    '  trampaDelEspanol, vocabulario (al menos 6 palabras en inglés).',
-    'ejercicios: de 6 a 9, tres por tipo. Todos con id (minúsculas-con-guiones, distintos), tema (el id), parte (id de una parte),',
-    '  nivel (el del tema o menor), tipo, pista y traduccion (en castellano). Según el tipo:',
-    '  - completar: oracion con un solo ___, respuestas (lista), opciones (2 a 4, incluyen una respuesta).',
+    'En este paso armás la TEORÍA del tema (los ejercicios y el cuento se arman después, a partir de ella).',
+    'Tiene que ser completa: todo lo que hay que saber del tema en ese nivel, aunque la tarea traiga poca teoría.',
+    'Respondé solo con un objeto JSON, sin texto alrededor: { "tema": {...}, "estrategias": [...] }.',
+    'tema: id (el del pedido), titulo (en inglés), nombreEs, nivel (el del pedido), prerrequisitos (ids del pedido),',
+    '  regla: la idea central en una o dos frases para chicos.',
+    '  analogia ("Pensalo así"): una comparación con algo de la vida diaria de una chica de primaria que explique la regla y',
+    '    cómo se aplica, sin palabras difíciles, y que termine mostrándola en un ejemplo en inglés. De 2 a 3 oraciones.',
+    '  partes: de 2 a 5, en el orden en que se aprende (por ejemplo: afirmativa, negativa, preguntas, respuestas cortas).',
+    '    Cada una: id (minúsculas-con-guiones), titulo, explicacion y ejemplos. La explicacion dice CUÁNDO se usa, CÓMO se forma',
+    '    y TODAS las reglas de esa parte, cada una con su ejemplo (por ejemplo, en Present Simple: -s en general; -es después de',
+    '    s, sh, ch, x, o: watches; -ies cuando termina en consonante + y: studies; have pasa a has). De 2 a 5 oraciones cortas.',
+    '    ejemplos: de 4 a 6 por parte, { en, es, clave: palabras que aparecen tal cual en "en" }, sobre la situación de la tarea.',
+    '  excepciones ([{ en, es }], puede ser vacía), erroresTipicos (de 3 a 5 { mal, bien, porque }), trampaDelEspanol',
+    '  (en qué se confunde una chica que habla castellano) y vocabulario (al menos 6 palabras en inglés, de la tarea).',
+    'estrategias: de 3 a 6 { id, tema, tipo: analogia | paso-a-paso | comparar-espanol | bloques-color | ejemplo-cotidiano, texto,',
+    '  ejemplo?: { en, es, clave } }.',
+  ].join('\n'),
+  'armar-ejercicios': [
+    ...COMUN,
+    'Las pistas orientan sin decir la respuesta (nunca la palabra que va en el hueco ni la oración armada).',
+    '',
+    'En este paso armás los EJERCICIOS a partir de la teoría que ya está armada (teoria): uno por cada cosa que explica,',
+    '  repartidos entre todas sus partes y de más fácil a más difícil.',
+    'Respondé solo con un objeto JSON, sin texto alrededor: { "ejercicios": [...] }.',
+    'ejercicios: 18, seis de cada tipo. Todos con id (minúsculas-con-guiones, distintos), tema (el id), parte (id de una parte',
+    '  de la teoría), nivel (el del tema o menor), tipo, pista y traduccion (en castellano). Según el tipo:',
+    '  - completar: oracion con un solo ___, respuestas (lista) y opciones: EXACTAMENTE 4, una de ellas respuesta; las otras 3',
+    '    son errores que una chica cometería de verdad (otra forma del mismo verbo, otro auxiliar, la regla mal aplicada).',
     '  - ordenar: bloques (3 a 7, en el orden correcto, cada uno { texto, funcion: sujeto | auxiliar | verbo | complemento }), cierre ("." o "?").',
     '  - encontrar-error: palabras (sin el signo final), cierre, indiceError (posición de la palabra mal), correccion (la palabra bien).',
-    'estrategias: de 2 a 5 { id, tema, tipo: analogia | paso-a-paso | comparar-espanol | bloques-color | ejemplo-cotidiano, texto, ejemplo?: { en, es, clave } }.',
-    'cuento: un cuento corto con Katy o sus amigos que use el tema varias veces, con oraciones nuevas (nunca las de la tarea).',
+  ].join('\n'),
+  'armar-cuento': [
+    ...COMUN,
+    '',
+    'En este paso armás el CUENTO, a partir de la teoría que ya está armada (teoria).',
+    'Respondé solo con un objeto JSON, sin texto alrededor: { "cuento": {...} }.',
+    'cuento: un cuento corto con Katy o sus amigos que pase en la situación de la tarea y use el tema varias veces,',
+    '  con oraciones nuevas (nunca las de la tarea).',
     '  titulo (en inglés), tituloEs, oraciones (de 6 a 14 { en, es }, cortas y del nivel del pedido), palabrasClave (al menos 2: formas',
     '  del tema que aparecen en el cuento), glosario (TODAS las palabras del cuento, una vez cada una, en minúsculas y sin signos,',
     '  como aparecen: "can\'t", "katy\'s"; { en, es } con su significado en ese cuento) y preguntas: exactamente 5, primero 3',
@@ -136,15 +167,31 @@ export const SISTEMA: Record<PedidoIA['tipo'], string> = {
 }
 
 // Topes por tipo de pedido. El modelo también piensa dentro de max_tokens, así que no van muy justos.
-// Sin streaming, el SDK no acepta más de ~21.000: armar-unidad (con el cuento) queda debajo.
-const MAX_TOKENS: Record<PedidoIA['tipo'], number> = { 'leer-tarea': 8000, 'armar-unidad': 20000, 'ayuda-nueva': 2000, gemelos: 6000 }
+// Sin streaming, el SDK no acepta más de ~21.000: cada paso del armado queda debajo.
+const MAX_TOKENS: Record<PedidoIA['tipo'], number> = {
+  'leer-tarea': 8000,
+  'armar-tema': 14000,
+  'armar-ejercicios': 16000,
+  'armar-cuento': 10000,
+  'ayuda-nueva': 2000,
+  gemelos: 6000,
+}
 // Tiempo máximo por llamada (y un solo reintento del SDK): si la IA se cuelga, se corta y no gasta de más.
 // La función entera tiene ~150 s; la app espera eso mismo antes de ofrecer "Probar otra vez".
-export const ESPERA_MS: Record<PedidoIA['tipo'], number> = { 'leer-tarea': 45_000, 'armar-unidad': 90_000, 'ayuda-nueva': 15_000, gemelos: 30_000 }
+export const ESPERA_MS: Record<PedidoIA['tipo'], number> = {
+  'leer-tarea': 45_000,
+  'armar-tema': 60_000,
+  'armar-ejercicios': 75_000,
+  'armar-cuento': 75_000,
+  'ayuda-nueva': 15_000,
+  gemelos: 30_000,
+}
 const REINTENTOS = 1
 const ESFUERZO: Record<PedidoIA['tipo'], 'low' | 'medium'> = {
   'leer-tarea': 'medium',
-  'armar-unidad': 'medium',
+  'armar-tema': 'medium',
+  'armar-ejercicios': 'medium',
+  'armar-cuento': 'medium',
   'ayuda-nueva': 'low',
   gemelos: 'low',
 }
@@ -157,7 +204,14 @@ export class ProveedorAnthropic implements ProveedorIA {
     this.cliente = config.cliente
     const inteligente = config.modeloInteligente || 'claude-opus-5-5'
     const rapido = config.modeloRapido || 'claude-haiku-5-5'
-    this.modelos = { 'leer-tarea': inteligente, 'armar-unidad': inteligente, 'ayuda-nueva': rapido, gemelos: rapido }
+    this.modelos = {
+      'leer-tarea': inteligente,
+      'armar-tema': inteligente,
+      'armar-ejercicios': inteligente,
+      'armar-cuento': inteligente,
+      'ayuda-nueva': rapido,
+      gemelos: rapido,
+    }
   }
 
   async generar(pedido: PedidoIA): Promise<RespuestaIA> {
@@ -235,8 +289,10 @@ const RESPUESTAS_FIJAS: Record<PedidoIA['tipo'], string> = {
     oraciones: ['My friend ___ tall.'],
     textoExtraido: 'Complete with am, is or are. My friend ___ tall.',
   }),
-  // Los tests que la necesitan le pasan una unidad completa (ver unidad/deprueba.ts).
-  'armar-unidad': '{}',
+  // Los tests que las necesitan le pasan las partes de una unidad (ver unidad/deprueba.ts).
+  'armar-tema': '{}',
+  'armar-ejercicios': '{}',
+  'armar-cuento': '{}',
   'ayuda-nueva': JSON.stringify({ texto: 'Fijate quién hace la acción y pensá cómo cambia el verbo.' }),
   gemelos: JSON.stringify({
     ejercicios: [

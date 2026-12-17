@@ -259,8 +259,8 @@ describe('PantallaMision (punta a punta, sin IA)', () => {
     const mision = armarMision('can')
 
     fireEvent.click(boton('Seguir')) // Explorá
-    fireEvent.click(boton('Siguiente ejemplo'))
-    fireEvent.click(boton('Siguiente ejemplo'))
+    // Escuchá y mirá: 6 ejemplos (o los que haya).
+    for (let i = 1; i < 6 && screen.queryByRole('button', { name: 'Siguiente ejemplo' }); i++) fireEvent.click(boton('Siguiente ejemplo'))
     fireEvent.click(boton('Seguir')) // Escuchá y mirá
 
     for (const estacion of mision.estaciones.filter((e) => e.ejercicios.length)) {
@@ -297,8 +297,8 @@ describe('PantallaMision (punta a punta, sin IA)', () => {
       />,
     )
     fireEvent.click(boton('Seguir'))
-    fireEvent.click(boton('Siguiente ejemplo'))
-    fireEvent.click(boton('Siguiente ejemplo'))
+    // Escuchá y mirá: 6 ejemplos (o los que haya).
+    for (let i = 1; i < 6 && screen.queryByRole('button', { name: 'Siguiente ejemplo' }); i++) fireEvent.click(boton('Siguiente ejemplo'))
     fireEvent.click(boton('Seguir'))
     for (const e of armarMision('can').estaciones[2].ejercicios) {
       fireEvent.click(boton('¿No entendí?'))

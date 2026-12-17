@@ -3,7 +3,7 @@ import { NIVEL, type Unidad } from '../contenido/esquemas.ts'
 import { MAPA, PEDAGOGIA_BASE, temaPreparadoCercano, type TemaMapa } from '../curriculo/index.ts'
 import { ErrorIA, type MotivoError, type PedidoIA, type ProveedorIA } from '../ia/proveedor.ts'
 import { anonimizar } from './anonimizar.ts'
-import { controlarUnidad } from './controles.ts'
+import { controlarCuento, controlarEjercicios, controlarTeoria } from './controles.ts'
 
 // Arma la unidad de estudio a partir de lo que cargó la alumna. Sin Deno ni Supabase: recibe todo
 // lo de afuera (IA, caché, tope) como dependencias, así se prueba entero con la IA falsa.
@@ -62,8 +62,9 @@ export type ResultadoArmar =
 /**
  * Versión del armado: si cambian los prompts o los controles, sube y la caché vieja no se usa.
  * v2: con cuento. v3: los temas escritos a mano también se arman desde la tarea.
+ * v4: en tres pasos, con más teoría, el doble de ejemplos y de ejercicios y 4 opciones en "Completá".
  */
-const VERSION = 'v3'
+const VERSION = 'v4'
 
 type Nivel = z.infer<typeof NIVEL>
 
@@ -111,9 +112,13 @@ async function pedirControlado<T>(
 
 type DatosDeLaTarea = { vocabulario: string[]; consignas: string[]; oraciones: string[]; situacion?: string }
 
-/** Pide la unidad de un tema del mapa con un nivel dado y la controla (paso 6). null si no pasó los controles. */
-function armarDelTema(ia: ProveedorIA, mapa: TemaMapa[], temaMapa: TemaMapa, nivel: Nivel, tarea: DatosDeLaTarea) {
-  const contexto = JSON.stringify({
+/**
+ * Pide la unidad de un tema del mapa con un nivel dado y la controla, en tres pasos para que ninguno tarde demasiado:
+ * primero la teoría (sin ella no hay unidad); después, a la vez, los ejercicios (sin ellos tampoco) y el cuento
+ * (si no sale, la unidad sigue sin él). Cada paso tiene su reintento. null si la unidad no pasó los controles.
+ */
+async function armarDelTema(ia: ProveedorIA, mapa: TemaMapa[], temaMapa: TemaMapa, nivel: Nivel, tarea: DatosDeLaTarea): Promise<Unidad | null> {
+  const pedido = {
     tema: {
       id: temaMapa.id,
       titulo: temaMapa.titulo,
@@ -125,22 +130,46 @@ function armarDelTema(ia: ProveedorIA, mapa: TemaMapa[], temaMapa: TemaMapa, niv
       trampaDelEspanol: temaMapa.trampaDelEspanol,
       ejemplosModelo: temaMapa.ejemplos,
     },
-    tiposDeError: PEDAGOGIA_BASE.tiposDeError.map((t) => t.nombre),
     situacionDeLaTarea: tarea.situacion || undefined,
     vocabularioDeLaTarea: tarea.vocabulario,
     consignasDeLaTarea: tarea.consignas,
     oracionesDeLaTareaQueNoPodesCopiar: tarea.oraciones,
+  }
+  const ctx = {
+    mapa,
+    temaEsperado: temaMapa.id,
+    oracionesDeLaTarea: tarea.oraciones,
+    nivelEsperado: nivel,
+    vocabularioDeLaTarea: tarea.vocabulario,
+  }
+
+  const contextoTeoria = JSON.stringify({ ...pedido, tiposDeError: PEDAGOGIA_BASE.tiposDeError.map((t) => t.nombre) })
+  const teoria = await pedirControlado(ia, { tipo: 'armar-tema', contexto: contextoTeoria }, (datos) => controlarTeoria(datos, ctx))
+  if (!teoria) return null
+
+  // Los ejercicios y el cuento se arman sobre la teoría ya controlada.
+  const { tema } = teoria
+  const contexto = JSON.stringify({
+    ...pedido,
+    teoria: {
+      regla: tema.regla,
+      partes: tema.partes.map(({ id, titulo, explicacion }) => ({ id, titulo, explicacion })),
+      vocabulario: tema.vocabulario,
+    },
   })
-  return pedirControlado(ia, { tipo: 'armar-unidad', contexto }, (datos) => {
-    const r = controlarUnidad(datos, {
-      mapa,
-      temaEsperado: temaMapa.id,
-      oracionesDeLaTarea: tarea.oraciones,
-      nivelEsperado: nivel,
-      vocabularioDeLaTarea: tarea.vocabulario,
-    })
-    return r.ok ? { ok: true, valor: r.unidad } : r
-  })
+  const [ejercicios, cuento] = await Promise.all([
+    pedirControlado(ia, { tipo: 'armar-ejercicios', contexto }, (datos) => controlarEjercicios(datos, tema, ctx)),
+    pedirControlado(ia, { tipo: 'armar-cuento', contexto }, (datos) => {
+      const c = controlarCuento((datos as { cuento?: unknown } | null)?.cuento, teoria, ctx.oracionesDeLaTarea)
+      return 'cuento' in c ? { ok: true, valor: c.cuento } : { ok: false, problemas: [`El cuento no sirve: ${c.motivo}.`] }
+    }).catch((error) => {
+      // Si la IA falla con el cuento, la unidad sigue sin él.
+      if (error instanceof ErrorIA) return null
+      throw error
+    }),
+  ])
+  if (!ejercicios) return null
+  return { ...teoria, ejercicios, ...(cuento && { cuento }) }
 }
 
 export async function armarUnidad(carga: Carga, deps: Dependencias, mapa: TemaMapa[] = MAPA): Promise<ResultadoArmar> {

@@ -1,4 +1,4 @@
-import { Snail, Volume2 } from 'lucide-react'
+import { Check, Snail, Volume2, X } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Katy } from '@/components/katy/Katy'
 import { Button } from '@/components/ui/button'
@@ -7,6 +7,7 @@ import { Vichu } from '@/components/vichu/Vichu'
 import type { TemaDeUnidad as Tema } from '@/contenido'
 import { clipExplicacion, type Clip } from '@/voz/catalogo'
 import { BotonAudio } from './BotonAudio'
+import { ejemplosParaMirar } from './mision'
 import type { Velocidad } from './useVoz'
 
 type Decir = (texto: string, velocidad?: Velocidad, alTerminar?: () => void) => void
@@ -81,7 +82,8 @@ function EjemploDeVichu({ ejemplo, decir }: { ejemplo: Tema['partes'][number]['e
   )
 }
 
-// 1. Explorá: la regla en una frase, la analogía y cada parte con un ejemplo.
+// 1. Explorá: la regla, la analogía, cada parte con todos sus ejemplos, los errores típicos, las excepciones
+// y en qué se diferencia del castellano.
 export function Explora({ tema, decir, reproducir, onSeguir }: { tema: Tema; decir: Decir; reproducir: Reproducir; onSeguir: () => void }) {
   // Las explicaciones las lee Katy solo cuando ella toca el parlante.
   const leer = (id: string, texto: string) => (alTerminar: () => void) => reproducir([clipExplicacion(id, texto)], { alTerminar })
@@ -104,7 +106,6 @@ export function Explora({ tema, decir, reproducir, onSeguir }: { tema: Tema; dec
       </div>
       <ol className="flex flex-col gap-4">
         {tema.partes.map((parte) => {
-          const ejemplo = parte.ejemplos[0]
           return (
             <li key={parte.id} className="rounded-2xl bg-superficie p-4">
               <h3 className="text-xl">{parte.titulo}</h3>
@@ -115,11 +116,60 @@ export function Explora({ tema, decir, reproducir, onSeguir }: { tema: Tema; dec
                   etiqueta={`Escuchar a Katy explicar: ${parte.titulo}`}
                 />
               </div>
-              <EjemploDeVichu ejemplo={ejemplo} decir={decir} />
+              {parte.ejemplos.map((ejemplo) => (
+                <EjemploDeVichu key={ejemplo.en} ejemplo={ejemplo} decir={decir} />
+              ))}
             </li>
           )
         })}
       </ol>
+      <section aria-labelledby="errores-tipicos" className="rounded-2xl bg-superficie p-4">
+        <h3 id="errores-tipicos" className="text-xl">
+          Ojo con estos errores
+        </h3>
+        <ul className="mt-2 flex flex-col gap-3">
+          {tema.erroresTipicos.map((e) => (
+            <li key={e.mal}>
+              <p className="flex flex-wrap items-center gap-x-2">
+                <X aria-hidden="true" className="size-5 shrink-0 text-auxiliar-borde" />
+                <span className="sr-only">Mal:</span>
+                <span lang="en" className="font-titulo text-lg line-through decoration-2">
+                  {e.mal}
+                </span>
+                <Check aria-hidden="true" className="ml-2 size-5 shrink-0 text-turquesa" />
+                <span className="sr-only">Bien:</span>
+                <span lang="en" className="font-titulo text-lg">
+                  {e.bien}
+                </span>
+              </p>
+              <p className="text-tinta-suave">{e.porque}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+      {tema.excepciones.length > 0 && (
+        <section aria-labelledby="excepciones" className="rounded-2xl bg-superficie p-4">
+          <h3 id="excepciones" className="text-xl">
+            Las que no siguen la regla
+          </h3>
+          <ul className="mt-2 flex flex-col gap-1">
+            {tema.excepciones.map((e) => (
+              <li key={e.en}>
+                <span lang="en" className="font-titulo text-lg">
+                  {e.en}
+                </span>{' '}
+                <span className="text-tinta-suave">({e.es})</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <section aria-labelledby="en-castellano" className="rounded-2xl bg-superficie p-4">
+        <h3 id="en-castellano" className="text-xl">
+          En castellano es distinto
+        </h3>
+        <p className="mt-1">{tema.trampaDelEspanol}</p>
+      </section>
       <div>
         <Button onClick={onSeguir}>Seguir</Button>
       </div>
@@ -127,9 +177,9 @@ export function Explora({ tema, decir, reproducir, onSeguir }: { tema: Tema; dec
   )
 }
 
-// 2. Escuchá y mirá: tres ejemplos grandes, uno por vez.
+// 2. Escuchá y mirá: seis ejemplos grandes, uno por vez.
 export function Mira({ tema, decir, onSeguir }: { tema: Tema; decir: Decir; onSeguir: () => void }) {
-  const ejemplos = tema.partes.flatMap((p) => p.ejemplos).slice(0, 3)
+  const ejemplos = ejemplosParaMirar(tema)
   const [i, setI] = useState(0)
   const ejemplo = ejemplos[i]
   const ultimo = i === ejemplos.length - 1

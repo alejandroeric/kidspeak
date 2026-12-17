@@ -7,8 +7,10 @@ import {
   armarMisionDeUnidad,
   corregirCompletar,
   corregirOrdenar,
+  ejemplosParaMirar,
   leCosto,
   mezclarBloques,
+  opcionesDeCompletar,
   opcionesDeCorreccion,
   oracionCompleta,
   ordenEstable,
@@ -135,5 +137,52 @@ describe('oracionCompleta', () => {
       expect(o, e.id).not.toContain('___')
       expect(o, e.id).toMatch(/[.?!]$/)
     }
+  })
+})
+
+describe('más práctica por Misión', () => {
+  /** Una unidad como las nuevas: 18 ejercicios, seis de cada tipo. */
+  function unidadGrande() {
+    const u = unidadDePrueba()
+    const copias = [1, 2].flatMap((n) => u.ejercicios.map((e) => ({ ...e, id: `${e.id}-${n}` })))
+    return { ...u, ejercicios: [...u.ejercicios, ...copias] }
+  }
+
+  it('con 18 ejercicios: 9 con ayuda y 9 sola, distintos, intercalando los tipos', () => {
+    const m = armarMisionDeUnidad(unidadGrande())
+    const practica = m.estaciones.find((e) => e.tipo === 'practica')!.ejercicios
+    const proba = m.estaciones.find((e) => e.tipo === 'proba')!.ejercicios
+    expect(practica).toHaveLength(9)
+    expect(proba).toHaveLength(9)
+    expect(practica.slice(0, 3).map((e) => e.tipo)).toEqual(['completar', 'ordenar', 'encontrar-error'])
+    expect(practica.some((e) => proba.includes(e))).toBe(false)
+  })
+
+  it('los temas escritos a mano (3 por tipo) siguen dando 3 y 3', () => {
+    const m = armarMision('can')
+    expect(m.estaciones.find((e) => e.tipo === 'practica')!.ejercicios).toHaveLength(3)
+    expect(m.estaciones.find((e) => e.tipo === 'proba')!.ejercicios).toHaveLength(3)
+  })
+
+  it('"Escuchá y mirá" muestra 6 ejemplos, pasando por todas las partes', () => {
+    const tema = unidadDePrueba().tema
+    const ejemplos = ejemplosParaMirar(tema)
+    expect(ejemplos).toHaveLength(6)
+    expect(ejemplos.slice(0, tema.partes.length)).toEqual(tema.partes.map((p) => p.ejemplos[0]))
+  })
+
+  it('todos los "Completá" escritos a mano tienen 4 opciones', () => {
+    for (const e of EJERCICIOS) if (e.tipo === 'completar') expect(e.opciones, e.id).toHaveLength(4)
+  })
+
+  it('a un "Completá" viejo con 2 opciones se le suman otras del tema, sin respuestas que vayan bien', () => {
+    const viejo = { ...EJERCICIOS.find((e) => e.id === 'ps-c1')!, id: 'viejo', opciones: ['go', 'goes'] } as Extract<
+      (typeof EJERCICIOS)[number],
+      { tipo: 'completar' }
+    >
+    const opciones = opcionesDeCompletar(viejo)
+    expect(opciones).toHaveLength(4)
+    expect(opciones.slice(0, 2)).toEqual(['go', 'goes'])
+    expect(opciones.filter((o) => viejo.respuestas.includes(o))).toEqual(['goes'])
   })
 })

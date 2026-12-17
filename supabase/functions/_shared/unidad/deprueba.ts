@@ -21,3 +21,12 @@ export function unidadDePrueba(): Unidad {
     cuento: cuentos.find((c) => c.tema === 'can'),
   }) as Unidad
 }
+
+/** Lo que devolvería la IA en cada paso del armado (teoría, ejercicios y cuento) para armar esta unidad. */
+export function respuestasDeUnidad(u: Unidad): Record<'armar-tema' | 'armar-ejercicios' | 'armar-cuento', string> {
+  return {
+    'armar-tema': JSON.stringify({ tema: u.tema, estrategias: u.estrategias }),
+    'armar-ejercicios': JSON.stringify({ ejercicios: u.ejercicios }),
+    'armar-cuento': JSON.stringify({ cuento: u.cuento ?? null }),
+  }
+}
