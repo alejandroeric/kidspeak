@@ -58,7 +58,7 @@ function resolverBien(e: EjercicioDeUnidad) {
     const mezclados = mezclarBloques(e.bloques, e.id)
     for (const b of e.bloques) {
       const i = mezclados.indexOf(b)
-      fireEvent.click(screen.getAllByRole('button', { name: /Tocá para ponerlo/ }).find((el) => el.textContent?.startsWith(mezclados[i].texto))!)
+      fireEvent.click(screen.getAllByRole('button', { name: /tocá para ponerlo/ }).find((el) => el.textContent?.startsWith(mezclados[i].texto))!)
     }
     fireEvent.click(boton('Comprobar la oración'))
   } else {

@@ -71,7 +71,7 @@ export function PantallaCuaderno({ preferencias, ejercicios, pendientes, banco, 
   }
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-4xl flex-col px-4 py-4 md:px-8 md:py-6">
+    <main className="mx-auto flex min-h-dvh max-w-4xl flex-col px-4 py-4 md:px-8 md:py-6">
       <header className="flex items-center justify-between gap-3">
         <h1 className="text-xl md:text-2xl">Mi cuaderno de repaso</h1>
         <Button variant="ghost" size="sm" onClick={onSalir}>
@@ -137,6 +137,6 @@ export function PantallaCuaderno({ preferencias, ejercicios, pendientes, banco, 
           </ContextoBanco.Provider>
         )}
       </div>
-    </div>
+    </main>
   )
 }

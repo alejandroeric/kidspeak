@@ -14,7 +14,6 @@ import { TarjetaEjercicio } from './TarjetaEjercicio'
 import { useVoz } from './useVoz'
 import { clipsDeKaty, CONSIGNA_KATY } from '@/voz/catalogo'
 
-
 type Props = {
   perfilId: string
   preferencias: Preferencias
@@ -110,7 +109,7 @@ export function PantallaMision({ perfilId, preferencias, inicial, onIntento, onT
   const practicados = mision.estaciones.reduce((n, e) => n + e.ejercicios.length, 0)
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-4xl flex-col px-4 py-4 md:px-8 md:py-6">
+    <main className="mx-auto flex min-h-dvh max-w-4xl flex-col px-4 py-4 md:px-8 md:py-6">
       <header className="flex items-center justify-between gap-3">
         <h1 className="text-xl md:text-2xl">
           Misión: <span lang="en">{mision.tema.titulo}</span>
@@ -177,6 +176,6 @@ export function PantallaMision({ perfilId, preferencias, inicial, onIntento, onT
           {estacion.tipo === 'tarea' && <VolveATuTarea tema={mision.tema} practicados={practicados} onTerminar={() => onTerminar(mision.tema.id)} />}
         </div>
       </div>
-    </div>
+    </main>
   )
 }

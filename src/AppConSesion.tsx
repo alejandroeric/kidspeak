@@ -21,6 +21,7 @@ import { Inicio, type EstadoNube } from '@/pantallas/Inicio'
 import { Mensaje } from '@/pantallas/Mensaje'
 import { anotarQueSirvio, ayudaPreferida, type AyudaQueSirve } from '@/katy/ayudasQueSirven'
 import { ContextoKaty, type ServicioKaty } from '@/katy/contextoKaty'
+import { arrancar } from '@/auth/arranque'
 import { crearPedirAyudaNueva } from '@/katy/servicioAyuda'
 import { crearFuenteAyudasSupabase, crearFuenteCuadernoSupabase, crearFuenteIntentosSupabase, crearFuenteSupabase } from '@/storage/fuenteSupabase'
 import { crearRepositorioSincronizado } from '@/storage/repositorioSincronizado'
@@ -93,17 +94,21 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
 
   useEffect(() => {
     let vigente = true
-    verificarMiembro(usuarioId).then(async (ok) => {
-      if (!vigente) return
-      setAcceso(ok ? 'si' : 'no')
-      if (!ok) return
-      const local = await repo.obtener() // primero lo local: la app arranca aunque no haya internet
-      if (vigente && local) {
-        setPerfil(local)
-        setCuaderno(await repoCuaderno.obtener(local.id))
-        setAyudas(await repoAyudas.obtener(local.id))
-      }
-      await sincronizar()
+    void arrancar({
+      recordado: localStorage.getItem(claveMiembro(usuarioId)) === 'si',
+      verificar: () => verificarMiembro(usuarioId),
+      async abrir() {
+        setAcceso('si')
+        const local = await repo.obtener() // primero lo local: la app arranca aunque no haya internet
+        if (vigente && local) {
+          setPerfil(local)
+          setCuaderno(await repoCuaderno.obtener(local.id))
+          setAyudas(await repoAyudas.obtener(local.id))
+        }
+      },
+      negar: () => setAcceso('no'),
+      sincronizar,
+      vigente: () => vigente,
     })
     const alVolver = () => void sincronizar()
     window.addEventListener('online', alVolver)
@@ -234,7 +239,7 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
         return <Candado onAbrir={() => setVista('adulto')} />
       }
       return (
-        <div className="mx-auto max-w-3xl px-4 py-8 md:px-8">
+        <main className="mx-auto max-w-3xl px-4 py-8 md:px-8">
           <FormPerfil
             titulo={perfil ? 'Perfil de la alumna' : 'Primero, el perfil de la alumna'}
             textoGuardar={perfil ? 'Guardar cambios' : 'Crear perfil'}
@@ -267,7 +272,7 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
               Cerrar sesión en esta compu
             </Button>
           </div>
-        </div>
+        </main>
       )
     }
     if (vista === 'candado') return <Candado onAbrir={() => setVista('adulto')} onCancelar={() => setVista('alumna')} />

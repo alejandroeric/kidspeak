@@ -75,6 +75,19 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
   const [actividad, setActividad] = useState(0)
   const textosDados = useRef<string[]>([])
   const anotada = useRef<Escalon | null>(null)
+  const caja = useRef<HTMLDivElement>(null)
+  const botonSiguiente = useRef<HTMLButtonElement>(null)
+
+  // Teclado: al acertar, las opciones desaparecen y el foco va a "Siguiente". Al errar, el botón que
+  // probó se desactiva: el foco pasa a lo que todavía se puede probar, en vez de perderse.
+  useEffect(() => {
+    if (resuelto) botonSiguiente.current?.focus()
+  }, [resuelto])
+  useEffect(() => {
+    const activo = document.activeElement as HTMLButtonElement | null
+    if (resuelto || intentos === 0 || (activo && activo !== document.body && !activo.disabled)) return
+    caja.current?.querySelector<HTMLElement>('button:not([disabled]), input:not([disabled])')?.focus()
+  }, [intentos, resuelto])
 
   const banco = useBanco()
   const katy = useKaty()
@@ -217,7 +230,7 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
         </div>
       </div>
 
-      <div className={cn('rounded-2xl border-[3px] bg-superficie p-4 md:p-6', resuelto ? 'border-turquesa' : 'border-linea')}>
+      <div ref={caja} className={cn('rounded-2xl border-[3px] bg-superficie p-4 md:p-6', resuelto ? 'border-turquesa' : 'border-linea')}>
         {ejercicio.tipo === 'completar' && <Completar ejercicio={ejercicio} resuelto={resuelto} onIntento={onIntento} />}
         {ejercicio.tipo === 'ordenar' && <Ordenar ejercicio={ejercicio} resuelto={resuelto} onIntento={onIntento} />}
         {ejercicio.tipo === 'encontrar-error' && <EncontrarError ejercicio={ejercicio} resuelto={resuelto} onIntento={onIntento} />}
@@ -342,7 +355,9 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
       <div className="flex flex-wrap gap-3">
         {resuelto ? (
           <>
-            <Button onClick={() => terminar(true)}>Siguiente</Button>
+            <Button ref={botonSiguiente} onClick={() => terminar(true)}>
+              Siguiente
+            </Button>
             <span className="flex items-center gap-2">
               <BotonAudio onEscuchar={(fin) => decir(oracionCompleta(ejercicio), undefined, fin)} onSonando={avisarVichu}>
                 <Volume2 aria-hidden="true" />

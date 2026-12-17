@@ -20,7 +20,7 @@ function resolverBien(e: EjercicioDeUnidad) {
     for (const b of e.bloques) {
       const i = mezclados.indexOf(b)
       fireEvent.click(
-        screen.getAllByRole('button', { name: new RegExp(`Tocá para ponerlo`) }).find((el) => el.textContent?.startsWith(mezclados[i].texto))!,
+        screen.getAllByRole('button', { name: new RegExp(`tocá para ponerlo`) }).find((el) => el.textContent?.startsWith(mezclados[i].texto))!,
       )
     }
     fireEvent.click(boton('Comprobar la oración'))
@@ -66,6 +66,31 @@ describe('TarjetaEjercicio', () => {
     expect(onTerminado).toHaveBeenCalledWith({ aciertoPrimerIntento: false, pistasUsadas: 1, resuelto: true }, 3)
   })
 
+  it('con teclado el foco no se pierde: al errar pasa a lo que queda por probar y al acertar va a "Siguiente"', () => {
+    render(
+      <TarjetaEjercicio
+        ejercicio={completar}
+        conAyuda
+        numero={1}
+        total={3}
+        decir={vi.fn()}
+        reproducir={vi.fn()}
+        idiomaKaty="ambos"
+        onTerminado={vi.fn()}
+      />,
+    )
+    const mala = within(screen.getByRole('group', { name: 'Opciones' })).getByRole('button', {
+      name: completar.opciones.find((o) => !completar.respuestas.includes(o))!,
+    })
+    mala.focus()
+    fireEvent.click(mala)
+    expect(mala).toBeDisabled()
+    expect(document.activeElement).not.toBe(mala)
+    expect(within(screen.getByRole('group', { name: 'Opciones' })).getAllByRole('button')).toContain(document.activeElement)
+    resolverBien(completar)
+    expect(boton('Siguiente')).toHaveFocus()
+  })
+
   it('"¿No entendí?" muestra la pista y una ayuda de Katy', () => {
     render(
       <TarjetaEjercicio
@@ -109,11 +134,11 @@ describe('TarjetaEjercicio', () => {
       <TarjetaEjercicio ejercicio={e} conAyuda numero={1} total={3} decir={vi.fn()} reproducir={vi.fn()} idiomaKaty="ambos" onTerminado={vi.fn()} />,
     )
     expect(boton('Comprobar la oración')).toBeDisabled()
-    const primero = screen.getAllByRole('button', { name: /Tocá para ponerlo/ })[0]
+    const primero = screen.getAllByRole('button', { name: /tocá para ponerlo/ })[0]
     fireEvent.click(primero)
-    expect(screen.getAllByRole('button', { name: /Tocá para sacarlo/ })).toHaveLength(1)
-    fireEvent.click(screen.getByRole('button', { name: /Tocá para sacarlo/ }))
-    expect(screen.queryAllByRole('button', { name: /Tocá para sacarlo/ })).toHaveLength(0)
+    expect(screen.getAllByRole('button', { name: /tocá para sacarlo/ })).toHaveLength(1)
+    fireEvent.click(screen.getByRole('button', { name: /tocá para sacarlo/ }))
+    expect(screen.queryAllByRole('button', { name: /tocá para sacarlo/ })).toHaveLength(0)
   })
 
   it('encontrar el error: tocar una palabra correcta cuenta como intento y no se puede volver a tocar', () => {

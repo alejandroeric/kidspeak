@@ -71,7 +71,7 @@ export function CargarTarea({ perfilId, nivelLectura, armar, onLista, onElegirPr
   const hayAlgo = fotos.length > 0 || texto.trim().length > 0
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-3xl flex-col gap-6 px-4 py-6 md:px-8">
+    <main className="mx-auto flex min-h-dvh max-w-3xl flex-col gap-6 px-4 py-6 md:px-8">
       <header className="flex justify-end">
         <Button variant="ghost" size="sm" onClick={onVolver}>
           <Home aria-hidden="true" />
@@ -128,7 +128,8 @@ export function CargarTarea({ perfilId, nivelLectura, armar, onLista, onElegirPr
               type="file"
               accept="image/*"
               multiple
-              className="sr-only"
+              // Oculta del todo: se abre con el botón "Sacar o elegir una foto" (así no hay dos lugares para lo mismo con teclado).
+              className="hidden"
               onChange={(e) => void sumarFotos(e.target.files)}
               disabled={fotos.length >= MAX_FOTOS}
             />
@@ -184,7 +185,7 @@ export function CargarTarea({ perfilId, nivelLectura, armar, onLista, onElegirPr
           </div>
         </>
       )}
-    </div>
+    </main>
   )
 }
 

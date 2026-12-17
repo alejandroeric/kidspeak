@@ -77,7 +77,8 @@ export function Ordenar({ ejercicio, resuelto, onIntento }: Props) {
             if (enOracion) bajar(i)
             else subir(i)
           }}
-          aria-label={`${b.texto}, ${estilo.nombre}. ${enOracion ? 'Tocá para sacarlo de la oración' : 'Tocá para ponerlo en la oración'}`}
+          // Empieza con lo que se ve escrito ("is acción"): así también lo encuentra quien maneja la compu con la voz.
+          aria-label={`${b.texto} ${estilo.nombre}: ${enOracion ? 'tocá para sacarlo de la oración' : 'tocá para ponerlo en la oración'}`}
           className={cn(
             'flex min-h-14 flex-col items-center justify-center rounded-xl border-[3px] px-4 py-1 text-tinta transition-transform duration-100 motion-reduce:transition-none',
             estilo.clase,
