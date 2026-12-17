@@ -2,7 +2,7 @@ import { FunctionsFetchError, FunctionsHttpError, type SupabaseClient } from '@s
 import { describe, expect, it, vi } from 'vitest'
 import { unidadDePrueba } from '../../supabase/functions/_shared/unidad/deprueba.ts'
 import { medidas } from './comprimir'
-import { comoRespuesta, crearServicioUnidades, deFila, ESPERA_MAXIMA_MS } from './servicio'
+import { comoRespuesta, crearServicioUnidades, deFila, enDosTandas, ESPERA_MAXIMA_MS } from './servicio'
 
 describe('comprimir', () => {
   it('deja el lado mayor en 1600 px sin deformar ni agrandar', () => {
@@ -56,5 +56,15 @@ describe('lo que contesta el servidor', () => {
     expect(await caido.srv.cambiarNivel('u1', 'A1')).toEqual({ estado: 'error', motivo: 'otro' })
     const roto = servicioCon(async () => Promise.reject(new Error('x')))
     expect(await roto.srv.armar(carga)).toEqual({ estado: 'error', motivo: 'otro' })
+  })
+})
+
+describe('enDosTandas', () => {
+  it('si la primera tanda queda a medias, avisa y pide otra vez; si sigue a medias, es un error', async () => {
+    const aviso = vi.fn()
+    const respuestas = [{ estado: 'a-medias' as const }, { estado: 'tope' as const }]
+    expect(await enDosTandas(async () => respuestas.shift()!, aviso)).toEqual({ estado: 'tope' })
+    expect(aviso).toHaveBeenCalledTimes(1)
+    expect(await enDosTandas(async () => ({ estado: 'a-medias' }))).toEqual({ estado: 'error', motivo: 'otro' })
   })
 })

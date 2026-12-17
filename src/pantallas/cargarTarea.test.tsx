@@ -6,7 +6,7 @@ import type { EjercicioDeUnidad } from '@/contenido'
 import { armarMisionDeUnidad, mezclarBloques, type Mision } from '@/mision/mision'
 import { PantallaMision } from '@/mision/PantallaMision'
 import { PREFERENCIAS_INICIALES } from '@/perfil/perfil'
-import type { Carga, RespuestaArmar } from '@/unidades/servicio'
+import { enDosTandas, type Carga, type RespuestaArmar } from '@/unidades/servicio'
 import { ProveedorFalso } from '../../supabase/functions/_shared/ia/proveedor.ts'
 import { armarUnidad } from '../../supabase/functions/_shared/unidad/armar.ts'
 import { respuestasDeUnidad, unidadDePrueba } from '../../supabase/functions/_shared/unidad/deprueba.ts'
@@ -34,18 +34,20 @@ function servidorFalso() {
     },
   })
   const cache = new Map<string, unknown>()
-  const armar = async (carga: Carga): Promise<RespuestaArmar> => {
-    const r = await armarUnidad(
-      { imagenesBase64: carga.imagenesBase64, texto: carga.texto, apodo: 'Pupi' },
-      {
-        ia,
-        cache: { leer: async (c) => cache.get(c) ?? null, guardar: async (c, _t, v) => void cache.set(c, v) },
-        sumarLlamada: async () => true,
-        hash: async (t) => createHash('sha256').update(t).digest('hex'),
-      },
-    )
-    return r.estado === 'lista' ? { ...r, unidadId: 'u1' } : r
-  }
+  // Como el servicio de verdad: dos pedidos al servidor si la primera tanda queda a medias.
+  const armar = (carga: Carga, alTerminarLaTeoria?: () => void): Promise<RespuestaArmar> =>
+    enDosTandas(async () => {
+      const r = await armarUnidad(
+        { imagenesBase64: carga.imagenesBase64, texto: carga.texto, apodo: 'Pupi' },
+        {
+          ia,
+          cache: { leer: async (c) => cache.get(c) ?? null, guardar: async (c, _t, v) => void cache.set(c, v) },
+          sumarLlamada: async () => true,
+          hash: async (t) => createHash('sha256').update(t).digest('hex'),
+        },
+      )
+      return r.estado === 'lista' ? { ...r, unidadId: 'u1' } : r
+    }, alTerminarLaTeoria)
   return { ia, armar }
 }
 

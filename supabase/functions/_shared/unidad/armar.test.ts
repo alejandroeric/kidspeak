@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 import { ProveedorFalso, type PedidoIA } from '../ia/proveedor.ts'
-import { armarUnidad, extraerJson, oracionesDelTexto, rearmarConNivel, type Dependencias } from './armar.ts'
+import { armarUnidad, extraerJson, oracionesDelTexto, rearmarConNivel, type Dependencias, type ResultadoArmar } from './armar.ts'
 import { respuestasDeUnidad, unidadDePrueba } from './deprueba.ts'
 
 // "there-is" no está preparado: la IA tiene que armar la unidad. Se usa la de prueba de "can"
@@ -49,7 +49,13 @@ function depsDePrueba(opciones: Opciones) {
 function armar(opciones: Opciones = {}) {
   const { ia, deps, cargas, tipos: topes } = depsDePrueba(opciones)
   const carga = { imagenesBase64: ['FOTO'], texto: `Tarea de ${APODO}: there is / there are`, apodo: APODO }
-  return { ia, cargas, topes, correr: () => armarUnidad(carga, deps) }
+  return { ia, cargas, topes, correr: () => enDosTandas(() => armarUnidad(carga, deps)) }
+}
+
+/** Como la app: si la primera tanda (leer y la teoría) queda hecha, vuelve a pedir lo mismo para la segunda. */
+async function enDosTandas(pedir: () => Promise<ResultadoArmar>): Promise<ResultadoArmar> {
+  const r = await pedir()
+  return r.estado === 'a-medias' ? pedir() : r
 }
 
 const tipos = (pedidos: PedidoIA[]) => pedidos.map((p) => p.tipo)
@@ -71,11 +77,21 @@ describe('armarUnidad', () => {
     u.tema.nivel = 'B1'
     const { ia, deps } = depsDePrueba({ respuestas: { 'leer-tarea': lectura('there-is'), ...respuestasDeUnidad(u) } })
     const carga = { imagenesBase64: ['FOTO'], texto: 'there is / there are', apodo: APODO }
-    const r = await armarUnidad({ ...carga, nivel: 'B1' }, deps)
+    const r = await enDosTandas(() => armarUnidad({ ...carga, nivel: 'B1' }, deps))
     expect(r).toMatchObject({ estado: 'lista', tema: 'there-is', nivel: 'B1', origen: 'generado' })
     expect(JSON.parse((ia.pedidos[1] as { contexto: string }).contexto).tema.nivel).toBe('B1')
     // La misma tarea "como viene" no reusa la de Avanzado: se arma de nuevo (y con el nivel del mapa no pasa el control).
     expect(await armarUnidad(carga, deps)).toMatchObject({ estado: 'sin-unidad' })
+  })
+
+  it('arma en dos tandas: primero lee y arma la teoría (cuenta una carga); después, ejercicios y cuento', async () => {
+    const { ia, deps, cargas } = depsDePrueba({ respuestas: { 'leer-tarea': lectura('there-is'), ...respuestasDeUnidad(unidadThereIs()) } })
+    const carga = { imagenesBase64: ['FOTO'], texto: 'there is / there are', apodo: APODO }
+    expect(await armarUnidad(carga, deps)).toEqual({ estado: 'a-medias' })
+    expect(tipos(ia.pedidos)).toEqual(['leer-tarea', 'armar-tema'])
+    expect(await armarUnidad(carga, deps)).toMatchObject({ estado: 'lista', origen: 'generado' })
+    expect(tipos(ia.pedidos)).toEqual(['leer-tarea', 'armar-tema', 'armar-ejercicios', 'armar-cuento'])
+    expect(cargas()).toBe(1)
   })
 
   it('si la IA no logra armar un tema escrito a mano, usa ese contenido de respaldo (sin guardarlo en la caché)', async () => {
@@ -122,11 +138,11 @@ describe('armarUnidad', () => {
 
   it('si no queda tiempo para un paso, responde "tardo" en vez de cortarse a la mitad', async () => {
     const { ia, deps } = depsDePrueba({ respuestas: { 'leer-tarea': lectura('there-is'), ...respuestasDeUnidad(unidadThereIs()) } })
-    // Cada vez que se mira el reloj pasa un minuto: alcanza para leer y para la teoría, no para los ejercicios.
+    // Cada vez que se mira el reloj pasan dos minutos: alcanza para leer, no para la teoría.
     let minutos = 0
-    const r = await armarUnidad({ imagenesBase64: ['FOTO'], texto: 'there is', apodo: APODO }, { ...deps, ahora: () => minutos++ * 60_000 })
+    const r = await armarUnidad({ imagenesBase64: ['FOTO'], texto: 'there is', apodo: APODO }, { ...deps, ahora: () => minutos++ * 120_000 })
     expect(r).toEqual({ estado: 'tardo' })
-    expect(tipos(ia.pedidos)).toEqual(['leer-tarea', 'armar-tema'])
+    expect(tipos(ia.pedidos)).toEqual(['leer-tarea'])
   })
 
   it('al llegar al tope responde "tope" sin llamar a la IA', async () => {
@@ -190,7 +206,7 @@ function rearmar(opciones: Opciones & { nivel?: 'preA1' | 'A1' | 'A2' } = {}) {
     claveCache: 'c'.repeat(64),
     apodo: APODO,
   }
-  return { ia, cargas, correr: () => rearmarConNivel(guardada, deps) }
+  return { ia, cargas, correr: () => enDosTandas(() => rearmarConNivel(guardada, deps)) }
 }
 
 describe('rearmarConNivel', () => {

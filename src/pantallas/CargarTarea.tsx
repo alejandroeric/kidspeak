@@ -19,7 +19,7 @@ type Props = {
   perfilId: string
   /** Nivel de lectura del perfil, para avisar si la tarea es más difícil. */
   nivelLectura: Nivel
-  armar: (carga: Carga) => Promise<RespuestaArmar>
+  armar: (carga: Carga, alTerminarLaTeoria?: () => void) => Promise<RespuestaArmar>
   onLista: (unidad: UnidadLista) => void
   onElegirPreparado: (tema: IdTema) => void
   onVolver: () => void
@@ -30,7 +30,7 @@ type Props = {
 type Foto = { id: string; url: string; base64: string }
 type Paso =
   | { tipo: 'cargando' }
-  | { tipo: 'leyendo' }
+  | { tipo: 'leyendo'; teoriaLista: boolean }
   | { tipo: 'aviso-nivel'; unidad: UnidadLista; anterior: IdTema }
   | { tipo: 'problema'; respuesta: Exclude<RespuestaArmar, { estado: 'lista' }> }
 
@@ -62,8 +62,10 @@ export function CargarTarea({ perfilId, nivelLectura, armar, onLista, onElegirPr
   }
 
   async function leer() {
-    setPaso({ tipo: 'leyendo' })
-    const r = await armar({ perfilId, imagenesBase64: fotos.map((f) => f.base64), texto: texto.trim(), ...(nivel && { nivel }) })
+    setPaso({ tipo: 'leyendo', teoriaLista: false })
+    const r = await armar({ perfilId, imagenesBase64: fotos.map((f) => f.base64), texto: texto.trim(), ...(nivel && { nivel }) }, () =>
+      setPaso({ tipo: 'leyendo', teoriaLista: true }),
+    )
     if (r.estado !== 'lista') return setPaso({ tipo: 'problema', respuesta: r })
     // Si la tarea es de un nivel más alto que el de lectura del perfil, Katy avisa y ella elige.
     // Si el adulto ya eligió el nivel a propósito, no hace falta avisar.
@@ -86,8 +88,12 @@ export function CargarTarea({ perfilId, nivelLectura, armar, onLista, onElegirPr
       {paso.tipo === 'leyendo' && (
         <div role="status" className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
           <Katy emocion="pensando" tamano={160} />
-          <p className="font-titulo text-2xl">Estoy leyendo tu tarea…</p>
-          <p className="text-crema/85">Puede tardar un ratito. Después armamos tu Misión.</p>
+          <p className="font-titulo text-2xl">{paso.teoriaLista ? 'Ya leí tu tarea y armé la explicación' : 'Estoy leyendo tu tarea…'}</p>
+          <p className="text-crema/85">
+            {paso.teoriaLista
+              ? 'Ahora preparo los ejercicios y el cuento. Falta otro ratito.'
+              : 'Después armo la explicación, los ejercicios y el cuento. Tarda unos minutos.'}
+          </p>
         </div>
       )}
 

@@ -3,7 +3,7 @@ import { NIVEL, type Unidad } from '../contenido/esquemas.ts'
 import { MAPA, PEDAGOGIA_BASE, temaPreparadoCercano, type TemaMapa } from '../curriculo/index.ts'
 import { ErrorIA, type MotivoError, type PedidoIA, type ProveedorIA } from '../ia/proveedor.ts'
 import { anonimizar } from './anonimizar.ts'
-import { controlarCuento, controlarEjercicios, controlarTeoria } from './controles.ts'
+import { controlarCuento, controlarEjercicios, controlarTeoria, type Teoria } from './controles.ts'
 
 // Arma la unidad de estudio a partir de lo que cargó la alumna. Sin Deno ni Supabase: recibe todo
 // lo de afuera (IA, caché, tope) como dependencias, así se prueba entero con la IA falsa.
@@ -77,6 +77,8 @@ export type ResultadoArmar =
   | { estado: 'error'; motivo: MotivoError }
   /** No alcanzó el tiempo: mejor decirlo que cortarse a la mitad. */
   | { estado: 'tardo' }
+  /** Terminó la primera tanda (la teoría): la app vuelve a pedir lo mismo para la segunda (ejercicios y cuento). */
+  | { estado: 'a-medias' }
 
 /**
  * Versión del armado: si cambian los prompts o los controles, sube y la caché vieja no se usa.
@@ -138,20 +140,9 @@ async function pedirControlado<T>(
 
 type DatosDeLaTarea = { vocabulario: string[]; consignas: string[]; oraciones: string[]; situacion?: string }
 
-/**
- * Pide la unidad de un tema del mapa con un nivel dado y la controla, en tres pasos para que ninguno tarde demasiado:
- * primero la teoría (sin ella no hay unidad); después, a la vez, los ejercicios (sin ellos tampoco) y el cuento
- * (si no sale, la unidad sigue sin él). Cada paso tiene su reintento. null si la unidad no pasó los controles.
- */
-async function armarDelTema(
-  ia: ProveedorIA,
-  mapa: TemaMapa[],
-  temaMapa: TemaMapa,
-  nivel: Nivel,
-  tarea: DatosDeLaTarea,
-  reloj: Reloj,
-): Promise<Unidad | null> {
-  const pedido = {
+/** Lo que va en el pedido de cada paso del armado (el tema del mapa y lo que se leyó de la tarea). */
+function pedidoDe(temaMapa: TemaMapa, nivel: Nivel, tarea: DatosDeLaTarea) {
+  return {
     tema: {
       id: temaMapa.id,
       titulo: temaMapa.titulo,
@@ -168,22 +159,40 @@ async function armarDelTema(
     consignasDeLaTarea: tarea.consignas,
     oracionesDeLaTareaQueNoPodesCopiar: tarea.oraciones,
   }
-  const ctx = {
-    mapa,
-    temaEsperado: temaMapa.id,
-    oracionesDeLaTarea: tarea.oraciones,
-    nivelEsperado: nivel,
-    vocabularioDeLaTarea: tarea.vocabulario,
-  }
+}
 
-  const contextoTeoria = JSON.stringify({ ...pedido, tiposDeError: PEDAGOGIA_BASE.tiposDeError.map((t) => t.nombre) })
-  const teoria = await pedirControlado(ia, { tipo: 'armar-tema', contexto: contextoTeoria }, (datos) => controlarTeoria(datos, ctx), reloj)
-  if (!teoria) return null
+const ctxDe = (mapa: TemaMapa[], temaMapa: TemaMapa, nivel: Nivel, tarea: DatosDeLaTarea) => ({
+  mapa,
+  temaEsperado: temaMapa.id,
+  oracionesDeLaTarea: tarea.oraciones,
+  nivelEsperado: nivel,
+  vocabularioDeLaTarea: tarea.vocabulario,
+})
 
-  // Los ejercicios y el cuento se arman sobre la teoría ya controlada.
+/** Primera tanda: la teoría del tema (sin ella no hay unidad), controlada y con su reintento. null si no pasó. */
+function armarTeoria(ia: ProveedorIA, mapa: TemaMapa[], temaMapa: TemaMapa, nivel: Nivel, tarea: DatosDeLaTarea, reloj: Reloj) {
+  const ctx = ctxDe(mapa, temaMapa, nivel, tarea)
+  const contexto = JSON.stringify({ ...pedidoDe(temaMapa, nivel, tarea), tiposDeError: PEDAGOGIA_BASE.tiposDeError.map((t) => t.nombre) })
+  return pedirControlado(ia, { tipo: 'armar-tema', contexto }, (datos) => controlarTeoria(datos, ctx), reloj)
+}
+
+/**
+ * Segunda tanda: sobre la teoría ya controlada, a la vez, los ejercicios (sin ellos no hay unidad) y el cuento
+ * (si no sale, la unidad sigue sin él). Cada uno con su reintento. null si los ejercicios no pasaron.
+ */
+async function armarEjerciciosYCuento(
+  ia: ProveedorIA,
+  mapa: TemaMapa[],
+  temaMapa: TemaMapa,
+  nivel: Nivel,
+  tarea: DatosDeLaTarea,
+  teoria: Teoria,
+  reloj: Reloj,
+): Promise<Unidad | null> {
+  const ctx = ctxDe(mapa, temaMapa, nivel, tarea)
   const { tema } = teoria
   const contexto = JSON.stringify({
-    ...pedido,
+    ...pedidoDe(temaMapa, nivel, tarea),
     teoria: {
       regla: tema.regla,
       partes: tema.partes.map(({ id, titulo, explicacion }) => ({ id, titulo, explicacion })),
@@ -192,10 +201,15 @@ async function armarDelTema(
   })
   const [ejercicios, cuento] = await Promise.all([
     pedirControlado(ia, { tipo: 'armar-ejercicios', contexto }, (datos) => controlarEjercicios(datos, tema, ctx), reloj),
-    pedirControlado(ia, { tipo: 'armar-cuento', contexto }, (datos) => {
-      const c = controlarCuento((datos as { cuento?: unknown } | null)?.cuento, teoria, ctx.oracionesDeLaTarea)
-      return 'cuento' in c ? { ok: true, valor: c.cuento } : { ok: false, problemas: [`El cuento no sirve: ${c.motivo}.`] }
-    }, reloj).catch((error) => {
+    pedirControlado(
+      ia,
+      { tipo: 'armar-cuento', contexto },
+      (datos) => {
+        const c = controlarCuento((datos as { cuento?: unknown } | null)?.cuento, teoria, ctx.oracionesDeLaTarea)
+        return 'cuento' in c ? { ok: true, valor: c.cuento } : { ok: false, problemas: [`El cuento no sirve: ${c.motivo}.`] }
+      },
+      reloj,
+    ).catch((error) => {
       // Si la IA falla con el cuento, la unidad sigue sin él.
       if (error instanceof ErrorIA) return null
       throw error
@@ -205,31 +219,92 @@ async function armarDelTema(
   return { ...teoria, ejercicios, ...(cuento && { cuento }) }
 }
 
+/**
+ * Lo que queda guardado entre las dos tandas (cada una es un pedido distinto a la función, con sus 150 s):
+ * todo lo necesario para terminar la unidad sin volver a leer la tarea ni armar la teoría.
+ */
+type Parcial = {
+  base: Omit<UnidadArmada, 'origen' | 'unidad'>
+  tarea: DatosDeLaTarea
+  teoria: Teoria
+  /** Dónde se guarda la unidad terminada. */
+  claveFinal: string
+}
+
+const resultadoDeError = (error: unknown): ResultadoArmar => {
+  if (error instanceof ErrorIA) return error.motivo === 'tiempo' ? { estado: 'tardo' } : { estado: 'error', motivo: error.motivo }
+  throw error
+}
+
+/** La segunda tanda: ejercicios y cuento. No cuenta para el tope (la carga ya contó en la primera). */
+async function terminarUnidad(parcial: Parcial, deps: Dependencias, mapa: TemaMapa[]): Promise<ResultadoArmar> {
+  const temaMapa = mapa.find((t) => t.id === parcial.base.tema)
+  if (!temaMapa) return { estado: 'tema-desconocido' }
+  const reloj = relojDe(deps)
+  try {
+    const unidad = await armarEjerciciosYCuento(deps.ia, mapa, temaMapa, parcial.base.nivel, parcial.tarea, parcial.teoria, reloj)
+    // Si no salió: en los temas escritos a mano, ese contenido (sin guardarlo, así se puede volver a probar).
+    if (!unidad && temaMapa.preparado) return { ...parcial.base, nivel: temaMapa.nivel, origen: 'preparado' }
+    if (!unidad) return { estado: 'sin-unidad', tema: temaMapa.id, temaPreparado: temaPreparadoCercano(temaMapa.id, mapa) }
+    const resultado: UnidadArmada = { ...parcial.base, origen: 'generado', unidad }
+    await deps.cache.guardar(parcial.claveFinal, 'armar-unidad', resultado)
+    return resultado
+  } catch (error) {
+    return resultadoDeError(error)
+  }
+}
+
+/**
+ * Lo común a armar y rearmar: si la unidad ya está, la devuelve; si quedó la primera tanda hecha, hace la segunda;
+ * si no, cuenta la carga y hace la primera (lo que haga falta para tener la teoría), la guarda y responde "a-medias":
+ * la app vuelve a pedir lo mismo y ahí se termina.
+ */
+async function armarEnDosTandas(
+  claveFinal: string,
+  deps: Dependencias,
+  mapa: TemaMapa[],
+  primera: (reloj: Reloj) => Promise<ResultadoArmar | Omit<Parcial, 'claveFinal'>>,
+): Promise<ResultadoArmar> {
+  const guardada = await deps.cache.leer(claveFinal)
+  if (guardada) return guardada as UnidadArmada
+  const claveParcial = await deps.hash(`parcial|${claveFinal}`)
+  const parcial = (await deps.cache.leer(claveParcial)) as Parcial | null
+  if (parcial) return terminarUnidad(parcial, deps, mapa)
+
+  if (!(await deps.sumarLlamada('tarea'))) return { estado: 'tope' }
+  try {
+    const r = await primera(relojDe(deps))
+    if ('estado' in r) return r
+    await deps.cache.guardar(claveParcial, 'armar-unidad', { ...r, claveFinal } satisfies Parcial)
+    return { estado: 'a-medias' }
+  } catch (error) {
+    return resultadoDeError(error)
+  }
+}
+
 export async function armarUnidad(carga: Carga, deps: Dependencias, mapa: TemaMapa[] = MAPA): Promise<ResultadoArmar> {
   const texto = anonimizar(carga.texto, [carga.apodo]).slice(0, 6000)
   const claveCache = await deps.hash([VERSION, texto, ...carga.imagenesBase64].join('\u0000'))
   // El nivel elegido cambia la unidad, pero no lo que se leyó: va en la clave del armado, no en claveCache.
   const claveArmado = await deps.hash(`armar-unidad|${carga.nivel ?? 'mapa'}|${claveCache}`)
 
-  const guardada = await deps.cache.leer(claveArmado)
-  if (guardada) return guardada as UnidadArmada
-
-  if (!(await deps.sumarLlamada('tarea'))) return { estado: 'tope' }
-  const reloj = relojDe(deps)
-
-  try {
+  return armarEnDosTandas(claveArmado, deps, mapa, async (reloj) => {
     // 4. Leer la tarea.
-    const lectura = await pedirControlado(deps.ia, { tipo: 'leer-tarea', imagenesBase64: carga.imagenesBase64, texto }, (datos) => {
-      const r = LECTURA.safeParse(datos)
-      return r.success ? { ok: true, valor: r.data } : { ok: false, problemas: r.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`) }
-    }, reloj)
+    const lectura = await pedirControlado(
+      deps.ia,
+      { tipo: 'leer-tarea', imagenesBase64: carga.imagenesBase64, texto },
+      (datos) => {
+        const r = LECTURA.safeParse(datos)
+        return r.success ? { ok: true, valor: r.data } : { ok: false, problemas: r.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`) }
+      },
+      reloj,
+    )
     if (!lectura) return { estado: 'error', motivo: 'incompleta' }
     const temaMapa = mapa.find((t) => t.id === lectura.tema)
     if (!temaMapa) return { estado: 'tema-desconocido' }
 
     // Lo que viene de una foto también puede traer nombres: se limpian antes de guardar.
     const textoExtraido = anonimizar(lectura.textoExtraido || texto, [carga.apodo]).slice(0, 6000)
-    const oraciones = lectura.oraciones.map((o) => anonimizar(o, [carga.apodo]))
     const base = {
       estado: 'lista' as const,
       tema: temaMapa.id,
@@ -238,25 +313,20 @@ export async function armarUnidad(carga: Carga, deps: Dependencias, mapa: TemaMa
       textoExtraido,
       claveCache,
     }
-
-    // 5. Armar la unidad desde la tarea, sea cual sea el tema.
-    const unidad = await armarDelTema(deps.ia, mapa, temaMapa, base.nivel, {
+    const tarea = {
       vocabulario: base.vocabulario,
       consignas: lectura.consignas,
-      oraciones,
+      oraciones: lectura.oraciones.map((o) => anonimizar(o, [carga.apodo])),
       situacion: lectura.situacion,
-    }, reloj)
-    // 6. Si no salió: en los temas escritos a mano, ese contenido (sin guardarlo en la caché, así se puede volver a probar).
-    if (!unidad && temaMapa.preparado) return { ...base, nivel: temaMapa.nivel, origen: 'preparado' }
-    if (!unidad) return { estado: 'sin-unidad', tema: temaMapa.id, temaPreparado: temaPreparadoCercano(temaMapa.id, mapa) }
+    }
 
-    const resultado: UnidadArmada = { ...base, origen: 'generado', unidad }
-    await deps.cache.guardar(claveArmado, 'armar-unidad', resultado)
-    return resultado
-  } catch (error) {
-    if (error instanceof ErrorIA) return error.motivo === 'tiempo' ? { estado: 'tardo' } : { estado: 'error', motivo: error.motivo }
-    throw error
-  }
+    // 5. La teoría, desde la tarea, sea cual sea el tema.
+    const teoria = await armarTeoria(deps.ia, mapa, temaMapa, base.nivel, tarea, reloj)
+    // 6. Si no salió: en los temas escritos a mano, ese contenido (sin guardarlo en la caché, así se puede volver a probar).
+    if (!teoria && temaMapa.preparado) return { ...base, nivel: temaMapa.nivel, origen: 'preparado' }
+    if (!teoria) return { estado: 'sin-unidad', tema: temaMapa.id, temaPreparado: temaPreparadoCercano(temaMapa.id, mapa) }
+    return { base, tarea, teoria }
+  })
 }
 
 /** Una unidad ya guardada que el adulto quiere con otro nivel. Se rearma desde lo que se leyó de la tarea. */
@@ -288,33 +358,16 @@ export async function rearmarConNivel(r: Rearmado, deps: Dependencias, mapa: Tem
   const textoExtraido = anonimizar(r.textoExtraido, [r.apodo])
   const clave = await deps.hash(['rearmar', VERSION, r.tema, r.nivel, textoExtraido, ...r.vocabulario].join('\u0000'))
 
-  const guardada = await deps.cache.leer(clave)
-  if (guardada) return { ...(guardada as UnidadArmada), claveCache: r.claveCache }
-
-  if (!(await deps.sumarLlamada('tarea'))) return { estado: 'tope' }
-  const reloj = relojDe(deps)
-
-  try {
-    const unidad = await armarDelTema(deps.ia, mapa, temaMapa, r.nivel, {
-      vocabulario: r.vocabulario,
-      consignas: [],
-      oraciones: oracionesDelTexto(textoExtraido),
-    }, reloj)
-    if (!unidad) return { estado: 'sin-unidad', tema: temaMapa.id, temaPreparado: temaPreparadoCercano(temaMapa.id, mapa) }
-    const resultado: UnidadArmada = {
-      estado: 'lista',
-      tema: temaMapa.id,
-      nivel: r.nivel,
-      origen: 'generado',
-      vocabulario: r.vocabulario,
-      textoExtraido,
-      unidad,
-      claveCache: r.claveCache,
-    }
-    await deps.cache.guardar(clave, 'armar-unidad', resultado)
-    return resultado
-  } catch (error) {
-    if (error instanceof ErrorIA) return error.motivo === 'tiempo' ? { estado: 'tardo' } : { estado: 'error', motivo: error.motivo }
-    throw error
-  }
+  const resultado = await armarEnDosTandas(clave, deps, mapa, async (reloj) => {
+    const tarea = { vocabulario: r.vocabulario, consignas: [], oraciones: oracionesDelTexto(textoExtraido) }
+    const teoria = await armarTeoria(deps.ia, mapa, temaMapa, r.nivel, tarea, reloj)
+    if (!teoria) return { estado: 'sin-unidad', tema: temaMapa.id, temaPreparado: temaPreparadoCercano(temaMapa.id, mapa) }
+    const base = { estado: 'lista' as const, tema: temaMapa.id, nivel: r.nivel, vocabulario: r.vocabulario, textoExtraido, claveCache: r.claveCache }
+    return { base, tarea, teoria }
+  })
+  // La fila guardada sigue siendo la de la carga original.
+  if (resultado.estado !== 'lista') return resultado
+  // Al rearmar no hay respaldo escrito a mano: el adulto pidió otro nivel.
+  if (resultado.origen === 'preparado') return { estado: 'sin-unidad', tema: temaMapa.id, temaPreparado: temaPreparadoCercano(temaMapa.id, mapa) }
+  return { ...resultado, claveCache: r.claveCache }
 }

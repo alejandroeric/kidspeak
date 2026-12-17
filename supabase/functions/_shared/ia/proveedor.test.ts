@@ -71,7 +71,7 @@ describe('ProveedorAnthropic', () => {
     const { cliente, create } = clienteFalso()
     const ia = new ProveedorAnthropic({ cliente })
     await ia.generar({ tipo: 'armar-ejercicios', contexto: '{}' })
-    expect(create.mock.calls[0][1]).toEqual({ timeout: 75_000, maxRetries: 1 })
+    expect(create.mock.calls[0][1]).toEqual({ timeout: 120_000, maxRetries: 1 })
     await ia.generar({ tipo: 'armar-ejercicios', contexto: '{}' }, { esperaMs: 30_000 })
     expect(create.mock.calls[1][1]).toEqual({ timeout: 30_000, maxRetries: 0 })
   })

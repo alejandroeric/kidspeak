@@ -181,12 +181,13 @@ const MAX_TOKENS: Record<PedidoIA['tipo'], number> = {
   gemelos: 6000,
 }
 // Tiempo máximo por llamada (y un solo reintento del SDK): si la IA se cuelga, se corta y no gasta de más.
-// La función entera tiene ~150 s; la app espera eso mismo antes de ofrecer "Probar otra vez".
+// Cada pedido a la función tiene ~150 s (el armado va en dos pedidos); igual manda el reloj del armado.
 export const ESPERA_MS: Record<PedidoIA['tipo'], number> = {
   'leer-tarea': 45_000,
-  'armar-tema': 60_000,
-  'armar-ejercicios': 75_000,
-  'armar-cuento': 75_000,
+  // La teoría va en la primera tanda después de leer; ejercicios y cuento tienen la segunda para ellos.
+  'armar-tema': 110_000,
+  'armar-ejercicios': 120_000,
+  'armar-cuento': 120_000,
   'ayuda-nueva': 15_000,
   gemelos: 30_000,
 }
