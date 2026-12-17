@@ -10,7 +10,7 @@ export const MINIMO_POR_TIPO = 2
 /** Opciones de "Completá": con 4, acertar de casualidad es difícil. */
 export const OPCIONES_COMPLETAR = 4
 const TIPOS = ['completar', 'ordenar', 'encontrar-error'] as const
-const ORDEN_NIVEL = { preA1: 0, A1: 1, A2: 2 } as const
+const ORDEN_NIVEL = { preA1: 0, A1: 1, A2: 2, B1: 3 } as const
 
 /** Palabras que no pueden aparecer en contenido para chicos de primaria (en y es). */
 const NO_APTAS = [

@@ -6,7 +6,8 @@ import type { ResultadoArmar } from '../../supabase/functions/_shared/unidad/arm
 // Lo que la app le pide al servidor sobre las unidades: armarla desde la tarea, listarlas, borrarlas y cambiarles el nivel.
 // La IA nunca corre en el navegador: todo pasa por las Edge Functions armar-unidad y cambiar-nivel.
 
-export type Carga = { perfilId: string; imagenesBase64: string[]; texto: string }
+/** nivel: el que eligió el adulto al cargar; sin él, el del tema ("como viene la tarea"). */
+export type Carga = { perfilId: string; imagenesBase64: string[]; texto: string; nivel?: Nivel }
 
 /** Lo que devuelve armar-unidad, más lo que puede pasar del lado de la app (sin internet, o tardó demasiado). */
 export type RespuestaArmar =

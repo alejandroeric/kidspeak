@@ -4,7 +4,7 @@ import { ordenDeEstudio } from '../../../../src/contenido/grafo'
 import { MAPA, PEDAGOGIA_BASE, SONIDOS } from './index.ts'
 
 const ids = MAPA.map((t) => t.id)
-const nivelNumero = { preA1: 0, A1: 1, A2: 2 } as const
+const nivelNumero = { preA1: 0, A1: 1, A2: 2, B1: 3 } as const
 
 describe('mapa del programa', () => {
   it('no repite temas y cubre los tres niveles de Cambridge', () => {

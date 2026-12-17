@@ -36,6 +36,8 @@ export type Carga = {
   texto: string
   /** Apodo del perfil: se saca del texto siempre, esté donde esté. */
   apodo: string
+  /** Nivel que eligió el adulto al cargar. Sin él, el del tema en el mapa ("como viene la tarea"). */
+  nivel?: Nivel
 }
 
 export type UnidadArmada = {
@@ -175,7 +177,8 @@ async function armarDelTema(ia: ProveedorIA, mapa: TemaMapa[], temaMapa: TemaMap
 export async function armarUnidad(carga: Carga, deps: Dependencias, mapa: TemaMapa[] = MAPA): Promise<ResultadoArmar> {
   const texto = anonimizar(carga.texto, [carga.apodo]).slice(0, 6000)
   const claveCache = await deps.hash([VERSION, texto, ...carga.imagenesBase64].join('\u0000'))
-  const claveArmado = await deps.hash(`armar-unidad|${claveCache}`)
+  // El nivel elegido cambia la unidad, pero no lo que se leyó: va en la clave del armado, no en claveCache.
+  const claveArmado = await deps.hash(`armar-unidad|${carga.nivel ?? 'mapa'}|${claveCache}`)
 
   const guardada = await deps.cache.leer(claveArmado)
   if (guardada) return guardada as UnidadArmada
@@ -198,21 +201,21 @@ export async function armarUnidad(carga: Carga, deps: Dependencias, mapa: TemaMa
     const base = {
       estado: 'lista' as const,
       tema: temaMapa.id,
-      nivel: temaMapa.nivel,
+      nivel: carga.nivel ?? temaMapa.nivel,
       vocabulario: [...new Set(lectura.vocabulario.map((v) => v.toLowerCase()))],
       textoExtraido,
       claveCache,
     }
 
     // 5. Armar la unidad desde la tarea, sea cual sea el tema.
-    const unidad = await armarDelTema(deps.ia, mapa, temaMapa, temaMapa.nivel, {
+    const unidad = await armarDelTema(deps.ia, mapa, temaMapa, base.nivel, {
       vocabulario: base.vocabulario,
       consignas: lectura.consignas,
       oraciones,
       situacion: lectura.situacion,
     })
     // 6. Si no salió: en los temas escritos a mano, ese contenido (sin guardarlo en la caché, así se puede volver a probar).
-    if (!unidad && temaMapa.preparado) return { ...base, origen: 'preparado' }
+    if (!unidad && temaMapa.preparado) return { ...base, nivel: temaMapa.nivel, origen: 'preparado' }
     if (!unidad) return { estado: 'sin-unidad', tema: temaMapa.id, temaPreparado: temaPreparadoCercano(temaMapa.id, mapa) }
 
     const resultado: UnidadArmada = { ...base, origen: 'generado', unidad }

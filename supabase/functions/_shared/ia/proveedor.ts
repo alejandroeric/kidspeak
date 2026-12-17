@@ -68,7 +68,7 @@ export type ConfigAnthropic = {
 /** Lo que comparten los tres pasos del armado de la unidad (teoría, ejercicios y cuento). */
 const COMUN = [
   'Armás una parte de una unidad de inglés para una alumna de primaria argentina, sobre el tema de su tarea.',
-  `Nivel de Cambridge Young Learners: preA1 = ${NIVEL_CAMBRIDGE.preA1}, A1 = ${NIVEL_CAMBRIDGE.A1}, A2 = ${NIVEL_CAMBRIDGE.A2}.`,
+  `Niveles de Cambridge: preA1 = ${NIVEL_CAMBRIDGE.preA1}, A1 = ${NIVEL_CAMBRIDGE.A1}, A2 = ${NIVEL_CAMBRIDGE.A2} (Young Learners) y B1 = ${NIVEL_CAMBRIDGE.B1} (avanzado: oraciones más largas, vocabulario más amplio y más de una regla por ejercicio).`,
   'La dificultad sigue el nivel del pedido (largo de las oraciones, vocabulario y tiempos verbales), aunque el tema sea de otro nivel.',
   'Explicaciones en castellano rioplatense (vos), claras y para chicos; ejemplos en inglés con su traducción.',
   'Contenido apto para chicos: sin violencia, miedo, romance, marcas ni personajes con derechos de autor.',

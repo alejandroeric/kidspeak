@@ -3,7 +3,7 @@ import { z } from 'zod'
 // Forma que tiene que tener todo el contenido preparado (knowledge/ y content/).
 // Si un archivo no cumple, los tests fallan antes de que llegue a la alumna.
 
-export const NIVEL = z.enum(['preA1', 'A1', 'A2'])
+export const NIVEL = z.enum(['preA1', 'A1', 'A2', 'B1'])
 export const ID_TEMA = z.enum(['to-be', 'present-simple', 'have-got', 'can', 'preposiciones', 'plurales'])
 export type IdTema = z.infer<typeof ID_TEMA>
 /** Cualquier tema del mapa del currículo: el de una unidad que arma la IA. */

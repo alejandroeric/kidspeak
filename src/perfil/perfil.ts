@@ -1,13 +1,14 @@
 // Perfil de la alumna: tipos, valores por defecto, validación y cálculos (los hace el código).
 import type { IdiomaKaty } from '@/voz/catalogo'
 
-export const NIVELES = ['preA1', 'A1', 'A2'] as const
+export const NIVELES = ['preA1', 'A1', 'A2', 'B1'] as const
 export type Nivel = (typeof NIVELES)[number]
 
 export const NOMBRE_NIVEL: Record<Nivel, string> = {
   preA1: 'Inicial (Starters)',
   A1: 'Básico (Movers)',
   A2: 'Intermedio (Flyers)',
+  B1: 'Avanzado (Preliminary)',
 }
 
 export const HABILIDADES = ['escuchar', 'hablar', 'leer', 'escribir'] as const

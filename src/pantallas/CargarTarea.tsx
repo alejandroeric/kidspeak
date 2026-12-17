@@ -1,5 +1,6 @@
-import { Camera, Home, X } from 'lucide-react'
+import { Camera, Gauge, Home, X } from 'lucide-react'
 import { useRef, useState } from 'react'
+import { ElegirNivel } from '@/components/ElegirNivel'
 import { Katy } from '@/components/katy/Katy'
 import { Button } from '@/components/ui/button'
 import { Hoja } from '@/components/ui/hoja'
@@ -39,6 +40,8 @@ const tituloDe = (u: UnidadLista) => u.unidad?.tema.titulo ?? (esTemaPreparado(u
 export function CargarTarea({ perfilId, nivelLectura, armar, onLista, onElegirPreparado, onVolver, comprimir = comprimirFoto }: Props) {
   const [fotos, setFotos] = useState<Foto[]>([])
   const [texto, setTexto] = useState('')
+  // null: "Como viene la tarea" (el nivel del tema).
+  const [nivel, setNivel] = useState<Nivel | null>(null)
   const [aviso, setAviso] = useState('')
   const [paso, setPaso] = useState<Paso>({ tipo: 'cargando' })
   const selector = useRef<HTMLInputElement>(null)
@@ -60,11 +63,12 @@ export function CargarTarea({ perfilId, nivelLectura, armar, onLista, onElegirPr
 
   async function leer() {
     setPaso({ tipo: 'leyendo' })
-    const r = await armar({ perfilId, imagenesBase64: fotos.map((f) => f.base64), texto: texto.trim() })
+    const r = await armar({ perfilId, imagenesBase64: fotos.map((f) => f.base64), texto: texto.trim(), ...(nivel && { nivel }) })
     if (r.estado !== 'lista') return setPaso({ tipo: 'problema', respuesta: r })
     // Si la tarea es de un nivel más alto que el de lectura del perfil, Katy avisa y ella elige.
+    // Si el adulto ya eligió el nivel a propósito, no hace falta avisar.
     const anterior = temaAnteriorPreparado(r.tema)
-    if (NIVELES.indexOf(r.nivel) > NIVELES.indexOf(nivelLectura) && anterior) return setPaso({ tipo: 'aviso-nivel', unidad: r, anterior })
+    if (!nivel && NIVELES.indexOf(r.nivel) > NIVELES.indexOf(nivelLectura) && anterior) return setPaso({ tipo: 'aviso-nivel', unidad: r, anterior })
     onLista(r)
   }
 
@@ -175,6 +179,16 @@ export function CargarTarea({ perfilId, nivelLectura, armar, onLista, onElegirPr
               placeholder="Por ejemplo: Complete with there is or there are…"
               className="w-full rounded-lg border-2 border-tinta-suave bg-superficie p-3 text-base"
             />
+          </Hoja>
+
+          <Hoja id="h-nivel" titulo="Nivel de los ejercicios" dibujo={<Gauge aria-hidden className="size-8 text-bosque" />}>
+            <fieldset>
+              <legend className="sr-only">Nivel de los ejercicios</legend>
+              <ElegirNivel nombre="nivel-carga" valor={nivel} onCambiar={setNivel} comoViene />
+            </fieldset>
+            <p className="mt-2 text-sm text-tinta-suave">
+              {nivel ? 'La Misión se arma con este nivel, sea cual sea el de la tarea.' : 'Uso el nivel normal del tema de la tarea.'}
+            </p>
           </Hoja>
 
           <div>

@@ -6,9 +6,9 @@ import { z } from 'zod'
 // Vive dentro de supabase/functions/_shared porque la función del servidor solo puede leer
 // archivos de esta carpeta cuando se publica.
 
-export const NIVEL_CURRICULO = z.enum(['preA1', 'A1', 'A2'])
+export const NIVEL_CURRICULO = z.enum(['preA1', 'A1', 'A2', 'B1'])
 /** Equivalencia con los niveles Cambridge Young Learners. */
-export const NIVEL_CAMBRIDGE = { preA1: 'Starters', A1: 'Movers', A2: 'Flyers' } as const
+export const NIVEL_CAMBRIDGE = { preA1: 'Starters', A1: 'Movers', A2: 'Flyers', B1: 'Preliminary' } as const
 
 const id = z.string().regex(/^[a-z0-9-]+$/)
 const textoEs = z.string().trim().min(3)

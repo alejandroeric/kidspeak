@@ -2,10 +2,9 @@ import { LoaderCircle, Pencil, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Hoja } from '@/components/ui/hoja'
-import { Tilde } from '@/components/ui/pildora'
-import { clasePildora } from '@/lib/pildora'
+import { ElegirNivel } from '@/components/ElegirNivel'
 import { cn } from '@/lib/utils'
-import { NIVELES, NOMBRE_NIVEL, type Nivel } from '@/perfil/perfil'
+import { NOMBRE_NIVEL, type Nivel } from '@/perfil/perfil'
 import type { RespuestaArmar, UnidadGuardada } from '@/unidades/servicio'
 import { tituloDeUnidad } from '@/unidades/titulos'
 
@@ -122,26 +121,7 @@ export function TemasCargados({ unidades, onBorrar, onCambiarNivel }: Props) {
                     <p className="mb-2 font-titulo text-bosque" aria-hidden>
                       Nivel de los ejercicios
                     </p>
-                    <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                      {NIVELES.map((n) => {
-                        const elegido = edicion.nivel === n
-                        const [nombre, examen] = NOMBRE_NIVEL[n].split(' (')
-                        return (
-                          <label key={n} className={cn(clasePildora(elegido), 'gap-1 px-3 text-sm sm:gap-2 sm:px-4 sm:text-base')}>
-                            <input
-                              type="radio"
-                              name={`nivel-${u.id}`}
-                              className="sr-only"
-                              checked={elegido}
-                              onChange={() => setModificando({ id: u.id, nivel: n })}
-                            />
-                            <Tilde visible={elegido} />
-                            {nombre}
-                            <span className="hidden text-sm font-normal text-tinta-suave sm:inline">{examen?.replace(')', '')}</span>
-                          </label>
-                        )
-                      })}
-                    </div>
+                    <ElegirNivel nombre={`nivel-${u.id}`} valor={edicion.nivel} onCambiar={(n) => n && setModificando({ id: u.id, nivel: n })} />
                     <p className="mt-3 text-sm text-tinta-suave">
                       La IA vuelve a armar los ejercicios y reemplazan a los de ahora. Tarda cerca de un minuto y cuenta como una carga del día.
                       {u.origen === 'preparado' && ' Como los del tema preparado son fijos, quedan armados por la IA.'}

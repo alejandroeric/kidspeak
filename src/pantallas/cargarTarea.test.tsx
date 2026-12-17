@@ -157,6 +157,28 @@ describe('Cargar mi tarea (punta a punta, con la IA falsa)', () => {
     expect(onLista).not.toHaveBeenCalled()
   })
 
+  it('se elige el nivel antes de leer: viene "Como viene la tarea", y si se elige otro se manda y no hay aviso', async () => {
+    const onLista = vi.fn()
+    const armar = vi.fn(async (carga: Carga): Promise<RespuestaArmar> => ({
+      estado: 'lista',
+      tema: 'there-is',
+      nivel: carga.nivel ?? 'preA1',
+      origen: 'generado',
+      vocabulario: [],
+      textoExtraido: '',
+      unidad: unidadThereIs(),
+      claveCache: 'c',
+      unidadId: 'u1',
+    }))
+    render(<CargarTarea perfilId="p1" nivelLectura="preA1" armar={armar} onLista={onLista} onElegirPreparado={vi.fn()} onVolver={vi.fn()} />)
+    expect(screen.getByRole('radio', { name: 'Como viene la tarea' })).toBeChecked()
+    fireEvent.click(screen.getByRole('radio', { name: /Avanzado/ }))
+    fireEvent.change(screen.getByLabelText('Texto de la tarea'), { target: { value: 'There is a cat.' } })
+    fireEvent.click(boton('Armar mi Misión'))
+    await vi.waitFor(() => expect(onLista).toHaveBeenCalledWith(expect.objectContaining({ nivel: 'B1' })))
+    expect(armar.mock.calls[0][0]).toMatchObject({ nivel: 'B1' })
+  })
+
   it('al llegar al tope del día responde con amabilidad y sin "probar otra vez"', async () => {
     render(
       <CargarTarea

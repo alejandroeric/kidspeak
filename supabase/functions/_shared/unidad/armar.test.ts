@@ -66,6 +66,18 @@ describe('armarUnidad', () => {
     expect(contexto.vocabularioDeLaTarea).toEqual(['dog', 'park', 'tree'])
   })
 
+  it('con el nivel elegido al cargar (Avanzado), la arma con ese nivel y la guarda aparte', async () => {
+    const u = unidadThereIs()
+    u.tema.nivel = 'B1'
+    const { ia, deps } = depsDePrueba({ respuestas: { 'leer-tarea': lectura('there-is'), ...respuestasDeUnidad(u) } })
+    const carga = { imagenesBase64: ['FOTO'], texto: 'there is / there are', apodo: APODO }
+    const r = await armarUnidad({ ...carga, nivel: 'B1' }, deps)
+    expect(r).toMatchObject({ estado: 'lista', tema: 'there-is', nivel: 'B1', origen: 'generado' })
+    expect(JSON.parse((ia.pedidos[1] as { contexto: string }).contexto).tema.nivel).toBe('B1')
+    // La misma tarea "como viene" no reusa la de Avanzado: se arma de nuevo (y con el nivel del mapa no pasa el control).
+    expect(await armarUnidad(carga, deps)).toMatchObject({ estado: 'sin-unidad' })
+  })
+
   it('si la IA no logra armar un tema escrito a mano, usa ese contenido de respaldo (sin guardarlo en la caché)', async () => {
     const { ia, correr } = armar({ respuestas: { 'leer-tarea': lectura('can'), 'armar-tema': ['no es json', 'tampoco'] } })
     expect(await correr()).toMatchObject({ estado: 'lista', tema: 'can', origen: 'preparado' })
