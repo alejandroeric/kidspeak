@@ -75,4 +75,19 @@ describe('useGrabadora', () => {
     await act(() => result.current.grabar())
     expect(result.current.estado).toBe('sin-microfono')
   })
+
+  it('si el grabador no puede arrancar, no se queda trabada: pasa a las caritas y apaga el micrófono', async () => {
+    vi.stubGlobal(
+      'MediaRecorder',
+      class {
+        constructor() {
+          throw new DOMException('no', 'NotSupportedError')
+        }
+      },
+    )
+    const { result } = renderHook(() => useGrabadora(4))
+    await act(() => result.current.grabar())
+    expect(result.current.estado).toBe('sin-microfono')
+    expect(pista.stop).toHaveBeenCalled()
+  })
 })

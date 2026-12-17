@@ -5,7 +5,7 @@ import { MAPA, SONIDOS } from '../../supabase/functions/_shared/curriculo/index.
 // el mapa del programa, sin IA) y los trabalenguas fijos.
 
 export type Practica = {
-  /** También es el id de la frase de Katy que dice el consejo (scripts/katy-voz/frases-extra.json). */
+  /** También es el id de la frase de Katy que dice el consejo. */
   id: string
   tipo: 'sonido' | 'trabalenguas'
   titulo: string
@@ -16,7 +16,8 @@ export type Practica = {
   traduccion?: string
 }
 
-export const idConsejoSonido = (sonido: string) => `sonido-${sonido}`
+/** Los consejos de los sonidos ya estaban grabados para las explicaciones (scripts/katy-voz/explicaciones.json). */
+export const idConsejoSonido = (sonido: string) => `consejo-${sonido}`
 export const idConsejoTrabalenguas = (trabalenguas: string) => `trabalenguas-${trabalenguas}`
 
 /** Los sonidos de los temas, sin repetir, en el orden en que aparecen. */

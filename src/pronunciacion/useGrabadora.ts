@@ -29,7 +29,14 @@ export function useGrabadora(maximoSegundos: number) {
       return setEstado('sin-microfono')
     }
     const partes: Blob[] = []
-    const g = new MediaRecorder(microfono)
+    let g: MediaRecorder
+    try {
+      g = new MediaRecorder(microfono)
+    } catch {
+      // El navegador no sabe grabar este micrófono: se sigue con caritas.
+      microfono.getTracks().forEach((t) => t.stop())
+      return setEstado('sin-microfono')
+    }
     grabador.current = g
     g.ondataavailable = (e) => partes.push(e.data)
     g.onstop = () => {
@@ -37,7 +44,12 @@ export function useGrabadora(maximoSegundos: number) {
       setUrl(URL.createObjectURL(new Blob(partes, { type: g.mimeType })))
       setEstado('grabada')
     }
-    g.start()
+    try {
+      g.start()
+    } catch {
+      microfono.getTracks().forEach((t) => t.stop())
+      return setEstado('sin-microfono')
+    }
     setEstado('grabando')
     corte.current = setTimeout(parar, maximoSegundos * 1000)
   }, [maximoSegundos, parar])

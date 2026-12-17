@@ -1,17 +1,21 @@
-import { ArrowLeft, Frown, Meh, Mic, Rabbit, RotateCcw, Smile, Snail, Square, Volume2 } from 'lucide-react'
-import { useState } from 'react'
+import { ArrowLeft, Download, Frown, Meh, Mic, Rabbit, RotateCcw, Smile, Snail, Square, Volume2 } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { Katy } from '@/components/katy/Katy'
 import { Button } from '@/components/ui/button'
 import { BotonAudio } from '@/mision/BotonAudio'
 import { useVoz } from '@/mision/useVoz'
 import type { Preferencias } from '@/perfil/perfil'
 import { clipExplicacion, clipIngles } from '@/voz/catalogo'
+import { colorearPalabras, mensajeDeColores, type Color, type PalabraColoreada } from './colores'
 import { PRACTICAS_TRABALENGUAS, practicasDeSonidos, type Practica } from './practicas'
+import { bajarIngles, disponibilidad, type Disponibilidad } from './reconocedor'
+import { useEscucha } from './useEscucha'
 import { useGrabadora } from './useGrabadora'
 
 // "Practicá cómo suena": elige un sonido de sus temas o un trabalenguas, escucha el modelo
-// (Tortuga, Normal o Conejo), se graba, se escucha y elige con una carita cómo le salió.
-// Sin puntajes ni rojo. La grabación no sale de la compu.
+// (Tortuga, Normal o Conejo), se graba y se escucha. Si el navegador reconoce la voz dentro de la
+// compu, cada palabra se pinta verde, amarillo o naranja suave; si no, elige con una carita cómo le
+// salió. Sin puntajes ni rojo. Ni la grabación ni la voz salen de la compu.
 
 type Props = {
   preferencias: Pick<Preferencias, 'voz' | 'velocidad' | 'bajoEstimulo'>
@@ -28,6 +32,12 @@ const CARITAS = [
   { valor: 'costo', texto: 'Me costó', Icono: Frown },
 ] as const
 
+const ESTILO_COLOR: Record<Color, { clase: string; texto: string }> = {
+  verde: { clase: 'border-verbo-borde bg-verbo', texto: 'bien' },
+  amarillo: { clase: 'border-amarillo-borde bg-amarillo-claro', texto: 'casi' },
+  naranja: { clase: 'border-naranja-suave bg-naranja-suave/35', texto: 'a practicar' },
+}
+
 const VELOCIDADES = [
   { valor: 'lenta', texto: 'Tortuga', Icono: Snail },
   { valor: 'normal', texto: 'Normal', Icono: null },
@@ -38,6 +48,15 @@ export function PantallaPronunciacion({ preferencias, temas, onSalir }: Props) {
   const [elegida, setElegida] = useState<Practica | null>(null)
   const voz = useVoz(preferencias)
   const sonidos = practicasDeSonidos(temas)
+  const [disp, setDisp] = useState<Disponibilidad>('no')
+
+  useEffect(() => {
+    let vigente = true
+    void disponibilidad().then((d) => vigente && setDisp(d))
+    return () => {
+      vigente = false
+    }
+  }, [])
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-3xl flex-col px-4 py-6 md:px-8">
@@ -58,9 +77,10 @@ export function PantallaPronunciacion({ preferencias, temas, onSalir }: Props) {
         </div>
 
         {elegida ? (
-          <Practicar key={elegida.id} practica={elegida} voz={voz} onOtra={() => setElegida(null)} />
+          <Practicar key={elegida.id} practica={elegida} voz={voz} reconoce={disp === 'lista'} onOtra={() => setElegida(null)} />
         ) : (
           <>
+            {(disp === 'para-bajar' || disp === 'bajando') && <BajarIngles disp={disp} onCambio={setDisp} />}
             <section aria-labelledby="sonidos" className="flex flex-col gap-3">
               <h2 id="sonidos" className="text-2xl">
                 Sonidos de tus temas
@@ -107,16 +127,63 @@ function ListaPracticas({ practicas, onElegir }: { practicas: Practica[]; onEleg
   )
 }
 
-function Practicar({ practica, voz, onOtra }: { practica: Practica; voz: ReturnType<typeof useVoz>; onOtra: () => void }) {
+/** Para el adulto: Chrome baja una vez el paquete de inglés para reconocer la voz dentro de la compu. */
+function BajarIngles({ disp, onCambio }: { disp: Disponibilidad; onCambio: (d: Disponibilidad) => void }) {
+  const [fallo, setFallo] = useState(false)
+  return (
+    <section aria-label="Colores por palabra" className="flex flex-col gap-2 rounded-3xl border-2 border-oro-luz/50 bg-noche/30 p-4">
+      <p className="text-lg">
+        Para que te diga cómo sonó cada palabra, la compu tiene que bajar el inglés una sola vez. Pedile a un adulto que toque el botón.
+      </p>
+      <p className="text-sm">Para el adulto: la voz se reconoce dentro de la compu y no se manda a ningún lado.</p>
+      <Button
+        variant="outline"
+        className="self-start"
+        disabled={disp === 'bajando'}
+        onClick={() => {
+          setFallo(false)
+          onCambio('bajando')
+          // Tiene que llamarse en el toque: el navegador no deja bajarlo solo.
+          void bajarIngles().then(async (ok) => {
+            if (!ok) setFallo(true)
+            onCambio(await disponibilidad())
+          })
+        }}
+      >
+        <Download aria-hidden="true" />
+        {disp === 'bajando' ? 'Bajando el inglés…' : 'Bajar el inglés'}
+      </Button>
+      {fallo && <p role="status">No se pudo bajar. Probá de nuevo más tarde; mientras tanto, se usan las caritas.</p>}
+    </section>
+  )
+}
+
+function Practicar({
+  practica,
+  voz,
+  reconoce,
+  onOtra,
+}: {
+  practica: Practica
+  voz: ReturnType<typeof useVoz>
+  /** Si el reconocimiento en la compu está listo: colores por palabra en vez de caritas. */
+  reconoce: boolean
+  onOtra: () => void
+}) {
   const [n, setN] = useState(0)
   const [velocidad, setVelocidad] = useState<Velocidad>('normal')
   const [terminada, setTerminada] = useState(false)
-  const grabadora = useGrabadora(practica.tipo === 'trabalenguas' ? 8 : 4)
+  const maximo = practica.tipo === 'trabalenguas' ? 8 : 4
+  const grabadora = useGrabadora(maximo)
+  const escucha = useEscucha(reconoce, maximo)
   const frase = practica.frases[n]
+  const colores = escucha.escuchado?.tipo === 'ok' ? colorearPalabras(frase, escucha.escuchado.alternativas) : undefined
+  const ultima = n + 1 >= practica.frases.length
 
-  function elegirCarita() {
+  function siguiente() {
     grabadora.olvidar()
-    if (n + 1 < practica.frases.length) setN(n + 1)
+    escucha.olvidar()
+    if (!ultima) setN(n + 1)
     else setTerminada(true)
   }
 
@@ -198,26 +265,68 @@ function Practicar({ practica, voz, onOtra }: { practica: Practica; voz: ReturnT
           </div>
         </div>
 
-        <Grabar grabadora={grabadora} />
+        <Grabar
+          grabadora={grabadora}
+          onGrabar={() => {
+            escucha.empezar()
+            void grabadora.grabar()
+          }}
+          onParar={() => {
+            grabadora.parar()
+            escucha.parar()
+          }}
+        />
 
-        <div role="group" aria-label="¿Cómo te salió?" className="flex flex-col gap-2">
-          <p className="text-lg">¿Cómo te salió?</p>
-          <div className="flex flex-wrap gap-3">
-            {CARITAS.map(({ valor, texto, Icono }) => (
-              <Button key={valor} variant="outline" onClick={elegirCarita}>
-                <Icono aria-hidden="true" />
-                {texto}
-              </Button>
-            ))}
+        {escucha.escuchado?.tipo === 'no-escuche' && (
+          <p role="status" className="text-lg">
+            No te escuché. Acercate al micrófono y probá otra vez.
+          </p>
+        )}
+
+        {colores ? (
+          <ComoSono colores={colores} ultima={ultima} onSiguiente={siguiente} />
+        ) : (
+          <div role="group" aria-label="¿Cómo te salió?" className="flex flex-col gap-2">
+            <p className="text-lg">¿Cómo te salió?</p>
+            <div className="flex flex-wrap gap-3">
+              {CARITAS.map(({ valor, texto, Icono }) => (
+                <Button key={valor} variant="outline" onClick={siguiente}>
+                  <Icono aria-hidden="true" />
+                  {texto}
+                </Button>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </section>
     </div>
   )
 }
 
-function Grabar({ grabadora }: { grabadora: ReturnType<typeof useGrabadora> }) {
-  const { estado, url, grabar, parar } = grabadora
+/** Cada palabra con su color (y el nombre del color, para no depender solo de verlo). */
+function ComoSono({ colores, ultima, onSiguiente }: { colores: PalabraColoreada[]; ultima: boolean; onSiguiente: () => void }) {
+  return (
+    <section aria-label="Cómo sonó" aria-live="polite" className="flex flex-col gap-3">
+      <ul className="flex flex-wrap gap-2" lang="en">
+        {colores.map((p, i) => (
+          <li key={i} className={`rounded-xl border-[3px] px-3 py-1 font-titulo text-2xl ${ESTILO_COLOR[p.color].clase}`}>
+            {p.palabra}
+            <span className="sr-only" lang="es">
+              : {ESTILO_COLOR[p.color].texto}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="text-lg">{mensajeDeColores(colores)}</p>
+      <Button onClick={onSiguiente} className="self-start">
+        {ultima ? 'Terminar' : 'Siguiente'}
+      </Button>
+    </section>
+  )
+}
+
+function Grabar({ grabadora, onGrabar, onParar }: { grabadora: ReturnType<typeof useGrabadora>; onGrabar: () => void; onParar: () => void }) {
+  const { estado, url } = grabadora
 
   if (estado === 'sin-microfono')
     return (
@@ -229,12 +338,12 @@ function Grabar({ grabadora }: { grabadora: ReturnType<typeof useGrabadora> }) {
   return (
     <div className="flex flex-wrap items-center gap-3">
       {estado === 'grabando' ? (
-        <Button size="lg" variant="secondary" onClick={parar} className="min-w-40">
+        <Button size="lg" variant="secondary" onClick={onParar} className="min-w-40">
           <Square aria-hidden="true" className="fill-current motion-safe:animate-pulse" />
           Parar
         </Button>
       ) : (
-        <Button size="lg" onClick={() => void grabar()} disabled={estado === 'pidiendo'} className="min-w-40">
+        <Button size="lg" onClick={onGrabar} disabled={estado === 'pidiendo'} className="min-w-40">
           {estado === 'grabada' ? <RotateCcw aria-hidden="true" /> : <Mic aria-hidden="true" />}
           {estado === 'pidiendo' ? 'Prendiendo el micrófono…' : estado === 'grabada' ? 'Grabarme otra vez' : 'Grabarme'}
         </Button>

@@ -4,9 +4,9 @@ import { PRACTICAS_TRABALENGUAS, practicasDeSonidos } from './practicas'
 
 describe('qué se practica', () => {
   it('los sonidos salen de los temas trabajados, sin repetir y sin inventar', () => {
-    expect(practicasDeSonidos(['to-be']).map((p) => p.id)).toEqual(['sonido-th-sonora', 'sonido-finales'])
+    expect(practicasDeSonidos(['to-be']).map((p) => p.id)).toEqual(['consejo-th-sonora', 'consejo-finales'])
     const dos = practicasDeSonidos(['to-be', 'to-be', 'tema-que-no-existe'])
-    expect(dos.map((p) => p.id)).toEqual(['sonido-th-sonora', 'sonido-finales'])
+    expect(dos.map((p) => p.id)).toEqual(['consejo-th-sonora', 'consejo-finales'])
     expect(practicasDeSonidos([])).toEqual([])
   })
 
