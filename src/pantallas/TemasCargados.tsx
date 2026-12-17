@@ -17,6 +17,7 @@ const fecha = (iso: string) => new Date(iso).toLocaleDateString('es-AR', { day: 
 function motivoSinCambio(r: Exclude<RespuestaArmar, { estado: 'lista' }>): string {
   if (r.estado === 'tope') return 'Por hoy ya se armaron muchas tareas. Probá de nuevo mañana; el tema quedó como estaba.'
   if (r.estado === 'sin-conexion') return 'No hay conexión. Probá de nuevo cuando vuelva internet; el tema quedó como estaba.'
+  if (r.estado === 'tardo') return 'Tardó demasiado y se cortó. Probá de nuevo en un rato; el tema quedó como estaba.'
   return 'No se pudieron armar ejercicios buenos con ese nivel. El tema quedó como estaba.'
 }
 

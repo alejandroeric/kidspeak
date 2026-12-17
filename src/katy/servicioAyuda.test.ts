@@ -14,13 +14,15 @@ describe('pedir una ayuda nueva', () => {
     }))
     const ayuda = await crearPedirAyudaNueva(cliente)(e, ['una'])
     expect(ayuda).toEqual({ escalon: 'ia', texto: 'Pensalo como un tren.', ejemplo: { en: 'I am happy.', es: 'Estoy feliz.' } })
-    expect(cliente.functions.invoke).toHaveBeenCalledWith('ayuda-nueva', { body: { ejercicio: e, ayudasDadas: ['una'] } })
+    // Con tiempo máximo: Katy no se queda pensando para siempre.
+    expect(cliente.functions.invoke).toHaveBeenCalledWith('ayuda-nueva', { body: { ejercicio: e, ayudasDadas: ['una'] }, timeout: 20_000 })
   })
 
   it('tope, sin ayuda válida o sin internet: null (Katy sugiere el tema previo)', async () => {
     expect(await crearPedirAyudaNueva(clienteQue(async () => ({ data: { estado: 'tope' }, error: null })))(e, [])).toBeNull()
     expect(await crearPedirAyudaNueva(clienteQue(async () => ({ data: null, error: new Error('x') })))(e, [])).toBeNull()
     expect(await crearPedirAyudaNueva(clienteQue(async () => Promise.reject(new Error('sin red'))))(e, [])).toBeNull()
+    expect(await crearPedirAyudaNueva(clienteQue(async () => ({ data: { estado: 'lista', ayuda: {} }, error: null })))(e, [])).toBeNull()
   })
 
   it('respeta los límites del servidor', () => {

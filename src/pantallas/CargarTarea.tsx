@@ -193,6 +193,7 @@ const MENSAJES: Record<Exclude<RespuestaArmar, { estado: 'lista' }>['estado'], {
   'tema-desconocido': { titulo: 'No encontré una tarea de inglés', texto: 'Probá con una foto más clara, o pegá el texto de la tarea.' },
   'sin-unidad': { titulo: 'No pude armar bien esta Misión', texto: 'Prefiero no mostrarte algo que no esté bien. Probá de nuevo más tarde.' },
   'sin-conexion': { titulo: 'Necesito internet para leer tu tarea', texto: 'Cuando vuelva la conexión, probamos otra vez.' },
+  tardo: { titulo: 'Está tardando mucho', texto: 'La conexión anda lenta o estoy con mucho trabajo. Probá otra vez en un ratito.' },
   error: { titulo: 'Algo salió mal', texto: 'No es tu culpa. Probá de nuevo en un rato.' },
 }
 

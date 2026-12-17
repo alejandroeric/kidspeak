@@ -8,9 +8,15 @@ import type { ResultadoArmar } from '../../supabase/functions/_shared/unidad/arm
 
 export type Carga = { perfilId: string; imagenesBase64: string[]; texto: string }
 
-/** Lo que devuelve armar-unidad, más lo que puede pasar del lado de la app. */
+/** Lo que devuelve armar-unidad, más lo que puede pasar del lado de la app (sin internet, o tardó demasiado). */
 export type RespuestaArmar =
-  (Extract<ResultadoArmar, { estado: 'lista' }> & { unidadId: string }) | Exclude<ResultadoArmar, { estado: 'lista' }> | { estado: 'sin-conexion' }
+  | (Extract<ResultadoArmar, { estado: 'lista' }> & { unidadId: string })
+  | Exclude<ResultadoArmar, { estado: 'lista' }>
+  | { estado: 'sin-conexion' }
+  | { estado: 'tardo' }
+
+/** Leer la tarea con la IA tarda bastante. Es lo que dura como mucho la función del servidor: pasado esto, ya no va a contestar. */
+export const ESPERA_MAXIMA_MS = 150_000
 
 /** Una unidad guardada (study_units). Si es "preparado", la Misión sale del contenido de la app. */
 type Nivel = z.infer<typeof NIVEL>
@@ -44,6 +50,29 @@ const FILA = z.object({
   creado_en: z.string(),
 })
 
+const LISTA = z.object({
+  estado: z.literal('lista'),
+  unidadId: z.string(),
+  tema: z.string(),
+  nivel: NIVEL,
+  origen: z.enum(['preparado', 'generado']),
+  unidad: UNIDAD.optional(),
+})
+const OTROS_ESTADOS = new Set(['tope', 'tema-desconocido', 'sin-unidad', 'error'])
+
+/** Revisa lo que contestó el servidor antes de usarlo: si vino vacío o con otra forma, es un error y no rompe la pantalla. */
+export function comoRespuesta(data: unknown): RespuestaArmar {
+  const estado = (data as { estado?: unknown } | null)?.estado
+  if (estado === 'lista') {
+    const l = LISTA.safeParse(data)
+    if (l.success && (l.data.origen === 'preparado' || l.data.unidad)) return data as RespuestaArmar
+  } else if (typeof estado === 'string' && OTROS_ESTADOS.has(estado)) return data as RespuestaArmar
+  return { estado: 'error', motivo: 'otro' }
+}
+
+/** Si invoke falló porque se cortó por tiempo (y no por falta de internet). */
+const fueCortePorTiempo = (error: FunctionsFetchError) => (error.context as { name?: string } | undefined)?.name === 'AbortError'
+
 /** Pasa una fila de la base a UnidadGuardada. Si una unidad generada no tiene la forma correcta, se descarta. */
 export function deFila(fila: unknown): UnidadGuardada | null {
   const f = FILA.safeParse(fila)
@@ -57,9 +86,14 @@ export function deFila(fila: unknown): UnidadGuardada | null {
 
 export function crearServicioUnidades(supabase: SupabaseClient<any, any, any>): ServicioUnidades {
   async function pedir(funcion: 'armar-unidad' | 'cambiar-nivel', body: object): Promise<RespuestaArmar> {
-    const { data, error } = await supabase.functions.invoke(funcion, { body })
-    if (error) return error instanceof FunctionsFetchError ? { estado: 'sin-conexion' } : { estado: 'error', motivo: 'otro' }
-    return data as RespuestaArmar
+    try {
+      const { data, error } = await supabase.functions.invoke(funcion, { body, timeout: ESPERA_MAXIMA_MS })
+      if (error instanceof FunctionsFetchError) return fueCortePorTiempo(error) ? { estado: 'tardo' } : { estado: 'sin-conexion' }
+      if (error) return { estado: 'error', motivo: 'otro' }
+      return comoRespuesta(data)
+    } catch {
+      return { estado: 'error', motivo: 'otro' }
+    }
   }
 
   return {

@@ -93,6 +93,14 @@ describe('ProveedorFalso', () => {
     expect(ia.pedidos).toHaveLength(1)
   })
   it('puede simular fallas', async () => {
-    await expect(new ProveedorFalso({ fallarCon: 'limite' }).generar({ tipo: 'gemelos', tema: 'can', nivel: 'preA1', vocabulario: [], cantidad: 1 })).rejects.toBeInstanceOf(ErrorIA)
+    await expect(
+      new ProveedorFalso({ fallarCon: 'limite' }).generar({ tipo: 'gemelos', tema: 'can', nivel: 'preA1', vocabulario: [], cantidad: 1 }),
+    ).rejects.toBeInstanceOf(ErrorIA)
+  })
+
+  it('cada llamada tiene tiempo máximo y un solo reintento, para no colgarse ni gastar de más', async () => {
+    const { cliente, create } = clienteFalso()
+    await new ProveedorAnthropic({ cliente }).generar({ tipo: 'ayuda-nueva', contexto: '{}' })
+    expect(create.mock.calls[0][1]).toEqual({ timeout: 15_000, maxRetries: 1 })
   })
 })

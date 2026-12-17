@@ -191,4 +191,22 @@ describe('Cargar mi tarea (punta a punta, con la IA falsa)', () => {
     fireEvent.click(await screen.findByRole('button', { name: /Practicar/ }))
     expect(onElegirPreparado).toHaveBeenCalledWith('to-be')
   })
+
+  it('si tardó demasiado, lo dice y deja probar otra vez', async () => {
+    render(
+      <CargarTarea
+        perfilId="p1"
+        nivelLectura="preA1"
+        armar={async () => ({ estado: 'tardo' })}
+        onLista={vi.fn()}
+        onElegirPreparado={vi.fn()}
+        onVolver={vi.fn()}
+      />,
+    )
+    fireEvent.change(screen.getByLabelText('Texto de la tarea'), { target: { value: 'tarea' } })
+    fireEvent.click(boton('Armar mi Misión'))
+    expect(await screen.findByRole('heading', { name: 'Está tardando mucho' })).toBeInTheDocument()
+    fireEvent.click(boton('Probar otra vez'))
+    expect(screen.getByLabelText('Texto de la tarea')).toBeInTheDocument()
+  })
 })

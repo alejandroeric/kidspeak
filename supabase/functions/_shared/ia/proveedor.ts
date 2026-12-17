@@ -110,7 +110,7 @@ export const SISTEMA: Record<PedidoIA['tipo'], string> = {
     'cuento: un cuento corto con Katy o sus amigos que use el tema varias veces, con oraciones nuevas (nunca las de la tarea).',
     '  titulo (en inglés), tituloEs, oraciones (de 6 a 14 { en, es }, cortas y del nivel del pedido), palabrasClave (al menos 2: formas',
     '  del tema que aparecen en el cuento), glosario (TODAS las palabras del cuento, una vez cada una, en minúsculas y sin signos,',
-    "  como aparecen: \"can't\", \"katy's\"; { en, es } con su significado en ese cuento) y preguntas: exactamente 5, primero 3",
+    '  como aparecen: "can\'t", "katy\'s"; { en, es } con su significado en ese cuento) y preguntas: exactamente 5, primero 3',
     '  { tipo: "opciones", pregunta, preguntaEs, opciones (3 distintas y cortas), correcta (0 a 2), oracion } y después 2',
     '  { tipo: "vf", afirmacion, afirmacionEs, verdadera, oracion }. oracion es el número (desde 0) de la oración del cuento que',
     '  tiene la respuesta, y la respuesta correcta usa palabras de esa oración. Una sola opción correcta; las otras, claramente falsas.',
@@ -134,7 +134,16 @@ export const SISTEMA: Record<PedidoIA['tipo'], string> = {
 // Topes por tipo de pedido. El modelo también piensa dentro de max_tokens, así que no van muy justos.
 // Sin streaming, el SDK no acepta más de ~21.000: armar-unidad (con el cuento) queda debajo.
 const MAX_TOKENS: Record<PedidoIA['tipo'], number> = { 'leer-tarea': 8000, 'armar-unidad': 20000, 'ayuda-nueva': 2000, gemelos: 6000 }
-const ESFUERZO: Record<PedidoIA['tipo'], 'low' | 'medium'> = { 'leer-tarea': 'medium', 'armar-unidad': 'medium', 'ayuda-nueva': 'low', gemelos: 'low' }
+// Tiempo máximo por llamada (y un solo reintento del SDK): si la IA se cuelga, se corta y no gasta de más.
+// La función entera tiene ~150 s; la app espera eso mismo antes de ofrecer "Probar otra vez".
+export const ESPERA_MS: Record<PedidoIA['tipo'], number> = { 'leer-tarea': 45_000, 'armar-unidad': 90_000, 'ayuda-nueva': 15_000, gemelos: 30_000 }
+const REINTENTOS = 1
+const ESFUERZO: Record<PedidoIA['tipo'], 'low' | 'medium'> = {
+  'leer-tarea': 'medium',
+  'armar-unidad': 'medium',
+  'ayuda-nueva': 'low',
+  gemelos: 'low',
+}
 
 export class ProveedorAnthropic implements ProveedorIA {
   private readonly cliente: ConfigAnthropic['cliente']
@@ -154,14 +163,17 @@ export class ProveedorAnthropic implements ProveedorIA {
 
     let respuesta: Anthropic.Beta.Messages.BetaMessage
     try {
-      respuesta = await this.cliente.beta.messages.create({
-        model: modelo,
-        max_tokens: MAX_TOKENS[pedido.tipo],
-        output_config: { effort: ESFUERZO[pedido.tipo] },
-        system: [{ type: 'text', text: SISTEMA[pedido.tipo], cache_control: { type: 'ephemeral' } }],
-        messages: [{ role: 'user', content: contenidoDe(pedido) }],
-        ...(conRespaldo ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' as const } : {}),
-      })
+      respuesta = await this.cliente.beta.messages.create(
+        {
+          model: modelo,
+          max_tokens: MAX_TOKENS[pedido.tipo],
+          output_config: { effort: ESFUERZO[pedido.tipo] },
+          system: [{ type: 'text', text: SISTEMA[pedido.tipo], cache_control: { type: 'ephemeral' } }],
+          messages: [{ role: 'user', content: contenidoDe(pedido) }],
+          ...(conRespaldo ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' as const } : {}),
+        },
+        { timeout: ESPERA_MS[pedido.tipo], maxRetries: REINTENTOS },
+      )
     } catch (error) {
       throw traducirError(error)
     }
