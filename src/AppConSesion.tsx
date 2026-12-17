@@ -1,5 +1,7 @@
 import { MotionConfig } from 'motion/react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { BotonActualizar } from '@/version/BotonActualizar'
+import { useVersionNueva } from '@/version/version'
 import { salir } from '@/auth/acciones'
 import { anotar, EJERCICIOS_SIN_RELOJ, elegirEjercicios, leCostoEjercicio, tocanHoy, type ItemCuaderno } from '@/cuaderno/cuaderno'
 import { PantallaCuaderno } from '@/cuaderno/PantallaCuaderno'
@@ -62,6 +64,7 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
   const [perfil, setPerfil] = useState<Perfil | null | undefined>(undefined)
   const [nube, setNube] = useState<EstadoNube>('sincronizando')
   const [vista, setVista] = useState<Vista>('alumna')
+  const versionNueva = useVersionNueva()
   const [mision, setMision] = useState<{ clave: string; mision: Mision } | null>(null)
   /** null mientras no hay conexión (y nada guardado). */
   const [unidades, setUnidades] = useState<UnidadGuardada[] | null>(null)
@@ -353,9 +356,13 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
     )
   })()
 
+  // El aviso de versión nueva solo en el inicio y en el modo adulto: nunca en medio de una Misión, un repaso o una carga.
+  const puedeActualizar = !mision && (vista === 'alumna' || vista === 'adulto' || vista === 'como-funciona')
+
   return (
     <MotionConfig reducedMotion={perfil?.preferencias.bajoEstimulo ? 'always' : 'user'}>
       <ContextoKaty.Provider value={servicioKaty}>{contenido}</ContextoKaty.Provider>
+      {versionNueva && puedeActualizar && <BotonActualizar />}
     </MotionConfig>
   )
 }

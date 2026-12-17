@@ -29,6 +29,21 @@ export type Dependencias = {
   sumarLlamada: (tipo: TipoTope) => Promise<boolean>
   /** SHA-256 en hexadecimal. */
   hash: (texto: string) => Promise<string>
+  /** El reloj (en ms); se cambia en los tests. */
+  ahora?: () => number
+}
+
+/**
+ * La función del servidor se corta a los 150 s: el armado entero tiene que terminar antes.
+ * Cada llamada a la IA usa solo el tiempo que queda, y no se empieza una con menos de MINIMO_LLAMADA_MS.
+ */
+export const PLAZO_MS = 140_000
+export const MINIMO_LLAMADA_MS = 20_000
+type Reloj = { queda: () => number }
+function relojDe(deps: Dependencias): Reloj {
+  const ahora = deps.ahora ?? Date.now
+  const fin = ahora() + PLAZO_MS
+  return { queda: () => fin - ahora() }
 }
 
 export type Carga = {
@@ -60,6 +75,8 @@ export type ResultadoArmar =
   /** La IA no pudo armarla bien ni con el reintento. Si hay un tema preparado cercano, se sugiere. */
   | { estado: 'sin-unidad'; tema: string; temaPreparado?: string }
   | { estado: 'error'; motivo: MotivoError }
+  /** No alcanzó el tiempo: mejor decirlo que cortarse a la mitad. */
+  | { estado: 'tardo' }
 
 /**
  * Versión del armado: si cambian los prompts o los controles, sube y la caché vieja no se usa.
@@ -100,10 +117,17 @@ async function pedirControlado<T>(
   ia: ProveedorIA,
   pedido: PedidoIA & { correccion?: unknown },
   controlar: (datos: unknown) => { ok: true; valor: T } | { ok: false; problemas: string[] },
+  reloj: Reloj,
 ): Promise<T | null> {
   let actual = pedido
   for (let vuelta = 0; vuelta < 2; vuelta++) {
-    const { texto } = await ia.generar(actual)
+    const queda = reloj.queda()
+    // Sin tiempo para el reintento, queda sin resultado; sin tiempo para el primer intento, es que tardó.
+    if (queda < MINIMO_LLAMADA_MS) {
+      if (vuelta === 0) throw new ErrorIA('tiempo', 'No queda tiempo para este paso.')
+      return null
+    }
+    const { texto } = await ia.generar(actual, { esperaMs: queda })
     const datos = extraerJson(texto)
     const r = datos === null ? { ok: false as const, problemas: ['La respuesta no es un objeto JSON válido.'] } : controlar(datos)
     if (r.ok) return r.valor
@@ -119,7 +143,14 @@ type DatosDeLaTarea = { vocabulario: string[]; consignas: string[]; oraciones: s
  * primero la teoría (sin ella no hay unidad); después, a la vez, los ejercicios (sin ellos tampoco) y el cuento
  * (si no sale, la unidad sigue sin él). Cada paso tiene su reintento. null si la unidad no pasó los controles.
  */
-async function armarDelTema(ia: ProveedorIA, mapa: TemaMapa[], temaMapa: TemaMapa, nivel: Nivel, tarea: DatosDeLaTarea): Promise<Unidad | null> {
+async function armarDelTema(
+  ia: ProveedorIA,
+  mapa: TemaMapa[],
+  temaMapa: TemaMapa,
+  nivel: Nivel,
+  tarea: DatosDeLaTarea,
+  reloj: Reloj,
+): Promise<Unidad | null> {
   const pedido = {
     tema: {
       id: temaMapa.id,
@@ -146,7 +177,7 @@ async function armarDelTema(ia: ProveedorIA, mapa: TemaMapa[], temaMapa: TemaMap
   }
 
   const contextoTeoria = JSON.stringify({ ...pedido, tiposDeError: PEDAGOGIA_BASE.tiposDeError.map((t) => t.nombre) })
-  const teoria = await pedirControlado(ia, { tipo: 'armar-tema', contexto: contextoTeoria }, (datos) => controlarTeoria(datos, ctx))
+  const teoria = await pedirControlado(ia, { tipo: 'armar-tema', contexto: contextoTeoria }, (datos) => controlarTeoria(datos, ctx), reloj)
   if (!teoria) return null
 
   // Los ejercicios y el cuento se arman sobre la teoría ya controlada.
@@ -160,11 +191,11 @@ async function armarDelTema(ia: ProveedorIA, mapa: TemaMapa[], temaMapa: TemaMap
     },
   })
   const [ejercicios, cuento] = await Promise.all([
-    pedirControlado(ia, { tipo: 'armar-ejercicios', contexto }, (datos) => controlarEjercicios(datos, tema, ctx)),
+    pedirControlado(ia, { tipo: 'armar-ejercicios', contexto }, (datos) => controlarEjercicios(datos, tema, ctx), reloj),
     pedirControlado(ia, { tipo: 'armar-cuento', contexto }, (datos) => {
       const c = controlarCuento((datos as { cuento?: unknown } | null)?.cuento, teoria, ctx.oracionesDeLaTarea)
       return 'cuento' in c ? { ok: true, valor: c.cuento } : { ok: false, problemas: [`El cuento no sirve: ${c.motivo}.`] }
-    }).catch((error) => {
+    }, reloj).catch((error) => {
       // Si la IA falla con el cuento, la unidad sigue sin él.
       if (error instanceof ErrorIA) return null
       throw error
@@ -184,13 +215,14 @@ export async function armarUnidad(carga: Carga, deps: Dependencias, mapa: TemaMa
   if (guardada) return guardada as UnidadArmada
 
   if (!(await deps.sumarLlamada('tarea'))) return { estado: 'tope' }
+  const reloj = relojDe(deps)
 
   try {
     // 4. Leer la tarea.
     const lectura = await pedirControlado(deps.ia, { tipo: 'leer-tarea', imagenesBase64: carga.imagenesBase64, texto }, (datos) => {
       const r = LECTURA.safeParse(datos)
       return r.success ? { ok: true, valor: r.data } : { ok: false, problemas: r.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`) }
-    })
+    }, reloj)
     if (!lectura) return { estado: 'error', motivo: 'incompleta' }
     const temaMapa = mapa.find((t) => t.id === lectura.tema)
     if (!temaMapa) return { estado: 'tema-desconocido' }
@@ -213,7 +245,7 @@ export async function armarUnidad(carga: Carga, deps: Dependencias, mapa: TemaMa
       consignas: lectura.consignas,
       oraciones,
       situacion: lectura.situacion,
-    })
+    }, reloj)
     // 6. Si no salió: en los temas escritos a mano, ese contenido (sin guardarlo en la caché, así se puede volver a probar).
     if (!unidad && temaMapa.preparado) return { ...base, nivel: temaMapa.nivel, origen: 'preparado' }
     if (!unidad) return { estado: 'sin-unidad', tema: temaMapa.id, temaPreparado: temaPreparadoCercano(temaMapa.id, mapa) }
@@ -222,7 +254,7 @@ export async function armarUnidad(carga: Carga, deps: Dependencias, mapa: TemaMa
     await deps.cache.guardar(claveArmado, 'armar-unidad', resultado)
     return resultado
   } catch (error) {
-    if (error instanceof ErrorIA) return { estado: 'error', motivo: error.motivo }
+    if (error instanceof ErrorIA) return error.motivo === 'tiempo' ? { estado: 'tardo' } : { estado: 'error', motivo: error.motivo }
     throw error
   }
 }
@@ -260,13 +292,14 @@ export async function rearmarConNivel(r: Rearmado, deps: Dependencias, mapa: Tem
   if (guardada) return { ...(guardada as UnidadArmada), claveCache: r.claveCache }
 
   if (!(await deps.sumarLlamada('tarea'))) return { estado: 'tope' }
+  const reloj = relojDe(deps)
 
   try {
     const unidad = await armarDelTema(deps.ia, mapa, temaMapa, r.nivel, {
       vocabulario: r.vocabulario,
       consignas: [],
       oraciones: oracionesDelTexto(textoExtraido),
-    })
+    }, reloj)
     if (!unidad) return { estado: 'sin-unidad', tema: temaMapa.id, temaPreparado: temaPreparadoCercano(temaMapa.id, mapa) }
     const resultado: UnidadArmada = {
       estado: 'lista',
@@ -281,7 +314,7 @@ export async function rearmarConNivel(r: Rearmado, deps: Dependencias, mapa: Tem
     await deps.cache.guardar(clave, 'armar-unidad', resultado)
     return resultado
   } catch (error) {
-    if (error instanceof ErrorIA) return { estado: 'error', motivo: error.motivo }
+    if (error instanceof ErrorIA) return error.motivo === 'tiempo' ? { estado: 'tardo' } : { estado: 'error', motivo: error.motivo }
     throw error
   }
 }

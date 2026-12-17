@@ -59,7 +59,7 @@ const LISTA = z.object({
   origen: z.enum(['preparado', 'generado']),
   unidad: UNIDAD.optional(),
 })
-const OTROS_ESTADOS = new Set(['tope', 'tema-desconocido', 'sin-unidad', 'error'])
+const OTROS_ESTADOS = new Set(['tope', 'tema-desconocido', 'sin-unidad', 'error', 'tardo'])
 
 /** Revisa lo que contestó el servidor antes de usarlo: si vino vacío o con otra forma, es un error y no rompe la pantalla. */
 export function comoRespuesta(data: unknown): RespuestaArmar {

@@ -120,6 +120,15 @@ describe('armarUnidad', () => {
     expect(topes).toEqual(['tarea'])
   })
 
+  it('si no queda tiempo para un paso, responde "tardo" en vez de cortarse a la mitad', async () => {
+    const { ia, deps } = depsDePrueba({ respuestas: { 'leer-tarea': lectura('there-is'), ...respuestasDeUnidad(unidadThereIs()) } })
+    // Cada vez que se mira el reloj pasa un minuto: alcanza para leer y para la teoría, no para los ejercicios.
+    let minutos = 0
+    const r = await armarUnidad({ imagenesBase64: ['FOTO'], texto: 'there is', apodo: APODO }, { ...deps, ahora: () => minutos++ * 60_000 })
+    expect(r).toEqual({ estado: 'tardo' })
+    expect(tipos(ia.pedidos)).toEqual(['leer-tarea', 'armar-tema'])
+  })
+
   it('al llegar al tope responde "tope" sin llamar a la IA', async () => {
     const { ia, correr } = armar({ tope: 0 })
     expect(await correr()).toEqual({ estado: 'tope' })

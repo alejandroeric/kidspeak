@@ -8,3 +8,6 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv
 }
+
+/** La versión de esta publicación (la pone vite.config.ts). */
+declare const __VERSION__: string

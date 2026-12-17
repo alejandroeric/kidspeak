@@ -67,6 +67,21 @@ describe('ProveedorAnthropic', () => {
     expect(pedido.messages[0].content[0].text).toMatch(/- Faltan ejercicios/)
   })
 
+  it('con el tiempo que queda, la llamada no espera más que eso ni reintenta sola', async () => {
+    const { cliente, create } = clienteFalso()
+    const ia = new ProveedorAnthropic({ cliente })
+    await ia.generar({ tipo: 'armar-ejercicios', contexto: '{}' })
+    expect(create.mock.calls[0][1]).toEqual({ timeout: 75_000, maxRetries: 1 })
+    await ia.generar({ tipo: 'armar-ejercicios', contexto: '{}' }, { esperaMs: 30_000 })
+    expect(create.mock.calls[1][1]).toEqual({ timeout: 30_000, maxRetries: 0 })
+  })
+
+  it('si la IA tarda demasiado, el motivo es "tiempo"', async () => {
+    const { cliente, create } = clienteFalso()
+    create.mockRejectedValue(new Anthropic.APIConnectionTimeoutError())
+    await expect(new ProveedorAnthropic({ cliente }).generar({ tipo: 'armar-tema', contexto: '{}' })).rejects.toMatchObject({ motivo: 'tiempo' })
+  })
+
   it('el sistema de leer-tarea lista los temas del mapa, para que no invente', () => {
     expect(SISTEMA['leer-tarea']).toMatch(/- there-is: /)
     expect(SISTEMA['leer-tarea']).toMatch(/NUNCA resuelvas/)

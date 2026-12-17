@@ -38,7 +38,8 @@ export type RespuestaIA = {
   tokensSalida: number
 }
 
-export type MotivoError = 'rechazo' | 'incompleta' | 'limite' | 'sin-conexion' | 'otro'
+/** tiempo: la llamada (o el armado entero) se pasó del tiempo que tenía. */
+export type MotivoError = 'rechazo' | 'incompleta' | 'limite' | 'sin-conexion' | 'tiempo' | 'otro'
 
 /** Error de IA con un motivo: quien llama decide qué contenido de respaldo mostrar. */
 export class ErrorIA extends Error {
@@ -49,8 +50,11 @@ export class ErrorIA extends Error {
   }
 }
 
+/** esperaMs: tiempo que le queda a esta llamada (si es menor que el suyo). Con él, el SDK no reintenta solo. */
+export type OpcionesIA = { esperaMs?: number }
+
 export interface ProveedorIA {
-  generar(pedido: PedidoIA): Promise<RespuestaIA>
+  generar(pedido: PedidoIA, opciones?: OpcionesIA): Promise<RespuestaIA>
 }
 
 // ---------- Proveedor real: Anthropic ----------
@@ -214,8 +218,10 @@ export class ProveedorAnthropic implements ProveedorIA {
     }
   }
 
-  async generar(pedido: PedidoIA): Promise<RespuestaIA> {
+  async generar(pedido: PedidoIA, opciones: OpcionesIA = {}): Promise<RespuestaIA> {
     const modelo = this.modelos[pedido.tipo]
+    const espera = Math.min(ESPERA_MS[pedido.tipo], opciones.esperaMs ?? Infinity)
+    const inicio = Date.now()
     // Si el modelo principal rechaza por seguridad, la API reintenta sola con otro (Haiku no lo admite).
     const conRespaldo = !modelo.startsWith('claude-haiku')
 
@@ -230,11 +236,33 @@ export class ProveedorAnthropic implements ProveedorIA {
           messages: [{ role: 'user', content: contenidoDe(pedido) }],
           ...(conRespaldo ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' as const } : {}),
         },
-        { timeout: ESPERA_MS[pedido.tipo], maxRetries: REINTENTOS },
+        { timeout: espera, maxRetries: opciones.esperaMs === undefined ? REINTENTOS : 0 },
       )
     } catch (error) {
-      throw traducirError(error)
+      const traducido = traducirError(error)
+      // En los registros de la función: qué paso falló y por qué (sin el texto de la tarea ni claves).
+      console.error(
+        JSON.stringify({
+          ia: pedido.tipo,
+          modelo,
+          segundos: segundos(inicio),
+          motivo: traducido.motivo,
+          ...(error instanceof Anthropic.APIError && { status: error.status, detalle: String(error.message).slice(0, 300) }),
+        }),
+      )
+      throw traducido
     }
+    // En los registros: cuánto tardó y escribió cada paso, para ajustar los tiempos.
+    console.log(
+      JSON.stringify({
+        ia: pedido.tipo,
+        modelo: respuesta.model,
+        segundos: segundos(inicio),
+        entrada: respuesta.usage.input_tokens,
+        salida: respuesta.usage.output_tokens,
+        fin: respuesta.stop_reason,
+      }),
+    )
 
     if (respuesta.stop_reason === 'refusal') throw new ErrorIA('rechazo', 'El modelo no quiso responder este pedido.')
     if (respuesta.stop_reason === 'max_tokens') throw new ErrorIA('incompleta', 'La respuesta se cortó antes de terminar.')
@@ -272,7 +300,10 @@ function contenidoDe(pedido: PedidoIA): Anthropic.Beta.Messages.BetaContentBlock
   return bloques
 }
 
+const segundos = (inicio: number) => Math.round((Date.now() - inicio) / 100) / 10
+
 function traducirError(error: unknown): ErrorIA {
+  if (error instanceof Anthropic.APIConnectionTimeoutError) return new ErrorIA('tiempo', 'La IA tardó demasiado.')
   if (error instanceof Anthropic.RateLimitError) return new ErrorIA('limite', 'Demasiados pedidos seguidos.')
   if (error instanceof Anthropic.APIConnectionError) return new ErrorIA('sin-conexion', 'No se pudo conectar con la IA.')
   if (error instanceof Anthropic.APIError) return new ErrorIA('otro', `Error de la IA (${error.status}).`)
