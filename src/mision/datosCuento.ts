@@ -1,4 +1,4 @@
-import { PALABRA_EN, type Cuento, type PreguntaCuento } from '@/contenido'
+import { CUENTOS, PALABRA_EN, type Cuento, type PreguntaCuento } from '@/contenido'
 import tiempos from '@/voz/cuentos-tiempos.json'
 
 // Lógica del cuento, sin pantallas: en qué palabras se parte, cuál suena en cada momento y qué significa.
@@ -42,7 +42,15 @@ export const oracionDePalabra = (limites: readonly [number, number][], i: number
 
 /** El audio grabado del cuento y cuándo suena cada palabra (solo los preparados lo tienen). */
 export type AudioCuento = { archivo: string; palabras: [number, number][] }
-export const audioDeCuento = (id: string): AudioCuento | undefined => (tiempos as unknown as Record<string, AudioCuento>)[id]
+/**
+ * La grabación de un cuento preparado. Un cuento armado por la IA puede tener el mismo id que uno preparado
+ * (por ejemplo "cuento-present-simple") pero otro texto: la grabación solo va si el texto es el mismo.
+ */
+export function audioDeCuento(cuento: Pick<Cuento, 'id' | 'oraciones'>): AudioCuento | undefined {
+  const preparado = CUENTOS.find((c) => c.id === cuento.id)
+  const mismoTexto = preparado?.oraciones.map((o) => o.en).join('\n') === cuento.oraciones.map((o) => o.en).join('\n')
+  return mismoTexto ? (tiempos as unknown as Record<string, AudioCuento>)[cuento.id] : undefined
+}
 
 export const significado = (cuento: Pick<Cuento, 'glosario'>, palabra: string) => cuento.glosario.find((g) => g.en === palabra.toLowerCase())?.es
 

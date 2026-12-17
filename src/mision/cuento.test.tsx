@@ -9,9 +9,16 @@ import { audioDeCuento, esCorrecta, palabraEnElTiempo, partesDelCuento, signific
 const cuentoCan = CUENTOS.find((c) => c.tema === 'can')!
 
 describe('datos del cuento', () => {
+  it('un cuento armado por la IA con el mismo id que uno preparado no usa esa grabación', () => {
+    const preparado = CUENTOS.find((c) => c.id === 'cuento-present-simple')!
+    const otro = { ...preparado, oraciones: [{ en: 'Tom gets up at seven.', es: 'Tom se levanta a las siete.' }] }
+    expect(audioDeCuento(preparado)).toBeDefined()
+    expect(audioDeCuento(otro)).toBeUndefined()
+  })
+
   it('cada cuento preparado tiene su grabación, con un tiempo por palabra y en orden', () => {
     for (const c of CUENTOS) {
-      const audio = audioDeCuento(c.id)!
+      const audio = audioDeCuento(c)!
       const palabras = partesDelCuento(c.oraciones.map((o) => o.en))
         .flat()
         .filter((p) => p.palabra)

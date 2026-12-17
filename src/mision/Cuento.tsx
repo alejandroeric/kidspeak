@@ -26,7 +26,7 @@ type Props = {
 // palabra que suena resaltada; después, 5 preguntas de comprensión. No llama a la IA.
 export function EstacionCuento({ cuento, acento, idiomaKaty, reproducir, pararVoz, onSeguir }: Props) {
   const oraciones = cuento.oraciones.map((o) => o.en)
-  const lector = useLecturaCuento(oraciones, audioDeCuento(cuento.id), acento)
+  const lector = useLecturaCuento(oraciones, audioDeCuento(cuento), acento)
   const [velocidad, setVelocidad] = useState<Velocidad>('normal')
   const [castellano, setCastellano] = useState(false)
   const [elegida, setElegida] = useState<{ i: number; texto: string } | null>(null)
