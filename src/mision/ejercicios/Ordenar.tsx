@@ -78,7 +78,7 @@ export function Ordenar({ ejercicio, resuelto, onIntento }: Props) {
             else subir(i)
           }}
           // Empieza con lo que se ve escrito ("is acción"): así también lo encuentra quien maneja la compu con la voz.
-          aria-label={`${b.texto} ${estilo.nombre}: ${enOracion ? 'tocá para sacarlo de la oración' : 'tocá para ponerlo en la oración'}`}
+          aria-label={`${b.texto} ${estilo.nombre}, ${enOracion ? 'tocá para sacarlo de la oración' : 'tocá para ponerlo en la oración'}`}
           className={cn(
             'flex min-h-14 flex-col items-center justify-center rounded-xl border-[3px] px-4 py-1 text-tinta transition-transform duration-100 motion-reduce:transition-none',
             estilo.clase,
@@ -88,7 +88,7 @@ export function Ordenar({ ejercicio, resuelto, onIntento }: Props) {
         >
           <span lang="en" className="font-titulo text-xl leading-tight md:text-2xl">
             {b.texto}
-          </span>
+          </span>{' '}
           <span aria-hidden="true" className="text-xs font-semibold">
             {estilo.nombre}
           </span>

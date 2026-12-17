@@ -1,4 +1,4 @@
-# Cada push a main: lint, tests y build. Solo si todo pasa, publica en GitHub Pages.
+# Cada push a main: lint, tests, recorrido completo en el navegador y build. Solo si todo pasa, publica en GitHub Pages.
 name: Tests y publicación
 
 on:
@@ -28,6 +28,18 @@ jobs:
         run: npm run lint
       - name: Tests (sin red ni IA real)
         run: npm test
+      - name: Recorrido completo en el navegador (sin red ni IA real)
+        run: |
+          npx playwright install --with-deps chromium
+          npm run e2e
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: recorrido-fallido
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
       - name: Armar la app
         run: npm run build
         env:
