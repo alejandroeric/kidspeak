@@ -1,13 +1,19 @@
 import Anthropic from '@anthropic-ai/sdk'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { ProveedorAnthropic } from '../_shared/ia/proveedor.ts'
-import type { Dependencias } from '../_shared/unidad/armar.ts'
+import type { Dependencias, TipoTope } from '../_shared/unidad/armar.ts'
 
 // Lo que comparten las funciones del servidor (solo Deno): claves, usuario, caché y tope.
 // La lógica está en _shared/unidad, que se prueba con la IA falsa.
 
-/** Cargas de IA por usuario y por día. Se cambia con el secreto AI_TOPE_DIARIO. */
-const TOPE_DIARIO = Number(Deno.env.get('AI_TOPE_DIARIO') ?? 20)
+/**
+ * Topes de IA por usuario y por día (se cambian con los secretos AI_TOPE_TAREAS y AI_TOPE_AYUDAS).
+ * Tarea: leerla o cambiarle el nivel, unos US$0,30 cada una (hasta ~US$1 con reintento). Ayuda: menos de un centavo.
+ */
+const TOPES: Record<TipoTope, number> = {
+  tarea: Number(Deno.env.get('AI_TOPE_TAREAS') ?? 5),
+  ayuda: Number(Deno.env.get('AI_TOPE_AYUDAS') ?? 30),
+}
 
 // Solo la app publicada y el servidor local de desarrollo pueden llamar a las funciones.
 const ORIGENES = ['https://alejandroeric.github.io', 'http://localhost:5180', 'http://localhost:5173']
@@ -88,8 +94,8 @@ export function dependencias(usuarioId: string): Dependencias {
         await servidor.from('ai_cache').upsert({ clave: c, tipo, respuesta })
       },
     },
-    async sumarLlamada() {
-      const { data, error } = await servidor.rpc('sumar_llamada', { p_usuario: usuarioId, p_tope: TOPE_DIARIO })
+    async sumarLlamada(tipo) {
+      const { data, error } = await servidor.rpc('sumar_llamada', { p_usuario: usuarioId, p_tope: TOPES[tipo], p_tipo: tipo })
       return !error && data === true
     },
     hash: sha256,

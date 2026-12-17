@@ -35,7 +35,7 @@ export async function ayudaNueva(
   const clave = await deps.hash(`ayuda-nueva|v1|${JSON.stringify(pedido.ejercicio)}|${pedido.ayudasDadas.length}`)
   const guardada = await deps.cache.leer(clave)
   if (guardada) return { estado: 'lista', ayuda: guardada as AyudaNueva }
-  if (!(await deps.sumarLlamada())) return { estado: 'tope' }
+  if (!(await deps.sumarLlamada('ayuda'))) return { estado: 'tope' }
 
   // Sin la respuesta: solo la consigna, la traducción y lo que ya se le dijo.
   const e = pedido.ejercicio

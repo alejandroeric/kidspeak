@@ -32,19 +32,23 @@ function depsDePrueba(opciones: Opciones) {
   const ia = new ProveedorFalso({ respuestas: opciones.respuestas, fallarCon: opciones.fallar })
   const cache = new Map<string, unknown>()
   let llamadas = 0
+  const tipos: string[] = []
   const deps: Dependencias = {
     ia,
     cache: { leer: async (c) => cache.get(c) ?? null, guardar: async (c, _t, r) => void cache.set(c, r) },
-    sumarLlamada: async () => ++llamadas <= (opciones.tope ?? 20),
+    sumarLlamada: async (tipo) => {
+      tipos.push(tipo)
+      return ++llamadas <= (opciones.tope ?? 20)
+    },
     hash: async (t) => createHash('sha256').update(t).digest('hex'),
   }
-  return { ia, deps, cargas: () => llamadas }
+  return { ia, deps, cargas: () => llamadas, tipos }
 }
 
 function armar(opciones: Opciones = {}) {
-  const { ia, deps, cargas } = depsDePrueba(opciones)
+  const { ia, deps, cargas, tipos: topes } = depsDePrueba(opciones)
   const carga = { imagenesBase64: ['FOTO'], texto: `Tarea de ${APODO}: there is / there are`, apodo: APODO }
-  return { ia, cargas, correr: () => armarUnidad(carga, deps) }
+  return { ia, cargas, topes, correr: () => armarUnidad(carga, deps) }
 }
 
 const tipos = (pedidos: PedidoIA[]) => pedidos.map((p) => p.tipo)
@@ -79,12 +83,16 @@ describe('armarUnidad', () => {
   })
 
   it('repetir la misma carga no llama a la IA ni cuenta para el tope', async () => {
-    const { ia, correr, cargas } = armar({ respuestas: { 'leer-tarea': lectura('there-is'), 'armar-unidad': JSON.stringify(unidadThereIs()) } })
+    const { ia, correr, cargas, topes } = armar({
+      respuestas: { 'leer-tarea': lectura('there-is'), 'armar-unidad': JSON.stringify(unidadThereIs()) },
+    })
     const primera = await correr()
     const segunda = await correr()
     expect(segunda).toEqual(primera)
     expect(ia.pedidos).toHaveLength(2)
     expect(cargas()).toBe(1)
+    // Cuenta para el tope de tareas, no para el de ayudas.
+    expect(topes).toEqual(['tarea'])
   })
 
   it('al llegar al tope responde "tope" sin llamar a la IA', async () => {

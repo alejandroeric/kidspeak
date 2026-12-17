@@ -11,19 +11,25 @@ function deps(respuestas: string | string[], tope = 20) {
   const ia = new ProveedorFalso({ respuestas: { 'ayuda-nueva': respuestas } })
   const cache = new Map<string, unknown>()
   let llamadas = 0
+  const tipos: string[] = []
   const d: Dependencias = {
     ia,
     cache: { leer: async (c) => cache.get(c) ?? null, guardar: async (c, _t, r) => void cache.set(c, r) },
-    sumarLlamada: async () => ++llamadas <= tope,
+    sumarLlamada: async (tipo) => {
+      tipos.push(tipo)
+      return ++llamadas <= tope
+    },
     hash: async (t) => createHash('sha256').update(t).digest('hex'),
   }
-  return { ia, d }
+  return { ia, d, tipos }
 }
 
 describe('ayudaNueva', () => {
   it('devuelve una ayuda nueva sin mandarle la respuesta a la IA', async () => {
-    const { ia, d } = deps(JSON.stringify({ texto: 'Pensá en qué forma tiene el verbo cuando va justo después de can.' }))
+    const { ia, d, tipos } = deps(JSON.stringify({ texto: 'Pensá en qué forma tiene el verbo cuando va justo después de can.' }))
     const r = await ayudaNueva({ ejercicio, ayudasDadas: ['Mirá el ejemplo.'] }, d)
+    // Cuenta para su propio tope: pedir ayudas no gasta el cupo de las tareas.
+    expect(tipos).toEqual(['ayuda'])
     expect(r).toEqual({ estado: 'lista', ayuda: { texto: 'Pensá en qué forma tiene el verbo cuando va justo después de can.' } })
     const contexto = (ia.pedidos[0] as { contexto: string }).contexto
     expect(contexto).toMatch(/Mirá el ejemplo/)

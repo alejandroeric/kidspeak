@@ -15,6 +15,9 @@ import { controlarUnidad } from './controles.ts'
 //   5. Si el tema está preparado (los 6 escritos a mano), se usa ese contenido: no hace falta armar.
 //   6. Si no, la IA arma la unidad; el código la controla y, si falla, reintenta una vez con los problemas.
 
+/** Cada uno tiene su tope diario: las tareas (caras) y las ayudas nuevas (casi gratis). */
+export type TipoTope = 'tarea' | 'ayuda'
+
 export type Dependencias = {
   ia: ProveedorIA
   cache: {
@@ -22,7 +25,7 @@ export type Dependencias = {
     guardar: (clave: string, tipo: 'armar-unidad' | 'ayuda-nueva', respuesta: unknown) => Promise<void>
   }
   /** Suma una carga del día; false si ya se llegó al tope. */
-  sumarLlamada: () => Promise<boolean>
+  sumarLlamada: (tipo: TipoTope) => Promise<boolean>
   /** SHA-256 en hexadecimal. */
   hash: (texto: string) => Promise<string>
 }
@@ -135,7 +138,7 @@ export async function armarUnidad(carga: Carga, deps: Dependencias, mapa: TemaMa
   const guardada = await deps.cache.leer(claveArmado)
   if (guardada) return guardada as UnidadArmada
 
-  if (!(await deps.sumarLlamada())) return { estado: 'tope' }
+  if (!(await deps.sumarLlamada('tarea'))) return { estado: 'tope' }
 
   try {
     // 4. Leer la tarea.
@@ -215,7 +218,7 @@ export async function rearmarConNivel(r: Rearmado, deps: Dependencias, mapa: Tem
   const guardada = await deps.cache.leer(clave)
   if (guardada) return { ...(guardada as UnidadArmada), claveCache: r.claveCache }
 
-  if (!(await deps.sumarLlamada())) return { estado: 'tope' }
+  if (!(await deps.sumarLlamada('tarea'))) return { estado: 'tope' }
 
   try {
     const unidad = await armarDelTema(deps.ia, mapa, temaMapa, r.nivel, {
