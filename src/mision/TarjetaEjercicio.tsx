@@ -17,6 +17,7 @@ import type { Velocidad } from './useVoz'
 import { opcionesDeCompletar, oracionCompleta, temaAnteriorPreparado, temaPorId, type ResultadoEjercicio } from './mision'
 import type { ErrorAnotado } from '@/katy/ayudasQueSirven'
 import { useKaty } from '@/katy/contextoKaty'
+import { useLogros } from '@/stickers/contextoLogros'
 import {
   ayudaDe,
   CLIP_DE_ESCALON,
@@ -92,6 +93,9 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
 
   const banco = useBanco()
   const katy = useKaty()
+  const logros = useLogros()
+  /** Tocó "¿No entendí?" en este ejercicio. */
+  const pidioAyuda = useRef(false)
   const fuentes = { tema: banco.temas.find((t) => t.id === ejercicio.tema), estrategias: banco.estrategias, ejercicios: banco.ejercicios }
   const errorAnotado: ErrorAnotado = tipoError ?? 'general'
 
@@ -195,6 +199,7 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
 
   /** La primera vez deja la pista; siempre abre "¿Qué parte no entendiste?". */
   function noEntendi() {
+    pidioAyuda.current = true
     setEmocion('confundida')
     setPanelAbierto(true)
     if (!pistaVisible) {
@@ -203,8 +208,12 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
     } else reproducir(clipsTurnados('que-parte', idiomaKaty))
   }
 
-  const terminar = (resueltoFinal: boolean) =>
+  // El sticker de preguntar se festeja al terminar el ejercicio, no en medio de la ayuda.
+  const terminar = (resueltoFinal: boolean) => {
+    logros.practicar()
+    if (pidioAyuda.current) logros.lograr('pregunto')
     onTerminado({ aciertoPrimerIntento: resueltoFinal && errores === 0, pistasUsadas, resuelto: resueltoFinal }, Math.max(1, intentos))
+  }
 
   let aviso = ''
   if (resuelto) aviso = errores === 0 ? '¡Bien! Te salió a la primera.' : '¡Bien! Lo lograste.'

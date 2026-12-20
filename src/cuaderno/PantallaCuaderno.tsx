@@ -12,6 +12,7 @@ import { clipsDeFestejo, clipsTurnados, CONSIGNA_KATY } from '@/voz/catalogo'
 import { DecirFrase } from '@/pronunciacion/DecirFrase'
 import { practicaDelCuaderno } from '@/pronunciacion/practicas'
 import { useDisponibilidad } from '@/pronunciacion/useEscucha'
+import { useLogros } from '@/stickers/contextoLogros'
 import { repasar, repasarCon, type ItemCuaderno } from './cuaderno'
 
 type Props = {
@@ -82,10 +83,13 @@ export function PantallaCuaderno({ preferencias, ejercicios, paraDecir = [], pen
     pasar()
   }
 
+  const logros = useLogros()
   function pasar() {
     setHechos(hechos + 1)
-    if (seAcabo || n === total - 1) setTerminado(true)
-    else setN(n + 1)
+    if (seAcabo || n === total - 1) {
+      setTerminado(true)
+      logros.lograr('cuaderno-al-dia')
+    } else setN(n + 1)
   }
 
   return (

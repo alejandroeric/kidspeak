@@ -3316,5 +3316,75 @@
     "archivos": {
       "en": "audio/ingles/en/how.mp3"
     }
+  },
+  "day-1-you-started-your-adventure": {
+    "momento": "sticker",
+    "en": "Day 1! You started your adventure!",
+    "archivos": {
+      "en": "audio/ingles/en/day-1-you-started-your-adventure.mp3"
+    }
+  },
+  "15-days-practicing": {
+    "momento": "sticker",
+    "en": "15 days practicing!",
+    "archivos": {
+      "en": "audio/ingles/en/15-days-practicing.mp3"
+    }
+  },
+  "hello-yes-english-mastered": {
+    "momento": "sticker",
+    "en": "Hello! Yes! English mastered!",
+    "archivos": {
+      "en": "audio/ingles/en/hello-yes-english-mastered.mp3"
+    }
+  },
+  "i-can-speak-english": {
+    "momento": "sticker",
+    "en": "I can speak English!",
+    "archivos": {
+      "en": "audio/ingles/en/i-can-speak-english.mp3"
+    }
+  },
+  "you-read-a-story-in-english": {
+    "momento": "sticker",
+    "en": "You read a story in English!",
+    "archivos": {
+      "en": "audio/ingles/en/you-read-a-story-in-english.mp3"
+    }
+  },
+  "you-reviewed-everything": {
+    "momento": "sticker",
+    "en": "You reviewed everything!",
+    "archivos": {
+      "en": "audio/ingles/en/you-reviewed-everything.mp3"
+    }
+  },
+  "asking-is-brave": {
+    "momento": "sticker",
+    "en": "Asking is brave!",
+    "archivos": {
+      "en": "audio/ingles/en/asking-is-brave.mp3"
+    }
+  },
+  "i-dared-to-speak": {
+    "momento": "sticker",
+    "en": "I dared to speak!",
+    "archivos": {
+      "en": "audio/ingles/en/i-dared-to-speak.mp3"
+    }
+  },
+  "my-first-tongue-twister": {
+    "momento": "sticker",
+    "en": "My first tongue twister!",
+    "archivos": {
+      "en": "audio/ingles/en/my-first-tongue-twister.mp3"
+    }
+  },
+  "without-stumbling": {
+    "momento": "sticker",
+    "en": "Without stumbling!",
+    "archivos": {
+      "en": "audio/ingles/en/without-stumbling.mp3"
+    }
   }
 }

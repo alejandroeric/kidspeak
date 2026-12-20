@@ -3,6 +3,7 @@ import { useEffect, useEffectEvent, useState, type ReactNode } from 'react'
 import { Katy } from '@/components/katy/Katy'
 import { Button } from '@/components/ui/button'
 import { BotonAudio } from '@/mision/BotonAudio'
+import { useLogros } from '@/stickers/contextoLogros'
 import type { useVoz } from '@/mision/useVoz'
 import { clipIngles, type Clip } from '@/voz/catalogo'
 import { clipsExplicacion } from '@/voz/idiomas'
@@ -72,7 +73,11 @@ export function DecirFrase({ practica, frase, voz, reconoce, contador, textoSegu
   })
   useEffect(() => alCambiar(), [estado])
 
+  const logros = useLogros()
   function seguir(costo: boolean) {
+    logros.practicar()
+    if (grabada) logros.lograr('grabacion')
+    if (practica.tipo === 'trabalenguas' && !costo) logros.lograr('trabalenguas')
     voz.parar()
     onResultado(costo)
   }

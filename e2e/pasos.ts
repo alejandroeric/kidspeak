@@ -42,3 +42,18 @@ export async function crearPerfil(page: Page) {
   await page.getByLabel('Fecha de nacimiento').fill('2017-05-10')
   await page.getByRole('button', { name: 'Crear perfil' }).click()
 }
+
+/** Si Katy está festejando stickers nuevos, los pega en el álbum uno por uno. Devuelve cuáles eran (su id). */
+export async function pegarStickers(page: Page): Promise<string[]> {
+  const pegados: string[] = []
+  const festejo = page.getByRole('dialog', { name: '¡Ganaste un sticker!' })
+  while (await festejo.isVisible()) {
+    const src = (await festejo.getByRole('img').last().getAttribute('src')) ?? ''
+    const id = src.match(/stickers\/(.+)\.webp$/)![1]
+    pegados.push(id)
+    await festejo.getByRole('button', { name: /^Pegarlo/ }).click()
+    // Espera a que cambie el sticker o se cierre el festejo.
+    await expect(festejo.locator(`img[src$="/${id}.webp"]`)).toHaveCount(0)
+  }
+  return pegados
+}

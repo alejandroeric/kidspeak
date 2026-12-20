@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { unidadDePrueba } from '../supabase/functions/_shared/unidad/deprueba.ts'
-import { crearPerfil, revisarAccesibilidad } from './pasos.ts'
+import { crearPerfil, pegarStickers, revisarAccesibilidad } from './pasos.ts'
 import { prepararSupabase } from './supabaseFalso.ts'
 
 // "Practicá cómo suena" con un micrófono simulado por el navegador (pita una vez por segundo):
@@ -40,6 +40,8 @@ test('se graba, compara y lo que no le salió vuelve en el cuaderno', async ({ p
   await expect(escucharme).toHaveAttribute('data-sonando', 'false', { timeout: 10_000 })
 
   await page.getByRole('button', { name: 'No me salió' }).click()
+  // Su primer día y su primera grabación: dos stickers (aunque no le haya salido).
+  expect(await pegarStickers(page)).toEqual(['sticker_dia1', 'sticker_microfono'])
   await expect(page.getByText(/Guardé en tu cuaderno/)).toContainText('She sees six shiny shells.')
 
   // Al día siguiente, el cuaderno se lo hace decir.
@@ -54,4 +56,6 @@ test('se graba, compara y lo que no le salió vuelve en el cuaderno', async ({ p
   await page.screenshot({ path: info.outputPath('cuaderno.png'), fullPage: true })
   await page.getByRole('button', { name: 'Me salió bien' }).click()
   await expect(page.getByRole('heading', { name: '¡Listo por hoy!' })).toBeVisible()
+  // Le salió el trabalenguas y repasó todo.
+  expect(await pegarStickers(page)).toEqual(['trabalenguas_primer', 'sticker_repaso'])
 })

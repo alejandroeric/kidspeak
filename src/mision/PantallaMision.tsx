@@ -9,6 +9,7 @@ import type { EstacionConEjercicios, Intento } from '@/storage/repositorioIntent
 import { Explora, Mira, VolveATuTarea } from './Estaciones'
 import { ContextoBanco } from './contextoBanco'
 import { EstacionCuento } from './Cuento'
+import { useLogros } from '@/stickers/contextoLogros'
 import { agregarRepasoSiHaceFalta, esTemaPreparado, temaPorId, type Mision, type ResultadoEjercicio } from './mision'
 import { TarjetaEjercicio } from './TarjetaEjercicio'
 import { useVoz } from './useVoz'
@@ -32,6 +33,7 @@ type Props = {
 export function PantallaMision({ perfilId, preferencias, inicial, onIntento, onTerminar, onSalir, terminada = false }: Props) {
   const [mision, setMision] = useState<Mision>(inicial)
   // Libre: todas las estaciones se pueden abrir y "Seguir" pasa a la siguiente. Solo en un tema ya terminado.
+  const logros = useLogros()
   const [libre, setLibre] = useState(terminada)
   const [actual, setActual] = useState(0)
   const [viendo, setViendo] = useState(0)
@@ -88,6 +90,8 @@ export function PantallaMision({ perfilId, preferencias, inicial, onIntento, onT
       setEjercicio(ejercicio + 1)
       return
     }
+    // Probá sola entera a la primera y sin pistas: tema dominado.
+    if (estacion.tipo === 'proba' && deEstaEstacion.every((r) => r.aciertoPrimerIntento && r.pistasUsadas === 0)) logros.lograr('tema-dominado')
     // Fin de la estación. Si "Practicá con ayuda" costó, se suma un repaso del tema anterior (no al repasar un tema terminado).
     const nueva = estacion.tipo === 'practica' && !libre ? agregarRepasoSiHaceFalta(mision, deEstaEstacion) : mision
     setMision(nueva)
@@ -155,11 +159,7 @@ export function PantallaMision({ perfilId, preferencias, inicial, onIntento, onT
       )}
 
       {/* La hoja de la estación: su ilustración arriba y el trabajo abajo, sobre papel claro. */}
-      <div
-        ref={hoja}
-        tabIndex={-1}
-        className="mt-2 overflow-hidden rounded-[1.75rem] marco-dorado outline-none"
-      >
+      <div ref={hoja} tabIndex={-1} className="mt-2 overflow-hidden rounded-[1.75rem] marco-dorado outline-none">
         <img
           src={`${import.meta.env.BASE_URL}img/estaciones/${estacion.tipo}.webp`}
           alt=""
@@ -200,7 +200,11 @@ export function PantallaMision({ perfilId, preferencias, inicial, onIntento, onT
               idiomaKaty={preferencias.idiomaKaty}
               reproducir={reproducir}
               pararVoz={parar}
-              onSeguir={seguir}
+              onSeguir={() => {
+                logros.practicar()
+                logros.lograr('cuento')
+                seguir()
+              }}
             />
           )}
           {estacion.tipo === 'tarea' && <VolveATuTarea tema={mision.tema} practicados={practicados} onTerminar={() => onTerminar(mision.tema.id)} />}

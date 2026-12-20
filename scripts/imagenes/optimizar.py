@@ -3,6 +3,7 @@
 Se corre a mano cuando cambia o se suma un dibujo:  python scripts/imagenes/optimizar.py
 Solo copia lo que está en la lista: nunca imágenes con datos personales.
 """
+import re
 from pathlib import Path
 
 from PIL import Image, ImageChops
@@ -41,6 +42,10 @@ LISTA = [
         ("escenario", "can"), ("living", "preposiciones"), ("granja", "plurales"),
     ]],
 ]
+
+# Los stickers del álbum: los que nombra el catálogo de la app (src/stickers/catalogo.ts).
+CATALOGO = (RAIZ / "src" / "stickers" / "catalogo.ts").read_text(encoding="utf-8")
+STICKERS = [(f"katy stickers/{i}.png", f"stickers/{i}.webp", 360) for i in re.findall(r"id: '([^']+)'", CATALOGO)]
 
 # Como LISTA, pero a estos dibujos les quedó fondo o borde magenta: se limpian y, los grupos, se recortan.
 LISTA_CON_MAGENTA = [
@@ -88,8 +93,8 @@ def limpiar_magenta(imagen: Image.Image) -> Image.Image:
 
 
 def es_fondo_magenta(imagen: Image.Image) -> bool:
-    """Sin transparencia y con la esquina magenta."""
-    if imagen.mode == "RGBA":
+    """Con la esquina magenta (opaca o semitransparente): si es totalmente transparente, no."""
+    if imagen.mode == "RGBA" and imagen.getpixel((2, 2))[3] == 0:
         return False
     r, g, b = imagen.convert("RGB").getpixel((2, 2))
     return min(r, b) - g > MAGENTA_HASTA
@@ -97,14 +102,14 @@ def es_fondo_magenta(imagen: Image.Image) -> bool:
 
 def main() -> None:
     total = 0
-    for origen, destino, ancho in [*LISTA, *LISTA_CON_MAGENTA]:
+    for origen, destino, ancho in [*LISTA, *LISTA_CON_MAGENTA, *STICKERS]:
         imagen = Image.open(ORIGEN / origen)
         if (origen, destino, ancho) in LISTA_CON_MAGENTA:
             imagen = limpiar_magenta(imagen)
             if "grupo" in destino:
                 imagen = imagen.crop(imagen.getchannel("A").point(lambda a: 255 if a > 40 else 0).getbbox())
         elif es_fondo_magenta(imagen):
-            imagen = sin_fondo_magenta(imagen)
+            imagen = limpiar_magenta(imagen) if imagen.mode == "RGBA" else sin_fondo_magenta(imagen)
         if imagen.width > ancho:
             imagen = imagen.resize((ancho, round(imagen.height * ancho / imagen.width)), Image.LANCZOS)
         salida = DESTINO / destino

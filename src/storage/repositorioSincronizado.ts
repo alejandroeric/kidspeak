@@ -2,7 +2,7 @@ import type { ResultadoSync } from './repositorioPerfiles'
 import { abrirBaseLocal, type EsquemaLocal } from './baseLocal'
 
 // Datos de un perfil que se guardan primero en la compu y después se suben (el cuaderno de repaso,
-// las ayudas que le sirven a Katy). Igual que los perfiles: la nube es la fuente de verdad, la compu
+// las ayudas que le sirven a Katy, los stickers y los días practicados). Igual que los perfiles: la nube es la fuente de verdad, la compu
 // guarda una copia y una cola de cambios para andar sin internet, y gana el cambio más reciente.
 
 export type ItemSincronizado = { id: string; perfilId: string; actualizadoEn: string }
@@ -20,7 +20,7 @@ export interface RepositorioSincronizado<T extends ItemSincronizado> {
 }
 
 /** Los pares de almacenes (copia y cola) que hay en la base local. */
-type Almacenes = { cuaderno: 'cuadernoPendientes'; ayudas: 'ayudasPendientes' }
+type Almacenes = { cuaderno: 'cuadernoPendientes'; ayudas: 'ayudasPendientes'; stickers: 'stickersPendientes'; dias: 'diasPendientes' }
 
 const masNuevo = (a: ItemSincronizado, b: ItemSincronizado) => Date.parse(a.actualizadoEn) > Date.parse(b.actualizadoEn)
 

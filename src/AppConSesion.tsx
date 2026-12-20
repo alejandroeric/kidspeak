@@ -1,5 +1,5 @@
 import { MotionConfig } from 'motion/react'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { BotonActualizar } from '@/version/BotonActualizar'
 import { useVersionNueva } from '@/version/version'
 import { salir } from '@/auth/acciones'
@@ -38,7 +38,19 @@ import { anotarQueSirvio, ayudaPreferida, type AyudaQueSirve } from '@/katy/ayud
 import { ContextoKaty, type ServicioKaty } from '@/katy/contextoKaty'
 import { arrancar } from '@/auth/arranque'
 import { crearPedirAyudaNueva } from '@/katy/servicioAyuda'
-import { crearFuenteAyudasSupabase, crearFuenteCuadernoSupabase, crearFuenteIntentosSupabase, crearFuenteSupabase } from '@/storage/fuenteSupabase'
+import {
+  crearFuenteAyudasSupabase,
+  crearFuenteCuadernoSupabase,
+  crearFuenteDiasSupabase,
+  crearFuenteIntentosSupabase,
+  crearFuenteStickersSupabase,
+  crearFuenteSupabase,
+} from '@/storage/fuenteSupabase'
+import { Album } from '@/stickers/Album'
+import type { Logro } from '@/stickers/catalogo'
+import { ContextoLogros, type ServicioLogros } from '@/stickers/contextoLogros'
+import { Festejo } from '@/stickers/Festejo'
+import { anotarDia, ganar, type DiaPracticado, type StickerGanado } from '@/stickers/logros'
 import { crearRepositorioSincronizado } from '@/storage/repositorioSincronizado'
 import { crearRepositorioCuaderno } from '@/storage/repositorioCuaderno'
 import { crearRepositorioIntentos, type Intento } from '@/storage/repositorioIntentos'
@@ -46,7 +58,7 @@ import { crearRepositorioPerfiles } from '@/storage/repositorioPerfiles'
 import { crearServicioUnidades, type ServicioUnidades, type UnidadGuardada } from '@/unidades/servicio'
 
 type Acceso = 'verificando' | 'si' | 'no'
-type Vista = 'alumna' | 'candado' | 'adulto' | 'cargar' | 'cuaderno' | 'como-funciona' | 'pronunciar'
+type Vista = 'alumna' | 'candado' | 'adulto' | 'cargar' | 'cuaderno' | 'como-funciona' | 'pronunciar' | 'album'
 
 const claveMiembro = (id: string) => `kidspeak-miembro-${id}`
 
@@ -74,6 +86,18 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
     () => crearRepositorioSincronizado(usuarioId, crearFuenteAyudasSupabase(supabase), 'ayudas', 'ayudasPendientes'),
     [usuarioId],
   )
+  const repoStickers = useMemo(
+    () => crearRepositorioSincronizado(usuarioId, crearFuenteStickersSupabase(supabase), 'stickers', 'stickersPendientes'),
+    [usuarioId],
+  )
+  const repoDias = useMemo(() => crearRepositorioSincronizado(usuarioId, crearFuenteDiasSupabase(supabase), 'dias', 'diasPendientes'), [usuarioId])
+  /** Stickers ganados y días practicados del perfil. Las referencias están siempre al día, aunque dos logros lleguen juntos. */
+  const [stickers, setStickers] = useState<StickerGanado[]>([])
+  const [dias, setDias] = useState<DiaPracticado[]>([])
+  const stickersAlDia = useRef<StickerGanado[]>([])
+  const diasAlDia = useRef<DiaPracticado[]>([])
+  /** Los stickers recién ganados que todavía no se festejaron, en orden. */
+  const [festejos, setFestejos] = useState<string[]>([])
   const [acceso, setAcceso] = useState<Acceso>('verificando')
   const [perfil, setPerfil] = useState<Perfil | null | undefined>(undefined)
   const [nube, setNube] = useState<EstadoNube>('sincronizando')
@@ -100,19 +124,26 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
     const ri = await repoIntentos.sincronizar()
     const rc = await repoCuaderno.sincronizar()
     const ra = await repoAyudas.sincronizar()
+    const rs = await repoStickers.sincronizar()
+    const rd = await repoDias.sincronizar()
     const p = await repo.obtener()
     setPerfil(p)
     if (p) {
       setCuaderno(await repoCuaderno.obtener(p.id))
       setAyudas(await repoAyudas.obtener(p.id))
+      setStickers((stickersAlDia.current = await repoStickers.obtener(p.id)))
+      setDias((diasAlDia.current = await repoDias.obtener(p.id)))
     }
     const pendientes =
       (await repo.cantidadPendientes()) +
       (await repoIntentos.cantidadPendientes()) +
       (await repoCuaderno.cantidadPendientes()) +
-      (await repoAyudas.cantidadPendientes())
-    setNube(r === 'ok' && ri === 'ok' && rc === 'ok' && ra === 'ok' && pendientes === 0 ? 'guardado' : 'sin-conexion')
-  }, [repo, repoIntentos, repoCuaderno, repoAyudas])
+      (await repoAyudas.cantidadPendientes()) +
+      (await repoStickers.cantidadPendientes()) +
+      (await repoDias.cantidadPendientes())
+    const todoOk = [r, ri, rc, ra, rs, rd].every((x) => x === 'ok')
+    setNube(todoOk && pendientes === 0 ? 'guardado' : 'sin-conexion')
+  }, [repo, repoIntentos, repoCuaderno, repoAyudas, repoStickers, repoDias])
 
   useEffect(() => {
     let vigente = true
@@ -126,6 +157,8 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
           setPerfil(local)
           setCuaderno(await repoCuaderno.obtener(local.id))
           setAyudas(await repoAyudas.obtener(local.id))
+          setStickers((stickersAlDia.current = await repoStickers.obtener(local.id)))
+          setDias((diasAlDia.current = await repoDias.obtener(local.id)))
         }
       },
       negar: () => setAcceso('no'),
@@ -138,7 +171,7 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
       vigente = false
       window.removeEventListener('online', alVolver)
     }
-  }, [usuarioId, repo, repoCuaderno, repoAyudas, sincronizar])
+  }, [usuarioId, repo, repoCuaderno, repoAyudas, repoStickers, repoDias, sincronizar])
 
   // Preferencias que afectan a toda la app.
   const letraGrande = perfil?.preferencias.letraGrande ?? false
@@ -220,6 +253,27 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
       void repoAyudas.guardar([cambio]).then(() => sincronizar())
     },
     pedirAyudaNueva,
+  }
+
+  // Stickers: el código decide si un logro da un sticker nuevo; se guarda en la compu primero y se festeja.
+  function lograr(logro: Logro) {
+    if (!perfil) return
+    const nuevos = ganar(logro, stickersAlDia.current, perfil.id, { diasPracticados: diasAlDia.current.length })
+    if (nuevos.length === 0) return
+    setStickers((stickersAlDia.current = [...stickersAlDia.current, ...nuevos]))
+    setFestejos((antes) => [...antes, ...nuevos.map((n) => n.sticker)])
+    void repoStickers.guardar(nuevos).then(() => sincronizar())
+  }
+  const servicioLogros: ServicioLogros = {
+    lograr,
+    practicar() {
+      if (!perfil) return
+      const hoy = anotarDia(diasAlDia.current, perfil.id)
+      if (!hoy) return
+      setDias((diasAlDia.current = [...diasAlDia.current, hoy]))
+      void repoDias.guardar([hoy]).then(() => sincronizar())
+      lograr('dias')
+    },
   }
 
   /** Guarda en el cuaderno (en la compu primero) y lo deja al día en pantalla. */
@@ -318,8 +372,11 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
           terminada={temasHechos.includes(mision.mision.tema.id)}
           onIntento={(i, e) => void registrarIntento(i, e)}
           onTerminar={(t) => {
+            // Rehacer un tema ya terminado no da otro sticker de Misión.
+            const primeraVez = !temasHechos.includes(t)
             marcarTemaHecho(perfil.id, t)
             setMision(null)
+            if (primeraVez) lograr('mision')
           }}
           onSalir={() => setMision(null)}
         />
@@ -362,10 +419,20 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
             return r
           }}
           onLista={(u) => {
+            lograr('primera-tarea')
             void cargarUnidades(perfil.id)
             abrirMision(misionDe(u), u.unidadId)
           }}
           onElegirPreparado={(t) => abrirMision(armarMision(t), t)}
+          onVolver={() => setVista('alumna')}
+        />
+      )
+    if (vista === 'album')
+      return (
+        <Album
+          ganados={stickers.map((s) => s.sticker)}
+          diasPracticados={dias.length}
+          preferencias={perfil.preferencias}
           onVolver={() => setVista('alumna')}
         />
       )
@@ -390,16 +457,29 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
         paraRepasarHoy={cuaderno.some((i) => !i.aprendido) ? tocanHoy(cuaderno).length : null}
         onRepasar={abrirCuaderno}
         onPronunciar={() => setVista('pronunciar')}
+        stickersGanados={stickers.length}
+        onAlbum={() => setVista('album')}
       />
     )
   })()
 
   // El aviso de versión nueva solo en el inicio y en el modo adulto: nunca en medio de una Misión, un repaso o una carga.
-  const puedeActualizar = !mision && (vista === 'alumna' || vista === 'adulto' || vista === 'como-funciona')
+  const puedeActualizar = !mision && (vista === 'alumna' || vista === 'adulto' || vista === 'como-funciona' || vista === 'album')
 
   return (
     <MotionConfig reducedMotion={perfil?.preferencias.bajoEstimulo ? 'always' : 'user'}>
-      <ContextoKaty.Provider value={servicioKaty}>{contenido}</ContextoKaty.Provider>
+      <ContextoKaty.Provider value={servicioKaty}>
+        <ContextoLogros.Provider value={servicioLogros}>{contenido}</ContextoLogros.Provider>
+      </ContextoKaty.Provider>
+      {festejos.length > 0 && perfil && (
+        <Festejo
+          key={festejos[0]}
+          sticker={festejos[0]}
+          quedan={festejos.length - 1}
+          preferencias={perfil.preferencias}
+          onPegar={() => setFestejos((antes) => antes.slice(1))}
+        />
+      )}
       {versionNueva && puedeActualizar && <BotonActualizar />}
     </MotionConfig>
   )

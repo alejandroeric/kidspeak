@@ -1,4 +1,4 @@
-import { BookOpen, Camera, Check, Cloud, CloudOff, Info, LoaderCircle, Mic, Settings } from 'lucide-react'
+import { BookOpen, Camera, Check, Cloud, CloudOff, Info, LoaderCircle, Mic, Settings, Sticker } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { amigoDelTema } from '@/components/amigos/amigoDelTema'
 import { Katy } from '@/components/katy/Katy'
@@ -33,6 +33,9 @@ type Props = {
   onRepasar: () => void
   /** "Practicá cómo suena". */
   onPronunciar: () => void
+  /** "Mi álbum de stickers": cuántos ganó. */
+  stickersGanados: number
+  onAlbum: () => void
 }
 
 export type MiTema = { id: string; tema: string; titulo: string; nombreEs: string }
@@ -100,6 +103,8 @@ export function Inicio({
   paraRepasarHoy,
   onRepasar,
   onPronunciar,
+  stickersGanados,
+  onAlbum,
 }: Props) {
   const Icono = estadoNube === 'guardado' ? Cloud : estadoNube === 'sincronizando' ? LoaderCircle : CloudOff
   return (
@@ -164,6 +169,21 @@ export function Inicio({
           </Button>
         </section>
 
+        <section aria-labelledby="mi-album" className="flex flex-col gap-2 rounded-3xl border-2 border-oro-luz/50 bg-noche/30 p-4">
+          <h2 id="mi-album" className="flex items-center gap-2 text-2xl">
+            <Sticker aria-hidden="true" className="size-6" />
+            Mi álbum de stickers
+          </h2>
+          <p className="text-lg">
+            {stickersGanados === 0
+              ? 'Practicando ganás stickers de Katy. ¡Mirá cuáles hay!'
+              : `Tenés ${stickersGanados} ${stickersGanados === 1 ? 'sticker' : 'stickers'}.`}
+          </p>
+          <Button variant="outline" onClick={onAlbum} className="self-start">
+            Ver mi álbum
+          </Button>
+        </section>
+
         {misTemas.length > 0 && (
           <section aria-labelledby="mis-temas" className="flex flex-col gap-3">
             <h2 id="mis-temas" className="text-2xl">
@@ -172,7 +192,13 @@ export function Inicio({
             <ul className="grid gap-4 sm:grid-cols-2">
               {misTemas.map((t) => (
                 <li key={t.id}>
-                  <TarjetaTema id={t.tema} titulo={t.titulo} nombreEs={t.nombreEs} hecho={temasHechos.includes(t.tema)} onClick={() => onElegirMiTema(t.id)} />
+                  <TarjetaTema
+                    id={t.tema}
+                    titulo={t.titulo}
+                    nombreEs={t.nombreEs}
+                    hecho={temasHechos.includes(t.tema)}
+                    onClick={() => onElegirMiTema(t.id)}
+                  />
                 </li>
               ))}
             </ul>

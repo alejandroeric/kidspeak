@@ -6,6 +6,7 @@ import { idDe, type ItemCuaderno } from '@/cuaderno/cuaderno'
 import type { FuenteCuaderno } from './repositorioCuaderno'
 import type { Fuente } from './repositorioSincronizado'
 import { idDeAyuda, type AyudaQueSirve } from '@/katy/ayudasQueSirven'
+import { idDeDia, idDeSticker, type DiaPracticado, type StickerGanado } from '@/stickers/logros'
 
 // Traduce entre la tabla kidspeak.perfiles (snake_case) y el Perfil de la app.
 
@@ -199,6 +200,56 @@ export function crearFuenteAyudasSupabase(cliente: SupabaseClient<any, any, any>
     },
     async subir(items) {
       const { error } = await cliente.from('ayudas_que_sirven').upsert(items.map(ayudaAFila), { onConflict: 'perfil_id,tema,tipo_error,escalon' })
+      if (error) throw error
+    },
+  }
+}
+
+// ---------- Stickers ganados y días practicados (kidspeak.stickers, kidspeak.dias_practicados) ----------
+// Solo se agregan filas: si ya estaba (otra compu lo subió antes), se saltea.
+
+type FilaSticker = { perfil_id: string; sticker: string; actualizado_en: string }
+type FilaDia = { perfil_id: string; dia: string; actualizado_en: string }
+
+export const filaASticker = (f: FilaSticker): StickerGanado => ({
+  id: idDeSticker(f.perfil_id, f.sticker),
+  perfilId: f.perfil_id,
+  sticker: f.sticker,
+  actualizadoEn: new Date(f.actualizado_en).toISOString(),
+})
+export const stickerAFila = (s: StickerGanado): FilaSticker => ({ perfil_id: s.perfilId, sticker: s.sticker, actualizado_en: s.actualizadoEn })
+
+export const filaADia = (f: FilaDia): DiaPracticado => ({
+  id: idDeDia(f.perfil_id, f.dia),
+  perfilId: f.perfil_id,
+  dia: f.dia,
+  actualizadoEn: new Date(f.actualizado_en).toISOString(),
+})
+export const diaAFila = (d: DiaPracticado): FilaDia => ({ perfil_id: d.perfilId, dia: d.dia, actualizado_en: d.actualizadoEn })
+
+export function crearFuenteStickersSupabase(cliente: SupabaseClient<any, any, any>): Fuente<StickerGanado> {
+  return {
+    async traer() {
+      const { data, error } = await cliente.from('stickers').select('perfil_id, sticker, actualizado_en')
+      if (error) throw error
+      return (data as FilaSticker[]).map(filaASticker)
+    },
+    async subir(items) {
+      const { error } = await cliente.from('stickers').upsert(items.map(stickerAFila), { onConflict: 'perfil_id,sticker', ignoreDuplicates: true })
+      if (error) throw error
+    },
+  }
+}
+
+export function crearFuenteDiasSupabase(cliente: SupabaseClient<any, any, any>): Fuente<DiaPracticado> {
+  return {
+    async traer() {
+      const { data, error } = await cliente.from('dias_practicados').select('perfil_id, dia, actualizado_en')
+      if (error) throw error
+      return (data as FilaDia[]).map(filaADia)
+    },
+    async subir(items) {
+      const { error } = await cliente.from('dias_practicados').upsert(items.map(diaAFila), { onConflict: 'perfil_id,dia', ignoreDuplicates: true })
       if (error) throw error
     },
   }

@@ -361,6 +361,30 @@ Tablas en Supabase (todas con RLS por usuario) y su espejo local:
   de uso.
 - Aceptación: CI en verde, app publicada funcionando en la notebook de la alumna y en un celular.
 
+### Etapa 10 — Álbum de stickers (plan, sin empezar)
+
+Decidido el 2026-12-20: el sticker aparece al ganarlo (Katy festeja) y queda en un álbum que se abre
+desde el inicio; se guarda en la nube; los que faltan se ven como silueta gris con la pista en
+castellano; los que tienen texto en inglés llevan la traducción debajo, en chico.
+
+- Reglas: nunca se pierde un sticker ni hay rachas; los días cuentan en total, no seguidos. El
+  código decide cuándo se gana cada uno; la IA no interviene.
+- Logros de una sola vez: primer día (`sticker_dia1`), 7, 15 y 30 días practicados, primera tarea
+  cargada (`sticker2_tarea`), primera Misión (`mision_lograda4`), primer cuento leído
+  (`sticker_cuento`), cuaderno al día (`sticker_repaso`), primera vez que toca "¿No entendí?"
+  (`sticker_preguntar`) y primera grabación (`sticker_microfono`).
+- Logros que se repiten: cada Misión terminada, cada tema dominado (Probá sola sin errores) y cada
+  trabalenguas que le salió. Cada vez se gana el siguiente sticker de su grupo, hasta completarlo.
+- No se usan: `7dias_practicando1` ("¡Racha de 7!"), `7dias_practicando4` ("¡No paraste!"),
+  `30dias_practicando1` ("¡Racha de 30!"), `mision_lograda3` ("¡Nivel 1 superado!") y
+  `eng_tema_dominado5` ("¡Nivel superado!"): hablan de rachas o niveles que la app no tiene.
+- 10a — Datos: migración 008 con las tablas `stickers` (perfil, sticker, cuándo) y
+  `dias_practicados` (perfil, día), con RLS como el cuaderno; catálogo y reglas de logros en
+  código, con tests. Se aplica solo con el OK del adulto.
+- 10b — Pantallas: festejo al ganarlo, álbum con contador de días, siluetas y traducción; Katy lee
+  el texto inglés con la voz de Isabella (se graba antes de dar de baja ElevenLabs).
+- Aceptación: tests de cada logro, recorrido e2e que gana y ve un sticker, en notebook y 375 px.
+
 ## 14. Hoja de ruta futura (NO construir en el MVP)
 
 Ideas del prompt v2 para después de que la alumna use el MVP unas semanas, en orden tentativo:
