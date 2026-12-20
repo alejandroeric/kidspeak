@@ -10,6 +10,16 @@
     "en": "15 days practicing!"
   },
   {
+    "id": "50-days-of-practice",
+    "momento": "sticker",
+    "en": "50 days of practice!"
+  },
+  {
+    "id": "100-days-of-practice",
+    "momento": "sticker",
+    "en": "100 days of practice!"
+  },
+  {
     "id": "hello-yes-english-mastered",
     "momento": "sticker",
     "en": "Hello! Yes! English mastered!"
@@ -25,9 +35,29 @@
     "en": "You read a story in English!"
   },
   {
+    "id": "bookworm",
+    "momento": "sticker",
+    "en": "Bookworm!"
+  },
+  {
+    "id": "you-understood-the-whole-story",
+    "momento": "sticker",
+    "en": "You understood the whole story!"
+  },
+  {
     "id": "you-reviewed-everything",
     "momento": "sticker",
     "en": "You reviewed everything!"
+  },
+  {
+    "id": "nothing-gets-past-you",
+    "momento": "sticker",
+    "en": "Nothing gets past you!"
+  },
+  {
+    "id": "elephant-memory",
+    "momento": "sticker",
+    "en": "Elephant memory!"
   },
   {
     "id": "asking-is-brave",
@@ -40,6 +70,11 @@
     "en": "I dared to speak!"
   },
   {
+    "id": "your-english-sounds-great",
+    "momento": "sticker",
+    "en": "Your English sounds great!"
+  },
+  {
     "id": "my-first-tongue-twister",
     "momento": "sticker",
     "en": "My first tongue twister!"
@@ -48,5 +83,20 @@
     "id": "without-stumbling",
     "momento": "sticker",
     "en": "Without stumbling!"
+  },
+  {
+    "id": "my-first-game",
+    "momento": "sticker",
+    "en": "My first game!"
+  },
+  {
+    "id": "super-memory",
+    "momento": "sticker",
+    "en": "Super memory!"
+  },
+  {
+    "id": "word-catcher",
+    "momento": "sticker",
+    "en": "Word catcher!"
   }
 ]

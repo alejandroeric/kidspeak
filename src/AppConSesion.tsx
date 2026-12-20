@@ -19,7 +19,8 @@ import type { EjercicioDeUnidad } from '@/contenido'
 import { Button } from '@/components/ui/button'
 import { supabase } from '@/lib/supabase'
 import { PantallaMision } from '@/mision/PantallaMision'
-import { armarMision, armarMisionDeUnidad, BANCO_PREPARADO, esTemaPreparado, type Banco, type Mision } from '@/mision/mision'
+import { armarMision, armarMisionDeUnidad, BANCO_PREPARADO, esTemaPreparado, temaPorId, type Banco, type Mision } from '@/mision/mision'
+import { PantallaJuegos, type TemaParaJugar } from '@/juegos/PantallaJuegos'
 import { desmarcarTemaHecho, leerTemasHechos, marcarTemaHecho } from '@/mision/progreso'
 import { perfilVacio, type DatosPerfil, type Perfil } from '@/perfil/perfil'
 import { Candado } from '@/pantallas/Candado'
@@ -58,7 +59,7 @@ import { crearRepositorioPerfiles } from '@/storage/repositorioPerfiles'
 import { crearServicioUnidades, type ServicioUnidades, type UnidadGuardada } from '@/unidades/servicio'
 
 type Acceso = 'verificando' | 'si' | 'no'
-type Vista = 'alumna' | 'candado' | 'adulto' | 'cargar' | 'cuaderno' | 'como-funciona' | 'pronunciar' | 'album'
+type Vista = 'alumna' | 'candado' | 'adulto' | 'cargar' | 'cuaderno' | 'como-funciona' | 'pronunciar' | 'album' | 'juegos'
 
 const claveMiembro = (id: string) => `kidspeak-miembro-${id}`
 
@@ -440,6 +441,22 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
     const misTemas = (unidades ?? [])
       .filter((u, i, lista) => lista.findIndex((x) => x.tema === u.tema) === i && misionDe(u))
       .map((u) => ({ id: u.id, tema: u.tema, titulo: tituloDeUnidad(u), nombreEs: nombreEsDeUnidad(u) }))
+    // Se juega con lo que ya practicó: sus tareas cargadas y los temas preparados que terminó.
+    const preparadosHechos = temasHechos.filter(esTemaPreparado).filter((t) => !misTemas.some((m) => m.tema === t))
+    if (vista === 'juegos') {
+      const temas: TemaParaJugar[] = [
+        ...misTemas.flatMap((m) => {
+          const u = unidades?.find((x) => x.id === m.id)
+          const mision = u ? misionDe(u) : null
+          return mision ? [{ clave: m.id, titulo: m.titulo, nombreEs: m.nombreEs, mision }] : []
+        }),
+        ...preparadosHechos.map((t) => {
+          const tema = temaPorId(t)
+          return { clave: t, titulo: tema.titulo, nombreEs: tema.nombreEs, mision: armarMision(t) }
+        }),
+      ]
+      return <PantallaJuegos temas={temas} preferencias={perfil.preferencias} onSalir={() => setVista('alumna')} />
+    }
     return (
       <Inicio
         perfil={perfil}
@@ -457,6 +474,8 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
         paraRepasarHoy={cuaderno.some((i) => !i.aprendido) ? tocanHoy(cuaderno).length : null}
         onRepasar={abrirCuaderno}
         onPronunciar={() => setVista('pronunciar')}
+        hayJuegos={misTemas.length + preparadosHechos.length > 0}
+        onJugar={() => setVista('juegos')}
         stickersGanados={stickers.length}
         onAlbum={() => setVista('album')}
       />
@@ -464,7 +483,8 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
   })()
 
   // El aviso de versión nueva solo en el inicio y en el modo adulto: nunca en medio de una Misión, un repaso o una carga.
-  const puedeActualizar = !mision && (vista === 'alumna' || vista === 'adulto' || vista === 'como-funciona' || vista === 'album')
+  const puedeActualizar =
+    !mision && (vista === 'alumna' || vista === 'adulto' || vista === 'como-funciona' || vista === 'album' || vista === 'juegos')
 
   return (
     <MotionConfig reducedMotion={perfil?.preferencias.bajoEstimulo ? 'always' : 'user'}>

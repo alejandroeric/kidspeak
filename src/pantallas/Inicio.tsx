@@ -1,4 +1,4 @@
-import { BookOpen, Camera, Check, Cloud, CloudOff, Info, LoaderCircle, Mic, Settings, Sticker } from 'lucide-react'
+import { BookOpen, Camera, Check, Cloud, CloudOff, Gamepad2, Info, LoaderCircle, Mic, Settings, Sticker } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { amigoDelTema } from '@/components/amigos/amigoDelTema'
 import { Katy } from '@/components/katy/Katy'
@@ -33,6 +33,9 @@ type Props = {
   onRepasar: () => void
   /** "Practicá cómo suena". */
   onPronunciar: () => void
+  /** "Jugar en inglés": si ya practicó algún tema con qué jugar. */
+  hayJuegos: boolean
+  onJugar: () => void
   /** "Mi álbum de stickers": cuántos ganó. */
   stickersGanados: number
   onAlbum: () => void
@@ -103,6 +106,8 @@ export function Inicio({
   paraRepasarHoy,
   onRepasar,
   onPronunciar,
+  hayJuegos,
+  onJugar,
   stickersGanados,
   onAlbum,
 }: Props) {
@@ -167,6 +172,23 @@ export function Inicio({
           <Button variant="outline" onClick={onPronunciar} className="self-start">
             Practicar
           </Button>
+        </section>
+
+        <section aria-labelledby="jugar" className="flex flex-col gap-2 rounded-3xl border-2 border-oro-luz/50 bg-noche/30 p-4">
+          <h2 id="jugar" className="flex items-center gap-2 text-2xl">
+            <Gamepad2 aria-hidden="true" className="size-6" />
+            Jugar en inglés
+          </h2>
+          {hayJuegos ? (
+            <>
+              <p className="text-lg">Memoria, Atrapá la palabra y Escuchá y tocá, con las palabras de tus temas.</p>
+              <Button variant="outline" onClick={onJugar} className="self-start">
+                Jugar
+              </Button>
+            </>
+          ) : (
+            <p className="text-lg">Cuando termines tu primera Misión o cargues una tarea, se abren los juegos.</p>
+          )}
         </section>
 
         <section aria-labelledby="mi-album" className="flex flex-col gap-2 rounded-3xl border-2 border-oro-luz/50 bg-noche/30 p-4">

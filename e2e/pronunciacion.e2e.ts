@@ -56,6 +56,6 @@ test('se graba, compara y lo que no le salió vuelve en el cuaderno', async ({ p
   await page.screenshot({ path: info.outputPath('cuaderno.png'), fullPage: true })
   await page.getByRole('button', { name: 'Me salió bien' }).click()
   await expect(page.getByRole('heading', { name: '¡Listo por hoy!' })).toBeVisible()
-  // Le salió el trabalenguas y repasó todo.
-  expect(await pegarStickers(page)).toEqual(['trabalenguas_primer', 'sticker_repaso'])
+  // Se grabó otra vez, le salió el trabalenguas y repasó todo.
+  expect(await pegarStickers(page)).toEqual(['sticker_microfono2_katy', 'trabalenguas_primer', 'sticker_repaso'])
 })

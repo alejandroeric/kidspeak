@@ -12,10 +12,12 @@ import { ALBUM, imagenDeSticker, type Logro } from './catalogo'
 
 const SECCIONES: { titulo: string; logros: Logro[] }[] = [
   { titulo: 'Días practicando', logros: ['dias'] },
-  { titulo: 'Primeras veces', logros: ['primera-tarea', 'cuento', 'cuaderno-al-dia', 'pregunto', 'grabacion'] },
+  { titulo: 'Primeras veces', logros: ['primera-tarea', 'pregunto'] },
+  { titulo: 'Cuentos, repasos y tu voz', logros: ['cuento', 'cuaderno-al-dia', 'grabacion'] },
   { titulo: 'Misiones', logros: ['mision'] },
   { titulo: 'Temas dominados', logros: ['tema-dominado'] },
   { titulo: 'Trabalenguas', logros: ['trabalenguas'] },
+  { titulo: 'Juegos', logros: ['primer-juego', 'memoria-perfecta', 'atrapa-perfecto', 'escucha-perfecto'] },
 ]
 
 type Props = {

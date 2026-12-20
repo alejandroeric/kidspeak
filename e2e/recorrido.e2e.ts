@@ -82,6 +82,40 @@ test('de la tarea al cuaderno: perfil, Misión completa y repaso al día siguien
   expect(ganados).toEqual(expect.arrayContaining(['sticker2_tarea', 'sticker_dia1', 'sticker_cuento', 'mision_lograda4']))
   await expect(page.getByText('Hoy no toca nada. Lo que practicaste vuelve en unos días.')).toBeVisible()
 
+  // 5b. Ya puede jugar con las palabras del tema: Memoria, Atrapá la palabra y Escuchá y tocá.
+  await page.getByRole('button', { name: 'Jugar', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Elegí un juego' })).toBeVisible()
+  await revisarAccesibilidad(page, 'elegí un juego')
+  await page.getByRole('button', { name: /^Memoria/ }).click()
+  await page.getByRole('button', { name: 'Carta 1, boca abajo' }).click()
+  await page.getByRole('button', { name: 'Carta 2, boca abajo' }).click()
+  await revisarAccesibilidad(page, 'Memoria')
+  await page.screenshot({ path: info.outputPath('memoria.png'), fullPage: true })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  await page.getByRole('button', { name: 'Volver', exact: true }).click()
+  await page.getByRole('button', { name: /^Atrapá la palabra/ }).click()
+  const palabras = page
+    .getByRole('list')
+    .filter({ has: page.getByRole('button') })
+    .last()
+    .getByRole('button')
+  for (let i = 0; i < 4 && !(await page.getByText(/^¡Atrapada!/).isVisible()); i++) {
+    await palabras.nth(i).click()
+    if (i === 0 && !(await page.getByText(/^¡Atrapada!/).isVisible())) {
+      await expect(page.getByText(/^Esa no va\. Pista:/)).toBeVisible()
+      await revisarAccesibilidad(page, 'Atrapá: pista')
+      await page.screenshot({ path: info.outputPath('atrapa.png'), fullPage: true })
+    }
+  }
+  await expect(page.getByText(/^¡Atrapada!/)).toBeVisible()
+  await page.getByRole('button', { name: 'Volver', exact: true }).click()
+  await page.getByRole('button', { name: /^Escuchá y tocá/ }).click()
+  await expect(page.getByText('Palabra 1 de 8')).toBeVisible()
+  await revisarAccesibilidad(page, 'Escuchá y tocá')
+  await page.screenshot({ path: info.outputPath('escucha.png'), fullPage: true })
+  await page.getByRole('button', { name: 'Volver al inicio' }).click()
+  await expect(page.getByRole('heading', { name: '¡Hola, Pupi!' })).toBeVisible()
+
   // 6. Al día siguiente toca repasar lo que costó.
   await page.clock.setSystemTime(new Date('2026-12-02T15:00:00-03:00'))
   await page.reload()

@@ -25,8 +25,10 @@ describe('álbum de stickers', () => {
     expect(within(primeras).getByRole('button', { name: 'Escuchar: Asking is brave!' })).toBeInTheDocument()
     expect(within(primeras).getByText('¡Tarea lista!')).toBeInTheDocument()
     // El del cuento todavía no: silueta y pista, sin el texto del sticker.
-    expect(within(primeras).getByText('Leé un cuento y contestá las preguntas')).toBeInTheDocument()
-    expect(within(primeras).queryByText('You read a story in English!')).toBeNull()
+    const cuentos = screen.getByRole('region', { name: 'Cuentos, repasos y tu voz' })
+    expect(within(cuentos).getByText('Leé un cuento y contestá las preguntas')).toBeInTheDocument()
+    expect(within(cuentos).getAllByText('Leé otro cuento y contestá las preguntas')).toHaveLength(2)
+    expect(within(cuentos).queryByText('You read a story in English!')).toBeNull()
   })
 
   it('Volver vuelve', () => {

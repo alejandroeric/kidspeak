@@ -3386,5 +3386,75 @@
     "archivos": {
       "en": "audio/ingles/en/without-stumbling.mp3"
     }
+  },
+  "50-days-of-practice": {
+    "momento": "sticker",
+    "en": "50 days of practice!",
+    "archivos": {
+      "en": "audio/ingles/en/50-days-of-practice.mp3"
+    }
+  },
+  "100-days-of-practice": {
+    "momento": "sticker",
+    "en": "100 days of practice!",
+    "archivos": {
+      "en": "audio/ingles/en/100-days-of-practice.mp3"
+    }
+  },
+  "bookworm": {
+    "momento": "sticker",
+    "en": "Bookworm!",
+    "archivos": {
+      "en": "audio/ingles/en/bookworm.mp3"
+    }
+  },
+  "you-understood-the-whole-story": {
+    "momento": "sticker",
+    "en": "You understood the whole story!",
+    "archivos": {
+      "en": "audio/ingles/en/you-understood-the-whole-story.mp3"
+    }
+  },
+  "nothing-gets-past-you": {
+    "momento": "sticker",
+    "en": "Nothing gets past you!",
+    "archivos": {
+      "en": "audio/ingles/en/nothing-gets-past-you.mp3"
+    }
+  },
+  "elephant-memory": {
+    "momento": "sticker",
+    "en": "Elephant memory!",
+    "archivos": {
+      "en": "audio/ingles/en/elephant-memory.mp3"
+    }
+  },
+  "your-english-sounds-great": {
+    "momento": "sticker",
+    "en": "Your English sounds great!",
+    "archivos": {
+      "en": "audio/ingles/en/your-english-sounds-great.mp3"
+    }
+  },
+  "my-first-game": {
+    "momento": "sticker",
+    "en": "My first game!",
+    "archivos": {
+      "en": "audio/ingles/en/my-first-game.mp3"
+    }
+  },
+  "super-memory": {
+    "momento": "sticker",
+    "en": "Super memory!",
+    "archivos": {
+      "en": "audio/ingles/en/super-memory.mp3"
+    }
+  },
+  "word-catcher": {
+    "momento": "sticker",
+    "en": "Word catcher!",
+    "archivos": {
+      "en": "audio/ingles/en/word-catcher.mp3"
+    }
   }
 }

@@ -54,6 +54,7 @@ describe('ganar stickers', () => {
     expect(hasta8.map((g) => g.sticker)).toEqual(['sticker_dia1', '7dias_practicando'])
     expect(ganar('dias', hasta8, P, { diasPracticados: 14 })).toEqual([])
     expect(ganar('dias', hasta8, P, { diasPracticados: 31 }).map((g) => g.sticker)).toEqual(['sticker_15dias', '30dias_practicando3'])
+    expect(ganar('dias', [], P, { diasPracticados: 100 })).toHaveLength(6)
   })
 
   it('todos los logros tienen al menos un sticker', () => {
