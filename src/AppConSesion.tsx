@@ -192,7 +192,8 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
     return {
       ejercicios: [...BANCO_PREPARADO.ejercicios, ...generadas.flatMap((u) => u.ejercicios)],
       estrategias: [...BANCO_PREPARADO.estrategias, ...generadas.flatMap((u) => u.estrategias)],
-      temas: [...BANCO_PREPARADO.temas, ...generadas.map((u) => u.tema)],
+      // Primero los de sus tareas: si el tema también está preparado, manda la explicación de la tarea.
+      temas: [...generadas.map((u) => u.tema), ...BANCO_PREPARADO.temas],
     }
   }
 

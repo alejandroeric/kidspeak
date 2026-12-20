@@ -1,0 +1,297 @@
+[
+  {
+    "id": "he",
+    "momento": "palabra-de-gramatica",
+    "en": "He."
+  },
+  {
+    "id": "it",
+    "momento": "palabra-de-gramatica",
+    "en": "It."
+  },
+  {
+    "id": "you",
+    "momento": "palabra-de-gramatica",
+    "en": "You."
+  },
+  {
+    "id": "we",
+    "momento": "palabra-de-gramatica",
+    "en": "We."
+  },
+  {
+    "id": "am",
+    "momento": "palabra-de-gramatica",
+    "en": "Am."
+  },
+  {
+    "id": "is",
+    "momento": "palabra-de-gramatica",
+    "en": "Is."
+  },
+  {
+    "id": "are",
+    "momento": "palabra-de-gramatica",
+    "en": "Are."
+  },
+  {
+    "id": "do",
+    "momento": "palabra-de-gramatica",
+    "en": "Do."
+  },
+  {
+    "id": "does",
+    "momento": "palabra-de-gramatica",
+    "en": "Does."
+  },
+  {
+    "id": "don-t",
+    "momento": "palabra-de-gramatica",
+    "en": "Don't."
+  },
+  {
+    "id": "doesn-t",
+    "momento": "palabra-de-gramatica",
+    "en": "Doesn't."
+  },
+  {
+    "id": "do-not",
+    "momento": "palabra-de-gramatica",
+    "en": "Do not."
+  },
+  {
+    "id": "does-not",
+    "momento": "palabra-de-gramatica",
+    "en": "Does not."
+  },
+  {
+    "id": "has",
+    "momento": "palabra-de-gramatica",
+    "en": "Has."
+  },
+  {
+    "id": "got",
+    "momento": "palabra-de-gramatica",
+    "en": "Got."
+  },
+  {
+    "id": "have-got",
+    "momento": "palabra-de-gramatica",
+    "en": "Have got."
+  },
+  {
+    "id": "has-got",
+    "momento": "palabra-de-gramatica",
+    "en": "Has got."
+  },
+  {
+    "id": "can",
+    "momento": "palabra-de-gramatica",
+    "en": "Can."
+  },
+  {
+    "id": "can-t",
+    "momento": "palabra-de-gramatica",
+    "en": "Can't."
+  },
+  {
+    "id": "not",
+    "momento": "palabra-de-gramatica",
+    "en": "Not."
+  },
+  {
+    "id": "to",
+    "momento": "palabra-de-gramatica",
+    "en": "To."
+  },
+  {
+    "id": "to-be",
+    "momento": "palabra-de-gramatica",
+    "en": "To be."
+  },
+  {
+    "id": "in",
+    "momento": "palabra-de-gramatica",
+    "en": "In."
+  },
+  {
+    "id": "on",
+    "momento": "palabra-de-gramatica",
+    "en": "On."
+  },
+  {
+    "id": "under",
+    "momento": "palabra-de-gramatica",
+    "en": "Under."
+  },
+  {
+    "id": "behind",
+    "momento": "palabra-de-gramatica",
+    "en": "Behind."
+  },
+  {
+    "id": "next-to",
+    "momento": "palabra-de-gramatica",
+    "en": "Next to."
+  },
+  {
+    "id": "in-front-of",
+    "momento": "palabra-de-gramatica",
+    "en": "In front of."
+  },
+  {
+    "id": "an",
+    "momento": "palabra-de-gramatica",
+    "en": "An."
+  },
+  {
+    "id": "was",
+    "momento": "palabra-de-gramatica",
+    "en": "Was."
+  },
+  {
+    "id": "were",
+    "momento": "palabra-de-gramatica",
+    "en": "Were."
+  },
+  {
+    "id": "did",
+    "momento": "palabra-de-gramatica",
+    "en": "Did."
+  },
+  {
+    "id": "didn-t",
+    "momento": "palabra-de-gramatica",
+    "en": "Didn't."
+  },
+  {
+    "id": "will",
+    "momento": "palabra-de-gramatica",
+    "en": "Will."
+  },
+  {
+    "id": "would",
+    "momento": "palabra-de-gramatica",
+    "en": "Would."
+  },
+  {
+    "id": "should",
+    "momento": "palabra-de-gramatica",
+    "en": "Should."
+  },
+  {
+    "id": "must",
+    "momento": "palabra-de-gramatica",
+    "en": "Must."
+  },
+  {
+    "id": "my",
+    "momento": "palabra-de-gramatica",
+    "en": "My."
+  },
+  {
+    "id": "your",
+    "momento": "palabra-de-gramatica",
+    "en": "Your."
+  },
+  {
+    "id": "his",
+    "momento": "palabra-de-gramatica",
+    "en": "His."
+  },
+  {
+    "id": "her",
+    "momento": "palabra-de-gramatica",
+    "en": "Her."
+  },
+  {
+    "id": "its",
+    "momento": "palabra-de-gramatica",
+    "en": "Its."
+  },
+  {
+    "id": "our",
+    "momento": "palabra-de-gramatica",
+    "en": "Our."
+  },
+  {
+    "id": "their",
+    "momento": "palabra-de-gramatica",
+    "en": "Their."
+  },
+  {
+    "id": "these",
+    "momento": "palabra-de-gramatica",
+    "en": "These."
+  },
+  {
+    "id": "those",
+    "momento": "palabra-de-gramatica",
+    "en": "Those."
+  },
+  {
+    "id": "there-is",
+    "momento": "palabra-de-gramatica",
+    "en": "There is."
+  },
+  {
+    "id": "there-are",
+    "momento": "palabra-de-gramatica",
+    "en": "There are."
+  },
+  {
+    "id": "yes",
+    "momento": "palabra-de-gramatica",
+    "en": "Yes."
+  },
+  {
+    "id": "isn-t",
+    "momento": "palabra-de-gramatica",
+    "en": "Isn't."
+  },
+  {
+    "id": "aren-t",
+    "momento": "palabra-de-gramatica",
+    "en": "Aren't."
+  },
+  {
+    "id": "haven-t",
+    "momento": "palabra-de-gramatica",
+    "en": "Haven't."
+  },
+  {
+    "id": "hasn-t",
+    "momento": "palabra-de-gramatica",
+    "en": "Hasn't."
+  },
+  {
+    "id": "who",
+    "momento": "palabra-de-gramatica",
+    "en": "Who."
+  },
+  {
+    "id": "what",
+    "momento": "palabra-de-gramatica",
+    "en": "What."
+  },
+  {
+    "id": "where",
+    "momento": "palabra-de-gramatica",
+    "en": "Where."
+  },
+  {
+    "id": "when",
+    "momento": "palabra-de-gramatica",
+    "en": "When."
+  },
+  {
+    "id": "why",
+    "momento": "palabra-de-gramatica",
+    "en": "Why."
+  },
+  {
+    "id": "how",
+    "momento": "palabra-de-gramatica",
+    "en": "How."
+  }
+]

@@ -2903,5 +2903,418 @@
     "archivos": {
       "en": "audio/ingles/en/a-happy-hen-has-a-hat.mp3"
     }
+  },
+  "he": {
+    "momento": "palabra-de-gramatica",
+    "en": "He.",
+    "archivos": {
+      "en": "audio/ingles/en/he.mp3"
+    }
+  },
+  "it": {
+    "momento": "palabra-de-gramatica",
+    "en": "It.",
+    "archivos": {
+      "en": "audio/ingles/en/it.mp3"
+    }
+  },
+  "you": {
+    "momento": "palabra-de-gramatica",
+    "en": "You.",
+    "archivos": {
+      "en": "audio/ingles/en/you.mp3"
+    }
+  },
+  "we": {
+    "momento": "palabra-de-gramatica",
+    "en": "We.",
+    "archivos": {
+      "en": "audio/ingles/en/we.mp3"
+    }
+  },
+  "am": {
+    "momento": "palabra-de-gramatica",
+    "en": "Am.",
+    "archivos": {
+      "en": "audio/ingles/en/am.mp3"
+    }
+  },
+  "is": {
+    "momento": "palabra-de-gramatica",
+    "en": "Is.",
+    "archivos": {
+      "en": "audio/ingles/en/is.mp3"
+    }
+  },
+  "are": {
+    "momento": "palabra-de-gramatica",
+    "en": "Are.",
+    "archivos": {
+      "en": "audio/ingles/en/are.mp3"
+    }
+  },
+  "do": {
+    "momento": "palabra-de-gramatica",
+    "en": "Do.",
+    "archivos": {
+      "en": "audio/ingles/en/do.mp3"
+    }
+  },
+  "does": {
+    "momento": "palabra-de-gramatica",
+    "en": "Does.",
+    "archivos": {
+      "en": "audio/ingles/en/does.mp3"
+    }
+  },
+  "don-t": {
+    "momento": "palabra-de-gramatica",
+    "en": "Don't.",
+    "archivos": {
+      "en": "audio/ingles/en/don-t.mp3"
+    }
+  },
+  "doesn-t": {
+    "momento": "palabra-de-gramatica",
+    "en": "Doesn't.",
+    "archivos": {
+      "en": "audio/ingles/en/doesn-t.mp3"
+    }
+  },
+  "do-not": {
+    "momento": "palabra-de-gramatica",
+    "en": "Do not.",
+    "archivos": {
+      "en": "audio/ingles/en/do-not.mp3"
+    }
+  },
+  "does-not": {
+    "momento": "palabra-de-gramatica",
+    "en": "Does not.",
+    "archivos": {
+      "en": "audio/ingles/en/does-not.mp3"
+    }
+  },
+  "has": {
+    "momento": "palabra-de-gramatica",
+    "en": "Has.",
+    "archivos": {
+      "en": "audio/ingles/en/has.mp3"
+    }
+  },
+  "got": {
+    "momento": "palabra-de-gramatica",
+    "en": "Got.",
+    "archivos": {
+      "en": "audio/ingles/en/got.mp3"
+    }
+  },
+  "have-got": {
+    "momento": "palabra-de-gramatica",
+    "en": "Have got.",
+    "archivos": {
+      "en": "audio/ingles/en/have-got.mp3"
+    }
+  },
+  "has-got": {
+    "momento": "palabra-de-gramatica",
+    "en": "Has got.",
+    "archivos": {
+      "en": "audio/ingles/en/has-got.mp3"
+    }
+  },
+  "can": {
+    "momento": "palabra-de-gramatica",
+    "en": "Can.",
+    "archivos": {
+      "en": "audio/ingles/en/can.mp3"
+    }
+  },
+  "can-t": {
+    "momento": "palabra-de-gramatica",
+    "en": "Can't.",
+    "archivos": {
+      "en": "audio/ingles/en/can-t.mp3"
+    }
+  },
+  "not": {
+    "momento": "palabra-de-gramatica",
+    "en": "Not.",
+    "archivos": {
+      "en": "audio/ingles/en/not.mp3"
+    }
+  },
+  "to": {
+    "momento": "palabra-de-gramatica",
+    "en": "To.",
+    "archivos": {
+      "en": "audio/ingles/en/to.mp3"
+    }
+  },
+  "to-be": {
+    "momento": "palabra-de-gramatica",
+    "en": "To be.",
+    "archivos": {
+      "en": "audio/ingles/en/to-be.mp3"
+    }
+  },
+  "in": {
+    "momento": "palabra-de-gramatica",
+    "en": "In.",
+    "archivos": {
+      "en": "audio/ingles/en/in.mp3"
+    }
+  },
+  "on": {
+    "momento": "palabra-de-gramatica",
+    "en": "On.",
+    "archivos": {
+      "en": "audio/ingles/en/on.mp3"
+    }
+  },
+  "under": {
+    "momento": "palabra-de-gramatica",
+    "en": "Under.",
+    "archivos": {
+      "en": "audio/ingles/en/under.mp3"
+    }
+  },
+  "behind": {
+    "momento": "palabra-de-gramatica",
+    "en": "Behind.",
+    "archivos": {
+      "en": "audio/ingles/en/behind.mp3"
+    }
+  },
+  "next-to": {
+    "momento": "palabra-de-gramatica",
+    "en": "Next to.",
+    "archivos": {
+      "en": "audio/ingles/en/next-to.mp3"
+    }
+  },
+  "in-front-of": {
+    "momento": "palabra-de-gramatica",
+    "en": "In front of.",
+    "archivos": {
+      "en": "audio/ingles/en/in-front-of.mp3"
+    }
+  },
+  "an": {
+    "momento": "palabra-de-gramatica",
+    "en": "An.",
+    "archivos": {
+      "en": "audio/ingles/en/an.mp3"
+    }
+  },
+  "was": {
+    "momento": "palabra-de-gramatica",
+    "en": "Was.",
+    "archivos": {
+      "en": "audio/ingles/en/was.mp3"
+    }
+  },
+  "were": {
+    "momento": "palabra-de-gramatica",
+    "en": "Were.",
+    "archivos": {
+      "en": "audio/ingles/en/were.mp3"
+    }
+  },
+  "did": {
+    "momento": "palabra-de-gramatica",
+    "en": "Did.",
+    "archivos": {
+      "en": "audio/ingles/en/did.mp3"
+    }
+  },
+  "didn-t": {
+    "momento": "palabra-de-gramatica",
+    "en": "Didn't.",
+    "archivos": {
+      "en": "audio/ingles/en/didn-t.mp3"
+    }
+  },
+  "will": {
+    "momento": "palabra-de-gramatica",
+    "en": "Will.",
+    "archivos": {
+      "en": "audio/ingles/en/will.mp3"
+    }
+  },
+  "would": {
+    "momento": "palabra-de-gramatica",
+    "en": "Would.",
+    "archivos": {
+      "en": "audio/ingles/en/would.mp3"
+    }
+  },
+  "should": {
+    "momento": "palabra-de-gramatica",
+    "en": "Should.",
+    "archivos": {
+      "en": "audio/ingles/en/should.mp3"
+    }
+  },
+  "must": {
+    "momento": "palabra-de-gramatica",
+    "en": "Must.",
+    "archivos": {
+      "en": "audio/ingles/en/must.mp3"
+    }
+  },
+  "my": {
+    "momento": "palabra-de-gramatica",
+    "en": "My.",
+    "archivos": {
+      "en": "audio/ingles/en/my.mp3"
+    }
+  },
+  "your": {
+    "momento": "palabra-de-gramatica",
+    "en": "Your.",
+    "archivos": {
+      "en": "audio/ingles/en/your.mp3"
+    }
+  },
+  "his": {
+    "momento": "palabra-de-gramatica",
+    "en": "His.",
+    "archivos": {
+      "en": "audio/ingles/en/his.mp3"
+    }
+  },
+  "her": {
+    "momento": "palabra-de-gramatica",
+    "en": "Her.",
+    "archivos": {
+      "en": "audio/ingles/en/her.mp3"
+    }
+  },
+  "its": {
+    "momento": "palabra-de-gramatica",
+    "en": "Its.",
+    "archivos": {
+      "en": "audio/ingles/en/its.mp3"
+    }
+  },
+  "our": {
+    "momento": "palabra-de-gramatica",
+    "en": "Our.",
+    "archivos": {
+      "en": "audio/ingles/en/our.mp3"
+    }
+  },
+  "their": {
+    "momento": "palabra-de-gramatica",
+    "en": "Their.",
+    "archivos": {
+      "en": "audio/ingles/en/their.mp3"
+    }
+  },
+  "these": {
+    "momento": "palabra-de-gramatica",
+    "en": "These.",
+    "archivos": {
+      "en": "audio/ingles/en/these.mp3"
+    }
+  },
+  "those": {
+    "momento": "palabra-de-gramatica",
+    "en": "Those.",
+    "archivos": {
+      "en": "audio/ingles/en/those.mp3"
+    }
+  },
+  "there-is": {
+    "momento": "palabra-de-gramatica",
+    "en": "There is.",
+    "archivos": {
+      "en": "audio/ingles/en/there-is.mp3"
+    }
+  },
+  "there-are": {
+    "momento": "palabra-de-gramatica",
+    "en": "There are.",
+    "archivos": {
+      "en": "audio/ingles/en/there-are.mp3"
+    }
+  },
+  "yes": {
+    "momento": "palabra-de-gramatica",
+    "en": "Yes.",
+    "archivos": {
+      "en": "audio/ingles/en/yes.mp3"
+    }
+  },
+  "isn-t": {
+    "momento": "palabra-de-gramatica",
+    "en": "Isn't.",
+    "archivos": {
+      "en": "audio/ingles/en/isn-t.mp3"
+    }
+  },
+  "aren-t": {
+    "momento": "palabra-de-gramatica",
+    "en": "Aren't.",
+    "archivos": {
+      "en": "audio/ingles/en/aren-t.mp3"
+    }
+  },
+  "haven-t": {
+    "momento": "palabra-de-gramatica",
+    "en": "Haven't.",
+    "archivos": {
+      "en": "audio/ingles/en/haven-t.mp3"
+    }
+  },
+  "hasn-t": {
+    "momento": "palabra-de-gramatica",
+    "en": "Hasn't.",
+    "archivos": {
+      "en": "audio/ingles/en/hasn-t.mp3"
+    }
+  },
+  "who": {
+    "momento": "palabra-de-gramatica",
+    "en": "Who.",
+    "archivos": {
+      "en": "audio/ingles/en/who.mp3"
+    }
+  },
+  "what": {
+    "momento": "palabra-de-gramatica",
+    "en": "What.",
+    "archivos": {
+      "en": "audio/ingles/en/what.mp3"
+    }
+  },
+  "where": {
+    "momento": "palabra-de-gramatica",
+    "en": "Where.",
+    "archivos": {
+      "en": "audio/ingles/en/where.mp3"
+    }
+  },
+  "when": {
+    "momento": "palabra-de-gramatica",
+    "en": "When.",
+    "archivos": {
+      "en": "audio/ingles/en/when.mp3"
+    }
+  },
+  "why": {
+    "momento": "palabra-de-gramatica",
+    "en": "Why.",
+    "archivos": {
+      "en": "audio/ingles/en/why.mp3"
+    }
+  },
+  "how": {
+    "momento": "palabra-de-gramatica",
+    "en": "How.",
+    "archivos": {
+      "en": "audio/ingles/en/how.mp3"
+    }
   }
 }

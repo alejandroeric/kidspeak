@@ -78,6 +78,7 @@ test('de la tarea al cuaderno: perfil, Misión completa y repaso al día siguien
   await page.reload()
   await expect(page.getByText(/Hoy tenés \d+ cosas? para repasar/)).toBeVisible()
   await page.getByRole('button', { name: 'Repasar ahora' }).click()
+  await expect(page.getByText('Estás repasando:')).toBeVisible()
   await revisarAccesibilidad(page, 'cuaderno')
   for (let paso = 0; paso < 20 && !(await page.getByRole('heading', { name: '¡Listo por hoy!' }).isVisible()); paso++) await resolver(page)
   await expect(page.getByRole('heading', { name: '¡Listo por hoy!' })).toBeVisible()

@@ -60,4 +60,11 @@ describe('los audios de una explicación', () => {
     expect(clips.map((c) => c.idioma)).toEqual(['es', 'en', 'es'])
     expect(clips[1].archivo).toMatch(/\.mp3$/)
   })
+
+  it('una lista suena con una grabación por palabra; si falta alguna, no mezcla voces', () => {
+    const lista = clipsExplicacion('regla-nueva', "Con he, she o it va doesn't.")
+    expect(lista.map((c) => c.archivo?.split('/').at(-1) ?? c.texto)).toEqual(['Con', 'he.mp3', 'she.mp3', 'o', 'it.mp3', 'va', 'doesn-t.mp3'])
+    const conFalta = clipsExplicacion('regla-nueva', 'Mirá: he, she watches.')
+    expect(conFalta.slice(1)).toEqual([{ texto: 'he, she watches.', idioma: 'en' }])
+  })
 })

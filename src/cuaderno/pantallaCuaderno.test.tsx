@@ -44,7 +44,12 @@ describe('PantallaCuaderno', () => {
   it('sin reloj: hace los ejercicios, sube de caja lo que salió bien y vuelve a la 1 lo que costó', () => {
     const { onRepasado, onSalir } = mostrar()
     expect(screen.queryByRole('progressbar')).toBeNull()
+    // Dice qué tema repasa, y cambia con cada ejercicio.
+    const tema = (id: string) => BANCO_PREPARADO.temas.find((t) => t.id === id)!
+    const repasando = () => screen.getByText(/Estás repasando/).textContent
+    expect(repasando()).toBe(`Estás repasando: ${tema('to-be').titulo} (${tema('to-be').nombreEs})`)
     responder(ej('tb-c1'), true)
+    expect(repasando()).toBe(`Estás repasando: ${tema('can').titulo} (${tema('can').nombreEs})`)
     responder(ej('cn-c2'), false)
 
     const cambios = onRepasado.mock.calls.flatMap(([c]) => c)

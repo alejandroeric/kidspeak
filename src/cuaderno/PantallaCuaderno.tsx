@@ -44,6 +44,10 @@ export function PantallaCuaderno({ preferencias, ejercicios, paraDecir = [], pen
   const [disp] = useDisponibilidad(paraDecir.length > 0)
   const itemParaDecir: ItemCuaderno | undefined = paraDecir[n]
   const porDecir = itemParaDecir && practicaDelCuaderno(itemParaDecir.clave, itemParaDecir.ultimoEjercicio)
+  // Qué está repasando: el tema del ejercicio, con su nombre en castellano.
+  const ejercicioActual: EjercicioDeUnidad | undefined = ejercicios[n - paraDecir.length]
+  const temaActual = banco.temas.find((t) => t.id === ejercicioActual?.tema)
+  const repasando = itemParaDecir ? 'Cómo suena' : temaActual && `${temaActual.titulo} (${temaActual.nombreEs})`
   const hoja = useRef<HTMLDivElement>(null)
   const seAcabo = minutos > 0 && segundos >= minutos * 60
 
@@ -55,7 +59,7 @@ export function PantallaCuaderno({ preferencias, ejercicios, paraDecir = [], pen
   }, [minutos, terminado])
 
   const presentar = useEffectEvent(() => {
-    const e: EjercicioDeUnidad | undefined = ejercicios[n - paraDecir.length]
+    const e = ejercicioActual
     if (terminado) reproducir(clipsDeFestejo(preferencias.idiomaKaty), { auto: true })
     else if (e) reproducir(clipsTurnados(CONSIGNA_KATY[e.tipo], preferencias.idiomaKaty), { auto: true })
   })
@@ -115,6 +119,11 @@ export function PantallaCuaderno({ preferencias, ejercicios, paraDecir = [], pen
       )}
 
       <div ref={hoja} tabIndex={-1} className="mt-4 overflow-hidden rounded-[1.75rem] marco-dorado p-4 outline-none md:p-8">
+        {!terminado && repasando && (
+          <p className="mb-4 w-fit rounded-2xl border-2 border-linea bg-superficie px-4 py-2">
+            Estás repasando: <strong className="font-titulo">{repasando}</strong>
+          </p>
+        )}
         {terminado ? (
           <section aria-labelledby="fin-repaso" className="flex flex-col items-center gap-4 py-6 text-center">
             <Katy emocion="celebrando" tamano={140} />

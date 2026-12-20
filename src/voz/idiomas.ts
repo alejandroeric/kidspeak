@@ -150,6 +150,20 @@ export function separarIdiomas(texto: string, tema?: TemaDeUnidad): Tramo[] {
 /** En inglés, "am/is/are" o "child → children" se leen con una pausa; en castellano se deja como está. */
 const signosAdentro = (signos: string, idioma: 'es' | 'en') => (idioma === 'en' && /[^\s.,;:?!'’-]/.test(signos) ? ', ' : signos)
 
+/** El audio nativo de una palabra o frase inglesa, sin mirar mayúsculas ni el punto final. */
+function grabada(texto: string): Clip | undefined {
+  const minusculas = texto.replace(/’/g, "'").toLowerCase()
+  const inicial = minusculas.charAt(0).toUpperCase() + minusculas.slice(1)
+  return [texto, minusculas, `${inicial}.`].map((v) => clipIngles(v)).find((c) => c.archivo)
+}
+
+/** "he, she" son dos grabaciones. Si falta alguna, todo el tramo va con la voz inglesa de la compu: no se mezclan. */
+function clipsEnIngles(texto: string): Clip[] {
+  const partes = texto.split(/[.,;:?!…]+(?:\s+|$)/).filter(Boolean)
+  const audios = partes.map(grabada)
+  return audios.every((c) => c !== undefined) ? audios : [{ texto, idioma: 'en' }]
+}
+
 /**
  * Los audios de una explicación de Katy. Si está grabada, la grabación entera; si no (los temas que arma
  * la IA), cada parte con la voz de su idioma, y las palabras inglesas que estén grabadas con la voz nativa.
@@ -157,9 +171,5 @@ const signosAdentro = (signos: string, idioma: 'es' | 'en') => (idioma === 'en' 
 export function clipsExplicacion(id: string, texto: string, tema?: TemaDeUnidad): Clip[] {
   const entera = clipExplicacion(id, texto)
   if (entera.archivo) return [entera]
-  return separarIdiomas(texto, tema).map((t) => {
-    if (t.idioma === 'es') return { texto: t.texto, idioma: 'es' }
-    const sinSignos = t.texto.replace(/[.,;:?!…]+$/, '')
-    return [sinSignos, sinSignos.toLowerCase(), `${sinSignos}.`].map((v) => clipIngles(v)).find((c) => c.archivo) ?? { texto: t.texto, idioma: 'en' }
-  })
+  return separarIdiomas(texto, tema).flatMap((t) => (t.idioma === 'es' ? [{ texto: t.texto, idioma: 'es' as const }] : clipsEnIngles(t.texto)))
 }
