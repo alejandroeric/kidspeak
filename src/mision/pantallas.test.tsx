@@ -6,6 +6,7 @@ import { armarMision, mezclarBloques, opcionesDeCorreccion } from './mision'
 import { PantallaMision } from './PantallaMision'
 import { contestarBienElCuento } from './pruebasCuento'
 import { TarjetaEjercicio } from './TarjetaEjercicio'
+import { clipsDeKaty, versionesDe } from '@/voz/catalogo'
 
 const boton = (nombre: string | RegExp) => screen.getByRole('button', { name: nombre })
 
@@ -198,11 +199,13 @@ describe('TarjetaEjercicio: lo que dice Katy', () => {
     fireEvent.change(screen.getByLabelText('O escribila'), { target: { value: 'zzz' } })
     fireEvent.click(boton('Comprobar'))
     resolverBien(completar)
-    expect(textos(reproducir)).toEqual([
-      ['Almost! Try again.', 'Casi. Probá otra vez.'],
-      ["Here's a clue.", 'Te dejo una pista.'],
-      [expect.any(String), expect.any(String), 'She is my best friend.'],
-    ])
+    // Cada frase tiene varias versiones que se turnan: vale cualquiera de ese momento.
+    const versiones = (id: string) => versionesDe(id).map((v) => clipsDeKaty(v, 'ambos').map((c) => c.texto))
+    const dichas = textos(reproducir)
+    expect(dichas).toHaveLength(3)
+    expect(versiones('casi')).toContainEqual(dichas[0])
+    expect(versiones('ayuda-pista')).toContainEqual(dichas[1])
+    expect(dichas[2]).toEqual([expect.any(String), expect.any(String), 'She is my best friend.'])
     // Lo que dice sola no suena en modo bajo estímulo.
     expect(reproducir.mock.calls.every(([, opciones]) => opciones?.auto === true)).toBe(true)
   })

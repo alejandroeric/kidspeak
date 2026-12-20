@@ -6,7 +6,7 @@ import { Tilde } from '@/components/ui/pildora'
 import { Button } from '@/components/ui/button'
 import type { CuentoDeUnidad as DatosCuento } from '@/contenido'
 import { cn } from '@/lib/utils'
-import { ANIMOS, clipsDeKaty, FESTEJOS, turnar, type Clip, type IdiomaKaty } from '@/voz/catalogo'
+import { clipsALaPrimera, clipsDeAnimo, clipsDeFestejo, type Clip, type IdiomaKaty } from '@/voz/catalogo'
 import { audioDeCuento, esCorrecta, significado, trozosDeOracion } from './datosCuento'
 import { useLecturaCuento } from './useLecturaCuento'
 import type { Velocidad } from './useVoz'
@@ -187,12 +187,12 @@ function Preguntas({ cuento, idiomaKaty, reproducir, escucharOracion, onTerminar
     if (esCorrecta(p, r)) {
       setAcierto(r)
       setEmocion('celebrando')
-      reproducir(clipsDeKaty(descartadas.length === 0 ? 'bien-primera' : turnar(FESTEJOS, n), idiomaKaty))
+      reproducir(descartadas.length === 0 ? clipsALaPrimera(idiomaKaty) : clipsDeFestejo(idiomaKaty))
       return
     }
     setDescartadas([...descartadas, r])
     setEmocion('pensando')
-    reproducir(clipsDeKaty(turnar(ANIMOS, n + descartadas.length), idiomaKaty))
+    reproducir(clipsDeAnimo(idiomaKaty))
   }
 
   function siguiente() {

@@ -8,7 +8,7 @@ import type { Banco, ResultadoEjercicio } from '@/mision/mision'
 import { TarjetaEjercicio } from '@/mision/TarjetaEjercicio'
 import { useVoz } from '@/mision/useVoz'
 import type { Preferencias } from '@/perfil/perfil'
-import { clipsDeKaty, CONSIGNA_KATY, FESTEJOS, turnar } from '@/voz/catalogo'
+import { clipsDeFestejo, clipsTurnados, CONSIGNA_KATY } from '@/voz/catalogo'
 import { repasarCon, type ItemCuaderno } from './cuaderno'
 
 type Props = {
@@ -46,8 +46,8 @@ export function PantallaCuaderno({ preferencias, ejercicios, pendientes, banco, 
 
   const presentar = useEffectEvent(() => {
     const e = ejercicios[n]
-    if (terminado) reproducir(clipsDeKaty(turnar(FESTEJOS, hechos), preferencias.idiomaKaty), { auto: true })
-    else if (e) reproducir(clipsDeKaty(CONSIGNA_KATY[e.tipo], preferencias.idiomaKaty), { auto: true })
+    if (terminado) reproducir(clipsDeFestejo(preferencias.idiomaKaty), { auto: true })
+    else if (e) reproducir(clipsTurnados(CONSIGNA_KATY[e.tipo], preferencias.idiomaKaty), { auto: true })
   })
   useEffect(() => {
     presentar()

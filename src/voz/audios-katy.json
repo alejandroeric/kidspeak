@@ -2246,5 +2246,365 @@
     "archivos": {
       "es": "audio/katy/es/trabalenguas-h.mp3"
     }
+  },
+  "estacion-explora-2": {
+    "momento": "estacion",
+    "es": "¡Arrancamos! Primero descubramos el secreto de este tema.",
+    "en": "Let's start! First, let's discover the secret of this topic.",
+    "archivos": {
+      "es": "audio/katy/es/estacion-explora-2.mp3",
+      "en": "audio/katy/en/estacion-explora-2.mp3"
+    }
+  },
+  "estacion-explora-3": {
+    "momento": "estacion",
+    "es": "Vení, que te muestro cómo funciona esto.",
+    "en": "Come with me. I'll show you how this works.",
+    "archivos": {
+      "es": "audio/katy/es/estacion-explora-3.mp3",
+      "en": "audio/katy/en/estacion-explora-3.mp3"
+    }
+  },
+  "estacion-mira-2": {
+    "momento": "estacion",
+    "es": "Mirá estos ejemplos y buscá en qué se parecen.",
+    "en": "Look at these examples. What do they have in common?",
+    "archivos": {
+      "es": "audio/katy/es/estacion-mira-2.mp3",
+      "en": "audio/katy/en/estacion-mira-2.mp3"
+    }
+  },
+  "estacion-mira-3": {
+    "momento": "estacion",
+    "es": "Ojos y orejas bien abiertos: vienen los ejemplos.",
+    "en": "Eyes and ears open: here come the examples.",
+    "archivos": {
+      "es": "audio/katy/es/estacion-mira-3.mp3",
+      "en": "audio/katy/en/estacion-mira-3.mp3"
+    }
+  },
+  "estacion-practica-2": {
+    "momento": "estacion",
+    "es": "¡A practicar! Yo te acompaño en cada paso.",
+    "en": "Time to practise! I'm with you at every step.",
+    "archivos": {
+      "es": "audio/katy/es/estacion-practica-2.mp3",
+      "en": "audio/katy/en/estacion-practica-2.mp3"
+    }
+  },
+  "estacion-practica-3": {
+    "momento": "estacion",
+    "es": "Ahora jugamos con lo que aprendiste. Estoy acá para ayudarte.",
+    "en": "Let's play with what you learned. I'm here to help.",
+    "archivos": {
+      "es": "audio/katy/es/estacion-practica-3.mp3",
+      "en": "audio/katy/en/estacion-practica-3.mp3"
+    }
+  },
+  "estacion-proba-2": {
+    "momento": "estacion",
+    "es": "Te toca a vos. Yo te miro y te aliento.",
+    "en": "It's your turn. I'll be cheering for you.",
+    "archivos": {
+      "es": "audio/katy/es/estacion-proba-2.mp3",
+      "en": "audio/katy/en/estacion-proba-2.mp3"
+    }
+  },
+  "estacion-proba-3": {
+    "momento": "estacion",
+    "es": "Llegó tu momento. ¡Mostrame lo que sabés!",
+    "en": "This is your moment. Show me what you know!",
+    "archivos": {
+      "es": "audio/katy/es/estacion-proba-3.mp3",
+      "en": "audio/katy/en/estacion-proba-3.mp3"
+    }
+  },
+  "estacion-cuento-2": {
+    "momento": "estacion",
+    "es": "Ponete cómoda, que te traje un cuento.",
+    "en": "Get comfy! I've got a story for you.",
+    "archivos": {
+      "es": "audio/katy/es/estacion-cuento-2.mp3",
+      "en": "audio/katy/en/estacion-cuento-2.mp3"
+    }
+  },
+  "estacion-cuento-3": {
+    "momento": "estacion",
+    "es": "¿Qué pasará en este cuento? Vamos a descubrirlo.",
+    "en": "What happens in this story? Let's find out.",
+    "archivos": {
+      "es": "audio/katy/es/estacion-cuento-3.mp3",
+      "en": "audio/katy/en/estacion-cuento-3.mp3"
+    }
+  },
+  "estacion-tarea-2": {
+    "momento": "estacion",
+    "es": "Ya practicaste un montón. ¡Ahora, a tu tarea!",
+    "en": "You've practised a lot. Now, on to your homework!",
+    "archivos": {
+      "es": "audio/katy/es/estacion-tarea-2.mp3",
+      "en": "audio/katy/en/estacion-tarea-2.mp3"
+    }
+  },
+  "estacion-tarea-3": {
+    "momento": "estacion",
+    "es": "Última parada: tu tarea. ¡Estás lista!",
+    "en": "Last stop: your homework. You're ready!",
+    "archivos": {
+      "es": "audio/katy/es/estacion-tarea-3.mp3",
+      "en": "audio/katy/en/estacion-tarea-3.mp3"
+    }
+  },
+  "consigna-completar-2": {
+    "momento": "consigna",
+    "es": "¿Qué palabra falta?",
+    "en": "Which word is missing?",
+    "archivos": {
+      "es": "audio/katy/es/consigna-completar-2.mp3",
+      "en": "audio/katy/en/consigna-completar-2.mp3"
+    }
+  },
+  "consigna-completar-3": {
+    "momento": "consigna",
+    "es": "Elegí la palabra que va en el espacio.",
+    "en": "Choose the word for the gap.",
+    "archivos": {
+      "es": "audio/katy/es/consigna-completar-3.mp3",
+      "en": "audio/katy/en/consigna-completar-3.mp3"
+    }
+  },
+  "consigna-completar-4": {
+    "momento": "consigna",
+    "es": "A esta oración le falta algo.",
+    "en": "Something is missing here.",
+    "archivos": {
+      "es": "audio/katy/es/consigna-completar-4.mp3",
+      "en": "audio/katy/en/consigna-completar-4.mp3"
+    }
+  },
+  "consigna-ordenar-2": {
+    "momento": "consigna",
+    "es": "¡Se mezclaron las palabras! Acomodalas.",
+    "en": "The words got mixed up! Fix them.",
+    "archivos": {
+      "es": "audio/katy/es/consigna-ordenar-2.mp3",
+      "en": "audio/katy/en/consigna-ordenar-2.mp3"
+    }
+  },
+  "consigna-ordenar-3": {
+    "momento": "consigna",
+    "es": "¿Qué palabra va primero?",
+    "en": "Which word goes first?",
+    "archivos": {
+      "es": "audio/katy/es/consigna-ordenar-3.mp3",
+      "en": "audio/katy/en/consigna-ordenar-3.mp3"
+    }
+  },
+  "consigna-ordenar-4": {
+    "momento": "consigna",
+    "es": "Armá la oración, como un rompecabezas.",
+    "en": "Build the sentence, like a puzzle.",
+    "archivos": {
+      "es": "audio/katy/es/consigna-ordenar-4.mp3",
+      "en": "audio/katy/en/consigna-ordenar-4.mp3"
+    }
+  },
+  "consigna-error-2": {
+    "momento": "consigna",
+    "es": "Hay un error escondido. ¿Lo ves?",
+    "en": "There's a hidden mistake. Can you see it?",
+    "archivos": {
+      "es": "audio/katy/es/consigna-error-2.mp3",
+      "en": "audio/katy/en/consigna-error-2.mp3"
+    }
+  },
+  "consigna-error-3": {
+    "momento": "consigna",
+    "es": "Modo detective: buscá la palabra que está mal.",
+    "en": "Detective mode: find the wrong word.",
+    "archivos": {
+      "es": "audio/katy/es/consigna-error-3.mp3",
+      "en": "audio/katy/en/consigna-error-3.mp3"
+    }
+  },
+  "consigna-error-4": {
+    "momento": "consigna",
+    "es": "Una palabra se equivocó. ¿Cuál es?",
+    "en": "One word is wrong. Which one?",
+    "archivos": {
+      "es": "audio/katy/es/consigna-error-4.mp3",
+      "en": "audio/katy/en/consigna-error-4.mp3"
+    }
+  },
+  "bien-primera-2": {
+    "momento": "acierto",
+    "es": "¡A la primera! ¡Qué genia!",
+    "en": "First try! You're a star!",
+    "archivos": {
+      "es": "audio/katy/es/bien-primera-2.mp3",
+      "en": "audio/katy/en/bien-primera-2.mp3"
+    }
+  },
+  "bien-primera-3": {
+    "momento": "acierto",
+    "es": "¡Wow, ni lo dudaste!",
+    "en": "Wow, you didn't even hesitate!",
+    "archivos": {
+      "es": "audio/katy/es/bien-primera-3.mp3",
+      "en": "audio/katy/en/bien-primera-3.mp3"
+    }
+  },
+  "bien-primera-4": {
+    "momento": "acierto",
+    "es": "¡Directo al blanco!",
+    "en": "Right on target!",
+    "archivos": {
+      "es": "audio/katy/es/bien-primera-4.mp3",
+      "en": "audio/katy/en/bien-primera-4.mp3"
+    }
+  },
+  "bien-primera-5": {
+    "momento": "acierto",
+    "es": "¡Esta te la sabías!",
+    "en": "You really knew that one!",
+    "archivos": {
+      "es": "audio/katy/es/bien-primera-5.mp3",
+      "en": "audio/katy/en/bien-primera-5.mp3"
+    }
+  },
+  "casi-2": {
+    "momento": "error",
+    "es": "¡Uy, cerquita! Intentá de nuevo.",
+    "en": "Ooh, so close! Have another go.",
+    "archivos": {
+      "es": "audio/katy/es/casi-2.mp3",
+      "en": "audio/katy/en/casi-2.mp3"
+    }
+  },
+  "casi-3": {
+    "momento": "error",
+    "es": "Esa no era. Seguro que la encontrás.",
+    "en": "Not that one. I'm sure you'll find it.",
+    "archivos": {
+      "es": "audio/katy/es/casi-3.mp3",
+      "en": "audio/katy/en/casi-3.mp3"
+    }
+  },
+  "casi-4": {
+    "momento": "error",
+    "es": "Mmm, pensalo una vez más.",
+    "en": "Hmm, think about it once more.",
+    "archivos": {
+      "es": "audio/katy/es/casi-4.mp3",
+      "en": "audio/katy/en/casi-4.mp3"
+    }
+  },
+  "casi-5": {
+    "momento": "error",
+    "es": "Buen intento. ¿Y si probás con otra?",
+    "en": "Good try. How about a different one?",
+    "archivos": {
+      "es": "audio/katy/es/casi-5.mp3",
+      "en": "audio/katy/en/casi-5.mp3"
+    }
+  },
+  "casi-sola-2": {
+    "momento": "error",
+    "es": "Esa no era. Podés intentar otra vez o seguir.",
+    "en": "Not that one. You can try again or move on.",
+    "archivos": {
+      "es": "audio/katy/es/casi-sola-2.mp3",
+      "en": "audio/katy/en/casi-sola-2.mp3"
+    }
+  },
+  "casi-sola-3": {
+    "momento": "error",
+    "es": "¡Cerquita! Probá de nuevo o seguí con la próxima.",
+    "en": "So close! Try again or go on to the next one.",
+    "archivos": {
+      "es": "audio/katy/es/casi-sola-3.mp3",
+      "en": "audio/katy/en/casi-sola-3.mp3"
+    }
+  },
+  "cada-error-ensena": {
+    "momento": "error",
+    "es": "Cada error te enseña algo.",
+    "en": "Every mistake teaches you something.",
+    "archivos": {
+      "es": "audio/katy/es/cada-error-ensena.mp3",
+      "en": "audio/katy/en/cada-error-ensena.mp3"
+    }
+  },
+  "a-mi-tambien": {
+    "momento": "error",
+    "es": "A mí también me pasa. ¡Dale, otra vez!",
+    "en": "It happens to me too. Come on, again!",
+    "archivos": {
+      "es": "audio/katy/es/a-mi-tambien.mp3",
+      "en": "audio/katy/en/a-mi-tambien.mp3"
+    }
+  },
+  "no-hay-apuro": {
+    "momento": "error",
+    "es": "No hay apuro. Leela otra vez.",
+    "en": "There's no rush. Read it again.",
+    "archivos": {
+      "es": "audio/katy/es/no-hay-apuro.mp3",
+      "en": "audio/katy/en/no-hay-apuro.mp3"
+    }
+  },
+  "ayuda-pista-2": {
+    "momento": "ayuda",
+    "es": "Mirá, acá tenés una pista.",
+    "en": "Look, here's a hint for you.",
+    "archivos": {
+      "es": "audio/katy/es/ayuda-pista-2.mp3",
+      "en": "audio/katy/en/ayuda-pista-2.mp3"
+    }
+  },
+  "ayuda-pista-3": {
+    "momento": "ayuda",
+    "es": "Esta pista te va a servir.",
+    "en": "This clue will help you.",
+    "archivos": {
+      "es": "audio/katy/es/ayuda-pista-3.mp3",
+      "en": "audio/katy/en/ayuda-pista-3.mp3"
+    }
+  },
+  "te-ayudo-2": {
+    "momento": "ayuda",
+    "es": "¿Lo pensamos juntas?",
+    "en": "Shall we think about it together?",
+    "archivos": {
+      "es": "audio/katy/es/te-ayudo-2.mp3",
+      "en": "audio/katy/en/te-ayudo-2.mp3"
+    }
+  },
+  "te-ayudo-3": {
+    "momento": "ayuda",
+    "es": "Si querés, te doy una mano.",
+    "en": "I can give you a hand, if you like.",
+    "archivos": {
+      "es": "audio/katy/es/te-ayudo-3.mp3",
+      "en": "audio/katy/en/te-ayudo-3.mp3"
+    }
+  },
+  "que-parte-2": {
+    "momento": "ayuda",
+    "es": "Contame, ¿qué te confunde?",
+    "en": "Tell me, what's confusing you?",
+    "archivos": {
+      "es": "audio/katy/es/que-parte-2.mp3",
+      "en": "audio/katy/en/que-parte-2.mp3"
+    }
+  },
+  "que-parte-3": {
+    "momento": "ayuda",
+    "es": "¿Dónde te trabaste?",
+    "en": "Where did you get stuck?",
+    "archivos": {
+      "es": "audio/katy/es/que-parte-3.mp3",
+      "en": "audio/katy/en/que-parte-3.mp3"
+    }
   }
 }

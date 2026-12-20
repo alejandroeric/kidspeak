@@ -68,10 +68,10 @@ export function archivosDelCatalogo(): string[] {
   return [...Object.values(KATY), ...Object.values(INGLES)].flatMap((e) => Object.values(e.archivos))
 }
 
-// Frases de festejo y de ánimo: se van turnando para que Katy no repita siempre lo mismo.
 /** Lo que dice Katy al empezar cada tipo de ejercicio. */
 export const CONSIGNA_KATY = { completar: 'consigna-completar', ordenar: 'consigna-ordenar', 'encontrar-error': 'consigna-error' } as const
 
+// Frases de festejo y de ánimo: se van turnando para que Katy no repita siempre lo mismo.
 export const FESTEJOS = [
   'bien-lograste',
   'genial',
@@ -89,9 +89,50 @@ export const FESTEJOS = [
   'increible',
 ] as const
 
-export const ANIMOS = ['no-pasa-nada', 'equivocarse-es-aprender', 'vos-podes', 'tranqui', 'mira-con-calma', 'ya-casi', 'pensemos-juntas'] as const
+export const ANIMOS = ['no-pasa-nada', 'equivocarse-es-aprender', 'vos-podes', 'tranqui', 'mira-con-calma', 'ya-casi', 'pensemos-juntas', 'cada-error-ensena', 'a-mi-tambien', 'no-hay-apuro'] as const
 
-/** Elige sin azar (así los tests son repetibles), pero cambiando con cada número. */
-export function turnar<T>(lista: readonly T[], n: number): T {
-  return lista[Math.abs(n) % lista.length]
+const CLAVE_TURNOS = 'ea-turnos-katy'
+let turnos: Record<string, number> | undefined
+
+function leerTurnos(): Record<string, number> {
+  try {
+    const datos: unknown = JSON.parse(localStorage.getItem(CLAVE_TURNOS) ?? '{}')
+    return datos && typeof datos === 'object' ? (datos as Record<string, number>) : {}
+  } catch {
+    return {}
+  }
 }
+
+/**
+ * La que sigue de la lista, sin azar: no repite ninguna hasta haber dicho todas. El turno queda
+ * guardado en el dispositivo, para que al volver a abrir la app no empiece siempre por la misma.
+ */
+export function turnar<T>(clave: string, lista: readonly T[]): T {
+  turnos ??= leerTurnos()
+  const n = Number.isInteger(turnos[clave]) ? turnos[clave] : 0
+  turnos[clave] = (n + 1) % lista.length
+  try {
+    localStorage.setItem(CLAVE_TURNOS, JSON.stringify(turnos))
+  } catch {
+    // Sin localStorage se turnan igual mientras la app esté abierta.
+  }
+  return lista[n % lista.length]
+}
+
+/** Una frase fija y sus otras versiones grabadas: "casi", "casi-2", "casi-3"… */
+export function versionesDe(id: string): string[] {
+  const versiones = [id]
+  while (existeFraseDeKaty(`${id}-${versiones.length + 1}`)) versiones.push(`${id}-${versiones.length + 1}`)
+  return versiones
+}
+
+/** Como clipsDeKaty, pero cada vez con otra de las versiones de la frase. */
+export function clipsTurnados(id: string, idioma: IdiomaKaty): Clip[] {
+  return clipsDeKaty(turnar(id, versionesDe(id)), idioma)
+}
+
+export const clipsDeFestejo = (idioma: IdiomaKaty): Clip[] => clipsDeKaty(turnar('festejos', FESTEJOS), idioma)
+/** Al acertar a la primera, que es lo más frecuente: las frases propias de ese momento y todos los festejos. */
+export const clipsALaPrimera = (idioma: IdiomaKaty): Clip[] =>
+  clipsDeKaty(turnar('a-la-primera', [...versionesDe('bien-primera'), ...FESTEJOS]), idioma)
+export const clipsDeAnimo = (idioma: IdiomaKaty): Clip[] => clipsDeKaty(turnar('animos', ANIMOS), idioma)

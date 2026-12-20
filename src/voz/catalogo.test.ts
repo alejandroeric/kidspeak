@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { EJERCICIOS, TEMAS } from '@/contenido'
 import { oracionCompleta } from '@/mision/mision'
-import { ANIMOS, archivosDelCatalogo, claveDeTexto, clipExplicacion, clipIngles, clipsDeKaty, existeFraseDeKaty, FESTEJOS } from './catalogo'
+import { ANIMOS, archivosDelCatalogo, claveDeTexto, clipExplicacion, clipIngles, clipsDeKaty, existeFraseDeKaty, FESTEJOS, turnar, versionesDe } from './catalogo'
 
 describe('catálogo de audios', () => {
   it('arma la clave igual que el script que grabó los audios', () => {
@@ -16,6 +16,16 @@ describe('catálogo de audios', () => {
     expect(clipsDeKaty('casi', 'en').map((c) => c.texto)).toEqual(['Almost! Try again.'])
     expect(clipsDeKaty('casi', 'ambos').map((c) => c.idioma)).toEqual(['en', 'es'])
     expect(clipsDeKaty('no-existe', 'ambos')).toEqual([])
+  })
+
+  it('turna las versiones de una frase: no repite hasta decirlas todas, y guarda por cuál va', () => {
+    const versiones = versionesDe('casi')
+    expect(versiones).toEqual(['casi', 'casi-2', 'casi-3', 'casi-4', 'casi-5'])
+    expect(versionesDe('otra-forma')).toEqual(['otra-forma'])
+    const dichas = versiones.map(() => turnar('prueba', versiones))
+    expect(dichas).toEqual(versiones)
+    expect(turnar('prueba', versiones)).toBe('casi')
+    expect(JSON.parse(localStorage.getItem('ea-turnos-katy')!).prueba).toBe(1)
   })
 
   it('si un texto cambió, no usa el audio viejo: queda la voz de la compu', () => {

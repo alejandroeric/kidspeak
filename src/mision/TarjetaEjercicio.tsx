@@ -30,7 +30,7 @@ import {
   type PedidoAyuda,
   type TipoError,
 } from '@/katy/escalera'
-import { ANIMOS, clipExplicacion, clipIngles, clipsDeKaty, FESTEJOS, turnar, type Clip, type IdiomaKaty } from '@/voz/catalogo'
+import { clipExplicacion, clipIngles, clipsALaPrimera, clipsDeAnimo, clipsDeFestejo, clipsTurnados, type Clip, type IdiomaKaty } from '@/voz/catalogo'
 
 const CONSIGNA: Record<Ejercicio['tipo'], string> = {
   completar: 'Completá la oración.',
@@ -116,7 +116,7 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
     setPistasUsadas((n) => n + 1)
     textosDados.current.push(a.texto)
     setEmocion('contenta')
-    reproducir(clipsDeKaty(clip, idiomaKaty))
+    reproducir(clipsTurnados(clip, idiomaKaty))
   }
 
   /** Sube un escalón (o el de su botón). Sin ayudas preparadas: una nueva de la IA; si tampoco, el tema previo. */
@@ -137,7 +137,7 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
     if (nueva) return mostrarAyuda(nueva, 'ayuda-nueva')
     setSinMasAyudas(true)
     setAyuda(null)
-    reproducir(clipsDeKaty('tema-previo', idiomaKaty))
+    reproducir(clipsTurnados('tema-previo', idiomaKaty))
   }
 
   function calificar(como: 'si' | 'mas-o-menos' | 'no') {
@@ -154,7 +154,7 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
   const ofrecer = useEffectEvent(() => {
     setPanelAbierto(true)
     setEmocion('contenta')
-    reproducir(clipsDeKaty('te-ayudo', idiomaKaty))
+    reproducir(clipsTurnados('te-ayudo', idiomaKaty))
   })
   useEffect(() => {
     if (sinOfrecer) return
@@ -170,8 +170,8 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
       setResuelto(true)
       setEmocion('celebrando')
       // Katy festeja (a la primera, o con una frase que va cambiando) y después suena la oración.
-      const festejo = errores === 0 ? 'bien-primera' : turnar(FESTEJOS, numero + errores)
-      reproducir([...clipsDeKaty(festejo, idiomaKaty), clipIngles(oracionCompleta(ejercicio))], { auto: true })
+      const festejo = errores === 0 ? clipsALaPrimera(idiomaKaty) : clipsDeFestejo(idiomaKaty)
+      reproducir([...festejo, clipIngles(oracionCompleta(ejercicio))], { auto: true })
       return
     }
     const nuevos = errores + 1
@@ -182,14 +182,14 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
       mostrarPista()
       setPanelAbierto(true) // falló dos veces: Katy le ofrece ayuda sola
     }
-    reproducir(clipsDeKaty(fraseDeAnimo(nuevos), idiomaKaty), { auto: true })
+    reproducir(fraseDeAnimo(nuevos), { auto: true })
   }
 
   /** Qué dice Katy después de cada error: nunca reta, y avisa cuando aparece la pista. */
-  function fraseDeAnimo(nuevos: number): string {
-    if (nuevos === 1) return conAyuda ? 'casi' : 'casi-sola'
-    if (conAyuda && nuevos === 2) return 'ayuda-pista'
-    return turnar(ANIMOS, nuevos)
+  function fraseDeAnimo(nuevos: number): Clip[] {
+    if (nuevos === 1) return clipsTurnados(conAyuda ? 'casi' : 'casi-sola', idiomaKaty)
+    if (conAyuda && nuevos === 2) return clipsTurnados('ayuda-pista', idiomaKaty)
+    return clipsDeAnimo(idiomaKaty)
   }
 
   /** La primera vez deja la pista; siempre abre "¿Qué parte no entendiste?". */
@@ -198,8 +198,8 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
     setPanelAbierto(true)
     if (!pistaVisible) {
       mostrarPista()
-      reproducir(clipsDeKaty('ayuda-pista', idiomaKaty))
-    } else reproducir(clipsDeKaty('que-parte', idiomaKaty))
+      reproducir(clipsTurnados('ayuda-pista', idiomaKaty))
+    } else reproducir(clipsTurnados('que-parte', idiomaKaty))
   }
 
   const terminar = (resueltoFinal: boolean) =>

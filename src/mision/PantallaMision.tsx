@@ -12,7 +12,7 @@ import { EstacionCuento } from './Cuento'
 import { agregarRepasoSiHaceFalta, esTemaPreparado, temaPorId, type Mision, type ResultadoEjercicio } from './mision'
 import { TarjetaEjercicio } from './TarjetaEjercicio'
 import { useVoz } from './useVoz'
-import { clipsDeKaty, CONSIGNA_KATY } from '@/voz/catalogo'
+import { clipsTurnados, CONSIGNA_KATY } from '@/voz/catalogo'
 
 type Props = {
   perfilId: string
@@ -41,8 +41,8 @@ export function PantallaMision({ perfilId, preferencias, inicial, onIntento, onT
   const hoja = useRef<HTMLDivElement>(null)
 
   const estacion = mision.estaciones[viendo]
-  /** Una frase fija de Katy, en el idioma elegido en el perfil. Por defecto la dice sola. */
-  const hablar = (id: string, auto = true) => reproducir(clipsDeKaty(id, preferencias.idiomaKaty), { auto })
+  /** Una frase de Katy (cada vez otra versión, si tiene varias), en el idioma elegido en el perfil. Por defecto la dice sola. */
+  const hablar = (id: string, auto = true) => reproducir(clipsTurnados(id, preferencias.idiomaKaty), { auto })
 
   // Al llegar a una estación Katy la presenta; en los ejercicios siguientes dice la consigna.
   const presentar = useEffectEvent(() => {
