@@ -39,7 +39,7 @@ export function PantallaPronunciacion({ preferencias, temas, onCosto, onSalir }:
 
       <main className="flex flex-col gap-6 py-6">
         <div className="flex items-center gap-4">
-          <Katy emocion="contenta" tamano={96} />
+          <Katy emocion="escuchando" tamano={96} />
           <div>
             <h1 className="text-4xl md:text-5xl">Practicá cómo suena</h1>
             <p className="mt-1 text-lg">

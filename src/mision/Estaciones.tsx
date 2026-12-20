@@ -1,5 +1,7 @@
 import { Check, Snail, Volume2, X } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
+import { Amigos } from '@/components/amigos/Amigos'
+import type { Emocion } from '@/components/katy/emociones'
 import { Katy } from '@/components/katy/Katy'
 import { Button } from '@/components/ui/button'
 import { useVichu } from '@/components/vichu/useVichu'
@@ -32,7 +34,7 @@ export function Resaltado({ texto, claves }: { texto: string; claves: readonly s
   )
 }
 
-function Encabezado({ children, katy = 'contenta' }: { children: ReactNode; katy?: 'contenta' | 'celebrando' }) {
+function Encabezado({ children, katy = 'contenta' }: { children: ReactNode; katy?: Emocion }) {
   return (
     <div className="flex items-center gap-4">
       <Katy emocion={katy} tamano={96} decorativa />
@@ -90,7 +92,7 @@ export function Explora({ tema, decir, reproducir, onSeguir }: { tema: Tema; dec
   const leer = (id: string, texto: string) => (alTerminar: () => void) => reproducir(clipsExplicacion(id, texto, tema), { alTerminar })
   return (
     <section aria-labelledby="titulo-estacion" className="flex flex-col gap-6">
-      <Encabezado>
+      <Encabezado katy="maestra">
         <div className="flex items-center justify-between gap-3">
           <p className="text-sm text-tinta-suave">{tema.nombreEs}</p>
           <BotonEscuchar onEscuchar={leer(`regla-${tema.id}`, tema.regla)} etiqueta="Escuchar a Katy leer la regla" />
@@ -231,6 +233,7 @@ export function VolveATuTarea({ tema, practicados, onTerminar }: { tema: Tema; p
       <Button size="lg" onClick={onTerminar}>
         Terminar la Misión
       </Button>
+      <Amigos grupo="salta" className="max-w-xs" />
     </section>
   )
 }

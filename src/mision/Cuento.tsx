@@ -1,5 +1,6 @@
 import { Languages, Pause, Play, Snail, Volume2 } from 'lucide-react'
 import { useState } from 'react'
+import { Amigos } from '@/components/amigos/Amigos'
 import { Katy } from '@/components/katy/Katy'
 import type { Emocion } from '@/components/katy/emociones'
 import { Tilde } from '@/components/ui/pildora'
@@ -7,7 +8,7 @@ import { Button } from '@/components/ui/button'
 import type { CuentoDeUnidad as DatosCuento } from '@/contenido'
 import { cn } from '@/lib/utils'
 import { clipsALaPrimera, clipsDeAnimo, clipsDeFestejo, type Clip, type IdiomaKaty } from '@/voz/catalogo'
-import { audioDeCuento, esCorrecta, significado, trozosDeOracion } from './datosCuento'
+import { audioDeCuento, escenaDeCuento, esCorrecta, significado, trozosDeOracion } from './datosCuento'
 import { useLecturaCuento } from './useLecturaCuento'
 import type { Velocidad } from './useVoz'
 
@@ -27,6 +28,7 @@ type Props = {
 export function EstacionCuento({ cuento, acento, idiomaKaty, reproducir, pararVoz, onSeguir }: Props) {
   const oraciones = cuento.oraciones.map((o) => o.en)
   const lector = useLecturaCuento(oraciones, audioDeCuento(cuento), acento)
+  const escena = escenaDeCuento(cuento)
   const [velocidad, setVelocidad] = useState<Velocidad>('normal')
   const [castellano, setCastellano] = useState(false)
   const [elegida, setElegida] = useState<{ i: number; texto: string } | null>(null)
@@ -74,6 +76,19 @@ export function EstacionCuento({ cuento, acento, idiomaKaty, reproducir, pararVo
         />
       ) : (
         <>
+          {escena ? (
+            <img
+              src={`${import.meta.env.BASE_URL}img/cuentos/${escena.archivo}.webp`}
+              alt={escena.alt}
+              width={1200}
+              height={675}
+              draggable={false}
+              className="h-auto w-full rounded-2xl border-[3px] border-linea"
+            />
+          ) : (
+            <Amigos grupo="saluda" className="mx-auto max-w-sm" />
+          )}
+
           <div className="flex flex-wrap items-center gap-3">
             <Button size="lg" variant="outline" onClick={escuchar} aria-pressed={lector.sonando}>
               {lector.sonando ? <Pause aria-hidden /> : <Play aria-hidden />}
@@ -191,7 +206,7 @@ function Preguntas({ cuento, idiomaKaty, reproducir, escucharOracion, onTerminar
       return
     }
     setDescartadas([...descartadas, r])
-    setEmocion('pensando')
+    setEmocion('animando')
     reproducir(clipsDeAnimo(idiomaKaty))
   }
 

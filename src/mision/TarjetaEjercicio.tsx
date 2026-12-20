@@ -178,7 +178,7 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
     const nuevos = errores + 1
     setErrores(nuevos)
     setTipoError(clasificarError(ejercicio, respuesta) ?? tipoError)
-    setEmocion('pensando')
+    setEmocion('animando')
     if (conAyuda && nuevos >= 2) {
       mostrarPista()
       setPanelAbierto(true) // falló dos veces: Katy le ofrece ayuda sola

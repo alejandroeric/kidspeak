@@ -43,13 +43,35 @@ export const oracionDePalabra = (limites: readonly [number, number][], i: number
 /** El audio grabado del cuento y cuándo suena cada palabra (solo los preparados lo tienen). */
 export type AudioCuento = { archivo: string; palabras: [number, number][] }
 /**
- * La grabación de un cuento preparado. Un cuento armado por la IA puede tener el mismo id que uno preparado
- * (por ejemplo "cuento-present-simple") pero otro texto: la grabación solo va si el texto es el mismo.
+ * El cuento preparado, si es ese. Un cuento armado por la IA puede tener el mismo id que uno preparado
+ * (por ejemplo "cuento-present-simple") pero otro texto: la grabación y el dibujo solo van si el texto es el mismo.
  */
-export function audioDeCuento(cuento: Pick<Cuento, 'id' | 'oraciones'>): AudioCuento | undefined {
+function cuentoPreparado(cuento: Pick<Cuento, 'id' | 'oraciones'>): Cuento | undefined {
   const preparado = CUENTOS.find((c) => c.id === cuento.id)
   const mismoTexto = preparado?.oraciones.map((o) => o.en).join('\n') === cuento.oraciones.map((o) => o.en).join('\n')
-  return mismoTexto ? (tiempos as unknown as Record<string, AudioCuento>)[cuento.id] : undefined
+  return mismoTexto ? preparado : undefined
+}
+
+export function audioDeCuento(cuento: Pick<Cuento, 'id' | 'oraciones'>): AudioCuento | undefined {
+  return cuentoPreparado(cuento) && (tiempos as unknown as Record<string, AudioCuento>)[cuento.id]
+}
+
+/**
+ * Qué se ve en el dibujo de cada cuento preparado (public/img/cuentos/<tema>.webp).
+ */
+const ESCENAS: Partial<Record<string, string>> = {
+  'to-be': 'Katy salta contenta en el jardín con la conejita, la ranita y el osito, que traen globos.',
+  'present-simple': 'El pingüino nada en el mar y Katy lo mira desde la arena.',
+  'have-got': 'Picnic: el osito tiene un frasco de miel, la conejita tres zanahorias y el perrito una pelota grande. Katy festeja con ellos.',
+  can: 'Katy dibuja en el jardín mientras la ranita salta, el zorrito corre y el osito baila.',
+  preposiciones: 'Un living: Katy está al lado de la puerta y el perrito busca su pelota, que asoma detrás del sofá.',
+  plurales: 'Katy en la granja, con dos vacas, cinco ovejas y cuatro ratoncitos en tres cajas.',
+}
+
+export function escenaDeCuento(cuento: Pick<Cuento, 'id' | 'oraciones'>): { archivo: string; alt: string } | undefined {
+  const tema = cuentoPreparado(cuento)?.tema
+  const alt = tema && ESCENAS[tema]
+  return alt ? { archivo: tema, alt } : undefined
 }
 
 export const significado = (cuento: Pick<Cuento, 'glosario'>, palabra: string) => cuento.glosario.find((g) => g.en === palabra.toLowerCase())?.es

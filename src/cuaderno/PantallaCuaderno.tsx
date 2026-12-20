@@ -91,7 +91,10 @@ export function PantallaCuaderno({ preferencias, ejercicios, paraDecir = [], pen
   return (
     <main className="mx-auto flex min-h-dvh max-w-4xl flex-col px-4 py-4 md:px-8 md:py-6">
       <header className="flex items-center justify-between gap-3">
-        <h1 className="text-xl md:text-2xl">Mi cuaderno de repaso</h1>
+        <div className="flex items-center gap-2">
+          <Katy emocion="estudiosa" tamano={56} decorativa className="shrink-0" />
+          <h1 className="text-xl md:text-2xl">Mi cuaderno de repaso</h1>
+        </div>
         <Button variant="ghost" size="sm" onClick={onSalir}>
           <Home aria-hidden="true" />
           Volver al inicio

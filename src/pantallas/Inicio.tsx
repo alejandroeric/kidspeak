@@ -1,5 +1,6 @@
 import { BookOpen, Camera, Check, Cloud, CloudOff, Info, LoaderCircle, Mic, Settings } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { amigoDelTema } from '@/components/amigos/amigoDelTema'
 import { Katy } from '@/components/katy/Katy'
 import { Button } from '@/components/ui/button'
 import { TEMAS, type IdTema } from '@/contenido'
@@ -37,12 +38,15 @@ type Props = {
 export type MiTema = { id: string; tema: string; titulo: string; nombreEs: string }
 
 function TarjetaTema({
+  id,
   titulo,
   nombreEs,
   hecho,
   onClick,
   children,
 }: {
+  /** El tema: decide qué amigo de Katy saluda en la tarjeta. */
+  id: string
   titulo: string
   nombreEs: string
   hecho: boolean
@@ -53,21 +57,31 @@ function TarjetaTema({
     <button
       type="button"
       onClick={onClick}
-      className="flex h-full w-full flex-col items-start gap-1 rounded-2xl border-[3px] border-tinta bg-superficie p-4 text-left shadow-sticker transition-transform duration-100 hover:bg-amarillo-claro active:translate-y-[3px] active:shadow-sticker-hundido motion-reduce:transition-none"
+      className="flex h-full w-full items-center gap-3 rounded-2xl border-[3px] border-tinta bg-superficie p-4 text-left shadow-sticker transition-transform duration-100 hover:bg-amarillo-claro active:translate-y-[3px] active:shadow-sticker-hundido motion-reduce:transition-none"
     >
-      <span className="flex w-full items-center justify-between gap-2">
-        <span lang="en" className="font-titulo text-2xl">
-          {titulo}
-        </span>
-        {hecho && (
-          <span className="flex items-center gap-1 rounded-full bg-turquesa px-2 py-0.5 text-sm text-white">
-            <Check aria-hidden="true" className="size-4" strokeWidth={3} />
-            Hecha
+      <img
+        src={`${import.meta.env.BASE_URL}img/amigos/${amigoDelTema(id)}.webp`}
+        alt=""
+        width={64}
+        height={64}
+        draggable={false}
+        className="shrink-0"
+      />
+      <span className="flex min-w-0 flex-1 flex-col items-start gap-1">
+        <span className="flex w-full flex-wrap items-center justify-between gap-x-2">
+          <span lang="en" className="font-titulo text-2xl">
+            {titulo}
           </span>
-        )}
+          {hecho && (
+            <span className="flex items-center gap-1 rounded-full bg-turquesa px-2 py-0.5 text-sm text-white">
+              <Check aria-hidden="true" className="size-4" strokeWidth={3} />
+              Hecha
+            </span>
+          )}
+        </span>
+        <span className="text-tinta-suave">{nombreEs}</span>
+        {children}
       </span>
-      <span className="text-tinta-suave">{nombreEs}</span>
-      {children}
     </button>
   )
 }
@@ -158,7 +172,7 @@ export function Inicio({
             <ul className="grid gap-4 sm:grid-cols-2">
               {misTemas.map((t) => (
                 <li key={t.id}>
-                  <TarjetaTema titulo={t.titulo} nombreEs={t.nombreEs} hecho={temasHechos.includes(t.tema)} onClick={() => onElegirMiTema(t.id)} />
+                  <TarjetaTema id={t.tema} titulo={t.titulo} nombreEs={t.nombreEs} hecho={temasHechos.includes(t.tema)} onClick={() => onElegirMiTema(t.id)} />
                 </li>
               ))}
             </ul>
@@ -176,7 +190,7 @@ export function Inicio({
               const faltan = tema.prerrequisitos.filter((p) => !temasHechos.includes(p))
               return (
                 <li key={id}>
-                  <TarjetaTema titulo={tema.titulo} nombreEs={tema.nombreEs} hecho={hecho} onClick={() => onElegirTema(id)}>
+                  <TarjetaTema id={id} titulo={tema.titulo} nombreEs={tema.nombreEs} hecho={hecho} onClick={() => onElegirTema(id)}>
                     {faltan.length > 0 && (
                       <span className="mt-1 flex items-center gap-1 text-sm">
                         <Info aria-hidden="true" className="size-4" />
