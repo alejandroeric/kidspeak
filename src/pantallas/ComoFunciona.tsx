@@ -7,7 +7,7 @@ import { BotonAudio } from '@/mision/BotonAudio'
 import { armarMision } from '@/mision/mision'
 import { useVoz } from '@/mision/useVoz'
 import type { Preferencias } from '@/perfil/perfil'
-import { clipExplicacion } from '@/voz/catalogo'
+import { clipsExplicacion } from '@/voz/idiomas'
 import { PARADAS } from './paradas'
 
 // "¿Cómo funciona?": arriba, el mapa de la app para la alumna, con Katy que explica cada parada;
@@ -96,7 +96,7 @@ export function ComoFunciona({ preferencias, onVolver }: Props) {
                       size="icon-sm"
                       aria-label={`Escuchar a Katy: ${p.titulo}`}
                       className="shrink-0"
-                      onEscuchar={(fin) => reproducir([clipExplicacion(p.id, p.texto)], { alTerminar: fin })}
+                      onEscuchar={(fin) => reproducir(clipsExplicacion(p.id, p.texto), { alTerminar: fin })}
                     >
                       <Volume2 aria-hidden="true" />
                     </BotonAudio>

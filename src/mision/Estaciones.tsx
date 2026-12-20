@@ -5,7 +5,8 @@ import { Button } from '@/components/ui/button'
 import { useVichu } from '@/components/vichu/useVichu'
 import { Vichu } from '@/components/vichu/Vichu'
 import type { TemaDeUnidad as Tema } from '@/contenido'
-import { clipExplicacion, type Clip } from '@/voz/catalogo'
+import type { Clip } from '@/voz/catalogo'
+import { clipsExplicacion } from '@/voz/idiomas'
 import { BotonAudio } from './BotonAudio'
 import { ejemplosParaMirar } from './mision'
 import type { Velocidad } from './useVoz'
@@ -86,7 +87,7 @@ function EjemploDeVichu({ ejemplo, decir }: { ejemplo: Tema['partes'][number]['e
 // y en qué se diferencia del castellano.
 export function Explora({ tema, decir, reproducir, onSeguir }: { tema: Tema; decir: Decir; reproducir: Reproducir; onSeguir: () => void }) {
   // Las explicaciones las lee Katy solo cuando ella toca el parlante.
-  const leer = (id: string, texto: string) => (alTerminar: () => void) => reproducir([clipExplicacion(id, texto)], { alTerminar })
+  const leer = (id: string, texto: string) => (alTerminar: () => void) => reproducir(clipsExplicacion(id, texto, tema), { alTerminar })
   return (
     <section aria-labelledby="titulo-estacion" className="flex flex-col gap-6">
       <Encabezado>

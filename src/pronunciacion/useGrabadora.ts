@@ -31,7 +31,7 @@ function medirVolumen(microfono: MediaStream, alMedir: (volumen: number) => void
     }, 80)
     return () => {
       clearInterval(reloj)
-      void contexto.close()
+      if (contexto.state !== 'closed') void contexto.close()
     }
   } catch {
     return () => {}

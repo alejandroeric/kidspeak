@@ -4,7 +4,8 @@ import { Katy } from '@/components/katy/Katy'
 import { Button } from '@/components/ui/button'
 import { BotonAudio } from '@/mision/BotonAudio'
 import type { useVoz } from '@/mision/useVoz'
-import { clipExplicacion, clipIngles, type Clip } from '@/voz/catalogo'
+import { clipIngles, type Clip } from '@/voz/catalogo'
+import { clipsExplicacion } from '@/voz/idiomas'
 import { colorearPalabras, mensajeDeColores, peorColor, type Color, type PalabraColoreada } from './colores'
 import type { Practica } from './practicas'
 import { useEscucha } from './useEscucha'
@@ -90,7 +91,7 @@ export function DecirFrase({ practica, frase, voz, reconoce, contador, textoSegu
           size="icon-sm"
           aria-label="Escuchar el consejo de Katy"
           className="shrink-0"
-          onEscuchar={(fin) => voz.reproducir([clipExplicacion(practica.id, practica.consejo)], { alTerminar: fin })}
+          onEscuchar={(fin) => voz.reproducir(clipsExplicacion(practica.id, practica.consejo), { alTerminar: fin })}
         >
           <Volume2 aria-hidden="true" />
         </BotonAudio>

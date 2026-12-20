@@ -30,7 +30,8 @@ import {
   type PedidoAyuda,
   type TipoError,
 } from '@/katy/escalera'
-import { clipExplicacion, clipIngles, clipsALaPrimera, clipsDeAnimo, clipsDeFestejo, clipsTurnados, type Clip, type IdiomaKaty } from '@/voz/catalogo'
+import { clipsExplicacion } from '@/voz/idiomas'
+import { clipIngles, clipsALaPrimera, clipsDeAnimo, clipsDeFestejo, clipsTurnados, type Clip, type IdiomaKaty } from '@/voz/catalogo'
 
 const CONSIGNA: Record<Ejercicio['tipo'], string> = {
   completar: 'Completá la oración.',
@@ -260,7 +261,7 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
             <BotonAudio
               size="icon-sm"
               aria-label="Escuchar la pista"
-              onEscuchar={(alTerminar) => reproducir([clipExplicacion(`pista-${ejercicio.id}`, ejercicio.pista)], { alTerminar })}
+              onEscuchar={(alTerminar) => reproducir(clipsExplicacion(`pista-${ejercicio.id}`, ejercicio.pista, fuentes.tema), { alTerminar })}
             >
               <Volume2 aria-hidden="true" />
             </BotonAudio>
@@ -283,7 +284,10 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
               aria-label="Escuchar la ayuda"
               onEscuchar={(alTerminar) =>
                 reproducir(
-                  [clipExplicacion(`ayuda-${ayuda.escalon}-${ejercicio.id}`, ayuda.texto), ...(ayuda.ejemplo ? [clipIngles(ayuda.ejemplo.en)] : [])],
+                  [
+                    ...clipsExplicacion(`ayuda-${ayuda.escalon}-${ejercicio.id}`, ayuda.texto, fuentes.tema),
+                    ...(ayuda.ejemplo ? [clipIngles(ayuda.ejemplo.en)] : []),
+                  ],
                   {
                     alTerminar,
                   },
