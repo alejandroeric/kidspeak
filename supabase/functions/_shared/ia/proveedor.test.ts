@@ -82,6 +82,19 @@ describe('ProveedorAnthropic', () => {
     await expect(new ProveedorAnthropic({ cliente }).generar({ tipo: 'armar-tema', contexto: '{}' })).rejects.toMatchObject({ motivo: 'tiempo' })
   })
 
+  it.each([
+    [400, 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.', 'sin-saldo'],
+    [400, 'You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC.', 'sin-saldo'],
+    [402, 'Payment required', 'sin-saldo'],
+    [400, 'messages: at least one message is required', 'otro'],
+    [429, 'This request would exceed your rate limit.', 'limite'],
+    [529, 'Overloaded', 'otro'],
+  ])('un error %i "%s" es "%s"', async (status, message, motivo) => {
+    const { cliente, create } = clienteFalso()
+    create.mockRejectedValue(Anthropic.APIError.generate(status, { type: 'error', error: { type: 'x', message } }, undefined, new Headers()))
+    await expect(new ProveedorAnthropic({ cliente }).generar({ tipo: 'leer-tarea', texto: 'a' })).rejects.toMatchObject({ motivo })
+  })
+
   it('el sistema de leer-tarea lista los temas del mapa, para que no invente', () => {
     expect(SISTEMA['leer-tarea']).toMatch(/- there-is: /)
     expect(SISTEMA['leer-tarea']).toMatch(/NUNCA resuelvas/)

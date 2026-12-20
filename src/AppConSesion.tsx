@@ -27,6 +27,8 @@ import { CargarTarea } from '@/pantallas/CargarTarea'
 import { ComoFunciona } from '@/pantallas/ComoFunciona'
 import { PantallaPronunciacion } from '@/pronunciacion/PantallaPronunciacion'
 import { claveDeFrase, practicaDelCuaderno } from '@/pronunciacion/practicas'
+import { AvisoSinSaldo } from '@/pantallas/AvisoSinSaldo'
+import { anotarSaldo, leerSinSaldo } from '@/unidades/sinSaldo'
 import { TemasCargados } from '@/pantallas/TemasCargados'
 import { nombreEsDeUnidad, tituloDeUnidad } from '@/unidades/titulos'
 import { FormPerfil } from '@/pantallas/FormPerfil'
@@ -64,6 +66,7 @@ function misionDe(u: Pick<UnidadGuardada, 'tema' | 'unidad'>): Mision | null {
 
 export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: string; servicioUnidades?: ServicioUnidades }) {
   const unidadesSrv = useMemo(() => servicioUnidades ?? crearServicioUnidades(supabase), [servicioUnidades])
+  const [sinSaldo, setSinSaldo] = useState(leerSinSaldo)
   const repo = useMemo(() => crearRepositorioPerfiles(usuarioId, crearFuenteSupabase(supabase)), [usuarioId])
   const repoIntentos = useMemo(() => crearRepositorioIntentos(usuarioId, crearFuenteIntentosSupabase(supabase)), [usuarioId])
   const repoCuaderno = useMemo(() => crearRepositorioCuaderno(usuarioId, crearFuenteCuadernoSupabase(supabase)), [usuarioId])
@@ -261,6 +264,12 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
       }
       return (
         <main className="mx-auto max-w-3xl px-4 py-8 md:px-8">
+          {/* Primero que nada: es lo que el adulto vino a resolver. */}
+          {sinSaldo && (
+            <div className="mb-8">
+              <AvisoSinSaldo desde={sinSaldo} />
+            </div>
+          )}
           <FormPerfil
             titulo={perfil ? 'Perfil de la alumna' : 'Primero, el perfil de la alumna'}
             textoGuardar={perfil ? 'Guardar cambios' : 'Crear perfil'}
@@ -279,6 +288,8 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
                 }}
                 onCambiarNivel={async (id, nivel) => {
                   const r = await unidadesSrv.cambiarNivel(id, nivel)
+                  anotarSaldo(r)
+                  setSinSaldo(leerSinSaldo())
                   if (r.estado === 'lista') {
                     desmarcarTemaHecho(perfil.id, r.tema)
                     await cargarUnidades(perfil.id)
@@ -344,7 +355,12 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
         <CargarTarea
           perfilId={perfil.id}
           nivelLectura={perfil.niveles.leer}
-          armar={unidadesSrv.armar}
+          armar={async (carga, alTerminarLaTeoria) => {
+            const r = await unidadesSrv.armar(carga, alTerminarLaTeoria)
+            anotarSaldo(r)
+            setSinSaldo(leerSinSaldo())
+            return r
+          }}
           onLista={(u) => {
             void cargarUnidades(perfil.id)
             abrirMision(misionDe(u), u.unidadId)

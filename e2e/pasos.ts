@@ -25,13 +25,18 @@ export async function revisarAccesibilidad(page: Page, pantalla: string) {
   expect(problemas, `accesibilidad en "${pantalla}"`).toEqual([])
 }
 
-/** El adulto pasa el candado y crea el perfil de "Pupi". */
-export async function crearPerfil(page: Page) {
-  await page.goto('/')
+/** Resuelve la cuenta del candado y entra al modo adulto. */
+export async function pasarCandado(page: Page) {
   const cuenta = page.getByLabel(/¿Cuánto es \d+ × \d+\?/)
   const [, a, b] = (await page.getByText(/¿Cuánto es \d+ × \d+\?/).innerText()).match(/(\d+) × (\d+)/)!
   await cuenta.fill(String(Number(a) * Number(b)))
   await page.getByRole('button', { name: 'Entrar al modo adulto' }).click()
+}
+
+/** El adulto pasa el candado y crea el perfil de "Pupi". */
+export async function crearPerfil(page: Page) {
+  await page.goto('/')
+  await pasarCandado(page)
   await revisarAccesibilidad(page, 'perfil nuevo')
   await page.getByLabel('Apodo').fill('Pupi')
   await page.getByLabel('Fecha de nacimiento').fill('2017-05-10')

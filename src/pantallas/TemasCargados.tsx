@@ -17,6 +17,8 @@ function motivoSinCambio(r: Exclude<RespuestaArmar, { estado: 'lista' }>): strin
   if (r.estado === 'tope') return 'Por hoy ya se armaron muchas tareas. Probá de nuevo mañana; el tema quedó como estaba.'
   if (r.estado === 'sin-conexion') return 'No hay conexión. Probá de nuevo cuando vuelva internet; el tema quedó como estaba.'
   if (r.estado === 'tardo') return 'Tardó demasiado y se cortó. Probá de nuevo en un rato; el tema quedó como estaba.'
+  if (r.estado === 'error' && r.motivo === 'sin-saldo') return 'La IA se quedó sin saldo. El tema quedó como estaba y no contó como carga del día.'
+  if (r.estado === 'error') return 'La IA no pudo contestar. Probá de nuevo en un rato; el tema quedó como estaba.'
   return 'No se pudieron armar ejercicios buenos con ese nivel. El tema quedó como estaba.'
 }
 

@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { NIVEL, type Unidad } from '../contenido/esquemas.ts'
 import { MAPA, PEDAGOGIA_BASE, temaPreparadoCercano, type TemaMapa } from '../curriculo/index.ts'
-import { ErrorIA, type MotivoError, type PedidoIA, type ProveedorIA } from '../ia/proveedor.ts'
+import { ErrorIA, noGasto, type MotivoError, type PedidoIA, type ProveedorIA } from '../ia/proveedor.ts'
 import { anonimizar } from './anonimizar.ts'
 import { controlarCuento, controlarEjercicios, controlarTeoria, type Teoria } from './controles.ts'
 
@@ -10,7 +10,7 @@ import { controlarCuento, controlarEjercicios, controlarTeoria, type Teoria } fr
 //
 //   1. Saca nombres propios del texto (código).
 //   2. Si esta misma carga ya se armó, la devuelve de la caché: no llama a la IA ni cuenta para el tope.
-//   3. Cuenta la carga para el tope diario; si se pasó, responde con amabilidad.
+//   3. Cuenta la carga para el tope diario; si se pasó, responde con amabilidad. Si la IA falla sin gastar, se devuelve.
 //   4. La IA lee la tarea: tema del mapa, vocabulario y oraciones (que la unidad no puede copiar).
 //   5. La IA arma la unidad con la situación y el vocabulario de la tarea, también en los 6 temas escritos
 //      a mano: la tarea manda. El código la controla y, si falla, reintenta una vez con los problemas.
@@ -27,6 +27,8 @@ export type Dependencias = {
   }
   /** Suma una carga del día; false si ya se llegó al tope. */
   sumarLlamada: (tipo: TipoTope) => Promise<boolean>
+  /** Descuenta la carga que se acaba de sumar: la IA falló sin gastar nada. */
+  devolverLlamada: (tipo: TipoTope) => Promise<void>
   /** SHA-256 en hexadecimal. */
   hash: (texto: string) => Promise<string>
   /** El reloj (en ms); se cambia en los tests. */
@@ -278,6 +280,7 @@ async function armarEnDosTandas(
     await deps.cache.guardar(claveParcial, 'armar-unidad', { ...r, claveFinal } satisfies Parcial)
     return { estado: 'a-medias' }
   } catch (error) {
+    if (noGasto(error)) await deps.devolverLlamada('tarea')
     return resultadoDeError(error)
   }
 }

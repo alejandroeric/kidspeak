@@ -38,8 +38,15 @@ export type RespuestaIA = {
   tokensSalida: number
 }
 
-/** tiempo: la llamada (o el armado entero) se pasó del tiempo que tenía. */
-export type MotivoError = 'rechazo' | 'incompleta' | 'limite' | 'sin-conexion' | 'tiempo' | 'otro'
+/**
+ * tiempo: la llamada (o el armado entero) se pasó del tiempo que tenía.
+ * sin-saldo: la cuenta de Anthropic no tiene crédito o llegó a su límite de gasto; lo arregla el adulto.
+ */
+export type MotivoError = 'rechazo' | 'incompleta' | 'limite' | 'sin-saldo' | 'sin-conexion' | 'tiempo' | 'otro'
+
+/** Los errores en los que la IA no llegó a trabajar: no gastan, así que la carga no cuenta para el tope del día. */
+const SIN_GASTO: ReadonlySet<MotivoError> = new Set(['sin-saldo', 'limite', 'sin-conexion', 'otro'])
+export const noGasto = (error: unknown): boolean => error instanceof ErrorIA && SIN_GASTO.has(error.motivo)
 
 /** Error de IA con un motivo: quien llama decide qué contenido de respaldo mostrar. */
 export class ErrorIA extends Error {
@@ -301,10 +308,15 @@ function contenidoDe(pedido: PedidoIA): Anthropic.Beta.Messages.BetaContentBlock
   return bloques
 }
 
+/** Llega como 402, o como 400 con "Your credit balance is too low…" o "…your specified API usage limits…". */
+const esFaltaDeSaldo = (e: InstanceType<typeof Anthropic.APIError>) =>
+  e.status === 402 || /credit balance|billing_error|specified (workspace )?API usage limits/i.test(e.message)
+
 const segundos = (inicio: number) => Math.round((Date.now() - inicio) / 100) / 10
 
 function traducirError(error: unknown): ErrorIA {
   if (error instanceof Anthropic.APIConnectionTimeoutError) return new ErrorIA('tiempo', 'La IA tardó demasiado.')
+  if (error instanceof Anthropic.APIError && esFaltaDeSaldo(error)) return new ErrorIA('sin-saldo', 'La cuenta de la IA no tiene saldo.')
   if (error instanceof Anthropic.RateLimitError) return new ErrorIA('limite', 'Demasiados pedidos seguidos.')
   if (error instanceof Anthropic.APIConnectionError) return new ErrorIA('sin-conexion', 'No se pudo conectar con la IA.')
   if (error instanceof Anthropic.APIError) return new ErrorIA('otro', `Error de la IA (${error.status}).`)

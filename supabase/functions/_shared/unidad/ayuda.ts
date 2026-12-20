@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import type { EjercicioDeUnidad } from '../contenido/esquemas.ts'
-import { ErrorIA, type MotivoError } from '../ia/proveedor.ts'
+import { ErrorIA, noGasto, type MotivoError } from '../ia/proveedor.ts'
 import { extraerJson, type Dependencias } from './armar.ts'
 import { normalizar, oracionDe, palabraNoApta, pistaRegalaRespuesta } from './controles.ts'
 
@@ -56,6 +56,7 @@ export async function ayudaNueva(
     }
     return { estado: 'sin-ayuda' }
   } catch (error) {
+    if (noGasto(error)) await deps.devolverLlamada('ayuda')
     if (error instanceof ErrorIA) return { estado: 'error', motivo: error.motivo }
     throw error
   }

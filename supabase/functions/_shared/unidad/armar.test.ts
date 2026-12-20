@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
-import { ProveedorFalso, type PedidoIA } from '../ia/proveedor.ts'
+import { ProveedorFalso, type MotivoError, type PedidoIA } from '../ia/proveedor.ts'
 import { armarUnidad, extraerJson, oracionesDelTexto, rearmarConNivel, type Dependencias, type ResultadoArmar } from './armar.ts'
 import { respuestasDeUnidad, unidadDePrueba } from './deprueba.ts'
 
@@ -27,7 +27,7 @@ const lectura = (tema: string) =>
     situacion: 'los animales del parque',
   })
 
-type Opciones = { respuestas?: NonNullable<ConstructorParameters<typeof ProveedorFalso>[0]>['respuestas']; tope?: number; fallar?: 'limite' }
+type Opciones = { respuestas?: NonNullable<ConstructorParameters<typeof ProveedorFalso>[0]>['respuestas']; tope?: number; fallar?: MotivoError }
 
 function depsDePrueba(opciones: Opciones) {
   const ia = new ProveedorFalso({ respuestas: opciones.respuestas, fallarCon: opciones.fallar })
@@ -41,6 +41,7 @@ function depsDePrueba(opciones: Opciones) {
       tipos.push(tipo)
       return ++llamadas <= (opciones.tope ?? 20)
     },
+    devolverLlamada: async () => void llamadas--,
     hash: async (t) => createHash('sha256').update(t).digest('hex'),
   }
   return { ia, deps, cargas: () => llamadas, tipos }
@@ -186,6 +187,21 @@ describe('armarUnidad', () => {
   it('si la IA falla (por ejemplo, demasiados pedidos), devuelve el motivo sin romperse', async () => {
     const { correr } = armar({ fallar: 'limite' })
     expect(await correr()).toEqual({ estado: 'error', motivo: 'limite' })
+  })
+
+  it.each(['sin-saldo', 'limite', 'sin-conexion', 'otro'] as const)('si la IA no llegó a trabajar (%s), la carga no cuenta para el día', async (fallar) => {
+    const { correr, cargas } = armar({ fallar })
+    expect(await correr()).toEqual({ estado: 'error', motivo: fallar })
+    expect(cargas()).toBe(0)
+  })
+
+  it('si la IA trabajó (tardó, o lo que hizo no sirvió), la carga cuenta: eso se paga', async () => {
+    const tarde = armar({ fallar: 'tiempo' })
+    expect(await tarde.correr()).toEqual({ estado: 'tardo' })
+    expect(tarde.cargas()).toBe(1)
+    const otroTema = armar({ respuestas: { 'leer-tarea': lectura('otro') } })
+    await otroTema.correr()
+    expect(otroTema.cargas()).toBe(1)
   })
 })
 

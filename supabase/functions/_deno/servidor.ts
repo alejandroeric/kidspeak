@@ -98,6 +98,18 @@ export function dependencias(usuarioId: string): Dependencias {
       const { data, error } = await servidor.rpc('sumar_llamada', { p_usuario: usuarioId, p_tope: TOPES[tipo], p_tipo: tipo })
       return !error && data === true
     },
+    async devolverLlamada(tipo) {
+      // El mismo día que usa sumar_llamada (Argentina), como AAAA-MM-DD.
+      const dia = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' }).format(new Date())
+      const fila = () => ({ usuario_id: usuarioId, dia, tipo })
+      const { data } = await servidor.from('ai_usage').select('llamadas').match(fila()).maybeSingle()
+      if (!data || data.llamadas < 1) return
+      // Solo si nadie la cambió en el medio: ante la duda, la carga queda contada y el tope nunca se pasa.
+      await servidor
+        .from('ai_usage')
+        .update({ llamadas: data.llamadas - 1 })
+        .match({ ...fila(), llamadas: data.llamadas })
+    },
     hash: sha256,
   }
 }

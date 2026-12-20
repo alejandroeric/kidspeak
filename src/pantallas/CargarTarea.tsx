@@ -85,6 +85,8 @@ export function CargarTarea({ perfilId, nivelLectura, armar, onLista, onElegirPr
         </Button>
       </header>
 
+      {paso.tipo !== 'cargando' && <h1 className="sr-only">Cargá tu tarea</h1>}
+
       {paso.tipo === 'leyendo' && (
         <div role="status" className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
           <Katy emocion="pensando" tamano={160} />
@@ -218,6 +220,12 @@ const MENSAJES: Record<Exclude<RespuestaArmar, { estado: 'lista' }>['estado'], {
   error: { titulo: 'Algo salió mal', texto: 'No es tu culpa. Probá de nuevo en un rato.' },
 }
 
+/** La alumna no puede arreglarlo: que le avise a un adulto. */
+const SIN_SALDO = {
+  titulo: 'Hoy no puedo leer tareas',
+  texto: 'No es tu culpa. Pedile a un adulto que entre al Modo adulto: ahí dice cómo arreglarlo. Mientras tanto, podés practicar tus temas.',
+}
+
 function Problema({
   respuesta,
   onReintentar,
@@ -229,7 +237,7 @@ function Problema({
   onElegirPreparado: (tema: IdTema) => void
   onVolver: () => void
 }) {
-  const { titulo, texto } = MENSAJES[respuesta.estado]
+  const { titulo, texto } = respuesta.estado === 'error' && respuesta.motivo === 'sin-saldo' ? SIN_SALDO : MENSAJES[respuesta.estado]
   const preparado =
     respuesta.estado === 'sin-unidad' && respuesta.temaPreparado && esTemaPreparado(respuesta.temaPreparado) ? respuesta.temaPreparado : undefined
   return (

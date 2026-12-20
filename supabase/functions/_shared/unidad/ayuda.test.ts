@@ -19,6 +19,7 @@ function deps(respuestas: string | string[], tope = 20) {
       tipos.push(tipo)
       return ++llamadas <= tope
     },
+    devolverLlamada: async () => void llamadas--,
     hash: async (t) => createHash('sha256').update(t).digest('hex'),
   }
   return { ia, d, tipos }

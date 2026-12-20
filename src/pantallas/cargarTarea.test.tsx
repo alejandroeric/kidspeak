@@ -43,6 +43,7 @@ function servidorFalso() {
           ia,
           cache: { leer: async (c) => cache.get(c) ?? null, guardar: async (c, _t, v) => void cache.set(c, v) },
           sumarLlamada: async () => true,
+          devolverLlamada: async () => {},
           hash: async (t) => createHash('sha256').update(t).digest('hex'),
         },
       )
