@@ -1,33 +1,12 @@
-import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { unidadDePrueba } from '../supabase/functions/_shared/unidad/deprueba.ts'
+import { crearPerfil, revisarAccesibilidad } from './pasos.ts'
 import { crearResolvedor } from './resolver.ts'
 import { prepararSupabase } from './supabaseFalso.ts'
 
 // El recorrido principal de punta a punta, en un navegador de verdad:
 // el adulto crea el perfil, la alumna carga la tarea, hace la Misión entera (con un error a propósito)
 // y al día siguiente lo repasa en su cuaderno. En cada pantalla, axe revisa la accesibilidad.
-
-const AXE = readFileSync('node_modules/axe-core/axe.min.js', 'utf-8')
-const NORMAS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']
-
-async function revisarAccesibilidad(page: Page, pantalla: string) {
-  if (!(await page.evaluate(() => 'axe' in window))) await page.addScriptTag({ content: AXE })
-  const problemas = await page.evaluate(async (normas) => {
-    const axe = (
-      window as unknown as { axe: { run: (d: Document, o: object) => Promise<{ violations: { id: string; nodes: { target: string[] }[] }[] }> } }
-    ).axe
-    const r = await axe.run(document, { runOnly: { type: 'tag', values: normas } })
-    return r.violations.map(
-      (v) =>
-        `${v.id}: ${v.nodes
-          .map((n) => n.target.join(' '))
-          .slice(0, 3)
-          .join(', ')}`,
-    )
-  }, NORMAS)
-  expect(problemas, `accesibilidad en "${pantalla}"`).toEqual([])
-}
 
 const visible = (page: Page, nombre: string) => page.getByRole('button', { name: nombre, exact: true }).isVisible()
 
@@ -38,15 +17,7 @@ test('de la tarea al cuaderno: perfil, Misión completa y repaso al día siguien
   const registro = await prepararSupabase(page, unidad)
 
   // 1. El adulto pasa el candado y crea el perfil.
-  await page.goto('/')
-  const cuenta = page.getByLabel(/¿Cuánto es \d+ × \d+\?/)
-  const [, a, b] = (await page.getByText(/¿Cuánto es \d+ × \d+\?/).innerText()).match(/(\d+) × (\d+)/)!
-  await cuenta.fill(String(Number(a) * Number(b)))
-  await page.getByRole('button', { name: 'Entrar al modo adulto' }).click()
-  await revisarAccesibilidad(page, 'perfil nuevo')
-  await page.getByLabel('Apodo').fill('Pupi')
-  await page.getByLabel('Fecha de nacimiento').fill('2017-05-10')
-  await page.getByRole('button', { name: 'Crear perfil' }).click()
+  await crearPerfil(page)
 
   // 2. Inicio.
   await expect(page.getByRole('heading', { name: '¡Hola, Pupi!' })).toBeVisible()

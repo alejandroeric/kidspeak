@@ -11,6 +11,8 @@ export const INTERVALOS = [1, 3, 7, 14, 30] as const
 export const ULTIMA_CAJA = INTERVALOS.length
 /** Sin reloj, el entrenamiento tiene como mucho estos ejercicios (unos 3 minutos). */
 export const EJERCICIOS_SIN_RELOJ = 6
+/** Cuántas cosas para decir en voz alta entran en cada entrenamiento. */
+export const PARA_DECIR = 2
 
 export type ItemCuaderno = {
   /** perfil|tipo|clave: igual en todas las compus, para no duplicar lo mismo. */
@@ -62,19 +64,34 @@ export const leCostoEjercicio = (r: ResultadoEjercicio) => !r.aciertoPrimerInten
  * Devuelve solo los ítems que cambiaron.
  */
 export function anotar(items: readonly ItemCuaderno[], e: EjercicioDeUnidad, perfilId: string, ahora = new Date()): ItemCuaderno[] {
-  const hoy = fechaLocal(ahora)
   return clavesDe(e).map(({ tipo, clave }) => {
     const id = idDe(perfilId, tipo, e.tema, clave)
-    const previo = items.find((i) => i.id === id)
-    return {
-      ...(previo ?? { id, perfilId, tipo, tema: e.tema, clave }),
-      caja: 1,
-      proximo: sumarDias(hoy, INTERVALOS[0]),
-      aprendido: false,
-      ultimoEjercicio: e.id,
-      actualizadoEn: ahora.toISOString(),
-    }
+    return aLaCajaUno(items.find((i) => i.id === id) ?? { id, perfilId, tipo, tema: e.tema, clave }, e.id, ahora)
   })
+}
+
+/**
+ * Lo que le cuesta decir se guarda como una "palabra" de este tema. No hay ejercicios con él: en el
+ * cuaderno se repasa diciéndolo en voz alta. La clave es la palabra; en un trabalenguas, su id.
+ */
+export const TEMA_PRONUNCIACION = 'pronunciacion'
+
+export function anotarPronunciacion(clave: string, practicaId: string, perfilId: string, ahora = new Date()): ItemCuaderno {
+  const item = { perfilId, tipo: 'palabra' as const, tema: TEMA_PRONUNCIACION, clave }
+  return aLaCajaUno({ ...item, id: idDe(perfilId, item.tipo, item.tema, clave) }, practicaId, ahora)
+}
+
+type Anotable = Pick<ItemCuaderno, 'id' | 'perfilId' | 'tipo' | 'tema' | 'clave'>
+
+function aLaCajaUno(item: Anotable, ultimoEjercicio: string, ahora: Date): ItemCuaderno {
+  return {
+    ...item,
+    caja: 1,
+    proximo: sumarDias(fechaLocal(ahora), INTERVALOS[0]),
+    aprendido: false,
+    ultimoEjercicio,
+    actualizadoEn: ahora.toISOString(),
+  }
 }
 
 /** Resultado del repaso de un ítem: acertar de entrada y sin pista lo sube; si no, a la caja 1. */

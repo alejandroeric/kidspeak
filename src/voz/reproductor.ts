@@ -78,14 +78,16 @@ export function crearReproductor(): Reproductor {
     if (!clip) return terminar()
     const seguir = () => siguiente(miTurno)
     const respaldo = () => {
-      if (miTurno === turno) hablarConLaCompu(clip, seguir)
+      if (miTurno !== turno) return
+      if (clip.url) seguir()
+      else hablarConLaCompu(clip, seguir)
     }
-    if (!clip.archivo) return hablarConLaCompu(clip, seguir)
+    if (!clip.archivo && !clip.url) return hablarConLaCompu(clip, seguir)
 
     audio ??= new Audio()
     audio.onended = seguir
     audio.onerror = respaldo
-    audio.src = `${import.meta.env.BASE_URL}${clip.archivo}`
+    audio.src = clip.url ?? `${import.meta.env.BASE_URL}${clip.archivo}`
     const tasa = clip.lento ? TASA_AUDIO_LENTO : clip.rapido ? TASA_AUDIO_RAPIDO : 1
     audio.defaultPlaybackRate = tasa
     audio.playbackRate = tasa

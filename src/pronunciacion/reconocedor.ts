@@ -58,6 +58,9 @@ export async function bajarIngles(): Promise<boolean> {
   }
 }
 
+/** Después de parar, lo que se espera el resultado antes de seguir sin él. */
+const ESPERA_RESULTADO_MS = 4000
+
 /** Escucha hasta `parar()` (o hasta `maximoSegundos`) y devuelve lo que entendió. */
 export function escuchar(maximoSegundos: number, alTerminar: (e: Escuchado) => void): { parar: () => void } {
   const SR = constructor()
@@ -86,16 +89,27 @@ export function escuchar(maximoSegundos: number, alTerminar: (e: Escuchado) => v
   r.onerror = (e) => {
     resultado = e.error === 'no-speech' || e.error === 'aborted' ? { tipo: 'no-escuche' } : { tipo: 'error' }
   }
-  const corte = setTimeout(() => r.stop(), maximoSegundos * 1000)
-  r.onend = () => {
+  let terminado = false
+  let limite: ReturnType<typeof setTimeout> | undefined
+  function terminar(e: Escuchado) {
+    if (terminado) return
+    terminado = true
     clearTimeout(corte)
-    alTerminar(resultado)
+    clearTimeout(limite)
+    alTerminar(e)
   }
-  r.start()
-  return {
-    parar: () => {
-      clearTimeout(corte)
-      r.stop()
-    },
+  function parar() {
+    if (terminado) return
+    clearTimeout(corte)
+    limite ??= setTimeout(() => terminar({ tipo: 'error' }), ESPERA_RESULTADO_MS)
+    r.stop()
   }
+  const corte = setTimeout(parar, maximoSegundos * 1000)
+  r.onend = () => terminar(resultado)
+  try {
+    r.start()
+  } catch {
+    terminar({ tipo: 'error' })
+  }
+  return { parar }
 }

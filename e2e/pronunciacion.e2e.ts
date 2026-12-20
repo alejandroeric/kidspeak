@@ -1,0 +1,57 @@
+import { expect, test } from '@playwright/test'
+import { unidadDePrueba } from '../supabase/functions/_shared/unidad/deprueba.ts'
+import { crearPerfil, revisarAccesibilidad } from './pasos.ts'
+import { prepararSupabase } from './supabaseFalso.ts'
+
+// "Practicá cómo suena" con un micrófono simulado por el navegador (pita una vez por segundo):
+// graba de verdad, compara, y lo que no le salió se repasa al día siguiente en el cuaderno.
+
+test.use({
+  launchOptions: { args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', '--autoplay-policy=no-user-gesture-required'] },
+})
+
+test('se graba, compara y lo que no le salió vuelve en el cuaderno', async ({ page }, info) => {
+  await page.clock.install({ time: new Date('2026-12-01T15:00:00-03:00') })
+  await prepararSupabase(page, unidadDePrueba())
+  // Sin reconocedor: en cada navegador da distinto, y acá se prueba el camino de las caritas.
+  await page.addInitScript(() => Reflect.deleteProperty(window, 'SpeechRecognition'))
+  await page.goto('/')
+  await crearPerfil(page)
+
+  await page.getByRole('button', { name: 'Practicar', exact: true }).click()
+  await page.getByRole('button', { name: /She sees six shiny shells/ }).click()
+  await expect(page.getByRole('group', { name: '¿Cómo te salió?' })).toBeHidden()
+  await page.getByRole('button', { name: 'Grabarme' }).click()
+  await expect(page.getByText('Estoy grabando: ¡hablá ahora!')).toBeVisible()
+  await page.waitForTimeout(1500) // que entre al menos un pitido
+  await revisarAccesibilidad(page, 'grabando')
+  await page.screenshot({ path: info.outputPath('grabando.png'), fullPage: true })
+  await page.getByRole('button', { name: 'Parar' }).click()
+  await expect(page.getByText('¡Listo, ya te grabé!')).toBeVisible()
+  await expect(page.getByText(/no puede corregirte/)).toBeVisible()
+  await revisarAccesibilidad(page, 'grabada')
+  await page.screenshot({ path: info.outputPath('grabada.png'), fullPage: true })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+
+  // Su grabación se puede escuchar: las ondas se prenden y se apagan solas cuando termina.
+  const escucharme = page.getByRole('button', { name: 'Escucharme' })
+  await escucharme.click()
+  await expect(escucharme).toHaveAttribute('data-sonando', 'true')
+  await expect(escucharme).toHaveAttribute('data-sonando', 'false', { timeout: 10_000 })
+
+  await page.getByRole('button', { name: 'No me salió' }).click()
+  await expect(page.getByText(/Guardé en tu cuaderno/)).toContainText('She sees six shiny shells.')
+
+  // Al día siguiente, el cuaderno se lo hace decir.
+  await page.clock.setSystemTime(new Date('2026-12-02T15:00:00-03:00'))
+  await page.reload()
+  await expect(page.getByText(/Hoy tenés 1 cosa para repasar/)).toBeVisible()
+  await page.getByRole('button', { name: 'Repasar ahora' }).click()
+  await expect(page.getByRole('heading', { name: 'Decí este trabalenguas' })).toBeVisible()
+  await page.getByRole('button', { name: 'Grabarme' }).click()
+  await page.getByRole('button', { name: 'Parar' }).click()
+  await revisarAccesibilidad(page, 'cuaderno: decir')
+  await page.screenshot({ path: info.outputPath('cuaderno.png'), fullPage: true })
+  await page.getByRole('button', { name: 'Me salió bien' }).click()
+  await expect(page.getByRole('heading', { name: '¡Listo por hoy!' })).toBeVisible()
+})

@@ -3,7 +3,17 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { BotonActualizar } from '@/version/BotonActualizar'
 import { useVersionNueva } from '@/version/version'
 import { salir } from '@/auth/acciones'
-import { anotar, EJERCICIOS_SIN_RELOJ, elegirEjercicios, leCostoEjercicio, tocanHoy, type ItemCuaderno } from '@/cuaderno/cuaderno'
+import {
+  anotar,
+  anotarPronunciacion,
+  EJERCICIOS_SIN_RELOJ,
+  elegirEjercicios,
+  leCostoEjercicio,
+  PARA_DECIR,
+  TEMA_PRONUNCIACION,
+  tocanHoy,
+  type ItemCuaderno,
+} from '@/cuaderno/cuaderno'
 import { PantallaCuaderno } from '@/cuaderno/PantallaCuaderno'
 import type { EjercicioDeUnidad } from '@/contenido'
 import { Button } from '@/components/ui/button'
@@ -16,6 +26,7 @@ import { Candado } from '@/pantallas/Candado'
 import { CargarTarea } from '@/pantallas/CargarTarea'
 import { ComoFunciona } from '@/pantallas/ComoFunciona'
 import { PantallaPronunciacion } from '@/pronunciacion/PantallaPronunciacion'
+import { claveDeFrase, practicaDelCuaderno } from '@/pronunciacion/practicas'
 import { TemasCargados } from '@/pantallas/TemasCargados'
 import { nombreEsDeUnidad, tituloDeUnidad } from '@/unidades/titulos'
 import { FormPerfil } from '@/pantallas/FormPerfil'
@@ -73,7 +84,12 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
   /** Qué ayudas de Katy le sirvieron al perfil, para usarlas primero. */
   const [ayudas, setAyudas] = useState<AyudaQueSirve[]>([])
   /** El entrenamiento en curso: se arma al abrirlo y no cambia mientras dura. */
-  const [entrenamiento, setEntrenamiento] = useState<{ ejercicios: EjercicioDeUnidad[]; pendientes: ItemCuaderno[]; banco: Banco } | null>(null)
+  const [entrenamiento, setEntrenamiento] = useState<{
+    ejercicios: EjercicioDeUnidad[]
+    paraDecir: ItemCuaderno[]
+    pendientes: ItemCuaderno[]
+    banco: Banco
+  } | null>(null)
 
   const sincronizar = useCallback(async () => {
     setNube('sincronizando')
@@ -183,8 +199,9 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
   function abrirCuaderno() {
     const pendientes = tocanHoy(cuaderno)
     const banco = bancoCompleto()
-    const maximo = perfil?.preferencias.relojRepaso ? Infinity : EJERCICIOS_SIN_RELOJ
-    setEntrenamiento({ ejercicios: elegirEjercicios(pendientes, banco.ejercicios, maximo), pendientes, banco })
+    const paraDecir = pendientes.filter((i) => i.tema === TEMA_PRONUNCIACION && practicaDelCuaderno(i.clave, i.ultimoEjercicio)).slice(0, PARA_DECIR)
+    const maximo = perfil?.preferencias.relojRepaso ? Infinity : EJERCICIOS_SIN_RELOJ - paraDecir.length
+    setEntrenamiento({ paraDecir, ejercicios: elegirEjercicios(pendientes, banco.ejercicios, maximo), pendientes, banco })
     setVista('cuaderno')
   }
 
@@ -314,6 +331,9 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
         <PantallaPronunciacion
           preferencias={perfil.preferencias}
           temas={[...temasHechos, ...(unidades ?? []).map((u) => u.tema)]}
+          onCosto={(practica, frase) => {
+            void guardarEnCuaderno([anotarPronunciacion(claveDeFrase(practica, frase), practica.id, perfil.id)]).then(() => sincronizar())
+          }}
           onSalir={() => setVista('alumna')}
         />
       )

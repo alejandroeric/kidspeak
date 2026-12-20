@@ -25,9 +25,17 @@ export function practicasDeSonidos(temas: readonly string[]): Practica[] {
   const ids = [...new Set(temas.flatMap((t) => MAPA.find((m) => m.id === t)?.sonidos ?? []))]
   return ids.flatMap((id) => {
     const s = SONIDOS.find((x) => x.id === id)
-    return s ? [{ id: idConsejoSonido(s.id), tipo: 'sonido' as const, titulo: s.nombre, frases: s.ejemplos, consejo: s.consejo }] : []
+    return s ? [practicaDeSonido(s)] : []
   })
 }
+
+const practicaDeSonido = (s: (typeof SONIDOS)[number]): Practica => ({
+  id: idConsejoSonido(s.id),
+  tipo: 'sonido',
+  titulo: s.nombre,
+  frases: s.ejemplos,
+  consejo: s.consejo,
+})
 
 export const PRACTICAS_TRABALENGUAS: Practica[] = TRABALENGUAS_LISTA.map((t) => ({
   id: idConsejoTrabalenguas(t.id),
@@ -37,3 +45,13 @@ export const PRACTICAS_TRABALENGUAS: Practica[] = TRABALENGUAS_LISTA.map((t) => 
   consejo: t.consejo,
   traduccion: t.traduccion,
 }))
+
+/** Con qué nombre se guarda en el cuaderno: la palabra o, si es un trabalenguas, su id (el texto es largo). */
+export const claveDeFrase = (p: Practica, frase: string) => (p.tipo === 'trabalenguas' ? p.id : frase.toLowerCase())
+
+/** Al revés: qué hay que decir para repasar algo que quedó en el cuaderno. */
+export function practicaDelCuaderno(clave: string, practicaId: string): { practica: Practica; frase: string } | undefined {
+  const practica = [...SONIDOS.map(practicaDeSonido), ...PRACTICAS_TRABALENGUAS].find((p) => p.id === practicaId)
+  const frase = practica?.frases.find((f) => claveDeFrase(practica, f) === clave)
+  return practica && frase ? { practica, frase } : undefined
+}

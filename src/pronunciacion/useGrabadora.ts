@@ -3,14 +3,53 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 // Graba con el micrófono para que la alumna se escuche. La grabación vive solo en la memoria del
 // navegador: no se sube a ningún lado y se borra al grabar otra vez o al salir de la pantalla.
 
-export type EstadoGrabadora = 'lista' | 'pidiendo' | 'grabando' | 'grabada' | 'sin-microfono'
+export type EstadoGrabadora = 'lista' | 'pidiendo' | 'grabando' | 'grabada' | 'sin-microfono' | 'no-responde'
+
+/** Si el micrófono no prende en este tiempo, se avisa y se puede probar otra vez. */
+export const ESPERA_MICROFONO_MS = 8000
+/** Volumen (0 a 1) desde el que se considera que habló. */
+const SE_ESCUCHA = 0.04
 
 export const hayGrabadora = () => typeof MediaRecorder !== 'undefined' && !!navigator.mediaDevices?.getUserMedia
+
+/** Mide el volumen del micrófono mientras graba. Sin AudioContext no se mide nada (no es obligatorio). */
+function medirVolumen(microfono: MediaStream, alMedir: (volumen: number) => void): () => void {
+  try {
+    const contexto = new AudioContext()
+    const analizador = contexto.createAnalyser()
+    contexto.createMediaStreamSource(microfono).connect(analizador)
+    const muestras = new Float32Array(analizador.fftSize)
+    const reloj = setInterval(() => {
+      if (contexto.state !== 'running') return
+      analizador.getFloatTimeDomainData(muestras)
+      alMedir(
+        Math.min(
+          1,
+          muestras.reduce((max, m) => Math.max(max, Math.abs(m)), 0),
+        ),
+      )
+    }, 80)
+    return () => {
+      clearInterval(reloj)
+      void contexto.close()
+    }
+  } catch {
+    return () => {}
+  }
+}
 
 export function useGrabadora(maximoSegundos: number) {
   const [estado, setEstado] = useState<EstadoGrabadora>(() => (hayGrabadora() ? 'lista' : 'sin-microfono'))
   const [url, setUrl] = useState<string>()
+  /** Qué tan fuerte se escucha ahora (0 a 1), para mostrar que el micrófono la oye. */
+  const [volumen, setVolumen] = useState(0)
+  /** La última grabación salió casi en silencio. */
+  const [muda, setMuda] = useState(false)
+  // Cada pedido de micrófono invalida el anterior: si uno contesta tarde, se apaga y no graba.
+  const vez = useRef(0)
   const grabador = useRef<MediaRecorder | null>(null)
+  /** Deja de medir el volumen. */
+  const soltar = useRef(() => {})
   const corte = useRef<ReturnType<typeof setTimeout>>(undefined)
 
   const parar = useCallback(() => {
@@ -20,14 +59,24 @@ export function useGrabadora(maximoSegundos: number) {
 
   const grabar = useCallback(async () => {
     if (!hayGrabadora()) return setEstado('sin-microfono')
+    const estaVez = ++vez.current
     setEstado('pidiendo')
+    clearTimeout(corte.current)
+    corte.current = setTimeout(() => {
+      vez.current += 1
+      setEstado('no-responde')
+    }, ESPERA_MICROFONO_MS)
     let microfono: MediaStream
     try {
       microfono = await navigator.mediaDevices.getUserMedia({ audio: true })
     } catch {
       // No dio permiso o no hay micrófono: se sigue con caritas, sin grabar.
+      if (estaVez !== vez.current) return
+      clearTimeout(corte.current)
       return setEstado('sin-microfono')
     }
+    if (estaVez !== vez.current) return microfono.getTracks().forEach((t) => t.stop())
+    clearTimeout(corte.current)
     const partes: Blob[] = []
     let g: MediaRecorder
     try {
@@ -39,7 +88,11 @@ export function useGrabadora(maximoSegundos: number) {
     }
     grabador.current = g
     g.ondataavailable = (e) => partes.push(e.data)
+    let maximo: number | undefined
     g.onstop = () => {
+      soltar.current()
+      setVolumen(0)
+      setMuda(maximo !== undefined && maximo < SE_ESCUCHA)
       microfono.getTracks().forEach((t) => t.stop()) // apaga la lucecita del micrófono
       setUrl(URL.createObjectURL(new Blob(partes, { type: g.mimeType })))
       setEstado('grabada')
@@ -50,27 +103,20 @@ export function useGrabadora(maximoSegundos: number) {
       microfono.getTracks().forEach((t) => t.stop())
       return setEstado('sin-microfono')
     }
+    soltar.current = medirVolumen(microfono, (v) => {
+      maximo = Math.max(maximo ?? 0, v)
+      setVolumen(v)
+    })
     setEstado('grabando')
     corte.current = setTimeout(parar, maximoSegundos * 1000)
   }, [maximoSegundos, parar])
 
-  /** Para empezar con otra palabra: se olvida la grabación anterior. */
-  const olvidar = useCallback(() => {
-    clearTimeout(corte.current)
-    const g = grabador.current
-    if (g?.state === 'recording') {
-      // Lo que se estaba grabando se tira: no tiene que aparecer como grabación nueva.
-      g.onstop = () => g.stream.getTracks().forEach((t) => t.stop())
-      g.stop()
-    }
-    setUrl(undefined)
-    setEstado((e) => (e === 'sin-microfono' ? e : 'lista'))
-  }, [])
-
-  // Al salir de la pantalla: se corta y se borra.
+  // Al pasar a otra palabra o salir de la pantalla: se corta y se borra.
   useEffect(
     () => () => {
+      vez.current += 1
       clearTimeout(corte.current)
+      soltar.current()
       const g = grabador.current
       if (g?.state === 'recording') {
         g.onstop = null
@@ -83,5 +129,5 @@ export function useGrabadora(maximoSegundos: number) {
   // La grabación anterior se borra de la memoria cuando hay otra (o ninguna).
   useEffect(() => () => (url ? URL.revokeObjectURL(url) : undefined), [url])
 
-  return { estado, url, grabar, parar, olvidar }
+  return { estado, url, volumen, muda, grabar, parar }
 }

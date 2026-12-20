@@ -17,6 +17,8 @@ export type Clip = {
   texto: string
   idioma: Idioma
   archivo?: string
+  /** La dirección completa de un audio que no es de la app: la grabación de la alumna. Sin respaldo. */
+  url?: string
   /** Modo Tortuga: el mismo audio, más despacio. */
   lento?: boolean
   /** Modo Conejo (solo en pronunciación): el mismo audio, más rápido. */

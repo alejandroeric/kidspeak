@@ -1,6 +1,6 @@
 import { act, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { useGrabadora } from './useGrabadora'
+import { ESPERA_MICROFONO_MS, useGrabadora } from './useGrabadora'
 
 // MediaRecorder y el micrófono de mentira: jsdom no los tiene.
 class GrabadorFalso {
@@ -58,15 +58,32 @@ describe('useGrabadora', () => {
     vi.useRealTimers()
   })
 
-  it('"olvidar" tira lo que estaba grabando y borra la grabación de la memoria', async () => {
-    const { result } = renderHook(() => useGrabadora(4))
+  it('al pasar a otra palabra tira lo que estaba grabando y borra la grabación de la memoria', async () => {
+    const { result, unmount } = renderHook(() => useGrabadora(4))
     await act(() => result.current.grabar())
     act(() => result.current.parar())
     await act(() => result.current.grabar())
-    act(() => result.current.olvidar())
-    expect(result.current.estado).toBe('lista')
-    expect(result.current.url).toBeUndefined()
+    unmount()
+    expect(GrabadorFalso.ultimo.state).toBe('inactive')
+    expect(URL.createObjectURL).toHaveBeenCalledTimes(1)
     expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:grabacion')
+  })
+
+  it('si el micrófono no contesta, avisa y se puede probar otra vez; si contesta tarde, lo apaga y no graba', async () => {
+    vi.useFakeTimers()
+    let contestar: (microfono: unknown) => void = () => {}
+    pedirMicrofono.mockReturnValueOnce(new Promise((r) => (contestar = r)))
+    const { result } = renderHook(() => useGrabadora(4))
+    act(() => void result.current.grabar())
+    expect(result.current.estado).toBe('pidiendo')
+    act(() => vi.advanceTimersByTime(ESPERA_MICROFONO_MS))
+    expect(result.current.estado).toBe('no-responde')
+    await act(async () => contestar({ getTracks: () => [pista] }))
+    expect(pista.stop).toHaveBeenCalled()
+    expect(result.current.estado).toBe('no-responde')
+    await act(() => result.current.grabar())
+    expect(result.current.estado).toBe('grabando')
+    vi.useRealTimers()
   })
 
   it('sin permiso o sin micrófono, pasa al modo con caritas', async () => {

@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { EJERCICIOS, type Ejercicio } from '@/contenido'
 import { BANCO_PREPARADO } from '@/mision/mision'
 import { PREFERENCIAS_INICIALES, type RelojRepaso } from '@/perfil/perfil'
-import { anotar, elegirEjercicios } from './cuaderno'
+import { anotar, anotarPronunciacion, elegirEjercicios } from './cuaderno'
 import { PantallaCuaderno } from './PantallaCuaderno'
 
 type Completar = Extract<Ejercicio, { tipo: 'completar' }>
@@ -58,6 +58,33 @@ describe('PantallaCuaderno', () => {
     expect(screen.getByText(/Repasaste 2 ejercicios/)).toBeInTheDocument()
     fireEvent.click(screen.getAllByRole('button', { name: 'Volver al inicio' })[1])
     expect(onSalir).toHaveBeenCalled()
+  })
+
+  it('lo que le costó decir se repasa primero, en voz alta, y cambia de caja según cómo le sale', () => {
+    const onRepasado = vi.fn()
+    const paraDecir = [anotarPronunciacion('this', 'consejo-th-sonora', 'p1'), anotarPronunciacion('mother', 'consejo-th-sonora', 'p1')]
+    render(
+      <PantallaCuaderno
+        preferencias={PREFERENCIAS_INICIALES}
+        ejercicios={ejercicios.slice(0, 1)}
+        paraDecir={paraDecir}
+        pendientes={pendientes}
+        banco={BANCO_PREPARADO}
+        onRepasado={onRepasado}
+        onSalir={vi.fn()}
+      />,
+    )
+    expect(screen.getByRole('heading', { name: 'Decí esta palabra' })).toBeInTheDocument()
+    expect(screen.getByText('1 de 3')).toBeInTheDocument()
+    fireEvent.click(boton('Me salió bien'))
+    expect(boton('Escuchar: mother')).toBeInTheDocument()
+    fireEvent.click(boton('No me salió'))
+    expect(onRepasado.mock.calls.flatMap(([x]) => x).map((i) => [i.clave, i.caja])).toEqual([
+      ['this', 2],
+      ['mother', 1],
+    ])
+    responder(ej('tb-c1'), true)
+    expect(screen.getByText(/Repasaste 3 cosas/)).toBeInTheDocument()
   })
 
   it('con reloj: la barra avanza y, al terminar el tiempo, cierra después del ejercicio en curso', () => {

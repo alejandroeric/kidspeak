@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { escuchar, type Escuchado } from './reconocedor'
+import { disponibilidad, escuchar, type Disponibilidad, type Escuchado } from './reconocedor'
 
 // Reconoce lo que dice mientras se graba, si el reconocimiento en la compu está listo.
 // Cada vez nueva invalida la anterior: un resultado viejo nunca pinta la palabra siguiente.
@@ -19,12 +19,6 @@ export function useEscucha(activa: boolean, maximoSegundos: number) {
 
   const parar = useCallback(() => actual.current?.parar(), [])
 
-  const olvidar = useCallback(() => {
-    vez.current += 1
-    actual.current?.parar()
-    setEscuchado(undefined)
-  }, [])
-
   useEffect(
     () => () => {
       vez.current += 1
@@ -33,5 +27,19 @@ export function useEscucha(activa: boolean, maximoSegundos: number) {
     [],
   )
 
-  return { escuchado, empezar, parar, olvidar }
+  return { escuchado, empezar, parar }
+}
+
+/** Si la compu puede reconocer la voz (y colorear las palabras). Hasta saberlo, "no". Solo pregunta si hace falta. */
+export function useDisponibilidad(haceFalta = true) {
+  const [disp, setDisp] = useState<Disponibilidad>('no')
+  useEffect(() => {
+    if (!haceFalta) return
+    let vigente = true
+    void disponibilidad().then((d) => vigente && setDisp(d))
+    return () => {
+      vigente = false
+    }
+  }, [haceFalta])
+  return [disp, setDisp] as const
 }

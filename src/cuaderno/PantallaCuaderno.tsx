@@ -9,12 +9,17 @@ import { TarjetaEjercicio } from '@/mision/TarjetaEjercicio'
 import { useVoz } from '@/mision/useVoz'
 import type { Preferencias } from '@/perfil/perfil'
 import { clipsDeFestejo, clipsTurnados, CONSIGNA_KATY } from '@/voz/catalogo'
-import { repasarCon, type ItemCuaderno } from './cuaderno'
+import { DecirFrase } from '@/pronunciacion/DecirFrase'
+import { practicaDelCuaderno } from '@/pronunciacion/practicas'
+import { useDisponibilidad } from '@/pronunciacion/useEscucha'
+import { repasar, repasarCon, type ItemCuaderno } from './cuaderno'
 
 type Props = {
   preferencias: Preferencias
   /** Los ejercicios elegidos para hoy (elegirEjercicios), en orden. */
   ejercicios: EjercicioDeUnidad[]
+  /** Lo que le costó decir en "Practicá cómo suena": va primero, en voz alta. */
+  paraDecir?: ItemCuaderno[]
   /** Lo que tocaba repasar hoy, tal como estaba al abrir. */
   pendientes: ItemCuaderno[]
   banco: Banco
@@ -26,14 +31,19 @@ type Props = {
 // Entrenamiento Rápido de "Mi cuaderno de repaso". Con reloj (si el adulto lo eligió), una barra
 // dorada se va llenando; al terminar el tiempo se completa el ejercicio que está haciendo y listo.
 // Nunca rojo ni puntaje: al final solo cuenta cuánto repasó.
-export function PantallaCuaderno({ preferencias, ejercicios, pendientes, banco, onRepasado, onSalir }: Props) {
+export function PantallaCuaderno({ preferencias, ejercicios, paraDecir = [], pendientes, banco, onRepasado, onSalir }: Props) {
   const minutos = preferencias.relojRepaso
   const [n, setN] = useState(0)
   const [hechos, setHechos] = useState(0)
-  const [terminado, setTerminado] = useState(ejercicios.length === 0)
+  const total = paraDecir.length + ejercicios.length
+  const [terminado, setTerminado] = useState(total === 0)
   const [segundos, setSegundos] = useState(0)
   const repasados = useRef(new Set<string>())
-  const { decir, reproducir } = useVoz(preferencias)
+  const voz = useVoz(preferencias)
+  const { decir, reproducir } = voz
+  const [disp] = useDisponibilidad(paraDecir.length > 0)
+  const itemParaDecir: ItemCuaderno | undefined = paraDecir[n]
+  const porDecir = itemParaDecir && practicaDelCuaderno(itemParaDecir.clave, itemParaDecir.ultimoEjercicio)
   const hoja = useRef<HTMLDivElement>(null)
   const seAcabo = minutos > 0 && segundos >= minutos * 60
 
@@ -45,7 +55,7 @@ export function PantallaCuaderno({ preferencias, ejercicios, pendientes, banco, 
   }, [minutos, terminado])
 
   const presentar = useEffectEvent(() => {
-    const e = ejercicios[n]
+    const e: EjercicioDeUnidad | undefined = ejercicios[n - paraDecir.length]
     if (terminado) reproducir(clipsDeFestejo(preferencias.idiomaKaty), { auto: true })
     else if (e) reproducir(clipsTurnados(CONSIGNA_KATY[e.tipo], preferencias.idiomaKaty), { auto: true })
   })
@@ -56,7 +66,7 @@ export function PantallaCuaderno({ preferencias, ejercicios, pendientes, banco, 
   }, [n, terminado])
 
   function alTerminar(resultado: ResultadoEjercicio) {
-    const e = ejercicios[n]
+    const e = ejercicios[n - paraDecir.length]
     // Cada ítem se repasa una sola vez por entrenamiento, aunque otro ejercicio también lo entrene.
     const cambios = repasarCon(
       pendientes.filter((i) => !repasados.current.has(i.id)),
@@ -65,8 +75,12 @@ export function PantallaCuaderno({ preferencias, ejercicios, pendientes, banco, 
     )
     for (const c of cambios) repasados.current.add(c.id)
     onRepasado(cambios)
+    pasar()
+  }
+
+  function pasar() {
     setHechos(hechos + 1)
-    if (seAcabo || n === ejercicios.length - 1) setTerminado(true)
+    if (seAcabo || n === total - 1) setTerminado(true)
     else setN(n + 1)
   }
 
@@ -100,11 +114,7 @@ export function PantallaCuaderno({ preferencias, ejercicios, pendientes, banco, 
         </div>
       )}
 
-      <div
-        ref={hoja}
-        tabIndex={-1}
-        className="mt-4 overflow-hidden rounded-[1.75rem] marco-dorado p-4 outline-none md:p-8"
-      >
+      <div ref={hoja} tabIndex={-1} className="mt-4 overflow-hidden rounded-[1.75rem] marco-dorado p-4 outline-none md:p-8">
         {terminado ? (
           <section aria-labelledby="fin-repaso" className="flex flex-col items-center gap-4 py-6 text-center">
             <Katy emocion="celebrando" tamano={140} />
@@ -113,7 +123,8 @@ export function PantallaCuaderno({ preferencias, ejercicios, pendientes, banco, 
             </h2>
             {hechos > 0 && (
               <p className="text-lg">
-                Repasaste {hechos} {hechos === 1 ? 'ejercicio' : 'ejercicios'}. Lo que te salió bien vuelve en unos días; lo demás, mañana.
+                Repasaste {hechos} {paraDecir.length > 0 ? (hechos === 1 ? 'cosa' : 'cosas') : hechos === 1 ? 'ejercicio' : 'ejercicios'}. Lo que te
+                salió bien vuelve en unos días; lo demás, mañana.
               </p>
             )}
             <Button size="lg" onClick={onSalir}>
@@ -121,14 +132,32 @@ export function PantallaCuaderno({ preferencias, ejercicios, pendientes, banco, 
               Volver al inicio
             </Button>
           </section>
+        ) : itemParaDecir && porDecir ? (
+          <section aria-labelledby="deci-esto" className="flex flex-col gap-4">
+            <h2 id="deci-esto" className="text-2xl">
+              {porDecir.practica.tipo === 'trabalenguas' ? 'Decí este trabalenguas' : 'Decí esta palabra'}
+            </h2>
+            <DecirFrase
+              key={n}
+              {...porDecir}
+              voz={voz}
+              reconoce={disp === 'lista'}
+              contador={`${n + 1} de ${total}`}
+              textoSeguir="Siguiente"
+              onResultado={(costo) => {
+                onRepasado([repasar(itemParaDecir, !costo, itemParaDecir.ultimoEjercicio)])
+                pasar()
+              }}
+            />
+          </section>
         ) : (
           <ContextoBanco.Provider value={banco}>
             <TarjetaEjercicio
               key={n}
-              ejercicio={ejercicios[n]}
+              ejercicio={ejercicios[n - paraDecir.length]}
               conAyuda
               numero={n + 1}
-              total={ejercicios.length}
+              total={total}
               decir={decir}
               reproducir={reproducir}
               idiomaKaty={preferencias.idiomaKaty}
