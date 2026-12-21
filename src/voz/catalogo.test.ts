@@ -53,14 +53,14 @@ describe('catálogo de audios', () => {
 // Si se cambia una explicación, una pista o un ejemplo, este test avisa qué audio hay que regenerar
 // con scripts/katy-voz (o se acepta que esa frase suene con la voz de la compu).
 describe('los audios siguen coincidiendo con el contenido', () => {
-  it('las explicaciones y las pistas de Katy', () => {
+  it('las explicaciones de Katy', () => {
     const viejos = [
       ...TEMAS.flatMap((t) => [
         clipExplicacion(`regla-${t.id}`, t.regla),
         clipExplicacion(`analogia-${t.id}`, t.analogia),
         ...t.partes.map((p) => clipExplicacion(`explica-${t.id}-${p.id}`, p.explicacion)),
       ]),
-      ...EJERCICIOS.map((e) => clipExplicacion(`pista-${e.id}`, e.pista)),
+      // Las pistas de los ejercicios no: desde las pistas en dos escalones las lee la voz de la compu.
     ].filter((c) => !c.archivo)
     expect(viejos.map((c) => c.texto)).toEqual([])
   })

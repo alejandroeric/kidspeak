@@ -1,4 +1,4 @@
-import { pistaRegalaRespuesta } from '../../supabase/functions/_shared/unidad/controles.ts'
+import { problemaDePista } from '../../supabase/functions/_shared/unidad/controles.ts'
 import { describe, expect, it } from 'vitest'
 import { plural } from './conjugador'
 import { prerrequisitosDe, ordenDeEstudio } from './grafo'
@@ -54,9 +54,12 @@ describe('ejercicios', () => {
       expect(partes, e.id).toContain(e.parte)
     }
   })
-  it('las pistas no dan la respuesta', () => {
-    // El mismo control que se le aplica a lo que arma la IA.
-    for (const e of EJERCICIOS) expect(pistaRegalaRespuesta(e), e.id).toBe(false)
+  it('las pistas van en dos escalones y cumplen las mismas reglas que las de la IA', () => {
+    // Sin la respuesta en el primer escalón, sin "...", sin palabras de gramática y con un ejemplo que no es el ejercicio.
+    for (const e of EJERCICIOS) {
+      expect(problemaDePista(e), e.id).toBeUndefined()
+      expect(e.pistaEjemplo, e.id).toBeDefined()
+    }
   })
   it('los plurales de los ejercicios coinciden con el conjugador', () => {
     expect(plural('dog')).toBe('dogs')

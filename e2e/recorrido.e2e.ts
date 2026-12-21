@@ -5,7 +5,7 @@ import { crearResolvedor } from './resolver.ts'
 import { prepararSupabase } from './supabaseFalso.ts'
 
 // El recorrido principal de punta a punta, en un navegador de verdad:
-// el adulto crea el perfil, la alumna carga la tarea, hace la Misión entera (con un error a propósito)
+// el adulto crea el perfil, la alumna carga la tarea, hace la Misión entera (con dos errores a propósito, para ver las pistas)
 // y al día siguiente lo repasa en su cuaderno, ganando stickers en el camino. En cada pantalla, axe revisa la accesibilidad.
 
 const visible = (page: Page, nombre: string) => page.getByRole('button', { name: nombre, exact: true }).isVisible()
@@ -67,7 +67,20 @@ test('de la tarea al cuaderno: perfil, Misión completa y repaso al día siguien
         revisadas.add(consigna)
         await revisarAccesibilidad(page, `ejercicio: ${consigna}`)
       }
-      if (!seEquivoco) seEquivoco = await equivocarse(page)
+      if (!seEquivoco) {
+        // Dos errores: la pista (adónde mirar) y después un ejemplo parecido ya resuelto.
+        seEquivoco = await equivocarse(page, 2)
+        if (seEquivoco) {
+          await expect(page.getByText('Pista:')).toBeVisible()
+          await expect(page.getByText('Mirá este parecido:')).toBeVisible()
+          // El ejemplo y el panel de Katy aparecen con un fundido: axe mide los colores cuando ya terminó.
+          const opacidad = (texto: string) => page.getByText(texto).evaluate((el) => getComputedStyle(el.closest('[style]') ?? el).opacity)
+          await expect.poll(() => opacidad('¿Qué parte no entendiste?')).toBe('1')
+          await expect.poll(() => opacidad('Mirá este parecido:')).toBe('1')
+          await revisarAccesibilidad(page, 'pista en dos escalones')
+          await page.screenshot({ path: info.outputPath('pista.png'), fullPage: true })
+        }
+      }
       await resolver(page)
       continue
     }
@@ -102,7 +115,7 @@ test('de la tarea al cuaderno: perfil, Misión completa y repaso al día siguien
   for (let i = 0; i < 4 && !(await page.getByText(/^¡Atrapada!/).isVisible()); i++) {
     await palabras.nth(i).click()
     if (i === 0 && !(await page.getByText(/^¡Atrapada!/).isVisible())) {
-      await expect(page.getByText(/^Esa no va\. Pista:/)).toBeVisible()
+      await expect(page.getByText(/^Esa no va\./)).toBeVisible()
       await revisarAccesibilidad(page, 'Atrapá: pista')
       await page.screenshot({ path: info.outputPath('atrapa.png'), fullPage: true })
     }

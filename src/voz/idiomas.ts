@@ -89,8 +89,48 @@ const raices = (p: string) =>
         (r) => r !== p,
       )
 
+/**
+ * Para mostrar una explicación: el texto tal cual, cortado en pedazos, y si cada uno está en inglés.
+ * Las palabras inglesas seguidas (con lo que haya entre ellas) quedan en un mismo pedazo.
+ */
+export function marcarIngles(texto: string, tema?: TemaDeUnidad): { texto: string; ingles: boolean }[] {
+  const { fichas, idioma } = clasificar(texto, tema)
+  const pedazos: { texto: string; ingles: boolean }[] = []
+  let desde = 0
+  fichas.forEach((f, i) => {
+    if (idioma[i] !== 'en' || idioma[i - 1] === 'en') return
+    let hasta = i
+    while (idioma[hasta + 1] === 'en' && /^[\s,'’-]*$/.test(texto.slice(fichas[hasta].hasta, fichas[hasta + 1].desde))) hasta++
+    if (f.desde > desde) pedazos.push({ texto: texto.slice(desde, f.desde), ingles: false })
+    pedazos.push({ texto: texto.slice(f.desde, fichas[hasta].hasta), ingles: true })
+    desde = fichas[hasta].hasta
+  })
+  if (desde < texto.length) pedazos.push({ texto: texto.slice(desde), ingles: false })
+  return pedazos
+}
+
 /** `tema`: suma las palabras de ese tema (el vocabulario de la tarea) a las que la app ya conoce. */
 export function separarIdiomas(texto: string, tema?: TemaDeUnidad): Tramo[] {
+  const { fichas, idioma, entre } = clasificar(texto, tema)
+  const tramos: Tramo[] = []
+  fichas.forEach((f, i) => {
+    const ultimo = tramos.at(-1)
+    const signos = i > 0 ? entre(i - 1) : texto.slice(0, f.desde)
+    if (ultimo?.idioma === idioma[i]) ultimo.texto += signosAdentro(signos, ultimo.idioma) + f.texto
+    else {
+      const cierre = signos.match(/^["”'’)\s]*([.,;:?!…]+)/)?.[1] ?? (/[()+→]/.test(signos) ? ',' : '')
+      if (ultimo) ultimo.texto += cierre
+      const apertura = idioma[i] === 'es' ? (signos.match(/[¿¡]/)?.[0] ?? '') : ''
+      tramos.push({ idioma: idioma[i], texto: apertura + f.texto })
+    }
+  })
+  const ultimo = tramos.at(-1)
+  if (ultimo) ultimo.texto += entre(fichas.length - 1).match(/[.,;:?!…]+/)?.[0] ?? ''
+  return tramos
+}
+
+/** El idioma de cada palabra del texto. */
+function clasificar(texto: string, tema?: TemaDeUnidad) {
   const lexicos = tema ? [lexicoBase(), lexicoDeTema(tema)] : [lexicoBase()]
   const esta = (donde: keyof Lexico, p: string) => lexicos.some((l) => l[donde].has(p))
   const esInglesa = (p: string) => esta('en', p) || raices(p).some((r) => esta('en', r) && !esta('es', r))
@@ -130,21 +170,7 @@ export function separarIdiomas(texto: string, tema?: TemaDeUnidad): Tramo[] {
     if (adentro.length > 1 && adentro.filter((i) => idioma[i] === 'en').length * 2 >= adentro.length) adentro.forEach((i) => (idioma[i] = 'en'))
   }
 
-  const tramos: Tramo[] = []
-  fichas.forEach((f, i) => {
-    const ultimo = tramos.at(-1)
-    const signos = i > 0 ? entre(i - 1) : texto.slice(0, f.desde)
-    if (ultimo?.idioma === idioma[i]) ultimo.texto += signosAdentro(signos, ultimo.idioma) + f.texto
-    else {
-      const cierre = signos.match(/^["”'’)\s]*([.,;:?!…]+)/)?.[1] ?? (/[()+→]/.test(signos) ? ',' : '')
-      if (ultimo) ultimo.texto += cierre
-      const apertura = idioma[i] === 'es' ? (signos.match(/[¿¡]/)?.[0] ?? '') : ''
-      tramos.push({ idioma: idioma[i] as 'es' | 'en', texto: apertura + f.texto })
-    }
-  })
-  const ultimo = tramos.at(-1)
-  if (ultimo) ultimo.texto += entre(fichas.length - 1).match(/[.,;:?!…]+/)?.[0] ?? ''
-  return tramos
+  return { fichas, idioma: idioma as ('es' | 'en')[], entre }
 }
 
 /** En inglés, "am/is/are" o "child → children" se leen con una pausa; en castellano se deja como está. */

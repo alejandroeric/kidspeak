@@ -15,6 +15,43 @@ function problemasDe(datos: unknown, contexto = ctx): string[] {
   return r.ok ? [] : r.problemas
 }
 
+describe('las pistas en dos escalones', () => {
+  /** Descarta un ejercicio con la pista rota y devuelve el motivo. */
+  function motivo(romper: (e: ReturnType<typeof unidadDePrueba>['ejercicios'][number]) => void): string {
+    const u = unidadDePrueba()
+    const e = u.ejercicios[0]
+    romper(e)
+    const r = controlarEjercicios({ ejercicios: u.ejercicios }, u.tema, ctx)
+    return (r.ok ? r.descartados : r.problemas).find((d) => d.includes(`${e.id}: `)) ?? ''
+  }
+
+  it('las pistas escritas a mano de "can" pasan todos los controles', () => {
+    const u = unidadDePrueba()
+    const r = controlarEjercicios({ ejercicios: u.ejercicios }, u.tema, ctx)
+    expect(r.ok && r.descartados).toEqual([])
+  })
+
+  it('descarta la pista sin ejemplo, con "...", con palabras de gramática o con el ejemplo igual al ejercicio', () => {
+    expect(motivo((e) => delete e.pistaEjemplo)).toMatch(/falta el ejemplo de la pista/)
+    expect(motivo((e) => (e.pista = 'Fijate quién lo hace y pensá...'))).toMatch(/termina en "\.\.\."/)
+    expect(motivo((e) => (e.pistaEjemplo!.nota = 'Con varios, el verbo to be cambia.'))).toMatch(/"to be"/)
+    expect(motivo((e) => (e.pista = 'Mirá el sujeto de la oración.'))).toMatch(/"sujeto"/)
+    expect(motivo((e) => (e.pistaEjemplo!.en = 'Penguins can swim very well.'))).toMatch(/la misma oración del ejercicio/)
+    expect(motivo((e) => (e.pistaEjemplo!.en = 'Birds can ___ very high.'))).toMatch(/tiene un hueco/)
+  })
+
+  it('el ejemplo sí puede tener la palabra de la respuesta, en otra oración', () => {
+    expect(motivo((e) => (e.pistaEjemplo!.en = 'Fish can swim in the river.'))).toBe('')
+  })
+
+  it('el ejemplo no puede copiar una oración de la tarea', () => {
+    const u = unidadDePrueba()
+    const e = u.ejercicios[0]
+    const r = controlarEjercicios({ ejercicios: u.ejercicios }, u.tema, { ...ctx, oracionesDeLaTarea: [e.pistaEjemplo!.en] })
+    expect(r.ok && r.descartados).toContain(`${e.id}: copia una oración de la tarea`)
+  })
+})
+
 describe('controlarUnidad', () => {
   it('una unidad correcta pasa entera', () => {
     const r = controlarUnidad(unidadDePrueba(), ctx)

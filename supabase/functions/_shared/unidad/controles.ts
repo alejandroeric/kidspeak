@@ -51,6 +51,27 @@ export function pistaRegalaRespuesta(e: EjercicioDeUnidad): boolean {
   return respuestasDe(e).some((r) => contieneFrase(e.pista, r))
 }
 
+/** Palabras de gramática que una nena de primaria no entiende: la pista explica sin ellas. */
+const DE_GRAMATICA_EN_PISTAS = ['to be', 'sujeto', 'auxiliar', 'tercera persona', 'conjugar', 'conjugacion', 'gramatica', 'pronombre']
+
+/**
+ * Lo que una pista no puede tener, en los dos escalones. El primero no dice la respuesta; el ejemplo del
+ * segundo sí puede tenerla, pero en otra oración: la del ejercicio, nunca.
+ */
+export function problemaDePista(e: EjercicioDeUnidad): string | undefined {
+  const textos = [e.pista, e.pistaEjemplo?.nota ?? '']
+  if (pistaRegalaRespuesta(e)) return 'la pista regala la respuesta'
+  if (textos.some((t) => /\.\.\.|…/.test(t))) return 'la pista termina en "...": tiene que decir todo'
+  const jerga = DE_GRAMATICA_EN_PISTAS.find((p) => textos.some((t) => contieneFrase(t, p)))
+  if (jerga) return `la pista usa "${jerga}", una palabra de gramática`
+  const ejemplo = e.pistaEjemplo
+  if (ejemplo) {
+    if (ejemplo.en.includes('___')) return 'el ejemplo de la pista tiene un hueco: tiene que estar resuelto'
+    if (normalizar(ejemplo.en) === normalizar(oracionDe(e))) return 'el ejemplo de la pista es la misma oración del ejercicio'
+  }
+  return undefined
+}
+
 /** Textos de toda la unidad, para buscar palabras no aptas. */
 function textosDe(u: Pick<Unidad, 'tema' | 'estrategias'>): string[] {
   const t = u.tema
@@ -64,7 +85,7 @@ function textosDe(u: Pick<Unidad, 'tema' | 'estrategias'>): string[] {
 }
 
 function textosDeEjercicio(e: EjercicioDeUnidad): string[] {
-  return [oracionDe(e), e.pista, e.traduccion]
+  return [oracionDe(e), e.pista, e.traduccion, e.pistaEjemplo?.en ?? '', e.pistaEjemplo?.es ?? '', e.pistaEjemplo?.nota ?? '']
 }
 
 export function palabraNoApta(textos: string[]): string | undefined {
@@ -222,8 +243,9 @@ export function controlarEjercicios(datos: unknown, tema: Unidad['tema'], ctx: C
       : !partes.has(e.parte) ? `la parte "${e.parte}" no existe`
       : ORDEN_NIVEL[e.nivel] > ORDEN_NIVEL[tema.nivel] ? 'es de un nivel más alto que el tema'
       : e.tipo === 'completar' && e.opciones.length !== OPCIONES_COMPLETAR ? `tiene que tener ${OPCIONES_COMPLETAR} opciones`
-      : pistaRegalaRespuesta(e) ? 'la pista regala la respuesta'
-      : tarea.has(normalizar(oracionDe(e))) ? 'copia una oración de la tarea'
+      : problemaDePista(e) ? problemaDePista(e)
+      : !e.pistaEjemplo ? 'falta el ejemplo de la pista (pistaEjemplo)'
+      : tarea.has(normalizar(oracionDe(e))) || tarea.has(normalizar(e.pistaEjemplo.en)) ? 'copia una oración de la tarea'
       : palabraNoApta(textosDeEjercicio(e)) ? 'usa una palabra no apta para chicos'
       : undefined
     ids.add(e.id)

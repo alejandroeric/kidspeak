@@ -54,13 +54,14 @@ export function crearResolvedor(unidad: Unidad) {
     return e
   }
 
-  /** Toca una opción equivocada (para que algo vaya al cuaderno). Solo en "Completá". */
-  async function equivocarse(page: Page) {
+  /** Toca opciones equivocadas (para que algo vaya al cuaderno), una por cada vez. Solo en "Completá". */
+  async function equivocarse(page: Page, veces = 1) {
     const e = await cual(page)
     if (e.tipo !== 'completar') return false
-    const mala = e.opciones.find((o) => !e.respuestas.includes(o))!
-    await page.getByRole('group', { name: 'Opciones' }).getByRole('button', { name: mala, exact: true }).click()
-    await expect(page.getByRole('status').filter({ hasText: 'Casi' })).toBeVisible()
+    for (const mala of e.opciones.filter((o) => !e.respuestas.includes(o)).slice(0, veces)) {
+      await page.getByRole('group', { name: 'Opciones' }).getByRole('button', { name: mala, exact: true }).click()
+      await expect(page.getByRole('status').filter({ hasText: 'Casi' })).toBeVisible()
+    }
     return true
   }
 

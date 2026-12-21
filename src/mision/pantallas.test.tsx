@@ -37,13 +37,17 @@ function equivocarse(e: Extract<Ejercicio, { tipo: 'completar' }>) {
 }
 
 const completar = EJERCICIOS.find((e): e is Extract<Ejercicio, { tipo: 'completar' }> => e.id === 'tb-c1')!
+/** Uno que ya tiene la pista en dos escalones (adónde mirar y un ejemplo parecido). */
+const conEjemplo = EJERCICIOS.find((e): e is Extract<Ejercicio, { tipo: 'completar' }> => e.id === 'cn-c1')!
+/** El texto de la pista amarilla (las palabras en inglés van en negrita, en pedazos aparte). */
+const pistaEnPantalla = () => screen.queryByText('Pista:')?.parentElement?.textContent ?? ''
 
 describe('TarjetaEjercicio', () => {
-  it('al equivocarse no castiga: avisa con calma y a los 2 errores muestra la pista', () => {
+  it('al equivocarse no castiga: al primer error muestra la pista y al segundo un ejemplo parecido', () => {
     const onTerminado = vi.fn()
     render(
       <TarjetaEjercicio
-        ejercicio={completar}
+        ejercicio={conEjemplo}
         conAyuda
         numero={1}
         total={3}
@@ -53,18 +57,23 @@ describe('TarjetaEjercicio', () => {
         onTerminado={onTerminado}
       />,
     )
-    equivocarse(completar)
+    equivocarse(conEjemplo)
     expect(screen.getByRole('status')).toHaveTextContent('Casi. Probá otra vez.')
-    expect(screen.queryByText(completar.pista)).toBeNull()
+    expect(pistaEnPantalla()).toBe(`Pista: ${conEjemplo.pista}`)
+    // Las palabras en inglés de la pista van en negrita.
+    expect(screen.getAllByText('can').some((el) => el.tagName === 'STRONG')).toBe(true)
+    expect(screen.queryByText('Mirá este parecido:')).toBeNull()
 
     // La opción ya probada queda desactivada; se escribe otra mal para el segundo error.
     fireEvent.change(screen.getByLabelText('O escribila'), { target: { value: 'zzz' } })
     fireEvent.click(boton('Comprobar'))
-    expect(screen.getByText(completar.pista)).toBeInTheDocument()
+    expect(screen.getByText('Mirá este parecido:')).toBeInTheDocument()
+    expect(screen.getByText(conEjemplo.pistaEjemplo!.en)).toBeInTheDocument()
+    expect(screen.getByText(`(${conEjemplo.pistaEjemplo!.es})`)).toBeInTheDocument()
 
-    resolverBien(completar)
+    resolverBien(conEjemplo)
     fireEvent.click(boton('Siguiente'))
-    expect(onTerminado).toHaveBeenCalledWith({ aciertoPrimerIntento: false, pistasUsadas: 1, resuelto: true }, 3)
+    expect(onTerminado).toHaveBeenCalledWith({ aciertoPrimerIntento: false, pistasUsadas: 2, resuelto: true }, 3)
   })
 
   it('con teclado el foco no se pierde: al errar pasa a lo que queda por probar y al acertar va a "Siguiente"', () => {
@@ -106,7 +115,7 @@ describe('TarjetaEjercicio', () => {
       />,
     )
     fireEvent.click(boton('¿No entendí?'))
-    expect(screen.getByText(completar.pista)).toBeInTheDocument()
+    expect(pistaEnPantalla()).toBe(`Pista: ${completar.pista}`)
   })
 
   it('en "Probá sola" no hay pistas, pero se puede pasar al siguiente', () => {
@@ -180,6 +189,8 @@ describe('TarjetaEjercicio', () => {
 describe('TarjetaEjercicio: lo que dice Katy', () => {
   /** Los textos que se mandaron a reproducir en cada llamada. */
   const textos = (reproducir: ReturnType<typeof vi.fn>) => reproducir.mock.calls.map(([clips]) => (clips as { texto: string }[]).map((c) => c.texto))
+  // Cada frase tiene varias versiones que se turnan: vale cualquiera de ese momento.
+  const versiones = (id: string, idioma: 'ambos' | 'es' = 'ambos') => versionesDe(id).map((v) => clipsDeKaty(v, idioma).map((c) => c.texto))
 
   it('anima al equivocarse, avisa la pista y festeja con la oración en inglés al final', () => {
     const reproducir = vi.fn()
@@ -199,18 +210,18 @@ describe('TarjetaEjercicio: lo que dice Katy', () => {
     fireEvent.change(screen.getByLabelText('O escribila'), { target: { value: 'zzz' } })
     fireEvent.click(boton('Comprobar'))
     resolverBien(completar)
-    // Cada frase tiene varias versiones que se turnan: vale cualquiera de ese momento.
-    const versiones = (id: string) => versionesDe(id).map((v) => clipsDeKaty(v, 'ambos').map((c) => c.texto))
     const dichas = textos(reproducir)
     expect(dichas).toHaveLength(3)
-    expect(versiones('casi')).toContainEqual(dichas[0])
+    // Primer error: "casi" y que le deja una pista. Segundo: otra vez que le deja ayuda.
+    expect(versiones('casi')).toContainEqual(dichas[0].slice(0, 2))
+    expect(versiones('ayuda-pista')).toContainEqual(dichas[0].slice(2))
     expect(versiones('ayuda-pista')).toContainEqual(dichas[1])
     expect(dichas[2]).toEqual([expect.any(String), expect.any(String), 'She is my best friend.'])
     // Lo que dice sola no suena en modo bajo estímulo.
     expect(reproducir.mock.calls.every(([, opciones]) => opciones?.auto === true)).toBe(true)
   })
 
-  it('en castellano dice una sola frase y la pista se puede escuchar con su audio grabado', () => {
+  it('en castellano dice una sola frase y la pista se puede escuchar, con el inglés en voz inglesa', () => {
     const reproducir = vi.fn()
     render(
       <TarjetaEjercicio
@@ -225,10 +236,12 @@ describe('TarjetaEjercicio: lo que dice Katy', () => {
       />,
     )
     fireEvent.click(boton('¿No entendí?'))
-    expect(textos(reproducir)[0]).toEqual(['Te dejo una pista.'])
+    expect(versiones('ayuda-pista', 'es')).toContainEqual(textos(reproducir)[0])
     fireEvent.click(boton('Escuchar la pista'))
-    const [pista] = reproducir.mock.calls.at(-1)![0] as { texto: string; archivo?: string }[]
-    expect(pista).toMatchObject({ texto: completar.pista, archivo: `audio/katy/es/pista-${completar.id}.mp3` })
+    // Las pistas ya no tienen grabación entera: el castellano y el inglés suenan cada uno con su voz.
+    const clips = reproducir.mock.calls.at(-1)![0] as { texto: string; idioma: string }[]
+    expect(clips[0]).toMatchObject({ idioma: 'es', texto: expect.stringMatching(/^Mirá la primera palabra/) })
+    expect(clips.some((c) => c.idioma === 'en' && /^she/i.test(c.texto))).toBe(true)
   })
 })
 

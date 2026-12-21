@@ -13,6 +13,7 @@ import { Completar } from './ejercicios/Completar'
 import { EncontrarError } from './ejercicios/EncontrarError'
 import { Ordenar } from './ejercicios/Ordenar'
 import { BotonAudio } from './BotonAudio'
+import { TextoConIngles } from './TextoConIngles'
 import type { Velocidad } from './useVoz'
 import { opcionesDeCompletar, oracionCompleta, temaAnteriorPreparado, temaPorId, type ResultadoEjercicio } from './mision'
 import type { ErrorAnotado } from '@/katy/ayudasQueSirven'
@@ -64,6 +65,7 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
   const [errores, setErrores] = useState(0)
   const [resuelto, setResuelto] = useState(false)
   const [pistaVisible, setPistaVisible] = useState(false)
+  const [ejemploVisible, setEjemploVisible] = useState(false)
   const [pistasUsadas, setPistasUsadas] = useState(0)
   const [emocion, setEmocion] = useState<Emocion>('contenta')
   // Katy adaptativa: el panel "¿Qué parte no entendiste?", las ayudas dadas y qué tipo de error fue.
@@ -106,6 +108,15 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
       textosDados.current.push(ejercicio.pista)
     }
     setPistaVisible(true)
+  }
+
+  /** Segundo escalón de la pista: un ejemplo parecido ya resuelto (las unidades viejas no lo traen). */
+  function mostrarEjemplo() {
+    const ejemplo = ejercicio.pistaEjemplo
+    if (!ejemplo || ejemploVisible) return
+    setPistasUsadas((n) => n + 1)
+    textosDados.current.push(`${ejemplo.en} (${ejemplo.es}) ${ejemplo.nota}`)
+    setEjemploVisible(true)
   }
 
   /** Anota que esta ayuda le sirvió (una sola vez por ayuda). Las de la IA no se anotan: no se repiten. */
@@ -183,17 +194,20 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
     setErrores(nuevos)
     setTipoError(clasificarError(ejercicio, respuesta) ?? tipoError)
     setEmocion('animando')
+    // Primer error: la pista (adónde mirar). Segundo: el ejemplo parecido, y Katy ofrece más ayuda.
+    if (conAyuda) mostrarPista()
     if (conAyuda && nuevos >= 2) {
-      mostrarPista()
-      setPanelAbierto(true) // falló dos veces: Katy le ofrece ayuda sola
+      mostrarEjemplo()
+      setPanelAbierto(true)
     }
     reproducir(fraseDeAnimo(nuevos), { auto: true })
   }
 
   /** Qué dice Katy después de cada error: nunca reta, y avisa cuando aparece la pista. */
   function fraseDeAnimo(nuevos: number): Clip[] {
-    if (nuevos === 1) return clipsTurnados(conAyuda ? 'casi' : 'casi-sola', idiomaKaty)
-    if (conAyuda && nuevos === 2) return clipsTurnados('ayuda-pista', idiomaKaty)
+    if (!conAyuda) return nuevos === 1 ? clipsTurnados('casi-sola', idiomaKaty) : clipsDeAnimo(idiomaKaty)
+    if (nuevos === 1) return [...clipsTurnados('casi', idiomaKaty), ...clipsTurnados('ayuda-pista', idiomaKaty)]
+    if (nuevos === 2) return clipsTurnados('ayuda-pista', idiomaKaty)
     return clipsDeAnimo(idiomaKaty)
   }
 
@@ -265,7 +279,7 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
           <div className="flex items-start gap-2">
             <Lightbulb aria-hidden="true" className="mt-1.5 size-5 shrink-0" />
             <p className="flex-1">
-              <strong>Pista:</strong> {ejercicio.pista}
+              <span className="font-titulo">Pista:</span> <TextoConIngles texto={ejercicio.pista} tema={fuentes.tema} />
             </p>
             <BotonAudio
               size="icon-sm"
@@ -275,6 +289,41 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
               <Volume2 aria-hidden="true" />
             </BotonAudio>
           </div>
+          {ejemploVisible && ejercicio.pistaEjemplo && (
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="flex items-start gap-2 border-t-2 border-amarillo-borde/50 pt-3"
+            >
+              <div className="flex flex-1 flex-col gap-1">
+                <p className="font-titulo">Mirá este parecido:</p>
+                <p lang="en" className="font-titulo text-xl">
+                  {ejercicio.pistaEjemplo.en}{' '}
+                  <span lang="es" className="font-texto text-base text-tinta-suave">
+                    ({ejercicio.pistaEjemplo.es})
+                  </span>
+                </p>
+                <p>
+                  <TextoConIngles texto={ejercicio.pistaEjemplo.nota} tema={fuentes.tema} />
+                </p>
+              </div>
+              <BotonAudio
+                size="icon-sm"
+                aria-label="Escuchar el ejemplo"
+                onEscuchar={(alTerminar) =>
+                  reproducir(
+                    [
+                      clipIngles(ejercicio.pistaEjemplo!.en),
+                      ...clipsExplicacion(`pista-ejemplo-${ejercicio.id}`, ejercicio.pistaEjemplo!.nota, fuentes.tema),
+                    ],
+                    { alTerminar },
+                  )
+                }
+              >
+                <Volume2 aria-hidden="true" />
+              </BotonAudio>
+            </motion.div>
+          )}
         </motion.aside>
       )}
 

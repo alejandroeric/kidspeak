@@ -28,7 +28,7 @@ describe('Katy adaptativa', () => {
   it('"¿No entendí?" deja la pista y pregunta qué parte; cada botón lleva a su ayuda', () => {
     const { katy } = mostrar(ej('tb-c1'))
     fireEvent.click(boton('¿No entendí?'))
-    expect(screen.getByText(ej('tb-c1').pista)).toBeInTheDocument()
+    expect(screen.getByText('Pista:').parentElement).toHaveTextContent(ej('tb-c1').pista)
     expect(screen.getByText('¿Qué parte no entendiste?')).toBeInTheDocument()
 
     fireEvent.click(boton('La regla'))
@@ -44,7 +44,7 @@ describe('Katy adaptativa', () => {
   it('el tipo de error elige la primera ayuda, y la carita triste trae otra distinta', () => {
     mostrar(ej('tb-c1'))
     elegir('am') // otra opción de la lista: palabra parecida → empieza por la analogía
-    elegir('are') // segundo error: Katy deja la pista y ofrece ayuda sola
+    elegir('are') // segundo error: Katy deja el ejemplo (si lo hay) y ofrece ayuda sola
     expect(screen.getByText('¿Qué parte no entendiste?')).toBeInTheDocument()
     fireEvent.click(boton('Explicámelo de otra forma'))
     const analogia = ESTRATEGIAS.find((s) => s.id === 'tb-analogia')!.texto

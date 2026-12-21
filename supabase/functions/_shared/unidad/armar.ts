@@ -86,8 +86,9 @@ export type ResultadoArmar =
  * Versión del armado: si cambian los prompts o los controles, sube y la caché vieja no se usa.
  * v2: con cuento. v3: los temas escritos a mano también se arman desde la tarea.
  * v4: en tres pasos, con más teoría, el doble de ejemplos y de ejercicios y 4 opciones en "Completá".
+ * v5: pistas en dos escalones (adónde mirar y un ejemplo parecido resuelto).
  */
-const VERSION = 'v4'
+const VERSION = 'v5'
 
 type Nivel = z.infer<typeof NIVEL>
 

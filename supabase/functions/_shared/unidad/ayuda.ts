@@ -40,7 +40,7 @@ export async function ayudaNueva(
   // Sin la respuesta: solo la consigna, la traducción y lo que ya se le dijo.
   const e = pedido.ejercicio
   const consigna = e.tipo === 'completar' ? e.oracion : e.tipo === 'ordenar' ? `Ordenar: ${e.bloques.map((b) => b.texto).sort().join(' / ')}` : `Encontrar el error en: ${e.palabras.join(' ')}${e.cierre}`
-  const contexto = JSON.stringify({ tipo: e.tipo, consigna, traduccion: e.traduccion, ayudasQueYaLeDiste: [e.pista, ...pedido.ayudasDadas] })
+  const contexto = JSON.stringify({ tipo: e.tipo, consigna, traduccion: e.traduccion, ayudasQueYaLeDiste: [e.pista, ...(e.pistaEjemplo ? [`${e.pistaEjemplo.en} (${e.pistaEjemplo.es}) ${e.pistaEjemplo.nota}`] : []), ...pedido.ayudasDadas] })
 
   try {
     let correccion: { anterior: string; problemas: string[] } | undefined

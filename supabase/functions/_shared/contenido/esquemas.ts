@@ -72,8 +72,13 @@ function esquemaEjercicio<T extends IdsDeTema>(idTema: T) {
     tema: idTema,
     parte: z.string(),
     nivel: NIVEL,
-    /** Pista amarilla: orienta sin dar la respuesta. */
+    /** Pista amarilla, primer escalón (primer error): adónde mirar, sin dar la respuesta. */
     pista: textoEs,
+    /**
+     * Segundo escalón (segundo error): un ejemplo parecido ya resuelto, con su traducción y una frase que lo
+     * une con el ejercicio. Opcional: las unidades guardadas antes no lo tienen.
+     */
+    pistaEjemplo: z.object({ en: textoEn, es: textoEs, nota: textoEs }).optional(),
     traduccion: textoEs,
   }
 
