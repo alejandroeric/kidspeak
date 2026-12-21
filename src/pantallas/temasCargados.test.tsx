@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import type { RespuestaArmar, UnidadGuardada } from '@/unidades/servicio'
+import { unidadDePrueba } from '../../supabase/functions/_shared/unidad/deprueba'
 import { TemasCargados } from './TemasCargados'
 
 const UNIDAD: UnidadGuardada = {
@@ -12,25 +13,34 @@ const UNIDAD: UnidadGuardada = {
   creadoEn: '2026-12-10T12:00:00Z',
 }
 
-function mostrar(respuesta: RespuestaArmar) {
+const LISTA: RespuestaArmar = {
+  estado: 'lista',
+  tema: 'can',
+  nivel: 'preA1',
+  origen: 'generado',
+  vocabulario: [],
+  textoExtraido: '',
+  claveCache: 'c',
+  unidadId: 'u1',
+}
+
+/** Una tarea armada por la IA; `viejas`: antes de las pistas en dos escalones. */
+function generada(viejas: boolean): UnidadGuardada {
+  const unidad = unidadDePrueba()
+  if (viejas) for (const e of unidad.ejercicios) delete e.pistaEjemplo
+  return { ...UNIDAD, origen: 'generado', unidad }
+}
+
+function mostrar(respuesta: RespuestaArmar, unidad = UNIDAD) {
   const onCambiarNivel = vi.fn(async () => respuesta)
-  render(<TemasCargados unidades={[UNIDAD]} onBorrar={async () => true} onCambiarNivel={onCambiarNivel} />)
+  render(<TemasCargados unidades={[unidad]} onBorrar={async () => true} onCambiarNivel={onCambiarNivel} />)
   fireEvent.click(screen.getByRole('button', { name: /^Modificar Can/ }))
   return onCambiarNivel
 }
 
 describe('Temas cargados: modificar el nivel', () => {
   it('elige otro nivel y vuelve a armar los ejercicios', async () => {
-    const onCambiarNivel = mostrar({
-      estado: 'lista',
-      tema: 'can',
-      nivel: 'A1',
-      origen: 'generado',
-      vocabulario: [],
-      textoExtraido: '',
-      claveCache: 'c',
-      unidadId: 'u1',
-    })
+    const onCambiarNivel = mostrar({ ...LISTA, nivel: 'A1' })
     const armar = screen.getByRole('button', { name: 'Armar con este nivel' })
     // Con el nivel de ahora no hay nada que armar.
     expect(armar).toHaveProperty('disabled', true)
@@ -42,6 +52,20 @@ describe('Temas cargados: modificar el nivel', () => {
     expect(onCambiarNivel).toHaveBeenCalledWith('u1', 'A1')
     expect(await screen.findByRole('status')).toHaveProperty('textContent', expect.stringContaining('Básico (Movers)'))
     expect(screen.queryByRole('button', { name: 'Armar con este nivel' })).toBeNull()
+  })
+
+  it('una tarea con pistas viejas se puede rehacer con el mismo nivel', async () => {
+    const onCambiarNivel = mostrar(LISTA, generada(true))
+    expect(screen.getByText(/tiene las pistas viejas/)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Rehacer los ejercicios' }))
+    expect(onCambiarNivel).toHaveBeenCalledWith('u1', 'preA1')
+    expect((await screen.findByRole('status')).textContent).toMatch(/pistas nuevas. La Misión vuelve a empezar/)
+  })
+
+  it('si ya tiene las pistas nuevas, con el mismo nivel no hay nada que rehacer', () => {
+    mostrar(LISTA, generada(false))
+    expect(screen.queryByRole('button', { name: 'Rehacer los ejercicios' })).toBeNull()
+    expect(screen.getByRole('button', { name: 'Armar con este nivel' })).toHaveProperty('disabled', true)
   })
 
   it('si llegó al tope del día, lo dice y el tema queda como estaba', async () => {

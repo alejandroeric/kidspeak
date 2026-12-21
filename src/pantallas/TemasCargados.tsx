@@ -22,6 +22,9 @@ function motivoSinCambio(r: Exclude<RespuestaArmar, { estado: 'lista' }>): strin
   return 'No se pudieron armar ejercicios buenos con ese nivel. El tema quedó como estaba.'
 }
 
+/** Una tarea armada antes de las pistas en dos escalones: rehacerla con el mismo nivel se las agrega. */
+const conPistasViejas = (u: UnidadGuardada) => !!u.unidad?.ejercicios.some((e) => !e.pistaEjemplo)
+
 type Props = {
   unidades: readonly UnidadGuardada[] | null
   onBorrar: (id: string) => Promise<boolean>
@@ -30,6 +33,7 @@ type Props = {
 
 // Modo adulto: lo que cargó la alumna, con el texto que se leyó de la tarea (ya sin nombres).
 // Se puede borrar un tema o cambiarle el nivel: la IA vuelve a armar los ejercicios y reemplazan a los anteriores.
+// Con el mismo nivel solo se rehacen las que tienen pistas viejas: en las demás saldría lo mismo.
 export function TemasCargados({ unidades, onBorrar, onCambiarNivel }: Props) {
   const [confirmando, setConfirmando] = useState<string | null>(null)
   const [modificando, setModificando] = useState<{ id: string; nivel: Nivel } | null>(null)
@@ -44,14 +48,17 @@ export function TemasCargados({ unidades, onBorrar, onCambiarNivel }: Props) {
     if (!ok) setError('No se pudo borrar. Revisá la conexión y probá de nuevo.')
   }
 
-  async function cambiarNivel(id: string, nivel: Nivel) {
+  async function cambiarNivel(id: string, nivel: Nivel, mismoNivel: boolean) {
     setArmando(id)
     setAviso(null)
     const r = await onCambiarNivel(id, nivel)
     setArmando(null)
     if (r.estado === 'lista') {
       setModificando(null)
-      setAviso({ id, ok: true, texto: `Listo: los ejercicios ahora son de nivel ${NOMBRE_NIVEL[nivel]}. La Misión vuelve a empezar.` })
+      const texto = mismoNivel
+        ? 'Listo: los ejercicios son nuevos y tienen las pistas nuevas.'
+        : `Listo: los ejercicios ahora son de nivel ${NOMBRE_NIVEL[nivel]}.`
+      setAviso({ id, ok: true, texto: `${texto} La Misión vuelve a empezar.` })
     } else setAviso({ id, ok: false, texto: motivoSinCambio(r) })
   }
 
@@ -67,6 +74,8 @@ export function TemasCargados({ unidades, onBorrar, onCambiarNivel }: Props) {
             const titulo = tituloDeUnidad(u)
             const edicion = modificando?.id === u.id ? modificando : null
             const ocupado = armando === u.id
+            const mismoNivel = edicion?.nivel === u.nivel
+            const rehacer = mismoNivel && conPistasViejas(u)
             return (
               <li key={u.id} className="rounded-2xl border-2 border-linea bg-superficie p-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
@@ -124,14 +133,23 @@ export function TemasCargados({ unidades, onBorrar, onCambiarNivel }: Props) {
                       Nivel de los ejercicios
                     </p>
                     <ElegirNivel nombre={`nivel-${u.id}`} valor={edicion.nivel} onCambiar={(n) => n && setModificando({ id: u.id, nivel: n })} />
+                    {rehacer && (
+                      <p className="mt-3">
+                        Esta tarea tiene las pistas viejas. Si rehacés los ejercicios con el mismo nivel, vienen con las pistas nuevas.
+                      </p>
+                    )}
                     <p className="mt-3 text-sm text-tinta-suave">
                       La IA vuelve a armar los ejercicios y reemplazan a los de ahora. Tarda cerca de un minuto y cuenta como una carga del día.
                       {u.origen === 'preparado' && ' Como los del tema preparado son fijos, quedan armados por la IA.'}
                     </p>
                     <div className="mt-3 flex flex-wrap items-center gap-2">
-                      <Button size="sm" disabled={ocupado || edicion.nivel === u.nivel} onClick={() => void cambiarNivel(u.id, edicion.nivel)}>
+                      <Button
+                        size="sm"
+                        disabled={ocupado || (mismoNivel && !rehacer)}
+                        onClick={() => void cambiarNivel(u.id, edicion.nivel, mismoNivel)}
+                      >
                         {ocupado && <LoaderCircle aria-hidden className="animate-spin" />}
-                        {ocupado ? 'Armando los ejercicios…' : 'Armar con este nivel'}
+                        {ocupado ? 'Armando los ejercicios…' : rehacer ? 'Rehacer los ejercicios' : 'Armar con este nivel'}
                       </Button>
                       <Button size="sm" variant="outline" disabled={ocupado} onClick={() => setModificando(null)}>
                         Cancelar
