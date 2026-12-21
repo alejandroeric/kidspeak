@@ -455,7 +455,7 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
           return { clave: t, titulo: tema.titulo, nombreEs: tema.nombreEs, mision: armarMision(t) }
         }),
       ]
-      return <PantallaJuegos temas={temas} preferencias={perfil.preferencias} onSalir={() => setVista('alumna')} />
+      return <PantallaJuegos perfilId={perfil.id} temas={temas} preferencias={perfil.preferencias} onSalir={() => setVista('alumna')} />
     }
     return (
       <Inicio

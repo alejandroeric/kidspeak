@@ -13,9 +13,11 @@ type Props = {
   rondas: readonly Ronda[]
   decir: (texto: string, velocidad?: Velocidad, alTerminar?: () => void) => void
   onTerminar: (aLaPrimera: number) => void
+  /** En el nivel 3 no hay modo Tortuga. */
+  conTortuga?: boolean
 }
 
-export function Escucha({ rondas, decir, onTerminar }: Props) {
+export function Escucha({ rondas, decir, onTerminar, conTortuga = true }: Props) {
   const [n, setN] = useState(0)
   const [aLaPrimera, setALaPrimera] = useState(0)
   const [erradas, setErradas] = useState<string[]>([])
@@ -54,14 +56,16 @@ export function Escucha({ rondas, decir, onTerminar }: Props) {
         <BotonAudio size="icon" aria-label="Escuchar la palabra" onEscuchar={(fin) => decir(r.palabra, undefined, fin)}>
           <Volume2 aria-hidden="true" />
         </BotonAudio>
-        <BotonAudio
-          size="icon-sm"
-          aria-label="Escuchar la palabra en modo Tortuga"
-          title="Modo Tortuga"
-          onEscuchar={(fin) => decir(r.palabra, 'lenta', fin)}
-        >
-          <Snail aria-hidden="true" />
-        </BotonAudio>
+        {conTortuga && (
+          <BotonAudio
+            size="icon-sm"
+            aria-label="Escuchar la palabra en modo Tortuga"
+            title="Modo Tortuga"
+            onEscuchar={(fin) => decir(r.palabra, 'lenta', fin)}
+          >
+            <Snail aria-hidden="true" />
+          </BotonAudio>
+        )}
         <p className="text-lg">¿Qué palabra dijo?</p>
       </div>
       <ul aria-label="Palabras" className="grid grid-cols-2 gap-3">

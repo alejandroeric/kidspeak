@@ -3,14 +3,15 @@ import { motion, useReducedMotion } from 'motion/react'
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { mezclar } from './datosJuegos'
-import type { Completar } from './datosJuegos'
+import type { OracionAtrapa } from './datosJuegos'
 import type { Velocidad } from '@/mision/useVoz'
 
 // Atrapá la palabra: arriba la oración con el hueco; abajo las palabras flotan despacito y se toca
 // la que completa. No se pierde nunca: si toca una que no va, Katy le da la pista y sigue intentando.
+// Las oraciones del cuento (nivel 3) no traen pista: muestran qué dice la oración en castellano.
 
 type Props = {
-  oraciones: readonly Completar[]
+  oraciones: readonly OracionAtrapa[]
   decir: (texto: string, velocidad?: Velocidad) => void
   onTerminar: (aLaPrimera: number) => void
 }
@@ -59,6 +60,7 @@ export function Atrapa({ oraciones, decir, onTerminar }: Props) {
         </span>
         {despues}
       </p>
+      {!e.pista && !lista && <p className="text-lg text-tinta-suave">Dice: {e.traduccion}</p>}
 
       {lista ? (
         <div className="flex flex-col gap-3">
@@ -103,7 +105,7 @@ export function Atrapa({ oraciones, decir, onTerminar }: Props) {
           {erradas.length > 0 && (
             <p role="status" className="flex items-start gap-2 rounded-2xl bg-amarillo-claro p-3 text-lg text-tinta">
               <Lightbulb aria-hidden="true" className="mt-1 size-5 shrink-0" />
-              <span>Esa no va. Pista: {e.pista}</span>
+              <span>{e.pista ? `Esa no va. Pista: ${e.pista}` : 'Esa no va. Fijate qué dice la oración y probá con otra.'}</span>
             </p>
           )}
         </>

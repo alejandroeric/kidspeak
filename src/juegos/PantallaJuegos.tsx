@@ -10,15 +10,18 @@ import { clipsDeFestejo } from '@/voz/catalogo'
 import { Atrapa } from './Atrapa'
 import { JUEGOS, oracionesParaAtrapar, parejasDeMemoria, puedeJugar, rondasParaEscuchar, type IdJuego } from './datosJuegos'
 import { Escucha } from './Escucha'
-import type { Completar, Pareja, Ronda } from './datosJuegos'
+import type { OracionAtrapa, Pareja, Ronda } from './datosJuegos'
 import { Memoria } from './Memoria'
+import { anotarPartida, leerNivel, NIVEL_MAXIMO, type Nivel } from './nivelJuegos'
 
 // "Jugar en inglés": elige un tema que ya practicó, después el juego. Los juegos son libres: no hay
-// "perdiste" ni van al cuaderno; jugar cuenta como día practicado.
+// "perdiste" ni van al cuaderno; jugar cuenta como día practicado. Cada juego tiene 3 niveles por tema:
+// si termina la partida bien, la próxima es más difícil.
 
 export type TemaParaJugar = { clave: string; titulo: string; nombreEs?: string; mision: Mision }
 
 type Props = {
+  perfilId: string
   temas: readonly TemaParaJugar[]
   preferencias: Pick<Preferencias, 'voz' | 'velocidad' | 'bajoEstimulo' | 'idiomaKaty'>
   onSalir: () => void
@@ -26,18 +29,20 @@ type Props = {
 
 const ICONO: Record<IdJuego, typeof Layers> = { memoria: Layers, atrapa: Target, escucha: Ear }
 
-type Fin = { juego: IdJuego; texto: string }
+type Fin = { juego: IdJuego; texto: string; subio?: Nivel }
 
 /** Las palabras de una partida: se sortean una sola vez al empezarla, y "Jugar otra vez" trae otras. */
-type Datos = { juego: 'memoria'; parejas: Pareja[] } | { juego: 'atrapa'; oraciones: Completar[] } | { juego: 'escucha'; rondas: Ronda[] }
-
-function sortear(mision: Mision, juego: IdJuego): Datos {
-  if (juego === 'memoria') return { juego, parejas: parejasDeMemoria(mision) }
-  if (juego === 'atrapa') return { juego, oraciones: oracionesParaAtrapar(mision) }
-  return { juego, rondas: rondasParaEscuchar(mision) }
+type Datos = ({ juego: 'memoria'; parejas: Pareja[] } | { juego: 'atrapa'; oraciones: OracionAtrapa[] } | { juego: 'escucha'; rondas: Ronda[] }) & {
+  nivel: Nivel
 }
 
-export function PantallaJuegos({ temas, preferencias, onSalir }: Props) {
+function sortear(mision: Mision, juego: IdJuego, nivel: Nivel): Datos {
+  if (juego === 'memoria') return { juego, nivel, parejas: parejasDeMemoria(mision, nivel) }
+  if (juego === 'atrapa') return { juego, nivel, oraciones: oracionesParaAtrapar(mision, nivel) }
+  return { juego, nivel, rondas: rondasParaEscuchar(mision, nivel) }
+}
+
+export function PantallaJuegos({ perfilId, temas, preferencias, onSalir }: Props) {
   const [tema, setTema] = useState<TemaParaJugar | null>(temas.length === 1 ? temas[0] : null)
   const [juego, setJuego] = useState<IdJuego | null>(null)
   const [partida, setPartida] = useState(0)
@@ -51,17 +56,22 @@ export function PantallaJuegos({ temas, preferencias, onSalir }: Props) {
     if (fin) festejar()
   }, [fin])
 
-  /** Fin de una partida: suma el día y, si corresponde, los stickers (el primer juego y las partidas perfectas). */
-  function terminar(j: IdJuego, texto: string, perfecta: boolean) {
+  /**
+   * Fin de una partida: suma el día, los stickers que correspondan (el primer juego y las partidas
+   * perfectas) y anota cómo le fue, que decide el nivel de la próxima.
+   */
+  function terminar(j: IdJuego, texto: string, errores: number) {
     logros.practicar()
     logros.lograr('primer-juego')
-    if (perfecta) logros.lograr(j === 'memoria' ? 'memoria-perfecta' : j === 'atrapa' ? 'atrapa-perfecto' : 'escucha-perfecto')
-    setFin({ juego: j, texto })
+    if (errores === 0) logros.lograr(j === 'memoria' ? 'memoria-perfecta' : j === 'atrapa' ? 'atrapa-perfecto' : 'escucha-perfecto')
+    const antes = datos?.nivel ?? 1
+    const despues = tema ? anotarPartida(perfilId, tema.clave, j, errores) : antes
+    setFin({ juego: j, texto, subio: despues > antes ? despues : undefined })
   }
 
   function jugar(j: IdJuego) {
     if (!tema) return
-    setDatos(sortear(tema.mision, j))
+    setDatos(sortear(tema.mision, j, leerNivel(perfilId, tema.clave, j)))
     setJuego(j)
     setFin(null)
     setPartida(partida + 1)
@@ -75,7 +85,7 @@ export function PantallaJuegos({ temas, preferencias, onSalir }: Props) {
     else onSalir()
   }
 
-  const titulo = juego ? JUEGOS.find((j) => j.id === juego)!.titulo : 'Jugar en inglés'
+  const titulo = juego ? `${JUEGOS.find((j) => j.id === juego)!.titulo}${datos && !fin ? ` · Nivel ${datos.nivel}` : ''}` : 'Jugar en inglés'
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-3xl flex-col px-4 py-6 md:px-8">
@@ -145,6 +155,9 @@ export function PantallaJuegos({ temas, preferencias, onSalir }: Props) {
                         <Icono aria-hidden="true" className="size-10 text-turquesa" />
                         <span className="font-titulo text-xl">{j.titulo}</span>
                         <span className="text-base text-tinta-suave">{j.descripcion}</span>
+                        <span className="rounded-full bg-amarillo-claro px-3 text-base text-tinta">
+                          Nivel {leerNivel(perfilId, tema.clave, j.id)} de {NIVEL_MAXIMO}
+                        </span>
                       </button>
                     </li>
                   )
@@ -157,8 +170,18 @@ export function PantallaJuegos({ temas, preferencias, onSalir }: Props) {
                 ¡Muy bien!
               </h2>
               <p className="text-lg">{fin.texto}</p>
+              {fin.subio && (
+                <p role="status" className="rounded-2xl bg-amarillo-claro p-3 font-titulo text-2xl text-tinta">
+                  ¡Subiste al nivel {fin.subio}!{' '}
+                  <span className="font-sans text-lg">
+                    {fin.subio === NIVEL_MAXIMO
+                      ? 'Es el más difícil: palabras más largas y más parecidas.'
+                      : 'La próxima partida es un poco más difícil.'}
+                  </span>
+                </p>
+              )}
               <div className="flex flex-wrap gap-3">
-                <Button onClick={() => jugar(fin.juego)}>Jugar otra vez</Button>
+                <Button onClick={() => jugar(fin.juego)}>{fin.subio ? `Jugar el nivel ${fin.subio}` : 'Jugar otra vez'}</Button>
                 <Button variant="outline" onClick={() => setJuego(null)}>
                   Elegir otro juego
                 </Button>
@@ -169,14 +192,14 @@ export function PantallaJuegos({ temas, preferencias, onSalir }: Props) {
               key={partida}
               parejas={datos.parejas}
               decir={decir}
-              onTerminar={(vueltas) => terminar('memoria', `Encontraste todas las parejas en ${vueltas} vueltas.`, vueltas === datos.parejas.length)}
+              onTerminar={(vueltas) => terminar('memoria', `Encontraste todas las parejas en ${vueltas} vueltas.`, vueltas - datos.parejas.length)}
             />
           ) : datos?.juego === 'atrapa' ? (
             <Atrapa
               key={partida}
               oraciones={datos.oraciones}
               decir={decir}
-              onTerminar={(n) => terminar('atrapa', `Atrapaste ${n} palabras a la primera.`, n === datos.oraciones.length)}
+              onTerminar={(n) => terminar('atrapa', `Atrapaste ${n} palabras a la primera.`, datos.oraciones.length - n)}
             />
           ) : (
             datos?.juego === 'escucha' && (
@@ -184,7 +207,8 @@ export function PantallaJuegos({ temas, preferencias, onSalir }: Props) {
                 key={partida}
                 rondas={datos.rondas}
                 decir={decir}
-                onTerminar={(n) => terminar('escucha', `Reconociste ${n} palabras a la primera.`, n === datos.rondas.length)}
+                conTortuga={datos.nivel < NIVEL_MAXIMO}
+                onTerminar={(n) => terminar('escucha', `Reconociste ${n} palabras a la primera.`, datos.rondas.length - n)}
               />
             )
           )}
