@@ -96,7 +96,10 @@ describe('corrección', () => {
       if (e.tipo !== 'encontrar-error') continue
       const opciones = opcionesDeCorreccion(e)
       expect(opciones, e.id).toContain(e.correccion)
-      expect(opciones.map((o) => o.toLowerCase()), e.id).not.toContain(e.palabras[e.indiceError].toLowerCase())
+      expect(
+        opciones.map((o) => o.toLowerCase()),
+        e.id,
+      ).not.toContain(e.palabras[e.indiceError].toLowerCase())
       expect(new Set(opciones.map((o) => o.toLowerCase())).size, e.id).toBe(opciones.length)
       // 4 opciones, salvo que el tema no tenga más palabras que no puedan ir bien también (preposiciones).
       expect(opciones.length, e.id).toBeGreaterThanOrEqual(e.tema === 'preposiciones' ? 3 : 4)
@@ -125,7 +128,10 @@ describe('mezclas', () => {
     for (const e of EJERCICIOS) {
       if (e.tipo !== 'ordenar') continue
       const mezcla = mezclarBloques(e.bloques, e.id)
-      expect(mezcla.map((b) => b.texto), e.id).not.toEqual(e.bloques.map((b) => b.texto))
+      expect(
+        mezcla.map((b) => b.texto),
+        e.id,
+      ).not.toEqual(e.bloques.map((b) => b.texto))
     }
   })
 })
@@ -156,6 +162,23 @@ describe('más práctica por Misión', () => {
     expect(proba).toHaveLength(9)
     expect(practica.slice(0, 3).map((e) => e.tipo)).toEqual(['completar', 'ordenar', 'encontrar-error'])
     expect(practica.some((e) => proba.includes(e))).toBe(false)
+  })
+
+  it('la dificultad sube: con ayuda, de fácil a medio; sola, de medio a desafío', () => {
+    const u = unidadGrande()
+    // Como los deja el servidor: de más fácil a más difícil.
+    u.ejercicios.sort((a, b) => a.dificultad! - b.dificultad!)
+    const dificultades = (unidad: typeof u, tipo: string) =>
+      armarMisionDeUnidad(unidad)
+        .estaciones.find((e) => e.tipo === tipo)!
+        .ejercicios.map((e) => e.dificultad)
+    // 9 de cada tipo: 3 fáciles, 3 medios y 3 de desafío. Con 6 (dos de cada una), como los pide la IA:
+    const seis = { ...u, ejercicios: u.ejercicios.filter((e) => !e.id.endsWith('-2')) }
+    expect(dificultades(seis, 'practica')).toEqual([1, 1, 1, 1, 1, 1, 2, 2, 2])
+    expect(dificultades(seis, 'proba')).toEqual([2, 2, 2, 3, 3, 3, 3, 3, 3])
+    // Si se descartó alguno, "Probá sola" igual termina con el de desafío.
+    const cinco = { ...seis, ejercicios: seis.ejercicios.filter((e) => !(e.dificultad === 1 && e.id.endsWith('-1'))) }
+    expect(dificultades(cinco, 'proba').slice(-3)).toEqual([3, 3, 3])
   })
 
   it('los temas escritos a mano (3 por tipo) siguen dando 3 y 3', () => {

@@ -50,7 +50,7 @@ test('el adulto rehace una tarea vieja para que tenga las pistas nuevas', async 
   await page.screenshot({ path: info.outputPath('rehacer.png') })
 
   await rehacer.click()
-  await expect(page.getByText(/^Listo: los ejercicios son nuevos y tienen las pistas nuevas\./)).toBeVisible()
+  await expect(page.getByText(/^Listo: los ejercicios son nuevos y van de más fáciles a más difíciles\./)).toBeVisible()
   expect(pedidos).toEqual([{ unidadId: 'unidad-e2e', nivel: unidad.tema.nivel }])
 
   // Ya tiene las pistas nuevas: con el mismo nivel no queda nada que rehacer.

@@ -42,13 +42,14 @@ export const POR_TIPO = 3
 /**
  * Ejercicios de un tema para una vuelta (0: con ayuda, 1: sola, 2: repaso): de cada tipo, la mitad de los que hay
  * (hasta POR_TIPO), intercalados (completar, ordenar, error, completar...). Si una vuelta se queda sin, repite uno.
+ * Los de una unidad con dificultad vienen de más fácil a más difícil: "Probá sola" usa los últimos.
  */
 function vueltaDeEjercicios(ejercicios: readonly EjercicioDeUnidad[], tema: string, vuelta: number): EjercicioDeUnidad[] {
   const porTipo = TIPOS_EJERCICIO.map((tipo) => {
     const delTipo = ejercicios.filter((e) => e.tema === tema && e.tipo === tipo)
     if (!delTipo.length) return []
     const k = Math.max(1, Math.min(POR_TIPO, Math.floor(delTipo.length / 2)))
-    const tocan = delTipo.slice(vuelta * k, (vuelta + 1) * k)
+    const tocan = vuelta === 1 && delTipo[0].dificultad ? delTipo.slice(-k) : delTipo.slice(vuelta * k, (vuelta + 1) * k)
     return tocan.length ? tocan : [delTipo[vuelta % delTipo.length]]
   })
   const largo = Math.max(...porTipo.map((l) => l.length))

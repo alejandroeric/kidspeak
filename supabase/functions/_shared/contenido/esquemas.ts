@@ -80,6 +80,8 @@ function esquemaEjercicio<T extends IdsDeTema>(idTema: T) {
      */
     pistaEjemplo: z.object({ en: textoEn, es: textoEs, nota: textoEs }).optional(),
     traduccion: textoEs,
+    /** 1 fácil, 2 medio, 3 desafío, dentro del nivel del tema. Opcional: las unidades guardadas antes no lo tienen. */
+    dificultad: z.number().int().min(1).max(3).optional(),
   }
 
   const COMPLETAR = z

@@ -52,6 +52,35 @@ describe('las pistas en dos escalones', () => {
   })
 })
 
+describe('las tres dificultades', () => {
+  const controlar = (u: ReturnType<typeof unidadDePrueba>) => controlarEjercicios({ ejercicios: u.ejercicios }, u.tema, ctx)
+
+  it('ordena los ejercicios de más fácil a más difícil, aunque la IA los mande mezclados', () => {
+    const u = unidadDePrueba()
+    u.ejercicios.sort((a, b) => b.dificultad! - a.dificultad!)
+    const r = controlar(u)
+    expect(r.ok && r.valor.map((e) => e.dificultad)).toEqual([1, 1, 1, 2, 2, 2, 3, 3, 3])
+    expect(r.ok && r.mejorable).toBeUndefined()
+  })
+
+  it('si las oraciones no se alargan, sirve pero pide mejorarlas', () => {
+    const u = unidadDePrueba()
+    for (const e of u.ejercicios) e.dificultad = 4 - e.dificultad!
+    const r = controlar(u)
+    expect(r.ok && r.mejorable?.[0]).toMatch(/no se alargan con la dificultad/)
+    for (const e of u.ejercicios) e.dificultad = 1
+    const iguales = controlar(u)
+    expect(iguales.ok && iguales.mejorable?.[0]).toMatch(/las tres dificultades/)
+  })
+
+  it('descarta el ejercicio sin dificultad', () => {
+    const u = unidadDePrueba()
+    delete u.ejercicios[0].dificultad
+    const r = controlar(u)
+    expect(r.ok && r.descartados).toEqual([`${u.ejercicios[0].id}: falta la dificultad (1, 2 o 3)`])
+  })
+})
+
 describe('controlarUnidad', () => {
   it('una unidad correcta pasa entera', () => {
     const r = controlarUnidad(unidadDePrueba(), ctx)

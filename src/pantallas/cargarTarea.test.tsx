@@ -102,7 +102,8 @@ const subirFoto = (container: HTMLElement) =>
 
 describe('Cargar mi tarea (punta a punta, con la IA falsa)', () => {
   it('carga una foto, la IA arma la unidad y se completa la Misión', async () => {
-    const { ia, armar } = servidorFalso()
+    const { ia, armar: pedirAlServidor } = servidorFalso()
+    const armar = vi.fn(pedirAlServidor)
     const onTerminar = vi.fn()
     const { container } = render(<CargaYMision armar={armar} onTerminar={onTerminar} />)
 
@@ -120,7 +121,9 @@ describe('Cargar mi tarea (punta a punta, con la IA falsa)', () => {
     // Escuchá y mirá: 6 ejemplos (o los que haya).
     for (let i = 1; i < 6 && screen.queryByRole('button', { name: 'Siguiente ejemplo' }); i++) fireEvent.click(boton('Siguiente ejemplo'))
     fireEvent.click(boton('Seguir'))
-    const mision = armarMisionDeUnidad(unidadThereIs())
+    // La misma unidad que devolvió el servidor, con los ejercicios de más fácil a más difícil.
+    const armada = await armar.mock.results[0].value
+    const mision = armarMisionDeUnidad((armada as Extract<RespuestaArmar, { estado: 'lista' }>).unidad!)
     for (const estacion of mision.estaciones.filter((e) => e.ejercicios.length)) {
       for (const e of estacion.ejercicios) {
         expect(e.tema).toBe('there-is')

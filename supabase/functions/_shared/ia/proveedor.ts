@@ -90,6 +90,14 @@ const COMUN = [
   'NUNCA copies las oraciones de los ejercicios de la tarea: la alumna los resuelve sola. Inventá otras parecidas.',
 ]
 
+/** Largo de las oraciones de los ejercicios en cada dificultad (fácil, medio y desafío). */
+const PALABRAS_POR_DIFICULTAD = {
+  preA1: ['3 a 5', '4 a 6', '6 a 8'],
+  A1: ['4 a 6', '6 a 8', '8 a 10'],
+  A2: ['5 a 7', '7 a 9', '9 a 12'],
+  B1: ['6 a 8', '8 a 11', '11 a 14'],
+}
+
 export const SISTEMA: Record<PedidoIA['tipo'], string> = {
   'leer-tarea': [
     'Sos un asistente que ayuda a una alumna de primaria argentina a estudiar inglés.',
@@ -152,11 +160,20 @@ export const SISTEMA: Record<PedidoIA['tipo'], string> = {
     '    pistaEjemplo: { en: "There are three cats in the garden.", es: "Hay tres gatos en el jardín.", nota: "Primero hay, después qué cosas y al final dónde." }',
     '  Ejemplos malos: "We son varios. Con varios, to be es..." y "Primero va \\"hay\\" (dos palabras), después qué cosas hay y al final dónde."',
     '',
+    'DIFICULTAD: los ejercicios suben en tres escalones, siempre dentro del nivel del pedido:',
+    '  - 1 (fácil): oraciones cortas, una sola regla (la más básica de la teoría) y palabras de la tarea.',
+    '  - 2 (medio): negativas, preguntas u otras partes de la teoría, con oraciones un poco más largas.',
+    '  - 3 (desafío): oraciones más largas (con cuándo, dónde, con quién o dos ideas unidas) que mezclan lo aprendido;',
+    '    en "completar", las opciones equivocadas son más parecidas a la correcta.',
+    `  Palabras por oración en cada escalón, según el nivel: ${Object.entries(PALABRAS_POR_DIFICULTAD)
+      .map(([nivel, [a, b, c]]) => `${nivel}: ${a}, ${b} y ${c}`)
+      .join('; ')}. Contá las palabras.`,
+    '',
     'En este paso armás los EJERCICIOS a partir de la teoría que ya está armada (teoria): uno por cada cosa que explica,',
-    '  repartidos entre todas sus partes y de más fácil a más difícil.',
+    '  repartidos entre todas sus partes.',
     'Respondé solo con un objeto JSON, sin texto alrededor: { "ejercicios": [...] }.',
-    'ejercicios: 18, seis de cada tipo. Todos con id (minúsculas-con-guiones, distintos), tema (el id), parte (id de una parte',
-    '  de la teoría), nivel (el del tema o menor), tipo, pista, pistaEjemplo y traduccion (en castellano). Según el tipo:',
+    'ejercicios: 18, seis de cada tipo: dos de cada dificultad. Todos con id (minúsculas-con-guiones, distintos), tema (el id), parte (id de una parte',
+    '  de la teoría), nivel (el del tema o menor), tipo, dificultad (1, 2 o 3), pista, pistaEjemplo y traduccion (en castellano). Según el tipo:',
     '  - completar: oracion con un solo ___, respuestas (lista) y opciones: EXACTAMENTE 4, una de ellas respuesta; las otras 3',
     '    son errores que una chica cometería de verdad (otra forma del mismo verbo, otro auxiliar, la regla mal aplicada).',
     '  - ordenar: bloques (3 a 7, en el orden correcto, cada uno { texto, funcion: sujeto | auxiliar | verbo | complemento }), cierre ("." o "?").',

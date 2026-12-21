@@ -12,10 +12,19 @@ export function cuentoDePrueba(tema = 'can') {
   return structuredClone(cuento)
 }
 
+/** Los de "can" no traen dificultad (es de las unidades de la IA): de cada tipo, 1, 2 y 3 según el largo. */
+function conDificultad(lista: typeof ejercicios) {
+  const largo = (e: (typeof ejercicios)[number]) => (e.oracion ?? e.bloques?.map((b) => b.texto).join(' ') ?? e.palabras!.join(' ')).split(' ').length
+  return lista.map((e) => {
+    const delTipo = lista.filter((x) => x.tipo === e.tipo).toSorted((a, b) => largo(a) - largo(b))
+    return { ...e, dificultad: delTipo.indexOf(e) + 1 }
+  })
+}
+
 export function unidadDePrueba(): Unidad {
   return structuredClone({
     tema,
-    ejercicios,
+    ejercicios: conDificultad(ejercicios),
     estrategias: estrategias.filter((e) => e.tema === 'can'),
     // Como queda guardada: con id, tema y nivel, que le pone el control.
     cuento: cuentos.find((c) => c.tema === 'can'),

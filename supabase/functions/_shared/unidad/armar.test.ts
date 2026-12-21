@@ -117,6 +117,26 @@ describe('armarUnidad', () => {
     expect(contexto.oracionesDeLaTareaQueNoPodesCopiar).toContain('There ___ a dog in the park.')
   })
 
+  it('si las oraciones no se alargan con la dificultad, pide mejorarlas una vez; si no mejora, usa las primeras', async () => {
+    const buena = respuestasDeUnidad(unidadThereIs())
+    const pareja = unidadThereIs()
+    for (const e of pareja.ejercicios) e.dificultad = 4 - e.dificultad!
+    const mala = respuestasDeUnidad(pareja)['armar-ejercicios']
+    const dificultades = async (ejercicios: string[]) => {
+      const { ia, correr } = armar({ respuestas: { 'leer-tarea': lectura('there-is'), ...buena, 'armar-ejercicios': ejercicios } })
+      const r = await correr()
+      const pedidos = ia.pedidos.filter((p) => p.tipo === 'armar-ejercicios')
+      expect(pedidos).toHaveLength(2)
+      expect(JSON.stringify(pedidos[1])).toMatch(/no se alargan con la dificultad/)
+      return r.estado === 'lista' ? r.unidad!.ejercicios.find((e) => e.id === 'cn-e2')!.dificultad : r.estado
+    }
+    const enLaBuena = unidadThereIs().ejercicios.find((e) => e.id === 'cn-e2')!.dificultad!
+    expect(enLaBuena).toBe(3)
+    expect(await dificultades([mala, buena['armar-ejercicios']])).toBe(enLaBuena)
+    // La mejora no vino bien: no se pierde la tarea.
+    expect(await dificultades([mala, 'no es json'])).toBe(4 - enLaBuena)
+  })
+
   it('nunca manda ni guarda el apodo de la alumna', async () => {
     const { ia, correr } = armar({ respuestas: { 'leer-tarea': lectura('can') } })
     const r = await correr()

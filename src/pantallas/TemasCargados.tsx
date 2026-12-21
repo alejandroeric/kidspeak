@@ -22,8 +22,8 @@ function motivoSinCambio(r: Exclude<RespuestaArmar, { estado: 'lista' }>): strin
   return 'No se pudieron armar ejercicios buenos con ese nivel. El tema quedó como estaba.'
 }
 
-/** Una tarea armada antes de las pistas en dos escalones: rehacerla con el mismo nivel se las agrega. */
-const conPistasViejas = (u: UnidadGuardada) => !!u.unidad?.ejercicios.some((e) => !e.pistaEjemplo)
+/** Una tarea armada antes de las pistas en dos escalones o de las tres dificultades: rehacerla con el mismo nivel se las agrega. */
+const armadaAntes = (u: UnidadGuardada) => !!u.unidad?.ejercicios.some((e) => !e.pistaEjemplo || !e.dificultad)
 
 type Props = {
   unidades: readonly UnidadGuardada[] | null
@@ -33,7 +33,7 @@ type Props = {
 
 // Modo adulto: lo que cargó la alumna, con el texto que se leyó de la tarea (ya sin nombres).
 // Se puede borrar un tema o cambiarle el nivel: la IA vuelve a armar los ejercicios y reemplazan a los anteriores.
-// Con el mismo nivel solo se rehacen las que tienen pistas viejas: en las demás saldría lo mismo.
+// Con el mismo nivel solo se rehacen las que se armaron antes de esos cambios: en las demás saldría lo mismo.
 export function TemasCargados({ unidades, onBorrar, onCambiarNivel }: Props) {
   const [confirmando, setConfirmando] = useState<string | null>(null)
   const [modificando, setModificando] = useState<{ id: string; nivel: Nivel } | null>(null)
@@ -56,7 +56,7 @@ export function TemasCargados({ unidades, onBorrar, onCambiarNivel }: Props) {
     if (r.estado === 'lista') {
       setModificando(null)
       const texto = mismoNivel
-        ? 'Listo: los ejercicios son nuevos y tienen las pistas nuevas.'
+        ? 'Listo: los ejercicios son nuevos y van de más fáciles a más difíciles.'
         : `Listo: los ejercicios ahora son de nivel ${NOMBRE_NIVEL[nivel]}.`
       setAviso({ id, ok: true, texto: `${texto} La Misión vuelve a empezar.` })
     } else setAviso({ id, ok: false, texto: motivoSinCambio(r) })
@@ -75,7 +75,7 @@ export function TemasCargados({ unidades, onBorrar, onCambiarNivel }: Props) {
             const edicion = modificando?.id === u.id ? modificando : null
             const ocupado = armando === u.id
             const mismoNivel = edicion?.nivel === u.nivel
-            const rehacer = mismoNivel && conPistasViejas(u)
+            const rehacer = mismoNivel && armadaAntes(u)
             return (
               <li key={u.id} className="rounded-2xl border-2 border-linea bg-superficie p-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
@@ -135,7 +135,8 @@ export function TemasCargados({ unidades, onBorrar, onCambiarNivel }: Props) {
                     <ElegirNivel nombre={`nivel-${u.id}`} valor={edicion.nivel} onCambiar={(n) => n && setModificando({ id: u.id, nivel: n })} />
                     {rehacer && (
                       <p className="mt-3">
-                        Esta tarea tiene las pistas viejas. Si rehacés los ejercicios con el mismo nivel, vienen con las pistas nuevas.
+                        Esta tarea es de antes de las últimas mejoras. Si rehacés los ejercicios, van de más fáciles a más difíciles y con pistas más
+                        claras.
                       </p>
                     )}
                     <p className="mt-3 text-sm text-tinta-suave">

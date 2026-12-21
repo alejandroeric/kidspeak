@@ -24,10 +24,10 @@ const LISTA: RespuestaArmar = {
   unidadId: 'u1',
 }
 
-/** Una tarea armada por la IA; `viejas`: antes de las pistas en dos escalones. */
-function generada(viejas: boolean): UnidadGuardada {
+/** Una tarea armada por la IA; `sin`: lo que todavía no existía cuando se armó. */
+function generada(sin?: 'pistaEjemplo' | 'dificultad'): UnidadGuardada {
   const unidad = unidadDePrueba()
-  if (viejas) for (const e of unidad.ejercicios) delete e.pistaEjemplo
+  if (sin) for (const e of unidad.ejercicios) delete e[sin]
   return { ...UNIDAD, origen: 'generado', unidad }
 }
 
@@ -54,16 +54,16 @@ describe('Temas cargados: modificar el nivel', () => {
     expect(screen.queryByRole('button', { name: 'Armar con este nivel' })).toBeNull()
   })
 
-  it('una tarea con pistas viejas se puede rehacer con el mismo nivel', async () => {
-    const onCambiarNivel = mostrar(LISTA, generada(true))
-    expect(screen.getByText(/tiene las pistas viejas/)).toBeTruthy()
+  it.each(['pistaEjemplo', 'dificultad'] as const)('una tarea de antes (sin %s) se puede rehacer con el mismo nivel', async (sin) => {
+    const onCambiarNivel = mostrar(LISTA, generada(sin))
+    expect(screen.getByText(/es de antes de las últimas mejoras/)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Rehacer los ejercicios' }))
     expect(onCambiarNivel).toHaveBeenCalledWith('u1', 'preA1')
-    expect((await screen.findByRole('status')).textContent).toMatch(/pistas nuevas. La Misión vuelve a empezar/)
+    expect((await screen.findByRole('status')).textContent).toMatch(/más difíciles\. La Misión vuelve a empezar/)
   })
 
-  it('si ya tiene las pistas nuevas, con el mismo nivel no hay nada que rehacer', () => {
-    mostrar(LISTA, generada(false))
+  it('si ya tiene todo, con el mismo nivel no hay nada que rehacer', () => {
+    mostrar(LISTA, generada())
     expect(screen.queryByRole('button', { name: 'Rehacer los ejercicios' })).toBeNull()
     expect(screen.getByRole('button', { name: 'Armar con este nivel' })).toHaveProperty('disabled', true)
   })

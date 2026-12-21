@@ -87,8 +87,9 @@ export type ResultadoArmar =
  * v2: con cuento. v3: los temas escritos a mano también se arman desde la tarea.
  * v4: en tres pasos, con más teoría, el doble de ejemplos y de ejercicios y 4 opciones en "Completá".
  * v5: pistas en dos escalones (adónde mirar y un ejemplo parecido resuelto).
+ * v6: ejercicios en tres dificultades (fácil, medio y desafío), con oraciones cada vez más largas.
  */
-const VERSION = 'v5'
+const VERSION = 'v6'
 
 type Nivel = z.infer<typeof NIVEL>
 
@@ -116,29 +117,40 @@ export function extraerJson(texto: string): unknown {
 
 /**
  * Pide algo a la IA y lo controla; si no pasa, un reintento mostrándole los problemas.
+ * Si pasa pero se puede mejorar, también se reintenta, y si no mejora queda lo primero.
  * Devuelve lo controlado, o null si tampoco pasó el reintento.
  */
 async function pedirControlado<T>(
   ia: ProveedorIA,
   pedido: PedidoIA & { correccion?: unknown },
-  controlar: (datos: unknown) => { ok: true; valor: T } | { ok: false; problemas: string[] },
+  controlar: (datos: unknown) => { ok: true; valor: T; mejorable?: string[] } | { ok: false; problemas: string[] },
   reloj: Reloj,
 ): Promise<T | null> {
   let actual = pedido
+  let sirve: T | null = null
   for (let vuelta = 0; vuelta < 2; vuelta++) {
     const queda = reloj.queda()
     // Sin tiempo para el reintento, queda sin resultado; sin tiempo para el primer intento, es que tardó.
     if (queda < MINIMO_LLAMADA_MS) {
       if (vuelta === 0) throw new ErrorIA('tiempo', 'No queda tiempo para este paso.')
-      return null
+      return sirve
     }
-    const { texto } = await ia.generar(actual, { esperaMs: queda })
+    let texto: string
+    try {
+      texto = (await ia.generar(actual, { esperaMs: queda })).texto
+    } catch (error) {
+      // Falló la mejora de algo que ya servía: se usa eso.
+      if (sirve !== null && error instanceof ErrorIA) return sirve
+      throw error
+    }
     const datos = extraerJson(texto)
     const r = datos === null ? { ok: false as const, problemas: ['La respuesta no es un objeto JSON válido.'] } : controlar(datos)
-    if (r.ok) return r.valor
-    actual = { ...pedido, correccion: { anterior: texto.slice(0, 20000), problemas: r.problemas.slice(0, 30) } } as PedidoIA
+    if (r.ok && (!r.mejorable || vuelta > 0)) return r.valor
+    if (r.ok) sirve = r.valor
+    const problemas = r.ok ? r.mejorable! : r.problemas
+    actual = { ...pedido, correccion: { anterior: texto.slice(0, 20000), problemas: problemas.slice(0, 30) } } as PedidoIA
   }
-  return null
+  return sirve
 }
 
 type DatosDeLaTarea = { vocabulario: string[]; consignas: string[]; oraciones: string[]; situacion?: string }

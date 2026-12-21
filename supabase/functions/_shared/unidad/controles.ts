@@ -201,8 +201,25 @@ function problemaDeVocabulario(que: string, oraciones: string[], ctx: Contexto):
   return `Solo ${usan} de ${oraciones.length} ${que} usan el vocabulario de la tarea (${(ctx.vocabularioDeLaTarea ?? []).slice(0, 12).join(', ')}): la unidad tiene que tratar de la tarea.`
 }
 
+/** Cuántas palabras más, en promedio, tienen que tener los de desafío que los fáciles. */
+const PALABRAS_QUE_SUBE = 1.5
+const palabrasDeEjercicio = (e: EjercicioDeUnidad) => normalizar(oracionDe(e)).split(' ').length
+
+/** Si las oraciones no se alargan de un escalón al otro, el problema para pedir una mejora. */
+function problemaDeDificultad(ejercicios: EjercicioDeUnidad[]): string | undefined {
+  const promedios = [1, 2, 3].map((d) => {
+    const largos = ejercicios.filter((e) => e.dificultad === d).map(palabrasDeEjercicio)
+    return largos.length ? largos.reduce((a, b) => a + b, 0) / largos.length : 0
+  })
+  const [facil, medio, desafio] = promedios
+  if (promedios.includes(0)) return 'Tiene que haber ejercicios de las tres dificultades (1, 2 y 3).'
+  if (facil < medio && medio < desafio && desafio - facil >= PALABRAS_QUE_SUBE) return
+  return `Las oraciones no se alargan con la dificultad: en promedio tienen ${promedios.map((p) => p.toFixed(1)).join(', ')} palabras en las dificultades 1, 2 y 3. Acortá las fáciles y alargá las de desafío.`
+}
+
 export type Teoria = Pick<Unidad, 'tema' | 'estrategias'>
-export type ResultadoParte<T> = { ok: true; valor: T; descartados: string[] } | { ok: false; problemas: string[] }
+/** mejorable: sirve, pero conviene pedirlo una vez más con estos problemas; si no mejora, se usa igual. */
+export type ResultadoParte<T> = { ok: true; valor: T; descartados: string[]; mejorable?: string[] } | { ok: false; problemas: string[] }
 
 /** Primer paso del armado: el tema (teoría y ejemplos) y las ayudas de "¿No entendí?". */
 export function controlarTeoria(datos: unknown, ctx: Contexto): ResultadoParte<Teoria> {
@@ -226,7 +243,10 @@ export function controlarTeoria(datos: unknown, ctx: Contexto): ResultadoParte<T
   return { ok: true, valor: { tema, estrategias: estrategias.filter((e) => e.tema === tema.id) }, descartados: [] }
 }
 
-/** Segundo paso: los ejercicios, sobre la teoría ya controlada. Los que fallan se descartan, con el motivo. */
+/**
+ * Segundo paso: los ejercicios, sobre la teoría ya controlada. Los que fallan se descartan, con el motivo.
+ * Salen ordenados de más fácil a más difícil: la Misión usa los primeros con ayuda y los últimos sola.
+ */
 export function controlarEjercicios(datos: unknown, tema: Unidad['tema'], ctx: Contexto): ResultadoParte<EjercicioDeUnidad[]> {
   const forma = EJERCICIOS_DE_UNIDAD.safeParse(datos)
   if (!forma.success) return { ok: false, problemas: problemasDeForma(forma.error) }
@@ -245,6 +265,7 @@ export function controlarEjercicios(datos: unknown, tema: Unidad['tema'], ctx: C
       : e.tipo === 'completar' && e.opciones.length !== OPCIONES_COMPLETAR ? `tiene que tener ${OPCIONES_COMPLETAR} opciones`
       : problemaDePista(e) ? problemaDePista(e)
       : !e.pistaEjemplo ? 'falta el ejemplo de la pista (pistaEjemplo)'
+      : !e.dificultad ? 'falta la dificultad (1, 2 o 3)'
       : tarea.has(normalizar(oracionDe(e))) || tarea.has(normalizar(e.pistaEjemplo.en)) ? 'copia una oración de la tarea'
       : palabraNoApta(textosDeEjercicio(e)) ? 'usa una palabra no apta para chicos'
       : undefined
@@ -261,7 +282,9 @@ export function controlarEjercicios(datos: unknown, tema: Unidad['tema'], ctx: C
     if (cuantos < MINIMO_POR_TIPO) problemas.push(`Faltan ejercicios válidos de tipo "${tipo}" (hay ${cuantos}, hacen falta ${MINIMO_POR_TIPO}).`)
   }
   if (problemas.length) return { ok: false, problemas: [...problemas, ...descartados.map((d) => `Descartado ${d}`)] }
-  return { ok: true, valor: ejercicios, descartados }
+  const ordenados = ejercicios.toSorted((a, b) => a.dificultad! - b.dificultad! || palabrasDeEjercicio(a) - palabrasDeEjercicio(b))
+  const dificultad = problemaDeDificultad(ordenados)
+  return { ok: true, valor: ordenados, descartados, ...(dificultad && { mejorable: [dificultad] }) }
 }
 
 /**
