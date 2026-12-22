@@ -36,10 +36,13 @@ export function claveDeTexto(texto: string): string {
     .slice(0, 60)
 }
 
-/** Una oración o palabra en inglés, con la voz nativa grabada si existe para ese texto exacto. */
+/** Las palabras sueltas se grabaron como "Under.": suena igual que "under". Un "?" o "!" sí cambia cómo se dice. */
+const comoSuena = (texto: string) => texto.toLowerCase().replace(/\.$/, '')
+
+/** Una oración o palabra en inglés, con la voz nativa grabada si existe para ese texto. */
 export function clipIngles(texto: string, lento = false): Clip {
   const entrada = INGLES[claveDeTexto(texto)]
-  const archivo = entrada?.en === texto ? entrada.archivos.en : undefined
+  const archivo = entrada?.en && comoSuena(entrada.en) === comoSuena(texto) ? entrada.archivos.en : undefined
   return { texto, idioma: 'en', archivo, lento }
 }
 

@@ -3,6 +3,9 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { EJERCICIOS, TEMAS } from '@/contenido'
 import { oracionCompleta } from '@/mision/mision'
+import { palabrasSueltas } from '@/juegos/datosJuegos'
+import { armarMision } from '@/mision/mision'
+import { practicaDelTema } from '@/pronunciacion/delTema'
 import { ANIMOS, archivosDelCatalogo, claveDeTexto, clipExplicacion, clipIngles, clipsDeKaty, existeFraseDeKaty, FESTEJOS, turnar, versionesDe } from './catalogo'
 
 describe('catálogo de audios', () => {
@@ -31,6 +34,11 @@ describe('catálogo de audios', () => {
   it('si un texto cambió, no usa el audio viejo: queda la voz de la compu', () => {
     expect(clipExplicacion('regla-to-be', 'Otro texto').archivo).toBeUndefined()
     expect(clipIngles('A sentence nobody recorded.').archivo).toBeUndefined()
+  })
+
+  it('una palabra suelta encuentra su audio aunque se haya grabado con mayúscula y punto; una pregunta no', () => {
+    expect(clipIngles('under')).toMatchObject({ texto: 'under', archivo: 'audio/ingles/en/under.mp3' })
+    expect(clipIngles('under?').archivo).toBeUndefined()
   })
 
   it('todos los archivos que nombra el catálogo existen', () => {
@@ -63,6 +71,15 @@ describe('los audios siguen coincidiendo con el contenido', () => {
       // Las pistas de los ejercicios no: desde las pistas en dos escalones las lee la voz de la compu.
     ].filter((c) => !c.archivo)
     expect(viejos.map((c) => c.texto)).toEqual([])
+  })
+
+  it('las palabras y frases de los temas fijos para "Practicá cómo suena"', () => {
+    const misiones = TEMAS.map((t) => armarMision(t.id))
+    const vistas: string[] = []
+    for (let i = 0; i < 80; i++) vistas.push(...misiones.flatMap((m) => practicaDelTema('x', [m], vistas).frases))
+    const textos = [...new Set([...vistas, ...palabrasSueltas(misiones)])]
+    expect(textos.length).toBeGreaterThan(100)
+    expect(textos.filter((t) => !clipIngles(t).archivo)).toEqual([])
   })
 
   it('los ejemplos y las oraciones en inglés', () => {

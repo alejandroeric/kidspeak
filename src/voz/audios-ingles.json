@@ -3456,5 +3456,1853 @@
     "archivos": {
       "en": "audio/ingles/en/word-catcher.mp3"
     }
+  },
+  "small-snakes-can-t-skip-or-skate": {
+    "momento": "para-decir",
+    "en": "Small snakes can't skip or skate.",
+    "archivos": {
+      "en": "audio/ingles/en/small-snakes-can-t-skip-or-skate.mp3"
+    }
+  },
+  "she-can-show-her-fish-how-to-swim": {
+    "momento": "para-decir",
+    "en": "She can show her fish how to swim.",
+    "archivos": {
+      "en": "audio/ingles/en/she-can-show-her-fish-how-to-swim.mp3"
+    }
+  },
+  "a-happy-horse-can-t-hop-or-hum": {
+    "momento": "para-decir",
+    "en": "A happy horse can't hop or hum.",
+    "archivos": {
+      "en": "audio/ingles/en/a-happy-horse-can-t-hop-or-hum.mp3"
+    }
+  },
+  "seven-vets-can-dance-very-well": {
+    "momento": "para-decir",
+    "en": "Seven vets can dance very well.",
+    "archivos": {
+      "en": "audio/ingles/en/seven-vets-can-dance-very-well.mp3"
+    }
+  },
+  "three-thin-birds-can-fly-over-the-bathroom": {
+    "momento": "para-decir",
+    "en": "Three thin birds can fly over the bathroom.",
+    "archivos": {
+      "en": "audio/ingles/en/three-thin-birds-can-fly-over-the-bathroom.mp3"
+    }
+  },
+  "this-mother-can-t-climb-that-tree": {
+    "momento": "para-decir",
+    "en": "This mother can't climb that tree.",
+    "archivos": {
+      "en": "audio/ingles/en/this-mother-can-t-climb-that-tree.mp3"
+    }
+  },
+  "sad": {
+    "momento": "para-decir",
+    "en": "Sad.",
+    "archivos": {
+      "en": "audio/ingles/en/sad.mp3"
+    }
+  },
+  "bear": {
+    "momento": "para-decir",
+    "en": "Bear.",
+    "archivos": {
+      "en": "audio/ingles/en/bear.mp3"
+    }
+  },
+  "today": {
+    "momento": "para-decir",
+    "en": "Today.",
+    "archivos": {
+      "en": "audio/ingles/en/today.mp3"
+    }
+  },
+  "bunny": {
+    "momento": "para-decir",
+    "en": "Bunny.",
+    "archivos": {
+      "en": "audio/ingles/en/bunny.mp3"
+    }
+  },
+  "now": {
+    "momento": "para-decir",
+    "en": "Now.",
+    "archivos": {
+      "en": "audio/ingles/en/now.mp3"
+    }
+  },
+  "frog": {
+    "momento": "para-decir",
+    "en": "Frog.",
+    "archivos": {
+      "en": "audio/ingles/en/frog.mp3"
+    }
+  },
+  "surprise": {
+    "momento": "para-decir",
+    "en": "Surprise.",
+    "archivos": {
+      "en": "audio/ingles/en/surprise.mp3"
+    }
+  },
+  "here": {
+    "momento": "para-decir",
+    "en": "Here.",
+    "archivos": {
+      "en": "audio/ingles/en/here.mp3"
+    }
+  },
+  "tall": {
+    "momento": "para-decir",
+    "en": "Tall.",
+    "archivos": {
+      "en": "audio/ingles/en/tall.mp3"
+    }
+  },
+  "hungry": {
+    "momento": "para-decir",
+    "en": "Hungry.",
+    "archivos": {
+      "en": "audio/ingles/en/hungry.mp3"
+    }
+  },
+  "cold": {
+    "momento": "para-decir",
+    "en": "Cold.",
+    "archivos": {
+      "en": "audio/ingles/en/cold.mp3"
+    }
+  },
+  "like": {
+    "momento": "para-decir",
+    "en": "Like.",
+    "archivos": {
+      "en": "audio/ingles/en/like.mp3"
+    }
+  },
+  "eats": {
+    "momento": "para-decir",
+    "en": "Eats.",
+    "archivos": {
+      "en": "audio/ingles/en/eats.mp3"
+    }
+  },
+  "him": {
+    "momento": "para-decir",
+    "en": "Him.",
+    "archivos": {
+      "en": "audio/ingles/en/him.mp3"
+    }
+  },
+  "swims": {
+    "momento": "para-decir",
+    "en": "Swims.",
+    "archivos": {
+      "en": "audio/ingles/en/swims.mp3"
+    }
+  },
+  "after": {
+    "momento": "para-decir",
+    "en": "After.",
+    "archivos": {
+      "en": "audio/ingles/en/after.mp3"
+    }
+  },
+  "beach": {
+    "momento": "para-decir",
+    "en": "Beach.",
+    "archivos": {
+      "en": "audio/ingles/en/beach.mp3"
+    }
+  },
+  "water": {
+    "momento": "para-decir",
+    "en": "Water.",
+    "archivos": {
+      "en": "audio/ingles/en/water.mp3"
+    }
+  },
+  "sand": {
+    "momento": "para-decir",
+    "en": "Sand.",
+    "archivos": {
+      "en": "audio/ingles/en/sand.mp3"
+    }
+  },
+  "love": {
+    "momento": "para-decir",
+    "en": "Love.",
+    "archivos": {
+      "en": "audio/ingles/en/love.mp3"
+    }
+  },
+  "from": {
+    "momento": "para-decir",
+    "en": "From.",
+    "archivos": {
+      "en": "audio/ingles/en/from.mp3"
+    }
+  },
+  "sea": {
+    "momento": "para-decir",
+    "en": "Sea.",
+    "archivos": {
+      "en": "audio/ingles/en/sea.mp3"
+    }
+  },
+  "milk": {
+    "momento": "para-decir",
+    "en": "Milk.",
+    "archivos": {
+      "en": "audio/ingles/en/milk.mp3"
+    }
+  },
+  "swim": {
+    "momento": "para-decir",
+    "en": "Swim.",
+    "archivos": {
+      "en": "audio/ingles/en/swim.mp3"
+    }
+  },
+  "penguin": {
+    "momento": "para-decir",
+    "en": "Penguin.",
+    "archivos": {
+      "en": "audio/ingles/en/penguin.mp3"
+    }
+  },
+  "hot": {
+    "momento": "para-decir",
+    "en": "Hot.",
+    "archivos": {
+      "en": "audio/ingles/en/hot.mp3"
+    }
+  },
+  "watches": {
+    "momento": "para-decir",
+    "en": "Watches.",
+    "archivos": {
+      "en": "audio/ingles/en/watches.mp3"
+    }
+  },
+  "eat": {
+    "momento": "para-decir",
+    "en": "Eat.",
+    "archivos": {
+      "en": "audio/ingles/en/eat.mp3"
+    }
+  },
+  "watch": {
+    "momento": "para-decir",
+    "en": "Watch.",
+    "archivos": {
+      "en": "audio/ingles/en/watch.mp3"
+    }
+  },
+  "read": {
+    "momento": "para-decir",
+    "en": "Read.",
+    "archivos": {
+      "en": "audio/ingles/en/read.mp3"
+    }
+  },
+  "sleep": {
+    "momento": "para-decir",
+    "en": "Sleep.",
+    "archivos": {
+      "en": "audio/ingles/en/sleep.mp3"
+    }
+  },
+  "football": {
+    "momento": "para-decir",
+    "en": "Football.",
+    "archivos": {
+      "en": "audio/ingles/en/football.mp3"
+    }
+  },
+  "piano": {
+    "momento": "para-decir",
+    "en": "Piano.",
+    "archivos": {
+      "en": "audio/ingles/en/piano.mp3"
+    }
+  },
+  "worry": {
+    "momento": "para-decir",
+    "en": "Worry.",
+    "archivos": {
+      "en": "audio/ingles/en/worry.mp3"
+    }
+  },
+  "honey": {
+    "momento": "para-decir",
+    "en": "Honey.",
+    "archivos": {
+      "en": "audio/ingles/en/honey.mp3"
+    }
+  },
+  "pot": {
+    "momento": "para-decir",
+    "en": "Pot.",
+    "archivos": {
+      "en": "audio/ingles/en/pot.mp3"
+    }
+  },
+  "smiles": {
+    "momento": "para-decir",
+    "en": "Smiles.",
+    "archivos": {
+      "en": "audio/ingles/en/smiles.mp3"
+    }
+  },
+  "lots": {
+    "momento": "para-decir",
+    "en": "Lots.",
+    "archivos": {
+      "en": "audio/ingles/en/lots.mp3"
+    }
+  },
+  "picnic": {
+    "momento": "para-decir",
+    "en": "Picnic.",
+    "archivos": {
+      "en": "audio/ingles/en/picnic.mp3"
+    }
+  },
+  "carrots": {
+    "momento": "para-decir",
+    "en": "Carrots.",
+    "archivos": {
+      "en": "audio/ingles/en/carrots.mp3"
+    }
+  },
+  "food": {
+    "momento": "para-decir",
+    "en": "Food.",
+    "archivos": {
+      "en": "audio/ingles/en/food.mp3"
+    }
+  },
+  "good": {
+    "momento": "para-decir",
+    "en": "Good.",
+    "archivos": {
+      "en": "audio/ingles/en/good.mp3"
+    }
+  },
+  "any": {
+    "momento": "para-decir",
+    "en": "Any.",
+    "archivos": {
+      "en": "audio/ingles/en/any.mp3"
+    }
+  },
+  "pet": {
+    "momento": "para-decir",
+    "en": "Pet.",
+    "archivos": {
+      "en": "audio/ingles/en/pet.mp3"
+    }
+  },
+  "sister": {
+    "momento": "para-decir",
+    "en": "Sister.",
+    "archivos": {
+      "en": "audio/ingles/en/sister.mp3"
+    }
+  },
+  "bike": {
+    "momento": "para-decir",
+    "en": "Bike.",
+    "archivos": {
+      "en": "audio/ingles/en/bike.mp3"
+    }
+  },
+  "pencil": {
+    "momento": "para-decir",
+    "en": "Pencil.",
+    "archivos": {
+      "en": "audio/ingles/en/pencil.mp3"
+    }
+  },
+  "hair": {
+    "momento": "para-decir",
+    "en": "Hair.",
+    "archivos": {
+      "en": "audio/ingles/en/hair.mp3"
+    }
+  },
+  "eyes": {
+    "momento": "para-decir",
+    "en": "Eyes.",
+    "archivos": {
+      "en": "audio/ingles/en/eyes.mp3"
+    }
+  },
+  "book": {
+    "momento": "para-decir",
+    "en": "Book.",
+    "archivos": {
+      "en": "audio/ingles/en/book.mp3"
+    }
+  },
+  "draw": {
+    "momento": "para-decir",
+    "en": "Draw.",
+    "archivos": {
+      "en": "audio/ingles/en/draw.mp3"
+    }
+  },
+  "sing": {
+    "momento": "para-decir",
+    "en": "Sing.",
+    "archivos": {
+      "en": "audio/ingles/en/sing.mp3"
+    }
+  },
+  "run": {
+    "momento": "para-decir",
+    "en": "Run.",
+    "archivos": {
+      "en": "audio/ingles/en/run.mp3"
+    }
+  },
+  "dance": {
+    "momento": "para-decir",
+    "en": "Dance.",
+    "archivos": {
+      "en": "audio/ingles/en/dance.mp3"
+    }
+  },
+  "jump": {
+    "momento": "para-decir",
+    "en": "Jump.",
+    "archivos": {
+      "en": "audio/ingles/en/jump.mp3"
+    }
+  },
+  "high": {
+    "momento": "para-decir",
+    "en": "High.",
+    "archivos": {
+      "en": "audio/ingles/en/high.mp3"
+    }
+  },
+  "everybody": {
+    "momento": "para-decir",
+    "en": "Everybody.",
+    "archivos": {
+      "en": "audio/ingles/en/everybody.mp3"
+    }
+  },
+  "something": {
+    "momento": "para-decir",
+    "en": "Something.",
+    "archivos": {
+      "en": "audio/ingles/en/something.mp3"
+    }
+  },
+  "fox": {
+    "momento": "para-decir",
+    "en": "Fox.",
+    "archivos": {
+      "en": "audio/ingles/en/fox.mp3"
+    }
+  },
+  "draws": {
+    "momento": "para-decir",
+    "en": "Draws.",
+    "archivos": {
+      "en": "audio/ingles/en/draws.mp3"
+    }
+  },
+  "special": {
+    "momento": "para-decir",
+    "en": "Special.",
+    "archivos": {
+      "en": "audio/ingles/en/special.mp3"
+    }
+  },
+  "fast": {
+    "momento": "para-decir",
+    "en": "Fast.",
+    "archivos": {
+      "en": "audio/ingles/en/fast.mp3"
+    }
+  },
+  "well": {
+    "momento": "para-decir",
+    "en": "Well.",
+    "archivos": {
+      "en": "audio/ingles/en/well.mp3"
+    }
+  },
+  "show": {
+    "momento": "para-decir",
+    "en": "Show.",
+    "archivos": {
+      "en": "audio/ingles/en/show.mp3"
+    }
+  },
+  "talent": {
+    "momento": "para-decir",
+    "en": "Talent.",
+    "archivos": {
+      "en": "audio/ingles/en/talent.mp3"
+    }
+  },
+  "fly": {
+    "momento": "para-decir",
+    "en": "Fly.",
+    "archivos": {
+      "en": "audio/ingles/en/fly.mp3"
+    }
+  },
+  "climb": {
+    "momento": "para-decir",
+    "en": "Climb.",
+    "archivos": {
+      "en": "audio/ingles/en/climb.mp3"
+    }
+  },
+  "whistle": {
+    "momento": "para-decir",
+    "en": "Whistle.",
+    "archivos": {
+      "en": "audio/ingles/en/whistle.mp3"
+    }
+  },
+  "door": {
+    "momento": "para-decir",
+    "en": "Door.",
+    "archivos": {
+      "en": "audio/ingles/en/door.mp3"
+    }
+  },
+  "box": {
+    "momento": "para-decir",
+    "en": "Box.",
+    "archivos": {
+      "en": "audio/ingles/en/box.mp3"
+    }
+  },
+  "find": {
+    "momento": "para-decir",
+    "en": "Find.",
+    "archivos": {
+      "en": "audio/ingles/en/find.mp3"
+    }
+  },
+  "look": {
+    "momento": "para-decir",
+    "en": "Look.",
+    "archivos": {
+      "en": "audio/ingles/en/look.mp3"
+    }
+  },
+  "chair": {
+    "momento": "para-decir",
+    "en": "Chair.",
+    "archivos": {
+      "en": "audio/ingles/en/chair.mp3"
+    }
+  },
+  "desk": {
+    "momento": "para-decir",
+    "en": "Desk.",
+    "archivos": {
+      "en": "audio/ingles/en/desk.mp3"
+    }
+  },
+  "bag": {
+    "momento": "para-decir",
+    "en": "Bag.",
+    "archivos": {
+      "en": "audio/ingles/en/bag.mp3"
+    }
+  },
+  "window": {
+    "momento": "para-decir",
+    "en": "Window.",
+    "archivos": {
+      "en": "audio/ingles/en/window.mp3"
+    }
+  },
+  "boxes": {
+    "momento": "para-decir",
+    "en": "Boxes.",
+    "archivos": {
+      "en": "audio/ingles/en/boxes.mp3"
+    }
+  },
+  "cows": {
+    "momento": "para-decir",
+    "en": "Cows.",
+    "archivos": {
+      "en": "audio/ingles/en/cows.mp3"
+    }
+  },
+  "kind": {
+    "momento": "para-decir",
+    "en": "Kind.",
+    "archivos": {
+      "en": "audio/ingles/en/kind.mp3"
+    }
+  },
+  "farm": {
+    "momento": "para-decir",
+    "en": "Farm.",
+    "archivos": {
+      "en": "audio/ingles/en/farm.mp3"
+    }
+  },
+  "visits": {
+    "momento": "para-decir",
+    "en": "Visits.",
+    "archivos": {
+      "en": "audio/ingles/en/visits.mp3"
+    }
+  },
+  "barn": {
+    "momento": "para-decir",
+    "en": "Barn.",
+    "archivos": {
+      "en": "audio/ingles/en/barn.mp3"
+    }
+  },
+  "say": {
+    "momento": "para-decir",
+    "en": "Say.",
+    "archivos": {
+      "en": "audio/ingles/en/say.mp3"
+    }
+  },
+  "scared": {
+    "momento": "para-decir",
+    "en": "Scared.",
+    "archivos": {
+      "en": "audio/ingles/en/scared.mp3"
+    }
+  },
+  "fun": {
+    "momento": "para-decir",
+    "en": "Fun.",
+    "archivos": {
+      "en": "audio/ingles/en/fun.mp3"
+    }
+  },
+  "apple": {
+    "momento": "para-decir",
+    "en": "Apple.",
+    "archivos": {
+      "en": "audio/ingles/en/apple.mp3"
+    }
+  },
+  "baby": {
+    "momento": "para-decir",
+    "en": "Baby.",
+    "archivos": {
+      "en": "audio/ingles/en/baby.mp3"
+    }
+  },
+  "child": {
+    "momento": "para-decir",
+    "en": "Child.",
+    "archivos": {
+      "en": "audio/ingles/en/child.mp3"
+    }
+  },
+  "mouse": {
+    "momento": "para-decir",
+    "en": "Mouse.",
+    "archivos": {
+      "en": "audio/ingles/en/mouse.mp3"
+    }
+  },
+  "foot": {
+    "momento": "para-decir",
+    "en": "Foot.",
+    "archivos": {
+      "en": "audio/ingles/en/foot.mp3"
+    }
+  },
+  "tooth": {
+    "momento": "para-decir",
+    "en": "Tooth.",
+    "archivos": {
+      "en": "audio/ingles/en/tooth.mp3"
+    }
+  },
+  "mice": {
+    "momento": "para-decir",
+    "en": "Mice.",
+    "archivos": {
+      "en": "audio/ingles/en/mice.mp3"
+    }
+  },
+  "children": {
+    "momento": "para-decir",
+    "en": "Children.",
+    "archivos": {
+      "en": "audio/ingles/en/children.mp3"
+    }
+  },
+  "table": {
+    "momento": "para-decir",
+    "en": "Table.",
+    "archivos": {
+      "en": "audio/ingles/en/table.mp3"
+    }
+  },
+  "near": {
+    "momento": "para-decir",
+    "en": "Near.",
+    "archivos": {
+      "en": "audio/ingles/en/near.mp3"
+    }
+  },
+  "books": {
+    "momento": "para-decir",
+    "en": "Books.",
+    "archivos": {
+      "en": "audio/ingles/en/books.mp3"
+    }
+  },
+  "sofa": {
+    "momento": "para-decir",
+    "en": "Sofa.",
+    "archivos": {
+      "en": "audio/ingles/en/sofa.mp3"
+    }
+  },
+  "ball": {
+    "momento": "para-decir",
+    "en": "Ball.",
+    "archivos": {
+      "en": "audio/ingles/en/ball.mp3"
+    }
+  },
+  "four": {
+    "momento": "para-decir",
+    "en": "Four.",
+    "archivos": {
+      "en": "audio/ingles/en/four.mp3"
+    }
+  },
+  "says": {
+    "momento": "para-decir",
+    "en": "Says.",
+    "archivos": {
+      "en": "audio/ingles/en/says.mp3"
+    }
+  },
+  "room": {
+    "momento": "para-decir",
+    "en": "Room.",
+    "archivos": {
+      "en": "audio/ingles/en/room.mp3"
+    }
+  },
+  "six": {
+    "momento": "para-decir",
+    "en": "Six.",
+    "archivos": {
+      "en": "audio/ingles/en/six.mp3"
+    }
+  },
+  "dog": {
+    "momento": "para-decir",
+    "en": "Dog.",
+    "archivos": {
+      "en": "audio/ingles/en/dog.mp3"
+    }
+  },
+  "pillows": {
+    "momento": "para-decir",
+    "en": "Pillows.",
+    "archivos": {
+      "en": "audio/ingles/en/pillows.mp3"
+    }
+  },
+  "new": {
+    "momento": "para-decir",
+    "en": "New.",
+    "archivos": {
+      "en": "audio/ingles/en/new.mp3"
+    }
+  },
+  "friend": {
+    "momento": "para-decir",
+    "en": "Friend.",
+    "archivos": {
+      "en": "audio/ingles/en/friend.mp3"
+    }
+  },
+  "two": {
+    "momento": "para-decir",
+    "en": "Two.",
+    "archivos": {
+      "en": "audio/ingles/en/two.mp3"
+    }
+  },
+  "blue": {
+    "momento": "para-decir",
+    "en": "Blue.",
+    "archivos": {
+      "en": "audio/ingles/en/blue.mp3"
+    }
+  },
+  "red": {
+    "momento": "para-decir",
+    "en": "Red.",
+    "archivos": {
+      "en": "audio/ingles/en/red.mp3"
+    }
+  },
+  "all": {
+    "momento": "para-decir",
+    "en": "All.",
+    "archivos": {
+      "en": "audio/ingles/en/all.mp3"
+    }
+  },
+  "trees": {
+    "momento": "para-decir",
+    "en": "Trees.",
+    "archivos": {
+      "en": "audio/ingles/en/trees.mp3"
+    }
+  },
+  "garden": {
+    "momento": "para-decir",
+    "en": "Garden.",
+    "archivos": {
+      "en": "audio/ingles/en/garden.mp3"
+    }
+  },
+  "asks": {
+    "momento": "para-decir",
+    "en": "Asks.",
+    "archivos": {
+      "en": "audio/ingles/en/asks.mp3"
+    }
+  },
+  "big": {
+    "momento": "para-decir",
+    "en": "Big.",
+    "archivos": {
+      "en": "audio/ingles/en/big.mp3"
+    }
+  },
+  "park": {
+    "momento": "para-decir",
+    "en": "Park.",
+    "archivos": {
+      "en": "audio/ingles/en/park.mp3"
+    }
+  },
+  "lamp": {
+    "momento": "para-decir",
+    "en": "Lamp.",
+    "archivos": {
+      "en": "audio/ingles/en/lamp.mp3"
+    }
+  },
+  "night": {
+    "momento": "para-decir",
+    "en": "Night.",
+    "archivos": {
+      "en": "audio/ingles/en/night.mp3"
+    }
+  },
+  "bus": {
+    "momento": "para-decir",
+    "en": "Bus.",
+    "archivos": {
+      "en": "audio/ingles/en/bus.mp3"
+    }
+  },
+  "brushes": {
+    "momento": "para-decir",
+    "en": "Brushes.",
+    "archivos": {
+      "en": "audio/ingles/en/brushes.mp3"
+    }
+  },
+  "afternoon": {
+    "momento": "para-decir",
+    "en": "Afternoon.",
+    "archivos": {
+      "en": "audio/ingles/en/afternoon.mp3"
+    }
+  },
+  "washes": {
+    "momento": "para-decir",
+    "en": "Washes.",
+    "archivos": {
+      "en": "audio/ingles/en/washes.mp3"
+    }
+  },
+  "teeth": {
+    "momento": "para-decir",
+    "en": "Teeth.",
+    "archivos": {
+      "en": "audio/ingles/en/teeth.mp3"
+    }
+  },
+  "family": {
+    "momento": "para-decir",
+    "en": "Family.",
+    "archivos": {
+      "en": "audio/ingles/en/family.mp3"
+    }
+  },
+  "goes": {
+    "momento": "para-decir",
+    "en": "Goes.",
+    "archivos": {
+      "en": "audio/ingles/en/goes.mp3"
+    }
+  },
+  "brother": {
+    "momento": "para-decir",
+    "en": "Brother.",
+    "archivos": {
+      "en": "audio/ingles/en/brother.mp3"
+    }
+  },
+  "evening": {
+    "momento": "para-decir",
+    "en": "Evening.",
+    "archivos": {
+      "en": "audio/ingles/en/evening.mp3"
+    }
+  },
+  "friends": {
+    "momento": "para-decir",
+    "en": "Friends.",
+    "archivos": {
+      "en": "audio/ingles/en/friends.mp3"
+    }
+  },
+  "little": {
+    "momento": "para-decir",
+    "en": "Little.",
+    "archivos": {
+      "en": "audio/ingles/en/little.mp3"
+    }
+  },
+  "dinner": {
+    "momento": "para-decir",
+    "en": "Dinner.",
+    "archivos": {
+      "en": "audio/ingles/en/dinner.mp3"
+    }
+  },
+  "lunch": {
+    "momento": "para-decir",
+    "en": "Lunch.",
+    "archivos": {
+      "en": "audio/ingles/en/lunch.mp3"
+    }
+  },
+  "loves": {
+    "momento": "para-decir",
+    "en": "Loves.",
+    "archivos": {
+      "en": "audio/ingles/en/loves.mp3"
+    }
+  },
+  "homework": {
+    "momento": "para-decir",
+    "en": "Homework.",
+    "archivos": {
+      "en": "audio/ingles/en/homework.mp3"
+    }
+  },
+  "eight": {
+    "momento": "para-decir",
+    "en": "Eight.",
+    "archivos": {
+      "en": "audio/ingles/en/eight.mp3"
+    }
+  },
+  "every": {
+    "momento": "para-decir",
+    "en": "Every.",
+    "archivos": {
+      "en": "audio/ingles/en/every.mp3"
+    }
+  },
+  "breakfast": {
+    "momento": "para-decir",
+    "en": "Breakfast.",
+    "archivos": {
+      "en": "audio/ingles/en/breakfast.mp3"
+    }
+  },
+  "half": {
+    "momento": "para-decir",
+    "en": "Half.",
+    "archivos": {
+      "en": "audio/ingles/en/half.mp3"
+    }
+  },
+  "bed": {
+    "momento": "para-decir",
+    "en": "Bed.",
+    "archivos": {
+      "en": "audio/ingles/en/bed.mp3"
+    }
+  },
+  "take": {
+    "momento": "para-decir",
+    "en": "Take.",
+    "archivos": {
+      "en": "audio/ingles/en/take.mp3"
+    }
+  },
+  "face": {
+    "momento": "para-decir",
+    "en": "Face.",
+    "archivos": {
+      "en": "audio/ingles/en/face.mp3"
+    }
+  },
+  "twelve": {
+    "momento": "para-decir",
+    "en": "Twelve.",
+    "archivos": {
+      "en": "audio/ingles/en/twelve.mp3"
+    }
+  },
+  "morning": {
+    "momento": "para-decir",
+    "en": "Morning.",
+    "archivos": {
+      "en": "audio/ingles/en/morning.mp3"
+    }
+  },
+  "takes": {
+    "momento": "para-decir",
+    "en": "Takes.",
+    "archivos": {
+      "en": "audio/ingles/en/takes.mp3"
+    }
+  },
+  "this-is-katy": {
+    "momento": "para-decir",
+    "en": "This is Katy.",
+    "archivos": {
+      "en": "audio/ingles/en/this-is-katy.mp3"
+    }
+  },
+  "the-bunny-is-in-the-garden": {
+    "momento": "para-decir",
+    "en": "The bunny is in the garden.",
+    "archivos": {
+      "en": "audio/ingles/en/the-bunny-is-in-the-garden.mp3"
+    }
+  },
+  "now-katy-isn-t-sad": {
+    "momento": "para-decir",
+    "en": "Now Katy isn't sad.",
+    "archivos": {
+      "en": "audio/ingles/en/now-katy-isn-t-sad.mp3"
+    }
+  },
+  "today-she-is-sad": {
+    "momento": "para-decir",
+    "en": "Today she is sad.",
+    "archivos": {
+      "en": "audio/ingles/en/today-she-is-sad.mp3"
+    }
+  },
+  "he-eats-fish-for-breakfast": {
+    "momento": "para-decir",
+    "en": "He eats fish for breakfast.",
+    "archivos": {
+      "en": "audio/ingles/en/he-eats-fish-for-breakfast.mp3"
+    }
+  },
+  "after-breakfast-he-swims-in-the-cold-sea": {
+    "momento": "para-decir",
+    "en": "After breakfast, he swims in the cold sea.",
+    "archivos": {
+      "en": "audio/ingles/en/after-breakfast-he-swims-in-the-cold-sea.mp3"
+    }
+  },
+  "the-penguin-gets-up-at-seven-every-day": {
+    "momento": "para-decir",
+    "en": "The penguin gets up at seven every day.",
+    "archivos": {
+      "en": "audio/ingles/en/the-penguin-gets-up-at-seven-every-day.mp3"
+    }
+  },
+  "katy-watches-him-from-the-beach": {
+    "momento": "para-decir",
+    "en": "Katy watches him from the beach.",
+    "archivos": {
+      "en": "audio/ingles/en/katy-watches-him-from-the-beach.mp3"
+    }
+  },
+  "he-doesn-t-like-hot-milk": {
+    "momento": "para-decir",
+    "en": "He doesn't like hot milk.",
+    "archivos": {
+      "en": "audio/ingles/en/he-doesn-t-like-hot-milk.mp3"
+    }
+  },
+  "the-bear-has-got-a-pot-of-honey": {
+    "momento": "para-decir",
+    "en": "The bear has got a pot of honey.",
+    "archivos": {
+      "en": "audio/ingles/en/the-bear-has-got-a-pot-of-honey.mp3"
+    }
+  },
+  "it-is-picnic-day": {
+    "momento": "para-decir",
+    "en": "It is picnic day!",
+    "archivos": {
+      "en": "audio/ingles/en/it-is-picnic-day.mp3"
+    }
+  },
+  "the-dog-has-got-a-big-ball": {
+    "momento": "para-decir",
+    "en": "The dog has got a big ball.",
+    "archivos": {
+      "en": "audio/ingles/en/the-dog-has-got-a-big-ball.mp3"
+    }
+  },
+  "the-bunny-has-got-three-carrots": {
+    "momento": "para-decir",
+    "en": "The bunny has got three carrots.",
+    "archivos": {
+      "en": "audio/ingles/en/the-bunny-has-got-three-carrots.mp3"
+    }
+  },
+  "katy-smiles-she-has-got-good-friends": {
+    "momento": "para-decir",
+    "en": "Katy smiles. She has got good friends.",
+    "archivos": {
+      "en": "audio/ingles/en/katy-smiles-she-has-got-good-friends.mp3"
+    }
+  },
+  "katy-draws-all-her-friends": {
+    "momento": "para-decir",
+    "en": "Katy draws all her friends.",
+    "archivos": {
+      "en": "audio/ingles/en/katy-draws-all-her-friends.mp3"
+    }
+  },
+  "the-bear-can-dance": {
+    "momento": "para-decir",
+    "en": "The bear can dance!",
+    "archivos": {
+      "en": "audio/ingles/en/the-bear-can-dance.mp3"
+    }
+  },
+  "today-is-the-talent-show": {
+    "momento": "para-decir",
+    "en": "Today is the talent show.",
+    "archivos": {
+      "en": "audio/ingles/en/today-is-the-talent-show.mp3"
+    }
+  },
+  "everybody-can-do-something-special": {
+    "momento": "para-decir",
+    "en": "Everybody can do something special.",
+    "archivos": {
+      "en": "audio/ingles/en/everybody-can-do-something-special.mp3"
+    }
+  },
+  "the-frog-can-jump-very-high": {
+    "momento": "para-decir",
+    "en": "The frog can jump very high.",
+    "archivos": {
+      "en": "audio/ingles/en/the-frog-can-jump-very-high.mp3"
+    }
+  },
+  "katy-is-next-to-the-door": {
+    "momento": "para-decir",
+    "en": "Katy is next to the door.",
+    "archivos": {
+      "en": "audio/ingles/en/katy-is-next-to-the-door.mp3"
+    }
+  },
+  "the-dog-can-t-find-his-ball": {
+    "momento": "para-decir",
+    "en": "The dog can't find his ball.",
+    "archivos": {
+      "en": "audio/ingles/en/the-dog-can-t-find-his-ball.mp3"
+    }
+  },
+  "the-ball-is-behind-the-sofa": {
+    "momento": "para-decir",
+    "en": "The ball is behind the sofa!",
+    "archivos": {
+      "en": "audio/ingles/en/the-ball-is-behind-the-sofa.mp3"
+    }
+  },
+  "four-little-mice-live-in-the-boxes": {
+    "momento": "para-decir",
+    "en": "Four little mice live in the boxes!",
+    "archivos": {
+      "en": "audio/ingles/en/four-little-mice-live-in-the-boxes.mp3"
+    }
+  },
+  "there-are-three-boxes-in-the-barn": {
+    "momento": "para-decir",
+    "en": "There are three boxes in the barn.",
+    "archivos": {
+      "en": "audio/ingles/en/there-are-three-boxes-in-the-barn.mp3"
+    }
+  },
+  "katy-is-a-very-kind-cat": {
+    "momento": "para-decir",
+    "en": "Katy is a very kind cat.",
+    "archivos": {
+      "en": "audio/ingles/en/katy-is-a-very-kind-cat.mp3"
+    }
+  },
+  "she-can-see-five-sheep": {
+    "momento": "para-decir",
+    "en": "She can see five sheep.",
+    "archivos": {
+      "en": "audio/ingles/en/she-can-see-five-sheep.mp3"
+    }
+  },
+  "the-children-of-the-farm-say-hello": {
+    "momento": "para-decir",
+    "en": "The children of the farm say hello.",
+    "archivos": {
+      "en": "audio/ingles/en/the-children-of-the-farm-say-hello.mp3"
+    }
+  },
+  "what-a-fun-day": {
+    "momento": "para-decir",
+    "en": "What a fun day!",
+    "archivos": {
+      "en": "audio/ingles/en/what-a-fun-day.mp3"
+    }
+  },
+  "she-can-see-two-cows": {
+    "momento": "para-decir",
+    "en": "She can see two cows.",
+    "archivos": {
+      "en": "audio/ingles/en/she-can-see-two-cows.mp3"
+    }
+  },
+  "the-mice-are-not-scared-of-katy": {
+    "momento": "para-decir",
+    "en": "The mice are not scared of Katy.",
+    "archivos": {
+      "en": "audio/ingles/en/the-mice-are-not-scared-of-katy.mp3"
+    }
+  },
+  "katy-visits-a-farm": {
+    "momento": "para-decir",
+    "en": "Katy visits a farm.",
+    "archivos": {
+      "en": "audio/ingles/en/katy-visits-a-farm.mp3"
+    }
+  },
+  "katy-isn-t-at-school": {
+    "momento": "para-decir",
+    "en": "Katy isn't at school.",
+    "archivos": {
+      "en": "audio/ingles/en/katy-isn-t-at-school.mp3"
+    }
+  },
+  "are-you-cold-today": {
+    "momento": "para-decir",
+    "en": "Are you cold today?",
+    "archivos": {
+      "en": "audio/ingles/en/are-you-cold-today.mp3"
+    }
+  },
+  "katy-and-the-dog-are-at-school": {
+    "momento": "para-decir",
+    "en": "Katy and the dog are at school.",
+    "archivos": {
+      "en": "audio/ingles/en/katy-and-the-dog-are-at-school.mp3"
+    }
+  },
+  "the-frog-isn-t-hungry": {
+    "momento": "para-decir",
+    "en": "The frog isn't hungry.",
+    "archivos": {
+      "en": "audio/ingles/en/the-frog-isn-t-hungry.mp3"
+    }
+  },
+  "are-you-and-the-bear-cold-today": {
+    "momento": "para-decir",
+    "en": "Are you and the bear cold today?",
+    "archivos": {
+      "en": "audio/ingles/en/are-you-and-the-bear-cold-today.mp3"
+    }
+  },
+  "the-dog-is-big": {
+    "momento": "para-decir",
+    "en": "The dog is big.",
+    "archivos": {
+      "en": "audio/ingles/en/the-dog-is-big.mp3"
+    }
+  },
+  "i-am-cold": {
+    "momento": "para-decir",
+    "en": "I am cold.",
+    "archivos": {
+      "en": "audio/ingles/en/i-am-cold.mp3"
+    }
+  },
+  "the-big-bear-isn-t-hungry-at-school": {
+    "momento": "para-decir",
+    "en": "The big bear isn't hungry at school.",
+    "archivos": {
+      "en": "audio/ingles/en/the-big-bear-isn-t-hungry-at-school.mp3"
+    }
+  },
+  "katy-is-happy": {
+    "momento": "para-decir",
+    "en": "Katy is happy.",
+    "archivos": {
+      "en": "audio/ingles/en/katy-is-happy.mp3"
+    }
+  },
+  "the-frogs-are-not-hungry": {
+    "momento": "para-decir",
+    "en": "The frogs are not hungry.",
+    "archivos": {
+      "en": "audio/ingles/en/the-frogs-are-not-hungry.mp3"
+    }
+  },
+  "she-is-happy": {
+    "momento": "para-decir",
+    "en": "She is happy.",
+    "archivos": {
+      "en": "audio/ingles/en/she-is-happy.mp3"
+    }
+  },
+  "i-am-hungry": {
+    "momento": "para-decir",
+    "en": "I am hungry.",
+    "archivos": {
+      "en": "audio/ingles/en/i-am-hungry.mp3"
+    }
+  },
+  "katy-and-her-friends-are-at-the-park": {
+    "momento": "para-decir",
+    "en": "Katy and her friends are at the park.",
+    "archivos": {
+      "en": "audio/ingles/en/katy-and-her-friends-are-at-the-park.mp3"
+    }
+  },
+  "are-they-at-school": {
+    "momento": "para-decir",
+    "en": "Are they at school?",
+    "archivos": {
+      "en": "audio/ingles/en/are-they-at-school.mp3"
+    }
+  },
+  "i-am-tall": {
+    "momento": "para-decir",
+    "en": "I am tall.",
+    "archivos": {
+      "en": "audio/ingles/en/i-am-tall.mp3"
+    }
+  },
+  "is-the-bunny-hungry": {
+    "momento": "para-decir",
+    "en": "Is the bunny hungry?",
+    "archivos": {
+      "en": "audio/ingles/en/is-the-bunny-hungry.mp3"
+    }
+  },
+  "katy-and-the-bunny-are-at-the-park": {
+    "momento": "para-decir",
+    "en": "Katy and the bunny are at the park.",
+    "archivos": {
+      "en": "audio/ingles/en/katy-and-the-bunny-are-at-the-park.mp3"
+    }
+  },
+  "my-friend-is-not-at-school-today": {
+    "momento": "para-decir",
+    "en": "My friend is not at school today.",
+    "archivos": {
+      "en": "audio/ingles/en/my-friend-is-not-at-school-today.mp3"
+    }
+  },
+  "katy-is-a-little-cat": {
+    "momento": "para-decir",
+    "en": "Katy is a little cat.",
+    "archivos": {
+      "en": "audio/ingles/en/katy-is-a-little-cat.mp3"
+    }
+  },
+  "there-is-one-apple-on-the-plate": {
+    "momento": "para-decir",
+    "en": "There is one apple on the plate.",
+    "archivos": {
+      "en": "audio/ingles/en/there-is-one-apple-on-the-plate.mp3"
+    }
+  },
+  "there-are-four-trees-in-the-garden": {
+    "momento": "para-decir",
+    "en": "There are four trees in the garden.",
+    "archivos": {
+      "en": "audio/ingles/en/there-are-four-trees-in-the-garden.mp3"
+    }
+  },
+  "are-there-five-apples-on-the-plate": {
+    "momento": "para-decir",
+    "en": "Are there five apples on the plate?",
+    "archivos": {
+      "en": "audio/ingles/en/are-there-five-apples-on-the-plate.mp3"
+    }
+  },
+  "there-is-a-dog-near-the-door": {
+    "momento": "para-decir",
+    "en": "There is a dog near the door.",
+    "archivos": {
+      "en": "audio/ingles/en/there-is-a-dog-near-the-door.mp3"
+    }
+  },
+  "yes-there-is": {
+    "momento": "para-decir",
+    "en": "Yes, there is.",
+    "archivos": {
+      "en": "audio/ingles/en/yes-there-is.mp3"
+    }
+  },
+  "there-are-three-birds-near-the-house": {
+    "momento": "para-decir",
+    "en": "There are three birds near the house.",
+    "archivos": {
+      "en": "audio/ingles/en/there-are-three-birds-near-the-house.mp3"
+    }
+  },
+  "there-are-two-red-pillows-on-the-sofa": {
+    "momento": "para-decir",
+    "en": "There are two red pillows on the sofa.",
+    "archivos": {
+      "en": "audio/ingles/en/there-are-two-red-pillows-on-the-sofa.mp3"
+    }
+  },
+  "there-are-two-windows-in-the-kitchen": {
+    "momento": "para-decir",
+    "en": "There are two windows in the kitchen.",
+    "archivos": {
+      "en": "audio/ingles/en/there-are-two-windows-in-the-kitchen.mp3"
+    }
+  },
+  "there-are-four-chairs-in-the-kitchen": {
+    "momento": "para-decir",
+    "en": "There are four chairs in the kitchen.",
+    "archivos": {
+      "en": "audio/ingles/en/there-are-four-chairs-in-the-kitchen.mp3"
+    }
+  },
+  "there-is-a-big-garden-near-the-house": {
+    "momento": "para-decir",
+    "en": "There is a big garden near the house.",
+    "archivos": {
+      "en": "audio/ingles/en/there-is-a-big-garden-near-the-house.mp3"
+    }
+  },
+  "are-there-any-toys-under-the-bed": {
+    "momento": "para-decir",
+    "en": "Are there any toys under the bed?",
+    "archivos": {
+      "en": "audio/ingles/en/are-there-any-toys-under-the-bed.mp3"
+    }
+  },
+  "is-there-a-park-near-the-school": {
+    "momento": "para-decir",
+    "en": "Is there a park near the school?",
+    "archivos": {
+      "en": "audio/ingles/en/is-there-a-park-near-the-school.mp3"
+    }
+  },
+  "there-are-five-pencils-in-my-bag": {
+    "momento": "para-decir",
+    "en": "There are five pencils in my bag.",
+    "archivos": {
+      "en": "audio/ingles/en/there-are-five-pencils-in-my-bag.mp3"
+    }
+  },
+  "there-is-a-ball-under-the-table": {
+    "momento": "para-decir",
+    "en": "There is a ball under the table.",
+    "archivos": {
+      "en": "audio/ingles/en/there-is-a-ball-under-the-table.mp3"
+    }
+  },
+  "there-is-a-lamp-in-my-bedroom": {
+    "momento": "para-decir",
+    "en": "There is a lamp in my bedroom.",
+    "archivos": {
+      "en": "audio/ingles/en/there-is-a-lamp-in-my-bedroom.mp3"
+    }
+  },
+  "there-is-a-lamp-next-to-my-bed": {
+    "momento": "para-decir",
+    "en": "There is a lamp next to my bed.",
+    "archivos": {
+      "en": "audio/ingles/en/there-is-a-lamp-next-to-my-bed.mp3"
+    }
+  },
+  "katy-has-a-new-house": {
+    "momento": "para-decir",
+    "en": "Katy has a new house.",
+    "archivos": {
+      "en": "audio/ingles/en/katy-has-a-new-house.mp3"
+    }
+  },
+  "is-there-a-computer-in-your-room": {
+    "momento": "para-decir",
+    "en": "Is there a computer in your room?",
+    "archivos": {
+      "en": "audio/ingles/en/is-there-a-computer-in-your-room.mp3"
+    }
+  },
+  "we-don-t-have-lunch-at-home": {
+    "momento": "para-decir",
+    "en": "We don't have lunch at home.",
+    "archivos": {
+      "en": "audio/ingles/en/we-don-t-have-lunch-at-home.mp3"
+    }
+  },
+  "do-they-have-lunch-at-school": {
+    "momento": "para-decir",
+    "en": "Do they have lunch at school?",
+    "archivos": {
+      "en": "audio/ingles/en/do-they-have-lunch-at-school.mp3"
+    }
+  },
+  "pip-has-dinner-in-the-evening": {
+    "momento": "para-decir",
+    "en": "Pip has dinner in the evening.",
+    "archivos": {
+      "en": "audio/ingles/en/pip-has-dinner-in-the-evening.mp3"
+    }
+  },
+  "katy-watches-tv-in-the-evening": {
+    "momento": "para-decir",
+    "en": "Katy watches TV in the evening.",
+    "archivos": {
+      "en": "audio/ingles/en/katy-watches-tv-in-the-evening.mp3"
+    }
+  },
+  "they-play-with-friends-on-saturday": {
+    "momento": "para-decir",
+    "en": "They play with friends on Saturday.",
+    "archivos": {
+      "en": "audio/ingles/en/they-play-with-friends-on-saturday.mp3"
+    }
+  },
+  "bruno-has-dinner-at-seven-o-clock": {
+    "momento": "para-decir",
+    "en": "Bruno has dinner at seven o'clock.",
+    "archivos": {
+      "en": "audio/ingles/en/bruno-has-dinner-at-seven-o-clock.mp3"
+    }
+  },
+  "do-you-have-lunch-at-school": {
+    "momento": "para-decir",
+    "en": "Do you have lunch at school?",
+    "archivos": {
+      "en": "audio/ingles/en/do-you-have-lunch-at-school.mp3"
+    }
+  },
+  "we-have-lunch-at-one-o-clock": {
+    "momento": "para-decir",
+    "en": "We have lunch at one o'clock.",
+    "archivos": {
+      "en": "audio/ingles/en/we-have-lunch-at-one-o-clock.mp3"
+    }
+  },
+  "they-don-t-get-up-late-on-monday": {
+    "momento": "para-decir",
+    "en": "They don't get up late on Monday.",
+    "archivos": {
+      "en": "audio/ingles/en/they-don-t-get-up-late-on-monday.mp3"
+    }
+  },
+  "we-play-with-friends-on-saturday": {
+    "momento": "para-decir",
+    "en": "We play with friends on Saturday.",
+    "archivos": {
+      "en": "audio/ingles/en/we-play-with-friends-on-saturday.mp3"
+    }
+  },
+  "what-time-does-katy-go-to-sleep": {
+    "momento": "para-decir",
+    "en": "What time does Katy go to sleep?",
+    "archivos": {
+      "en": "audio/ingles/en/what-time-does-katy-go-to-sleep.mp3"
+    }
+  },
+  "what-time-do-you-go-to-bed": {
+    "momento": "para-decir",
+    "en": "What time do you go to bed?",
+    "archivos": {
+      "en": "audio/ingles/en/what-time-do-you-go-to-bed.mp3"
+    }
+  },
+  "in-the-afternoon-katy-plays-with-her-friends": {
+    "momento": "para-decir",
+    "en": "In the afternoon, Katy plays with her friends.",
+    "archivos": {
+      "en": "audio/ingles/en/in-the-afternoon-katy-plays-with-her-friends.mp3"
+    }
+  },
+  "bruno-goes-to-bed-at-nine-o-clock": {
+    "momento": "para-decir",
+    "en": "Bruno goes to bed at nine o'clock.",
+    "archivos": {
+      "en": "audio/ingles/en/bruno-goes-to-bed-at-nine-o-clock.mp3"
+    }
+  },
+  "katy-doesn-t-do-homework-on-saturday": {
+    "momento": "para-decir",
+    "en": "Katy doesn't do homework on Saturday.",
+    "archivos": {
+      "en": "audio/ingles/en/katy-doesn-t-do-homework-on-saturday.mp3"
+    }
+  },
+  "every-day-she-wakes-up-at-seven-o-clock": {
+    "momento": "para-decir",
+    "en": "Every day, she wakes up at seven o'clock.",
+    "archivos": {
+      "en": "audio/ingles/en/every-day-she-wakes-up-at-seven-o-clock.mp3"
+    }
+  },
+  "katy-wakes-up-at-half-past-six": {
+    "momento": "para-decir",
+    "en": "Katy wakes up at half past six.",
+    "archivos": {
+      "en": "audio/ingles/en/katy-wakes-up-at-half-past-six.mp3"
+    }
+  },
+  "bruno-brushes-his-teeth-before-bed": {
+    "momento": "para-decir",
+    "en": "Bruno brushes his teeth before bed.",
+    "archivos": {
+      "en": "audio/ingles/en/bruno-brushes-his-teeth-before-bed.mp3"
+    }
+  },
+  "does-pip-take-a-shower-no-he-doesn-t": {
+    "momento": "para-decir",
+    "en": "Does Pip take a shower? No, he doesn't.",
+    "archivos": {
+      "en": "audio/ingles/en/does-pip-take-a-shower-no-he-doesn-t.mp3"
+    }
+  },
+  "bruno-doesn-t-go-to-bed-early": {
+    "momento": "para-decir",
+    "en": "Bruno doesn't go to bed early.",
+    "archivos": {
+      "en": "audio/ingles/en/bruno-doesn-t-go-to-bed-early.mp3"
+    }
+  },
+  "does-bruno-take-a-bath-in-the-evening": {
+    "momento": "para-decir",
+    "en": "Does Bruno take a bath in the evening?",
+    "archivos": {
+      "en": "audio/ingles/en/does-bruno-take-a-bath-in-the-evening.mp3"
+    }
+  },
+  "i-don-t-do-homework-on-saturday": {
+    "momento": "para-decir",
+    "en": "I don't do homework on Saturday.",
+    "archivos": {
+      "en": "audio/ingles/en/i-don-t-do-homework-on-saturday.mp3"
+    }
+  },
+  "katy-doesn-t-wake-up-early-on-sunday": {
+    "momento": "para-decir",
+    "en": "Katy doesn't wake up early on Sunday.",
+    "archivos": {
+      "en": "audio/ingles/en/katy-doesn-t-wake-up-early-on-sunday.mp3"
+    }
+  },
+  "tom-doesn-t-play-with-friends": {
+    "momento": "para-decir",
+    "en": "Tom doesn't play with friends.",
+    "archivos": {
+      "en": "audio/ingles/en/tom-doesn-t-play-with-friends.mp3"
+    }
+  },
+  "katy-gets-dressed-in-the-morning": {
+    "momento": "para-decir",
+    "en": "Katy gets dressed in the morning.",
+    "archivos": {
+      "en": "audio/ingles/en/katy-gets-dressed-in-the-morning.mp3"
+    }
+  },
+  "i-get-up-at-half-past-seven": {
+    "momento": "para-decir",
+    "en": "I get up at half past seven.",
+    "archivos": {
+      "en": "audio/ingles/en/i-get-up-at-half-past-seven.mp3"
+    }
+  },
+  "does-bruno-get-dressed-before-breakfast": {
+    "momento": "para-decir",
+    "en": "Does Bruno get dressed before breakfast?",
+    "archivos": {
+      "en": "audio/ingles/en/does-bruno-get-dressed-before-breakfast.mp3"
+    }
+  },
+  "my-brother-watches-tv-after-school": {
+    "momento": "para-decir",
+    "en": "My brother watches TV after school.",
+    "archivos": {
+      "en": "audio/ingles/en/my-brother-watches-tv-after-school.mp3"
+    }
+  },
+  "katy-loves-her-day": {
+    "momento": "para-decir",
+    "en": "Katy loves her day!",
+    "archivos": {
+      "en": "audio/ingles/en/katy-loves-her-day.mp3"
+    }
+  },
+  "he-does-his-homework": {
+    "momento": "para-decir",
+    "en": "He does his homework.",
+    "archivos": {
+      "en": "audio/ingles/en/he-does-his-homework.mp3"
+    }
+  },
+  "in-the-evening-katy-takes-a-bath": {
+    "momento": "para-decir",
+    "en": "In the evening, Katy takes a bath.",
+    "archivos": {
+      "en": "audio/ingles/en/in-the-evening-katy-takes-a-bath.mp3"
+    }
+  },
+  "they-have-lunch-at-school-at-twelve-o-clock": {
+    "momento": "para-decir",
+    "en": "They have lunch at school at twelve o'clock.",
+    "archivos": {
+      "en": "audio/ingles/en/they-have-lunch-at-school-at-twelve-o-clock.mp3"
+    }
+  },
+  "she-washes-her-face-and-brushes-her-teeth": {
+    "momento": "para-decir",
+    "en": "She washes her face and brushes her teeth.",
+    "archivos": {
+      "en": "audio/ingles/en/she-washes-her-face-and-brushes-her-teeth.mp3"
+    }
+  },
+  "we-go-to-sleep-at-half-past-nine": {
+    "momento": "para-decir",
+    "en": "We go to sleep at half past nine.",
+    "archivos": {
+      "en": "audio/ingles/en/we-go-to-sleep-at-half-past-nine.mp3"
+    }
+  },
+  "my-brother-doesn-t-take-a-shower-at-night": {
+    "momento": "para-decir",
+    "en": "My brother doesn't take a shower at night.",
+    "archivos": {
+      "en": "audio/ingles/en/my-brother-doesn-t-take-a-shower-at-night.mp3"
+    }
+  },
+  "you-get-dressed-in-the-morning": {
+    "momento": "para-decir",
+    "en": "You get dressed in the morning.",
+    "archivos": {
+      "en": "audio/ingles/en/you-get-dressed-in-the-morning.mp3"
+    }
+  },
+  "what-time-does-lola-get-up": {
+    "momento": "para-decir",
+    "en": "What time does Lola get up?",
+    "archivos": {
+      "en": "audio/ingles/en/what-time-does-lola-get-up.mp3"
+    }
+  },
+  "pip-doesn-t-have-breakfast-at-school": {
+    "momento": "para-decir",
+    "en": "Pip doesn't have breakfast at school.",
+    "archivos": {
+      "en": "audio/ingles/en/pip-doesn-t-have-breakfast-at-school.mp3"
+    }
+  },
+  "then-she-has-breakfast-with-her-family": {
+    "momento": "para-decir",
+    "en": "Then she has breakfast with her family.",
+    "archivos": {
+      "en": "audio/ingles/en/then-she-has-breakfast-with-her-family.mp3"
+    }
+  },
+  "we-have-breakfast-with-our-family": {
+    "momento": "para-decir",
+    "en": "We have breakfast with our family.",
+    "archivos": {
+      "en": "audio/ingles/en/we-have-breakfast-with-our-family.mp3"
+    }
+  },
+  "does-bruno-have-breakfast-with-his-family": {
+    "momento": "para-decir",
+    "en": "Does Bruno have breakfast with his family?",
+    "archivos": {
+      "en": "audio/ingles/en/does-bruno-have-breakfast-with-his-family.mp3"
+    }
+  },
+  "do-you-brush-your-teeth-every-day": {
+    "momento": "para-decir",
+    "en": "Do you brush your teeth every day?",
+    "archivos": {
+      "en": "audio/ingles/en/do-you-brush-your-teeth-every-day.mp3"
+    }
+  },
+  "does-katy-go-to-sleep-at-nine-o-clock": {
+    "momento": "para-decir",
+    "en": "Does Katy go to sleep at nine o'clock?",
+    "archivos": {
+      "en": "audio/ingles/en/does-katy-go-to-sleep-at-nine-o-clock.mp3"
+    }
+  },
+  "lola-goes-to-school-with-her-brother": {
+    "momento": "para-decir",
+    "en": "Lola goes to school with her brother.",
+    "archivos": {
+      "en": "audio/ingles/en/lola-goes-to-school-with-her-brother.mp3"
+    }
+  },
+  "i-get-up-at-seven-o-clock": {
+    "momento": "para-decir",
+    "en": "I get up at seven o'clock.",
+    "archivos": {
+      "en": "audio/ingles/en/i-get-up-at-seven-o-clock.mp3"
+    }
+  },
+  "katy-studies-english-on-monday": {
+    "momento": "para-decir",
+    "en": "Katy studies English on Monday.",
+    "archivos": {
+      "en": "audio/ingles/en/katy-studies-english-on-monday.mp3"
+    }
+  },
+  "i-take-a-shower-in-the-evening": {
+    "momento": "para-decir",
+    "en": "I take a shower in the evening.",
+    "archivos": {
+      "en": "audio/ingles/en/i-take-a-shower-in-the-evening.mp3"
+    }
+  },
+  "i-don-t-take-a-bath-in-the-morning": {
+    "momento": "para-decir",
+    "en": "I don't take a bath in the morning.",
+    "archivos": {
+      "en": "audio/ingles/en/i-don-t-take-a-bath-in-the-morning.mp3"
+    }
   }
 }

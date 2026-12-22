@@ -62,7 +62,8 @@ const lexicoBase = () =>
       ...TEMAS.flatMap(inglesDe),
       ...CUENTOS.flatMap((c) => c.oraciones.map((o) => o.en)),
       ...TRABALENGUAS_LISTA.map((t) => t.texto),
-      ...Object.values(audiosIngles).map((a) => a.en),
+      // Las frases de "Practicá cómo suena" no: traen nombres propios (Pip, Bruno) que en castellano se leen en castellano.
+      ...Object.values(audiosIngles).flatMap((a) => (a.momento === 'para-decir' ? [] : [a.en])),
     ],
     [
       ...TEMAS.flatMap(castellanoDe),
@@ -176,11 +177,10 @@ function clasificar(texto: string, tema?: TemaDeUnidad) {
 /** En inglés, "am/is/are" o "child → children" se leen con una pausa; en castellano se deja como está. */
 const signosAdentro = (signos: string, idioma: 'es' | 'en') => (idioma === 'en' && /[^\s.,;:?!'’-]/.test(signos) ? ', ' : signos)
 
-/** El audio nativo de una palabra o frase inglesa, sin mirar mayúsculas ni el punto final. */
+/** El audio nativo de una palabra o frase inglesa, si está grabado. */
 function grabada(texto: string): Clip | undefined {
-  const minusculas = texto.replace(/’/g, "'").toLowerCase()
-  const inicial = minusculas.charAt(0).toUpperCase() + minusculas.slice(1)
-  return [texto, minusculas, `${inicial}.`].map((v) => clipIngles(v)).find((c) => c.archivo)
+  const clip = clipIngles(texto.replace(/’/g, "'"))
+  return clip.archivo ? clip : undefined
 }
 
 /** "he, she" son dos grabaciones. Si falta alguna, todo el tramo va con la voz inglesa de la compu: no se mezclan. */
