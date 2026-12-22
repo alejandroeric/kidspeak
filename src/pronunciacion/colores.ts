@@ -59,10 +59,10 @@ export const colorearPalabras: PronunciationScorer = (esperado, alternativas) =>
 }
 
 /** Lo que dice la pantalla según cómo salió. */
-export function mensajeDeColores(palabras: readonly PalabraColoreada[]): string {
+export function mensajeDeColores(palabras: readonly PalabraColoreada[], conConsejo = true): string {
   if (palabras.every((p) => p.color === 'verde')) return '¡Se entendió todo! Muy bien dicho.'
   if (!palabras.some((p) => p.color === 'naranja')) return '¡Casi! Lo amarillo se entendió a medias. Probá otra vez.'
-  return 'Lo naranja todavía cuesta. Escuchá el modelo en Tortuga, mirá el consejo de Katy y probá otra vez.'
+  return `Lo naranja todavía cuesta. Escuchá el modelo en Tortuga${conConsejo ? ', mirá el consejo de Katy' : ''} y probá otra vez.`
 }
 
 /** El peor color: el que decide si la palabra va al cuaderno (8c). */

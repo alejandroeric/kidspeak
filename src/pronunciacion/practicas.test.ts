@@ -15,7 +15,7 @@ describe('qué se practica', () => {
     const todas = [...practicasDeSonidos(['to-be', 'can', 'have-got', 'plurales', 'preposiciones', 'present-simple']), ...PRACTICAS_TRABALENGUAS]
     expect(todas.length).toBeGreaterThan(5)
     for (const p of todas) {
-      expect(clipExplicacion(p.id, p.consejo).archivo, p.id).toBeDefined()
+      expect(clipExplicacion(p.id, p.consejo!).archivo, p.id).toBeDefined()
       for (const f of p.frases) expect(clipIngles(f).archivo, f).toBeDefined()
     }
   })
@@ -31,6 +31,8 @@ describe('qué se practica', () => {
       expect(clave.length).toBeLessThanOrEqual(60) // lo que acepta la base
       expect(practicaDelCuaderno(clave, p.id)).toEqual({ practica: p, frase: p.titulo })
     }
+    // Lo de un tema vuelve tal cual, con sus mayúsculas, aunque la tarea ya no esté.
+    expect(practicaDelCuaderno('She is my friend.', 'del-tema')?.frase).toBe('She is my friend.')
     expect(practicaDelCuaderno('this', 'no-existe')).toBeUndefined()
   })
 })

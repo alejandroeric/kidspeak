@@ -299,6 +299,35 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
     setVista('cuaderno')
   }
 
+  // Las tareas cargadas, una por tema.
+  const misTemas = (unidades ?? [])
+    .filter((u, i, lista) => lista.findIndex((x) => x.tema === u.tema) === i && misionDe(u))
+    .map((u) => ({ id: u.id, tema: u.tema, titulo: tituloDeUnidad(u), nombreEs: nombreEsDeUnidad(u) }))
+
+  /** Con qué se juega y qué se dice en voz alta: los temas de sus tareas (con todo lo cargado de cada uno) y los fijos. */
+  const temasParaPracticar = (): TemaParaJugar[] => {
+    return [
+      ...misTemas.map((m) => ({
+        clave: m.id,
+        titulo: m.titulo,
+        nombreEs: m.nombreEs,
+        deTarea: true,
+        misiones: [
+          ...(unidades ?? []).flatMap((u) =>
+            u.tema === m.tema && u.unidad ? [conExtra(armarMisionDeUnidad(u.unidad), extraDe(extras ?? [], u.tema, u))] : [],
+          ),
+          ...(esTemaPreparado(m.tema) ? [conExtra(armarMision(m.tema), extraDe(extras ?? [], m.tema))] : []),
+        ],
+      })),
+      ...TEMAS.filter((t) => !misTemas.some((m) => m.tema === t.id)).map((t) => ({
+        clave: t.id,
+        titulo: t.titulo,
+        nombreEs: t.nombreEs,
+        misiones: [conExtra(armarMision(t.id), extraDe(extras ?? [], t.id))],
+      })),
+    ]
+  }
+
   // Katy adaptativa: recuerda qué ayuda le sirvió (en la compu primero) y pide ayudas nuevas al servidor.
   const pedirAyudaNueva = useMemo(() => crearPedirAyudaNueva(supabase), [])
   const servicioKaty: ServicioKaty = {
@@ -457,6 +486,8 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
     if (vista === 'pronunciar')
       return (
         <PantallaPronunciacion
+          perfilId={perfil.id}
+          paraDecir={temasParaPracticar()}
           preferencias={perfil.preferencias}
           temas={[...temasHechos, ...(unidades ?? []).map((u) => u.tema)]}
           onCosto={(practica, frase) => {
@@ -496,31 +527,8 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
         />
       )
     // Un tema por cada uno cargado (el más nuevo), para que no se repitan en el inicio.
-    const misTemas = (unidades ?? [])
-      .filter((u, i, lista) => lista.findIndex((x) => x.tema === u.tema) === i && misionDe(u))
-      .map((u) => ({ id: u.id, tema: u.tema, titulo: tituloDeUnidad(u), nombreEs: nombreEsDeUnidad(u) }))
     if (vista === 'juegos') {
-      // Se juega con todos los temas: los de sus tareas (con todo lo cargado de cada uno) y los fijos.
-      const temas: TemaParaJugar[] = [
-        ...misTemas.map((m) => ({
-          clave: m.id,
-          titulo: m.titulo,
-          nombreEs: m.nombreEs,
-          deTarea: true,
-          misiones: [
-            ...(unidades ?? []).flatMap((u) =>
-              u.tema === m.tema && u.unidad ? [conExtra(armarMisionDeUnidad(u.unidad), extraDe(extras ?? [], u.tema, u))] : [],
-            ),
-            ...(esTemaPreparado(m.tema) ? [conExtra(armarMision(m.tema), extraDe(extras ?? [], m.tema))] : []),
-          ],
-        })),
-        ...TEMAS.filter((t) => !misTemas.some((m) => m.tema === t.id)).map((t) => ({
-          clave: t.id,
-          titulo: t.titulo,
-          nombreEs: t.nombreEs,
-          misiones: [conExtra(armarMision(t.id), extraDe(extras ?? [], t.id))],
-        })),
-      ]
+      const temas = temasParaPracticar()
       return <PantallaJuegos perfilId={perfil.id} temas={temas} preferencias={perfil.preferencias} onSalir={() => setVista('alumna')} />
     }
     return (

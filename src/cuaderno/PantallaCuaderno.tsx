@@ -153,7 +153,11 @@ export function PantallaCuaderno({ preferencias, ejercicios, paraDecir = [], pen
         ) : itemParaDecir && porDecir ? (
           <section aria-labelledby="deci-esto" className="flex flex-col gap-4">
             <h2 id="deci-esto" className="text-2xl">
-              {porDecir.practica.tipo === 'trabalenguas' ? 'Decí este trabalenguas' : 'Decí esta palabra'}
+              {porDecir.practica.tipo === 'trabalenguas'
+                ? 'Decí este trabalenguas'
+                : porDecir.frase.includes(' ')
+                  ? 'Decí esta frase'
+                  : 'Decí esta palabra'}
             </h2>
             <DecirFrase
               key={n}
@@ -161,7 +165,6 @@ export function PantallaCuaderno({ preferencias, ejercicios, paraDecir = [], pen
               voz={voz}
               reconoce={disp === 'lista'}
               contador={`${n + 1} de ${total}`}
-              textoSeguir="Siguiente"
               onResultado={(costo) => {
                 onRepasado([repasar(itemParaDecir, !costo, itemParaDecir.ultimoEjercicio)])
                 pasar()

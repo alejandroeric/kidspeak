@@ -19,6 +19,12 @@ test('se graba, compara y lo que no le salió vuelve en el cuaderno', async ({ p
   await crearPerfil(page)
 
   await page.getByRole('button', { name: 'Practicar', exact: true }).click()
+  // Palabras y frases del primer tema: nada se sale de la pantalla y la última también pregunta cómo le salió.
+  await revisarAccesibilidad(page, 'elegir qué decir')
+  await page.screenshot({ path: info.outputPath('elegir.png'), fullPage: true })
+  await page.getByRole('region', { name: 'Palabras y frases de un tema' }).getByRole('button').first().click()
+  await expect(page.getByText('Palabra 1 de 6')).toBeVisible()
+  await page.getByRole('button', { name: 'Elegir otra' }).click()
   await page.getByRole('button', { name: /She sees six shiny shells/ }).click()
   await expect(page.getByRole('group', { name: '¿Cómo te salió?' })).toBeHidden()
   await page.getByRole('button', { name: 'Grabarme' }).click()

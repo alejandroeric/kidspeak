@@ -12,9 +12,9 @@ import type { Practica } from './practicas'
 import { useEscucha } from './useEscucha'
 import { hayGrabadora, useGrabadora } from './useGrabadora'
 
-// Decir una palabra o un trabalenguas en tres pasos: escuchar el modelo, grabarse y comparar. La usan
+// Decir una palabra, una frase o un trabalenguas en tres pasos: escuchar el modelo, grabarse y comparar. La usan
 // "Practicá cómo suena" y el cuaderno. Mientras graba se ve que el micrófono la escucha. Si la compu
-// reconoce la voz, pinta cada palabra; si no, ella compara y elige una carita. Nunca rojo ni puntaje.
+// reconoce la voz, pinta cada palabra. Siempre termina igual: ella elige la carita de cómo le salió. Nunca rojo ni puntaje.
 
 type Velocidad = 'lenta' | 'normal' | 'rapida'
 
@@ -41,24 +41,25 @@ type Props = {
   practica: Practica
   frase: string
   voz: ReturnType<typeof useVoz>
-  /** Si el reconocimiento en la compu está listo: colores por palabra en vez de caritas. */
+  /** Si el reconocimiento en la compu está listo: además de las caritas, colores por palabra. */
   reconoce: boolean
   /** "Palabra 2 de 4", si hay varias. */
   contador?: string
-  textoSeguir: string
-  /** Terminó con esta frase. `costo`: va (o vuelve) al cuaderno. */
+  /** Terminó con esta frase. `costo` (lo dijo ella, o algo quedó en naranja): va o vuelve al cuaderno. */
   onResultado: (costo: boolean) => void
 }
 
 /** Hay que montarla de nuevo (con `key`) para cada frase: así la grabación anterior se borra. */
-export function DecirFrase({ practica, frase, voz, reconoce, contador, textoSeguir, onResultado }: Props) {
+export function DecirFrase({ practica, frase, voz, reconoce, contador, onResultado }: Props) {
   const [velocidad, setVelocidad] = useState<Velocidad>('normal')
-  const maximo = practica.tipo === 'trabalenguas' ? 8 : 4
+  const maximo = practica.tipo !== 'sonido' && frase.includes(' ') ? 8 : 4
+  const traduccion = practica.traducciones?.[frase]
   const grabadora = useGrabadora(maximo)
   const escucha = useEscucha(reconoce, maximo)
   const { estado, url } = grabadora
   const grabada = estado === 'grabada'
   const colores = grabada && escucha.escuchado?.tipo === 'ok' ? colorearPalabras(frase, escucha.escuchado.alternativas) : undefined
+  const enNaranja = !!colores && peorColor(colores) === 'naranja'
   const pensando = grabada && reconoce && !escucha.escuchado
 
   const modelo: Clip = { ...clipIngles(frase, velocidad === 'lenta'), rapido: velocidad === 'rapida' }
@@ -84,23 +85,25 @@ export function DecirFrase({ practica, frase, voz, reconoce, contador, textoSegu
 
   return (
     <div className="flex flex-col gap-5">
-      <section aria-label="Consejo de Katy" className="flex items-start gap-3 rounded-3xl bg-amarillo-claro p-4 text-tinta">
-        <Katy emocion="pensando" tamano={56} decorativa className="shrink-0" />
-        <div className="flex flex-1 flex-col gap-1">
-          <p className="font-titulo text-lg" lang={practica.tipo === 'trabalenguas' ? 'en' : undefined}>
-            {practica.tipo === 'sonido' ? practica.titulo : 'Trabalenguas'}
-          </p>
-          <p className="text-lg">{practica.consejo}</p>
-        </div>
-        <BotonAudio
-          size="icon-sm"
-          aria-label="Escuchar el consejo de Katy"
-          className="shrink-0"
-          onEscuchar={(fin) => voz.reproducir(clipsExplicacion(practica.id, practica.consejo), { alTerminar: fin })}
-        >
-          <Volume2 aria-hidden="true" />
-        </BotonAudio>
-      </section>
+      {practica.consejo && (
+        <section aria-label="Consejo de Katy" className="flex items-start gap-3 rounded-3xl bg-amarillo-claro p-4 text-tinta">
+          <Katy emocion="pensando" tamano={56} decorativa className="shrink-0" />
+          <div className="flex flex-1 flex-col gap-1">
+            <p className="font-titulo text-lg" lang={practica.tipo === 'trabalenguas' ? 'en' : undefined}>
+              {practica.tipo === 'sonido' ? practica.titulo : 'Trabalenguas'}
+            </p>
+            <p className="text-lg">{practica.consejo}</p>
+          </div>
+          <BotonAudio
+            size="icon-sm"
+            aria-label="Escuchar el consejo de Katy"
+            className="shrink-0"
+            onEscuchar={(fin) => voz.reproducir(clipsExplicacion(practica.id, practica.consejo ?? ''), { alTerminar: fin })}
+          >
+            <Volume2 aria-hidden="true" />
+          </BotonAudio>
+        </section>
+      )}
 
       <section
         aria-label="Para decir"
@@ -111,7 +114,7 @@ export function DecirFrase({ practica, frase, voz, reconoce, contador, textoSegu
           <p lang="en" className="font-titulo text-4xl md:text-5xl">
             {frase}
           </p>
-          {practica.traduccion && <p className="mt-1 text-lg text-tinta-suave">{practica.traduccion}</p>}
+          {traduccion && <p className="mt-1 text-lg text-tinta-suave">{traduccion}</p>}
         </div>
 
         <Paso numero={1} titulo="Escuchá">
@@ -166,23 +169,25 @@ export function DecirFrase({ practica, frase, voz, reconoce, contador, textoSegu
               <p role="status" className="text-lg">
                 Estoy viendo qué se entendió…
               </p>
-            ) : colores ? (
-              <ComoSono colores={colores} textoSeguir={textoSeguir} onSeguir={() => seguir(peorColor(colores) === 'naranja')} />
             ) : (
               <>
+                {colores && <ComoSono colores={colores} conConsejo={!!practica.consejo} />}
                 {escucha.escuchado?.tipo === 'no-escuche' && (
                   <p className="text-lg">La compu no entendió lo que dijiste. Grabate otra vez o elegí vos.</p>
                 )}
                 {grabada && !reconoce && <p className="text-tinta-suave">Acá la compu no puede corregirte: decidí vos cómo te salió.</p>}
+                {grabada && <p className="font-titulo text-xl">¿Cómo te salió?</p>}
                 <div role="group" aria-label="¿Cómo te salió?" className="flex flex-wrap gap-3">
                   {CARITAS.map(({ texto, Icono, costo }) => (
-                    <Button key={texto} variant="outline" onClick={() => seguir(costo)}>
+                    <Button key={texto} variant="outline" onClick={() => seguir(costo || enNaranja)}>
                       <Icono aria-hidden="true" />
                       {texto}
                     </Button>
                   ))}
                 </div>
-                <p className="text-tinta-suave">Si te costó o no te salió, la guardo en tu cuaderno para practicarla otro día.</p>
+                <p className="text-tinta-suave">
+                  {enNaranja ? 'La' : 'Si te costó o no te salió, la'} guardo en tu cuaderno para practicarla otro día.
+                </p>
               </>
             )}
           </Paso>
@@ -205,7 +210,7 @@ function Paso({ numero, titulo, children }: { numero: number; titulo: string; ch
 }
 
 /** Cada palabra con su color (y el nombre del color, para no depender solo de verlo). */
-function ComoSono({ colores, textoSeguir, onSeguir }: { colores: PalabraColoreada[]; textoSeguir: string; onSeguir: () => void }) {
+function ComoSono({ colores, conConsejo }: { colores: PalabraColoreada[]; conConsejo: boolean }) {
   return (
     <section aria-label="Cómo sonó" aria-live="polite" className="flex flex-col gap-3">
       <ul className="flex flex-wrap gap-2" lang="en">
@@ -218,11 +223,7 @@ function ComoSono({ colores, textoSeguir, onSeguir }: { colores: PalabraColoread
           </li>
         ))}
       </ul>
-      <p className="text-lg">{mensajeDeColores(colores)}</p>
-      {peorColor(colores) === 'naranja' && <p className="text-tinta-suave">Si seguís, la guardo en tu cuaderno para practicarla otro día.</p>}
-      <Button onClick={onSeguir} className="self-start">
-        {textoSeguir}
-      </Button>
+      <p className="text-lg">{mensajeDeColores(colores, conConsejo)}</p>
     </section>
   )
 }

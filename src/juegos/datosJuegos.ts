@@ -74,6 +74,9 @@ function palabrasDelTema(misiones: readonly Mision[]): string[] {
   return [...new Set(todas)]
 }
 
+/** Las del vocabulario que son una sola palabra y no de las chiquitas. */
+export const palabrasSueltas = (misiones: readonly Mision[]) => palabrasDelTema(misiones).filter(esPalabraDeJuego)
+
 const glosarioDe = (misiones: readonly Mision[]) => misiones.flatMap((m) => m.cuento?.glosario ?? [])
 
 // ---------- Variedad ----------
@@ -92,7 +95,7 @@ export type Fuente = {
  * mitad sigue siendo del tema (lo que salió hace más tiempo) y el resto, nuevo de otros temas. Dentro de cada grupo
  * respeta el orden en que viene (el del nivel).
  */
-function elegir<T>(
+export function elegir<T>(
   propias: readonly T[],
   otras: readonly T[],
   cuantas: number,
@@ -153,7 +156,7 @@ export type Pareja = { en: string; es: string }
 export const PAREJAS_POR_NIVEL: Record<Nivel, number> = { 1: 4, 2: 6, 3: 8 }
 
 /** Las palabras con traducción de unos temas, en el orden del nivel. */
-function parejasDe(misiones: readonly Mision[], nivel: Nivel, azar: Azar): Pareja[] {
+export function parejasDe(misiones: readonly Mision[], nivel: Nivel, azar: Azar): Pareja[] {
   const glosario = mezclar(glosarioDe(misiones), azar).filter((g) => esPalabraDeJuego(g.en) && !/[()]/.test(g.es))
   const importantes = new Set(palabrasDelTema(misiones))
   if (nivel === 3) return ordenarPor(glosario, (g) => -g.en.length)
@@ -289,7 +292,7 @@ const suenanIgual = (a: string, b: string) => a !== b && SUENAN_IGUAL.some((g) =
 
 /** Las palabras para escuchar de unos temas, en el orden del nivel. */
 function palabrasParaEscuchar(misiones: readonly Mision[], nivel: Nivel, azar: Azar): string[] {
-  const delTema = palabrasDelTema(misiones).filter(esPalabraDeJuego)
+  const delTema = palabrasSueltas(misiones)
   const delCuento = [...new Set(glosarioDe(misiones).map((g) => g.en))].filter((p) => esPalabraDeJuego(p) && !delTema.includes(p))
   const porTema = [...mezclar(delTema, azar), ...mezclar(delCuento, azar)]
   if (nivel === 1) return ordenarPor(porTema, (p) => (p.length <= CORTA ? 0 : 1))

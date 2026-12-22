@@ -190,11 +190,12 @@ function ParaElAdulto() {
         </Apartado>
         <Apartado titulo="Practicá cómo suena">
           <p>
-            Desde el inicio, practica en voz alta los sonidos difíciles para hispanohablantes de los temas que trabajó (por ejemplo, la th de this y
-            that) y 5 trabalenguas. Escucha el modelo en Tortuga, Normal o Conejo, recibe un consejo de Katy, se graba y compara el modelo con su voz.
-            En Chrome, después de grabarse, cada palabra se pinta verde, amarillo o naranja suave (nunca rojo ni puntaje). Para eso la compu baja una
-            vez el paquete de inglés con el botón "Bajar el inglés", y la voz se reconoce dentro de la compu, sin mandarla a ningún lado. Donde no se
-            puede, la compu no corrige: compara ella y elige con una carita cómo le salió. Lo que le costó va al cuaderno de repaso. La grabación
+            Desde el inicio, practica en voz alta palabras y frases de cualquier tema (4 palabras y 2 frases por vez, distintas cada vez que entra),
+            los sonidos difíciles para hispanohablantes de los temas que trabajó (por ejemplo, la th de this y that) y 5 trabalenguas. Escucha el
+            modelo en Tortuga, Normal o Conejo, recibe un consejo de Katy, se graba y compara el modelo con su voz. En Chrome, después de grabarse,
+            cada palabra se pinta verde, amarillo o naranja suave (nunca rojo ni puntaje). Para eso la compu baja una vez el paquete de inglés con el
+            botón "Bajar el inglés", y la voz se reconoce dentro de la compu, sin mandarla a ningún lado. Donde no se puede, la compu no corrige y
+            compara ella. Siempre elige con una carita cómo le salió. Lo que le costó, o quedó en naranja, va al cuaderno de repaso. La grabación
             queda solo en la memoria del navegador y se borra al seguir.
           </p>
         </Apartado>

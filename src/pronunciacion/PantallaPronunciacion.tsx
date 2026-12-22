@@ -3,17 +3,23 @@ import { useState } from 'react'
 import { Katy } from '@/components/katy/Katy'
 import { Button } from '@/components/ui/button'
 import { useVoz } from '@/mision/useVoz'
+import type { TemaParaJugar } from '@/juegos/PantallaJuegos'
+import { anotarVistas, leerVistas } from '@/juegos/nivelJuegos'
 import type { Preferencias } from '@/perfil/perfil'
 import { DecirFrase } from './DecirFrase'
+import { practicaDelTema } from './delTema'
 import { PRACTICAS_TRABALENGUAS, practicasDeSonidos, type Practica } from './practicas'
 import { bajarIngles, disponibilidad, type Disponibilidad } from './reconocedor'
 import { useDisponibilidad } from './useEscucha'
 
-// "Practicá cómo suena": elige un sonido de sus temas o un trabalenguas, escucha el modelo
+// "Practicá cómo suena": elige un tema (palabras y frases), un sonido o un trabalenguas, escucha el modelo
 // (Tortuga, Normal o Conejo), se graba y compara (DecirFrase). Lo que le cuesta va al cuaderno.
 // Ni la grabación ni la voz salen de la compu.
 
 type Props = {
+  perfilId: string
+  /** Todos los temas, los de sus tareas primero: de ahí salen las palabras y frases. */
+  paraDecir: readonly TemaParaJugar[]
   preferencias: Pick<Preferencias, 'voz' | 'velocidad' | 'bajoEstimulo'>
   /** Los temas que trabajó (hechos o cargados): de ahí salen los sonidos. */
   temas: readonly string[]
@@ -22,16 +28,27 @@ type Props = {
   onSalir: () => void
 }
 
-export function PantallaPronunciacion({ preferencias, temas, onCosto, onSalir }: Props) {
+export function PantallaPronunciacion({ perfilId, paraDecir, preferencias, temas, onCosto, onSalir }: Props) {
   const [elegida, setElegida] = useState<Practica | null>(null)
+  /** Si eligió un tema, cuál: para recordar lo que ya dijo y traerle otras cosas la próxima vez. */
+  const [tema, setTema] = useState<string | null>(null)
   const voz = useVoz(preferencias)
   const sonidos = practicasDeSonidos(temas)
   const [disp, setDisp] = useDisponibilidad()
 
+  function elegirTema(t: TemaParaJugar) {
+    setTema(t.clave)
+    setElegida(practicaDelTema(t.titulo, t.misiones, leerVistas(perfilId, t.clave, 'decir')))
+  }
+  function volver() {
+    setTema(null)
+    setElegida(null)
+  }
+
   return (
     <div className="mx-auto flex min-h-dvh max-w-3xl flex-col px-4 py-6 md:px-8">
       <header>
-        <Button variant="ghost" size="sm" onClick={elegida ? () => setElegida(null) : onSalir}>
+        <Button variant="ghost" size="sm" onClick={elegida ? volver : onSalir}>
           <ArrowLeft aria-hidden="true" />
           {elegida ? 'Elegir otra' : 'Volver'}
         </Button>
@@ -43,7 +60,7 @@ export function PantallaPronunciacion({ preferencias, temas, onCosto, onSalir }:
           <div>
             <h1 className="text-4xl md:text-5xl">Practicá cómo suena</h1>
             <p className="mt-1 text-lg">
-              {elegida ? 'Escuchá, grabate y compará.' : 'Elegí una palabra o un trabalenguas: escuchás cómo suena, te grabás y comparás.'}
+              {elegida ? 'Escuchá, grabate y compará.' : 'Elegí un tema, un sonido o un trabalenguas: escuchás cómo suena, te grabás y comparás.'}
             </p>
           </div>
         </div>
@@ -55,11 +72,27 @@ export function PantallaPronunciacion({ preferencias, temas, onCosto, onSalir }:
             voz={voz}
             reconoce={disp === 'lista'}
             onCosto={(f) => onCosto(elegida, f)}
-            onOtra={() => setElegida(null)}
+            onDicha={(f) => tema && anotarVistas(perfilId, tema, 'decir', [f])}
+            onOtra={volver}
           />
         ) : (
           <>
             {(disp === 'para-bajar' || disp === 'bajando') && <BajarIngles disp={disp} onCambio={setDisp} />}
+            {paraDecir.length > 0 && (
+              <section aria-labelledby="palabras-y-frases" className="flex flex-col gap-3">
+                <h2 id="palabras-y-frases" className="text-2xl">
+                  Palabras y frases de un tema
+                </h2>
+                <p className="text-lg">Cada vez que entrás, salen otras.</p>
+                <ul className="grid gap-3 sm:grid-cols-2">
+                  {paraDecir.map((t) => (
+                    <li key={t.clave}>
+                      <Tarjeta titulo={t.titulo} tituloEnIngles detalle={t.nombreEs} onClick={() => elegirTema(t)} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
             <section aria-labelledby="sonidos" className="flex flex-col gap-3">
               <h2 id="sonidos" className="text-2xl">
                 Sonidos de tus temas
@@ -88,21 +121,33 @@ function ListaPracticas({ practicas, onElegir }: { practicas: Practica[]; onEleg
     <ul className="grid gap-3 sm:grid-cols-2">
       {practicas.map((p) => (
         <li key={p.id}>
-          <button
-            type="button"
-            onClick={() => onElegir(p)}
-            className="flex h-full w-full flex-col items-start gap-1 rounded-2xl border-[3px] border-tinta bg-superficie p-4 text-left text-tinta shadow-sticker transition-transform duration-100 hover:bg-amarillo-claro active:translate-y-[3px] active:shadow-sticker-hundido motion-reduce:transition-none"
-          >
-            <span lang={p.tipo === 'trabalenguas' ? 'en' : undefined} className="font-titulo text-xl">
-              {p.titulo}
-            </span>
-            <span lang={p.tipo === 'sonido' ? 'en' : undefined} className="text-tinta-suave">
-              {p.tipo === 'sonido' ? p.frases.join(', ') : p.traduccion}
-            </span>
-          </button>
+          {p.tipo === 'sonido' ? (
+            <Tarjeta titulo={p.titulo} detalle={p.frases.join(', ')} detalleEnIngles onClick={() => onElegir(p)} />
+          ) : (
+            <Tarjeta titulo={p.titulo} tituloEnIngles detalle={p.traducciones?.[p.titulo]} onClick={() => onElegir(p)} />
+          )}
         </li>
       ))}
     </ul>
+  )
+}
+
+function Tarjeta(props: { titulo: string; tituloEnIngles?: boolean; detalle?: string; detalleEnIngles?: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={props.onClick}
+      className="flex h-full w-full flex-col items-start gap-1 rounded-2xl border-[3px] border-tinta bg-superficie p-4 text-left text-tinta shadow-sticker transition-transform duration-100 hover:bg-amarillo-claro active:translate-y-[3px] active:shadow-sticker-hundido motion-reduce:transition-none"
+    >
+      <span lang={props.tituloEnIngles ? 'en' : undefined} className="font-titulo text-xl">
+        {props.titulo}
+      </span>
+      {props.detalle && (
+        <span lang={props.detalleEnIngles ? 'en' : undefined} className="text-tinta-suave">
+          {props.detalle}
+        </span>
+      )}
+    </button>
   )
 }
 
@@ -142,12 +187,15 @@ function Practicar({
   voz,
   reconoce,
   onCosto,
+  onDicha,
   onOtra,
 }: {
   practica: Practica
   voz: ReturnType<typeof useVoz>
   reconoce: boolean
   onCosto: (frase: string) => void
+  /** Ya la dijo, le haya salido o no. */
+  onDicha: (frase: string) => void
   onOtra: () => void
 }) {
   const [n, setN] = useState(0)
@@ -193,9 +241,9 @@ function Practicar({
         frase={frase}
         voz={voz}
         reconoce={reconoce}
-        contador={total > 1 ? `Palabra ${n + 1} de ${total}` : undefined}
-        textoSeguir={n + 1 >= total ? 'Terminar' : 'Siguiente'}
+        contador={total > 1 ? `${frase.includes(' ') ? 'Frase' : 'Palabra'} ${n + 1} de ${total}` : undefined}
         onResultado={(costo) => {
+          onDicha(frase)
           if (costo) {
             onCosto(frase)
             setGuardadas([...guardadas, frase])

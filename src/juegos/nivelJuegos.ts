@@ -11,7 +11,9 @@ export const NIVEL_MAXIMO: Nivel = 3
 export const ERRORES_PARA_SUBIR = 1
 
 const clave = (perfilId: string) => `ea-niveles-juegos-${perfilId}`
-const id = (tema: string, juego: IdJuego) => `${tema}:${juego}`
+/** 'decir' no es un juego: son las palabras y frases de "Practicá cómo suena", que tampoco se repiten enseguida. */
+type ConVistas = IdJuego | 'decir'
+const id = (tema: string, juego: ConVistas) => `${tema}:${juego}`
 
 function leerObjeto<T>(lugar: string): Record<string, T> {
   try {
@@ -28,12 +30,12 @@ const claveVistas = (perfilId: string) => `ea-juegos-vistas-${perfilId}`
 const VISTAS_MAXIMAS = 120
 
 /** Lo que ya salió en este juego con este tema, de lo más viejo a lo más nuevo. */
-export function leerVistas(perfilId: string, tema: string, juego: IdJuego): string[] {
+export function leerVistas(perfilId: string, tema: string, juego: ConVistas): string[] {
   const lista = leerObjeto<unknown>(claveVistas(perfilId))[id(tema, juego)]
   return Array.isArray(lista) ? lista.filter((x) => typeof x === 'string') : []
 }
 
-export function anotarVistas(perfilId: string, tema: string, juego: IdJuego, nuevas: readonly string[]): void {
+export function anotarVistas(perfilId: string, tema: string, juego: ConVistas, nuevas: readonly string[]): void {
   const lista = [...leerVistas(perfilId, tema, juego).filter((v) => !nuevas.includes(v)), ...nuevas].slice(-VISTAS_MAXIMAS)
   localStorage.setItem(claveVistas(perfilId), JSON.stringify({ ...leerObjeto(claveVistas(perfilId)), [id(tema, juego)]: lista }))
 }
