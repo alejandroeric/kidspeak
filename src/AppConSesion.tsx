@@ -15,7 +15,7 @@ import {
   type ItemCuaderno,
 } from '@/cuaderno/cuaderno'
 import { PantallaCuaderno } from '@/cuaderno/PantallaCuaderno'
-import { TEMAS, type EjercicioDeUnidad } from '@/contenido'
+import { INTENTOS_EXTRA, TEMAS, type EjercicioDeUnidad } from '@/contenido'
 import { Button } from '@/components/ui/button'
 import { supabase } from '@/lib/supabase'
 import { PantallaMision } from '@/mision/PantallaMision'
@@ -67,6 +67,7 @@ import { crearRepositorioCuaderno } from '@/storage/repositorioCuaderno'
 import { crearRepositorioIntentos, type Intento } from '@/storage/repositorioIntentos'
 import { crearRepositorioPerfiles } from '@/storage/repositorioPerfiles'
 import { extraDe, faltaPedir, type ExtraGuardado } from '@/unidades/extra'
+import type { TrabalenguasDelTema } from '@/unidades/trabalenguas'
 import { crearServicioUnidades, type ServicioUnidades, type UnidadGuardada } from '@/unidades/servicio'
 
 type Acceso = 'verificando' | 'si' | 'no'
@@ -83,6 +84,21 @@ async function verificarMiembro(usuarioId: string): Promise<boolean> {
 }
 
 /** Lo que la app sabe armar en una Misión: una unidad generada o un tema preparado. */
+/** Lo que contestó el servidor, guardado en esta compu; sin conexión, la última copia (null si no hay). */
+async function conCopia<T>(clave: string, pedido: Promise<T[] | null>): Promise<T[] | null> {
+  const lista = await pedido
+  if (lista) {
+    localStorage.setItem(clave, JSON.stringify(lista))
+    return lista
+  }
+  try {
+    const guardada: unknown = JSON.parse(localStorage.getItem(clave) ?? 'null')
+    return Array.isArray(guardada) ? (guardada as T[]) : null
+  } catch {
+    return null
+  }
+}
+
 function misionDe(u: Pick<UnidadGuardada, 'tema' | 'unidad'>): Mision | null {
   if (u.unidad) return armarMisionDeUnidad(u.unidad)
   return esTemaPreparado(u.tema) ? armarMision(u.tema) : null
@@ -122,6 +138,11 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
   const [extras, setExtras] = useState<ExtraGuardado[] | null>(null)
   /** Los temas que ya se pidieron desde que se abrió la app: si uno falla, no se insiste. */
   const extrasPedidos = useRef(new Set<string>())
+  /** Los trabalenguas que escribió la IA para cada tema. null hasta saber qué hay. */
+  const [trabalenguas, setTrabalenguas] = useState<TrabalenguasDelTema[] | null>(null)
+  /** De qué temas se están escribiendo, y cuáles ya se pidieron desde que se abrió la app. */
+  const [escribiendo, setEscribiendo] = useState<string[]>([])
+  const trabalenguasPedidos = useRef(new Set<string>())
   /** "Mi cuaderno de repaso" del perfil: la copia de la compu, al día después de sincronizar. */
   const [cuaderno, setCuaderno] = useState<ItemCuaderno[]>([])
   /** Qué ayudas de Katy le sirvieron al perfil, para usarlas primero. */
@@ -221,23 +242,8 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
     [unidadesSrv],
   )
   // Lo mismo con el material extra. Sin conexión y sin copia queda null: no se sabe qué hay, así que no se pide nada.
-  const leerExtras = useCallback(
-    async (id: string): Promise<ExtraGuardado[] | null> => {
-      const clave = `ea-extras-${id}`
-      const lista = await unidadesSrv.listarExtras(id)
-      if (lista) {
-        localStorage.setItem(clave, JSON.stringify(lista))
-        return lista
-      }
-      try {
-        const guardada: unknown = JSON.parse(localStorage.getItem(clave) ?? 'null')
-        return Array.isArray(guardada) ? (guardada as ExtraGuardado[]) : null
-      } catch {
-        return null
-      }
-    },
-    [unidadesSrv],
-  )
+  const leerExtras = useCallback((id: string) => conCopia(`ea-extras-${id}`, unidadesSrv.listarExtras(id)), [unidadesSrv])
+  const leerTrabalenguas = useCallback((id: string) => conCopia(`ea-trabalenguas-${id}`, unidadesSrv.listarTrabalenguas(id)), [unidadesSrv])
   const cargarUnidades = async (id: string) => {
     const [lista, nuevos] = await Promise.all([leerUnidades(id), leerExtras(id)])
     setUnidades(lista)
@@ -248,10 +254,11 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
     let vigente = true
     void leerUnidades(perfilId).then((lista) => vigente && setUnidades(lista))
     void leerExtras(perfilId).then((lista) => vigente && setExtras(lista))
+    void leerTrabalenguas(perfilId).then((lista) => vigente && setTrabalenguas(lista))
     return () => {
       vigente = false
     }
-  }, [perfilId, leerUnidades, leerExtras])
+  }, [perfilId, leerUnidades, leerExtras, leerTrabalenguas])
 
   function abrirMision(m: Mision | null, clave: string) {
     if (!m) return
@@ -274,6 +281,21 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
       anotarSaldo(r)
       setSinSaldo(leerSinSaldo())
       if (r.estado === 'listo') setExtras(await leerExtras(perfilId))
+    })
+  }
+
+  /** La primera vez que practica un tema en voz alta, se piden sus trabalenguas por detrás. */
+  function pedirTrabalenguasDe(tema: Mision['tema'] | undefined) {
+    const hay = trabalenguas?.find((t) => t.tema === tema?.id)
+    if (!tema || !perfilId || !trabalenguas || trabalenguasPedidos.current.has(tema.id)) return
+    if (hay && (hay.contenido.length > 0 || hay.intentos >= INTENTOS_EXTRA)) return
+    trabalenguasPedidos.current.add(tema.id)
+    setEscribiendo((antes) => [...antes, tema.id])
+    void unidadesSrv.pedirTrabalenguas(perfilId, tema).then(async (r) => {
+      anotarSaldo(r)
+      setSinSaldo(leerSinSaldo())
+      if (r.estado === 'listo') setTrabalenguas(await leerTrabalenguas(perfilId))
+      setEscribiendo((antes) => antes.filter((t) => t !== tema.id))
     })
   }
   // Lectura chica de localStorage: se hace en cada render y siempre está al día.
@@ -488,6 +510,9 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
         <PantallaPronunciacion
           perfilId={perfil.id}
           paraDecir={temasParaPracticar()}
+          trabalenguas={trabalenguas ?? []}
+          escribiendo={escribiendo}
+          onPracticarTema={(t) => pedirTrabalenguasDe(t.misiones[0]?.tema)}
           preferencias={perfil.preferencias}
           temas={[...temasHechos, ...(unidades ?? []).map((u) => u.tema)]}
           onCosto={(practica, frase) => {

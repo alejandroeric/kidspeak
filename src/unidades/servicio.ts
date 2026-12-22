@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { NIVEL, UNIDAD, type Unidad } from '@/contenido'
 import type { ResultadoArmar } from '../../supabase/functions/_shared/unidad/armar.ts'
 import { listarExtras, pedirExtra, type ExtraGuardado, type RespuestaExtra } from './extra'
+import { listarTrabalenguas, pedirTrabalenguas, type TrabalenguasDelTema } from './trabalenguas'
 import type { Mision } from '@/mision/mision'
 
 // Lo que la app le pide al servidor sobre las unidades: armarla desde la tarea, listarlas, borrarlas y cambiarles el nivel.
@@ -46,6 +47,9 @@ export type ServicioUnidades = {
   listarExtras: (perfilId: string) => Promise<ExtraGuardado[] | null>
   /** Pide el de un tema (tarda uno o dos minutos). unidad: si es de una tarea cargada. */
   pedirExtra: (perfilId: string, mision: Mision, unidad?: UnidadGuardada) => Promise<RespuestaExtra>
+  /** Los trabalenguas de cada tema que ya tiene el perfil. null si no hay conexión. */
+  listarTrabalenguas: (perfilId: string) => Promise<TrabalenguasDelTema[] | null>
+  pedirTrabalenguas: (perfilId: string, tema: Mision['tema']) => Promise<RespuestaExtra>
 }
 
 const FILA = z.object({
@@ -137,5 +141,7 @@ export function crearServicioUnidades(supabase: SupabaseClient<any, any, any>): 
     cambiarNivel: (unidadId, nivel) => pedir('cambiar-nivel', { unidadId, nivel }),
     listarExtras: (perfilId) => listarExtras(supabase, perfilId),
     pedirExtra: (perfilId, mision, unidad) => pedirExtra(supabase, perfilId, mision, unidad),
+    listarTrabalenguas: (perfilId) => listarTrabalenguas(supabase, perfilId),
+    pedirTrabalenguas: (perfilId, tema) => pedirTrabalenguas(supabase, perfilId, tema, ESPERA_MAXIMA_MS),
   }
 }

@@ -27,6 +27,14 @@ describe('palabras y frases de un tema', () => {
     expect(practicaDelTema('x', m, dichas).frases[0]).toBe(dichas.find((d) => !d.includes(' ')))
   })
 
+  it('los nombres de los personajes no son palabras para practicar', () => {
+    const m = armarMision('can')
+    const glosario = [...m.cuento!.glosario.slice(0, 1), { en: 'dan', es: 'Dan' }, { en: 'picnic', es: 'picnic' }]
+    const p = practicaDelTema('x', [{ ...m, cuento: { ...m.cuento!, glosario } }], [])
+    expect(p.frases).not.toContain('dan')
+    expect(p.frases).toContain('picnic')
+  })
+
   it('una tarea sin cuento igual tiene qué decir', () => {
     const u = unidadDePrueba()
     delete u.cuento

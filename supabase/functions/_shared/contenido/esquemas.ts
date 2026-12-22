@@ -227,6 +227,10 @@ export const TRABALENGUAS = z.object({
 })
 export type Trabalenguas = z.infer<typeof TRABALENGUAS>
 
+/** Uno que escribió la IA para un tema (tabla trabalenguas). sonido: el id en curriculo/sonidos.json; de ahí sale el consejo. */
+export const TRABALENGUAS_NUEVO = z.object({ texto: textoEn, traduccion: textoEs, sonido: z.string() })
+export type TrabalenguasNuevo = z.infer<typeof TRABALENGUAS_NUEVO>
+
 // ---------- Unidad armada por la IA (Etapa 4b) ----------
 
 /**

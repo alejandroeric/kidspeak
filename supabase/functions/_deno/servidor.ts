@@ -15,6 +15,7 @@ const TOPES: Record<TipoTope, number> = {
   tarea: Number(Deno.env.get('AI_TOPE_TAREAS') ?? 5),
   ayuda: Number(Deno.env.get('AI_TOPE_AYUDAS') ?? 30),
   material: Number(Deno.env.get('AI_TOPE_MATERIAL') ?? 2),
+  trabalenguas: Number(Deno.env.get('AI_TOPE_TRABALENGUAS') ?? 3),
 }
 
 // Solo la app publicada y el servidor local de desarrollo pueden llamar a las funciones.

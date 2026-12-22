@@ -5,10 +5,11 @@ import { Button } from '@/components/ui/button'
 import { useVoz } from '@/mision/useVoz'
 import type { TemaParaJugar } from '@/juegos/PantallaJuegos'
 import { anotarVistas, leerVistas } from '@/juegos/nivelJuegos'
+import type { TrabalenguasDelTema } from '@/unidades/trabalenguas'
 import type { Preferencias } from '@/perfil/perfil'
 import { DecirFrase } from './DecirFrase'
 import { practicaDelTema } from './delTema'
-import { PRACTICAS_TRABALENGUAS, practicasDeSonidos, type Practica } from './practicas'
+import { PRACTICAS_TRABALENGUAS, practicasDeSonidos, tandaDeTrabalenguas, type Practica } from './practicas'
 import { bajarIngles, disponibilidad, type Disponibilidad } from './reconocedor'
 import { useDisponibilidad } from './useEscucha'
 
@@ -23,12 +24,28 @@ type Props = {
   preferencias: Pick<Preferencias, 'voz' | 'velocidad' | 'bajoEstimulo'>
   /** Los temas que trabajó (hechos o cargados): de ahí salen los sonidos. */
   temas: readonly string[]
+  /** Los que escribió la IA para cada tema. */
+  trabalenguas: readonly TrabalenguasDelTema[]
+  /** Los temas (id) cuyos trabalenguas se están escribiendo ahora. */
+  escribiendo: readonly string[]
+  /** Empezó a practicar un tema: si no tiene trabalenguas, se piden por detrás. */
+  onPracticarTema: (tema: TemaParaJugar) => void
   /** Le costó decir algo: va al cuaderno. */
   onCosto: (practica: Practica, frase: string) => void
   onSalir: () => void
 }
 
-export function PantallaPronunciacion({ perfilId, paraDecir, preferencias, temas, onCosto, onSalir }: Props) {
+export function PantallaPronunciacion({
+  perfilId,
+  paraDecir,
+  preferencias,
+  temas,
+  trabalenguas,
+  escribiendo,
+  onPracticarTema,
+  onCosto,
+  onSalir,
+}: Props) {
   const [elegida, setElegida] = useState<Practica | null>(null)
   /** Si eligió un tema, cuál: para recordar lo que ya dijo y traerle otras cosas la próxima vez. */
   const [tema, setTema] = useState<string | null>(null)
@@ -39,6 +56,19 @@ export function PantallaPronunciacion({ perfilId, paraDecir, preferencias, temas
   function elegirTema(t: TemaParaJugar) {
     setTema(t.clave)
     setElegida(practicaDelTema(t.titulo, t.misiones, leerVistas(perfilId, t.clave, 'decir')))
+    onPracticarTema(t)
+  }
+  // Los de cada tema se guardan por el tema y no por la tarea.
+  const idTema = (t: TemaParaJugar) => t.misiones[0]?.tema.id
+  const conTrabalenguas = paraDecir.flatMap((t) => {
+    const lista = trabalenguas.find((x) => x.tema === idTema(t))?.contenido ?? []
+    return lista.length ? [{ tema: t, lista }] : []
+  })
+  const enCamino = paraDecir.filter((t) => escribiendo.includes(idTema(t)))
+  function elegirTrabalenguas({ tema: t, lista }: (typeof conTrabalenguas)[number]) {
+    const clave = `trabalenguas-${idTema(t)}`
+    setTema(clave)
+    setElegida(tandaDeTrabalenguas(t.titulo, lista, leerVistas(perfilId, clave, 'decir')))
   }
   function volver() {
     setTema(null)
@@ -71,7 +101,7 @@ export function PantallaPronunciacion({ perfilId, paraDecir, preferencias, temas
             practica={elegida}
             voz={voz}
             reconoce={disp === 'lista'}
-            onCosto={(f) => onCosto(elegida, f)}
+            onCosto={onCosto}
             onDicha={(f) => tema && anotarVistas(perfilId, tema, 'decir', [f])}
             onOtra={volver}
           />
@@ -107,6 +137,25 @@ export function PantallaPronunciacion({ perfilId, paraDecir, preferencias, temas
               <h2 id="trabalenguas" className="text-2xl">
                 Trabalenguas
               </h2>
+              {enCamino.map((t) => (
+                <p key={t.clave} role="status" className="text-lg">
+                  Katy está escribiendo trabalenguas de <span lang="en">{t.titulo}</span>. En un ratito aparecen acá.
+                </p>
+              ))}
+              {conTrabalenguas.length > 0 && (
+                <ul className="grid gap-3 sm:grid-cols-2">
+                  {conTrabalenguas.map((x) => (
+                    <li key={x.tema.clave}>
+                      <Tarjeta
+                        titulo={x.tema.titulo}
+                        tituloEnIngles
+                        detalle={`${x.lista.length} trabalenguas de este tema`}
+                        onClick={() => elegirTrabalenguas(x)}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              )}
               <ListaPracticas practicas={PRACTICAS_TRABALENGUAS} onElegir={setElegida} />
             </section>
           </>
@@ -193,7 +242,7 @@ function Practicar({
   practica: Practica
   voz: ReturnType<typeof useVoz>
   reconoce: boolean
-  onCosto: (frase: string) => void
+  onCosto: (practica: Practica, frase: string) => void
   /** Ya la dijo, le haya salido o no. */
   onDicha: (frase: string) => void
   onOtra: () => void
@@ -226,6 +275,7 @@ function Practicar({
     )
 
   const frase = practica.frases[n]
+  const deEsta = practica.deFrase?.[frase] ?? practica
   return (
     <>
       <p role="status" className="text-lg empty:hidden">
@@ -237,15 +287,19 @@ function Practicar({
       </p>
       <DecirFrase
         key={n}
-        practica={practica}
+        practica={deEsta}
         frase={frase}
         voz={voz}
         reconoce={reconoce}
-        contador={total > 1 ? `${frase.includes(' ') ? 'Frase' : 'Palabra'} ${n + 1} de ${total}` : undefined}
+        contador={
+          total > 1
+            ? `${practica.tipo === 'trabalenguas' ? 'Trabalenguas' : frase.includes(' ') ? 'Frase' : 'Palabra'} ${n + 1} de ${total}`
+            : undefined
+        }
         onResultado={(costo) => {
           onDicha(frase)
           if (costo) {
-            onCosto(frase)
+            onCosto(deEsta, frase)
             setGuardadas([...guardadas, frase])
           }
           setN(n + 1)

@@ -6,6 +6,7 @@ import { MAPA, NIVEL_CAMBRIDGE, PEDAGOGIA_BASE } from '../curriculo/index.ts'
 //   - leer-tarea: leer las fotos o el texto de la tarea y reconocer tema, nivel y vocabulario.
 //   - armar-tema, armar-ejercicios, armar-cuento: armar la unidad desde la tarea, en tres pasos (primero la
 //     teoría; después, a la vez, los ejercicios y el cuento), así ninguno tarda demasiado.
+//   - trabalenguas: trabalenguas cortos de un tema, para decir en voz alta.
 //   - ayuda-nueva: una ayuda más para "¿No entendí?" cuando se agotan las preparadas.
 //   - gemelos: ejercicios parecidos a los de la tarea, cuando el banco preparado no alcanza.
 // Los tests y la CI usan ProveedorFalso: nunca gastan tokens.
@@ -23,7 +24,7 @@ export type PedidoIA =
       correccion?: Correccion
     }
   | {
-      tipo: 'armar-tema' | 'armar-ejercicios' | 'armar-cuento' | 'preguntas-cuento' | 'ayuda-nueva'
+      tipo: 'armar-tema' | 'armar-ejercicios' | 'armar-cuento' | 'preguntas-cuento' | 'trabalenguas' | 'ayuda-nueva'
       /** Datos del pedido, ya calculados por el código (tema del mapa, nivel, vocabulario...), en JSON. */
       contexto: string
       correccion?: Correccion
@@ -206,6 +207,19 @@ export const SISTEMA: Record<PedidoIA['tipo'], string> = {
     '  Preguntá solo por lo que el cuento dice: nada que haya que suponer. Una sola opción correcta; las otras, claramente falsas',
     '  según el cuento. Variá el lugar de la correcta y repartí las preguntas entre todas las oraciones.',
   ].join('\n'),
+  trabalenguas: [
+    'Escribís trabalenguas cortos en inglés para que una alumna de primaria argentina practique la pronunciación de un tema.',
+    'Contenido apto para chicos: sin violencia, miedo, romance, marcas ni personajes con derechos de autor. Podés usar a Katy (una gata) y animales.',
+    'Respondé solo con un objeto JSON, sin texto alrededor: { "trabalenguas": [{ "texto", "traduccion", "sonido" }] }.',
+    'Escribí la cantidad pedida (cantidad). Cada uno:',
+    '  - texto: UNA oración en inglés correcta y con sentido, aunque sea graciosa, de 5 a 9 palabras y 60 letras como mucho, con palabras',
+    '    simples del nivel del pedido. Usa la gramática del tema y, si se puede, su vocabulario.',
+    '  - repite un sonido en 3 palabras distintas o más. sonido es el id de ese sonido, de la lista sonidos. Empezá por los de sonidosDelTema',
+    '    y después variá: 3 trabalenguas por sonido como mucho.',
+    '  - Es fácil de escuchar: sin nombres raros ni palabras inventadas.',
+    '  - traduccion: en castellano rioplatense, natural.',
+    'No repitas los que ya existen (yaExisten) ni los hagas parecidos entre sí.',
+  ].join('\n'),
   'ayuda-nueva': [
     'Sos Katy, una gata que ayuda a una alumna de primaria argentina con un ejercicio de inglés.',
     'Ya le diste algunas ayudas y no alcanzaron. Dale UNA ayuda nueva, distinta de las anteriores, en castellano rioplatense (vos),',
@@ -230,6 +244,7 @@ const MAX_TOKENS: Record<PedidoIA['tipo'], number> = {
   'armar-ejercicios': 16000,
   'armar-cuento': 10000,
   'preguntas-cuento': 8000,
+  trabalenguas: 6000,
   'ayuda-nueva': 2000,
   gemelos: 6000,
 }
@@ -242,6 +257,7 @@ export const ESPERA_MS: Record<PedidoIA['tipo'], number> = {
   'armar-ejercicios': 120_000,
   'armar-cuento': 120_000,
   'preguntas-cuento': 110_000,
+  trabalenguas: 60_000,
   'ayuda-nueva': 15_000,
   gemelos: 30_000,
 }
@@ -252,6 +268,7 @@ const ESFUERZO: Record<PedidoIA['tipo'], 'low' | 'medium'> = {
   'armar-ejercicios': 'medium',
   'armar-cuento': 'medium',
   'preguntas-cuento': 'medium',
+  trabalenguas: 'low',
   'ayuda-nueva': 'low',
   gemelos: 'low',
 }
@@ -270,6 +287,7 @@ export class ProveedorAnthropic implements ProveedorIA {
       'armar-ejercicios': inteligente,
       'armar-cuento': inteligente,
       'preguntas-cuento': inteligente,
+      trabalenguas: inteligente,
       'ayuda-nueva': rapido,
       gemelos: rapido,
     }
@@ -387,6 +405,7 @@ const RESPUESTAS_FIJAS: Record<PedidoIA['tipo'], string> = {
   'armar-ejercicios': '{}',
   'armar-cuento': '{}',
   'preguntas-cuento': '{}',
+  trabalenguas: '{}',
   'ayuda-nueva': JSON.stringify({ texto: 'Fijate quién hace la acción y pensá cómo cambia el verbo.' }),
   gemelos: JSON.stringify({
     ejercicios: [

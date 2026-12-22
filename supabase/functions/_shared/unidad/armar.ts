@@ -17,7 +17,7 @@ import { controlarCuento, controlarEjercicios, controlarTeoria, type Teoria } fr
 //   6. Si tampoco sale y el tema es de los 6 escritos a mano, se usa ese contenido como respaldo.
 
 /** Cada uno tiene su tope diario: las tareas (caras), las ayudas nuevas (casi gratis) y el material para repasar (extra.ts). */
-export type TipoTope = 'tarea' | 'ayuda' | 'material'
+export type TipoTope = 'tarea' | 'ayuda' | 'material' | 'trabalenguas'
 
 export type Dependencias = {
   ia: ProveedorIA

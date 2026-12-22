@@ -2,41 +2,28 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { PREFERENCIAS_INICIALES } from '@/perfil/perfil'
 import { armarMision } from '@/mision/mision'
+import { claveDeFrase, practicaDelCuaderno } from './practicas'
 import { PantallaPronunciacion } from './PantallaPronunciacion'
+
+const BASE = { perfilId: 'p1', trabalenguas: [], escribiendo: [], onPracticarTema: () => {} }
 
 describe('Practicá cómo suena', () => {
   it('muestra los sonidos de sus temas y los trabalenguas', () => {
     render(
-      <PantallaPronunciacion
-        perfilId="p1"
-        paraDecir={[]}
-        preferencias={PREFERENCIAS_INICIALES}
-        temas={['to-be']}
-        onCosto={vi.fn()}
-        onSalir={vi.fn()}
-      />,
+      <PantallaPronunciacion {...BASE} paraDecir={[]} preferencias={PREFERENCIAS_INICIALES} temas={['to-be']} onCosto={vi.fn()} onSalir={vi.fn()} />,
     )
     expect(screen.getByRole('button', { name: /th con voz/ })).toBeInTheDocument()
     expect(within(screen.getByRole('region', { name: 'Trabalenguas' })).getAllByRole('button')).toHaveLength(5)
   })
 
   it('sin temas trabajados, avisa que los sonidos aparecen después de una Misión', () => {
-    render(
-      <PantallaPronunciacion perfilId="p1" paraDecir={[]} preferencias={PREFERENCIAS_INICIALES} temas={[]} onCosto={vi.fn()} onSalir={vi.fn()} />,
-    )
+    render(<PantallaPronunciacion {...BASE} paraDecir={[]} preferencias={PREFERENCIAS_INICIALES} temas={[]} onCosto={vi.fn()} onSalir={vi.fn()} />)
     expect(screen.getByText(/Cuando hagas una Misión/)).toBeInTheDocument()
   })
 
   it('recorre las palabras de un sonido con las caritas y al final festeja; sin micrófono lo dice en voz alta', () => {
     render(
-      <PantallaPronunciacion
-        perfilId="p1"
-        paraDecir={[]}
-        preferencias={PREFERENCIAS_INICIALES}
-        temas={['to-be']}
-        onCosto={vi.fn()}
-        onSalir={vi.fn()}
-      />,
+      <PantallaPronunciacion {...BASE} paraDecir={[]} preferencias={PREFERENCIAS_INICIALES} temas={['to-be']} onCosto={vi.fn()} onSalir={vi.fn()} />,
     )
     fireEvent.click(screen.getByRole('button', { name: /th con voz/ }))
     expect(screen.getByRole('region', { name: 'Consejo de Katy' })).toHaveTextContent(/lengua/)
@@ -53,14 +40,7 @@ describe('Practicá cómo suena', () => {
   it('lo que costó o no salió va al cuaderno, y lo dice; lo demás no', () => {
     const onCosto = vi.fn()
     render(
-      <PantallaPronunciacion
-        perfilId="p1"
-        paraDecir={[]}
-        preferencias={PREFERENCIAS_INICIALES}
-        temas={['to-be']}
-        onCosto={onCosto}
-        onSalir={vi.fn()}
-      />,
+      <PantallaPronunciacion {...BASE} paraDecir={[]} preferencias={PREFERENCIAS_INICIALES} temas={['to-be']} onCosto={onCosto} onSalir={vi.fn()} />,
     )
     fireEvent.click(screen.getByRole('button', { name: /th con voz/ }))
     fireEvent.click(screen.getByRole('button', { name: 'No me salió' })) // this
@@ -79,9 +59,7 @@ describe('Practicá cómo suena', () => {
     localStorage.clear()
     const onCosto = vi.fn()
     const can = { clave: 'can', titulo: 'Can', nombreEs: 'Poder', misiones: [armarMision('can')] }
-    render(
-      <PantallaPronunciacion perfilId="p1" paraDecir={[can]} preferencias={PREFERENCIAS_INICIALES} temas={[]} onCosto={onCosto} onSalir={vi.fn()} />,
-    )
+    render(<PantallaPronunciacion {...BASE} paraDecir={[can]} preferencias={PREFERENCIAS_INICIALES} temas={[]} onCosto={onCosto} onSalir={vi.fn()} />)
     const tanda = () => {
       fireEvent.click(within(screen.getByRole('region', { name: 'Palabras y frases de un tema' })).getByRole('button', { name: /Can/ }))
       const dichas: string[] = []
@@ -104,10 +82,58 @@ describe('Practicá cómo suena', () => {
     expect(tanda().filter((f) => primera.includes(f))).toEqual([])
   })
 
-  it('la velocidad elegida queda marcada', () => {
-    render(
-      <PantallaPronunciacion perfilId="p1" paraDecir={[]} preferencias={PREFERENCIAS_INICIALES} temas={[]} onCosto={vi.fn()} onSalir={vi.fn()} />,
+  it('elegir un tema pide sus trabalenguas; cuando llegan se dicen de a 3, cada uno con el consejo de su sonido', () => {
+    localStorage.clear()
+    const onPracticarTema = vi.fn()
+    const onCosto = vi.fn()
+    const can = { clave: 'can', titulo: 'Can', misiones: [armarMision('can')] }
+    const pantalla = (cambios: object) => (
+      <PantallaPronunciacion
+        {...BASE}
+        paraDecir={[can]}
+        preferencias={PREFERENCIAS_INICIALES}
+        temas={[]}
+        onCosto={onCosto}
+        onSalir={vi.fn()}
+        onPracticarTema={onPracticarTema}
+        {...cambios}
+      />
     )
+    const { rerender } = render(pantalla({}))
+    fireEvent.click(screen.getByRole('button', { name: 'Can' }))
+    expect(onPracticarTema).toHaveBeenCalledWith(can)
+    fireEvent.click(screen.getByRole('button', { name: 'Elegir otra' }))
+    rerender(pantalla({ escribiendo: ['can'] }))
+    expect(screen.getByRole('status')).toHaveTextContent('Katy está escribiendo trabalenguas de Can.')
+
+    const contenido = [
+      { texto: 'She can wash six shiny shoes.', traduccion: 'Ella puede lavar seis zapatos brillantes.', sonido: 'sh' },
+      { texto: 'Five very big bears can jump.', traduccion: 'Cinco osos muy grandes saben saltar.', sonido: 'v-b' },
+      { texto: 'A happy hen can hop high.', traduccion: 'Una gallina contenta sabe saltar alto.', sonido: 'h-aspirada' },
+      { texto: 'Fish can push shells.', traduccion: 'Los peces pueden empujar caracoles.', sonido: 'sh' },
+    ]
+    rerender(pantalla({ trabalenguas: [{ tema: 'can', intentos: 1, contenido }] }))
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /4 trabalenguas de este tema/ }))
+    expect(screen.getByText('Trabalenguas 1 de 3')).toBeInTheDocument()
+    expect(screen.getByText('Ella puede lavar seis zapatos brillantes.')).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Consejo de Katy' })).toHaveTextContent(/shhh/)
+    fireEvent.click(screen.getByRole('button', { name: 'Me costó' }))
+    // Va al cuaderno entero y de ahí vuelve con el mismo consejo.
+    const [practica, frase] = onCosto.mock.calls[0]
+    const clave = claveDeFrase(practica, frase)
+    expect(clave).toBe('She can wash six shiny shoes.')
+    expect(practicaDelCuaderno(clave, practica.id)).toMatchObject({ frase, practica: { tipo: 'trabalenguas', consejo: practica.consejo } })
+    fireEvent.click(screen.getByRole('button', { name: 'Me salió bien' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Me salió bien' }))
+    // La próxima empieza por el que faltaba.
+    fireEvent.click(screen.getByRole('button', { name: 'Practicar otra cosa' }))
+    fireEvent.click(screen.getByRole('button', { name: /4 trabalenguas de este tema/ }))
+    expect(screen.getByRole('button', { name: 'Escuchar: Fish can push shells.' })).toBeInTheDocument()
+  })
+
+  it('la velocidad elegida queda marcada', () => {
+    render(<PantallaPronunciacion {...BASE} paraDecir={[]} preferencias={PREFERENCIAS_INICIALES} temas={[]} onCosto={vi.fn()} onSalir={vi.fn()} />)
     fireEvent.click(screen.getAllByRole('button', { name: /She sees six shiny shells/ })[0])
     fireEvent.click(screen.getByRole('button', { name: 'Conejo' }))
     expect(screen.getByRole('button', { name: 'Conejo' })).toHaveAttribute('aria-pressed', 'true')
@@ -165,14 +191,7 @@ describe('Practicá cómo suena: colores por palabra', () => {
     preparar()
     entendido = 'this'
     render(
-      <PantallaPronunciacion
-        perfilId="p1"
-        paraDecir={[]}
-        preferencias={PREFERENCIAS_INICIALES}
-        temas={['to-be']}
-        onCosto={vi.fn()}
-        onSalir={vi.fn()}
-      />,
+      <PantallaPronunciacion {...BASE} paraDecir={[]} preferencias={PREFERENCIAS_INICIALES} temas={['to-be']} onCosto={vi.fn()} onSalir={vi.fn()} />,
     )
     await act(async () => {})
     fireEvent.click(screen.getByRole('button', { name: /th con voz/ }))
@@ -190,14 +209,7 @@ describe('Practicá cómo suena: colores por palabra', () => {
     preparar()
     vi.stubGlobal('SpeechRecognition', undefined)
     render(
-      <PantallaPronunciacion
-        perfilId="p1"
-        paraDecir={[]}
-        preferencias={PREFERENCIAS_INICIALES}
-        temas={['to-be']}
-        onCosto={vi.fn()}
-        onSalir={vi.fn()}
-      />,
+      <PantallaPronunciacion {...BASE} paraDecir={[]} preferencias={PREFERENCIAS_INICIALES} temas={['to-be']} onCosto={vi.fn()} onSalir={vi.fn()} />,
     )
     await act(async () => {})
     fireEvent.click(screen.getByRole('button', { name: /th con voz/ }))
@@ -216,14 +228,7 @@ describe('Practicá cómo suena: colores por palabra', () => {
     const onCosto = vi.fn()
     entendido = 'banana'
     render(
-      <PantallaPronunciacion
-        perfilId="p1"
-        paraDecir={[]}
-        preferencias={PREFERENCIAS_INICIALES}
-        temas={['to-be']}
-        onCosto={onCosto}
-        onSalir={vi.fn()}
-      />,
+      <PantallaPronunciacion {...BASE} paraDecir={[]} preferencias={PREFERENCIAS_INICIALES} temas={['to-be']} onCosto={onCosto} onSalir={vi.fn()} />,
     )
     await act(async () => {})
     fireEvent.click(screen.getByRole('button', { name: /th con voz/ }))

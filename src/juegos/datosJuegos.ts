@@ -155,9 +155,12 @@ function distractores(palabra: string, otras: readonly string[], cuantas: number
 export type Pareja = { en: string; es: string }
 export const PAREJAS_POR_NIVEL: Record<Nivel, number> = { 1: 4, 2: 6, 3: 8 }
 
+/** Un personaje del cuento ("dan" = "Dan"): no hay nada que traducir. */
+const esNombrePropio = (g: Pareja) => g.es !== g.en && g.es.toLowerCase() === g.en
+
 /** Las palabras con traducción de unos temas, en el orden del nivel. */
 export function parejasDe(misiones: readonly Mision[], nivel: Nivel, azar: Azar): Pareja[] {
-  const glosario = mezclar(glosarioDe(misiones), azar).filter((g) => esPalabraDeJuego(g.en) && !/[()]/.test(g.es))
+  const glosario = mezclar(glosarioDe(misiones), azar).filter((g) => esPalabraDeJuego(g.en) && !/[()]/.test(g.es) && !esNombrePropio(g))
   const importantes = new Set(palabrasDelTema(misiones))
   if (nivel === 3) return ordenarPor(glosario, (g) => -g.en.length)
   const porTema = ordenarPor(glosario, (g) => (importantes.has(g.en) ? 0 : 1))
