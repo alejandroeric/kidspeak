@@ -1,9 +1,9 @@
-import { palabrasDe, type EjercicioDeUnidad } from '@/contenido'
-import type { Mision } from '@/mision/mision'
+import { palabrasDe } from '@/contenido'
+import { opcionesDeCorreccion, oracionCompleta, type Mision } from '@/mision/mision'
 import type { Nivel } from './nivelJuegos'
 
 // Los juegos se arman solos con lo que ya trae cada tema (el de la tarea o uno preparado):
-// el glosario del cuento (palabra y traducción), el vocabulario y los ejercicios de completar.
+// el glosario del cuento (palabra y traducción), el vocabulario y los ejercicios.
 // Todo lo decide el código: ningún juego llama a la IA.
 
 /** Un número entre 0 y 1, como Math.random: en los tests se pasa uno fijo. */
@@ -68,10 +68,58 @@ const SIN_JUEGO = new Set([
 
 const esPalabraDeJuego = (en: string) => en.length >= 3 && /^[a-z]+$/.test(en) && !SIN_JUEGO.has(en)
 
-/** Las palabras importantes del tema: el vocabulario y las palabras clave del cuento, sin repetir. */
-function palabrasDelTema(mision: Mision): string[] {
-  const todas = [...mision.tema.vocabulario, ...(mision.cuento?.palabrasClave ?? [])].map((p) => p.trim().toLowerCase())
+/** Las palabras importantes de uno o más temas: el vocabulario y las palabras clave del cuento, sin repetir. */
+function palabrasDelTema(misiones: readonly Mision[]): string[] {
+  const todas = misiones.flatMap((m) => [...m.tema.vocabulario, ...(m.cuento?.palabrasClave ?? [])]).map((p) => p.trim().toLowerCase())
   return [...new Set(todas)]
+}
+
+const glosarioDe = (misiones: readonly Mision[]) => misiones.flatMap((m) => m.cuento?.glosario ?? [])
+
+// ---------- Variedad ----------
+
+/** Con qué se arma una partida. `misiones`: el tema elegido (puede ser más de una tarea, o todos los temas en "Mezcla de todo"). */
+export type Fuente = {
+  misiones: readonly Mision[]
+  /** Los otros temas: completan cuando al elegido le faltan palabras u oraciones nuevas. */
+  apoyo?: readonly Mision[]
+  /** Lo que ya salió en este juego, de lo más viejo a lo más nuevo. */
+  vistas?: readonly string[]
+}
+
+/**
+ * Elige para una partida sin repetir lo que salió hace poco. Primero lo nuevo del tema; si no alcanza, al menos la
+ * mitad sigue siendo del tema (lo que salió hace más tiempo) y el resto, nuevo de otros temas. Dentro de cada grupo
+ * respeta el orden en que viene (el del nivel).
+ */
+function elegir<T>(
+  propias: readonly T[],
+  otras: readonly T[],
+  cuantas: number,
+  vistas: readonly string[],
+  clave: (x: T) => string,
+  choca: (a: T, b: T) => boolean = (a, b) => clave(a) === clave(b),
+): T[] {
+  const orden = new Map(vistas.map((v, i) => [v, i]))
+  const nuevas = (l: readonly T[]) => l.filter((x) => !orden.has(clave(x)))
+  const yaVistas = (l: readonly T[]) =>
+    ordenarPor(
+      l.filter((x) => orden.has(clave(x))),
+      (x) => orden.get(clave(x))!,
+    )
+  const elegidas: T[] = []
+  const sumar = (lista: readonly T[], hasta: number) => {
+    for (const x of lista) {
+      if (elegidas.length >= hasta) return
+      if (!elegidas.some((e) => choca(e, x))) elegidas.push(x)
+    }
+  }
+  sumar(nuevas(propias), cuantas)
+  sumar(yaVistas(propias), Math.ceil(cuantas / 2))
+  sumar(nuevas(otras), cuantas)
+  sumar(yaVistas(propias), cuantas)
+  sumar(yaVistas(otras), cuantas)
+  return elegidas
 }
 
 // ---------- Niveles ----------
@@ -104,37 +152,28 @@ function distractores(palabra: string, otras: readonly string[], cuantas: number
 export type Pareja = { en: string; es: string }
 export const PAREJAS_POR_NIVEL: Record<Nivel, number> = { 1: 4, 2: 6, 3: 8 }
 
+/** Las palabras con traducción de unos temas, en el orden del nivel. */
+function parejasDe(misiones: readonly Mision[], nivel: Nivel, azar: Azar): Pareja[] {
+  const glosario = mezclar(glosarioDe(misiones), azar).filter((g) => esPalabraDeJuego(g.en) && !/[()]/.test(g.es))
+  const importantes = new Set(palabrasDelTema(misiones))
+  if (nivel === 3) return ordenarPor(glosario, (g) => -g.en.length)
+  const porTema = ordenarPor(glosario, (g) => (importantes.has(g.en) ? 0 : 1))
+  return nivel === 1 ? ordenarPor(porTema, (g) => (g.en.length <= CORTA ? 0 : 1)) : porTema
+}
+
 /**
- * Las parejas de Memoria: palabras del glosario del cuento con su traducción, sin palabras chiquitas
- * ni traducciones repetidas. Nivel 1: primero las cortas del tema. Nivel 2: primero las del tema.
- * Nivel 3: las más largas, sean del tema o del cuento.
+ * Las parejas de Memoria: palabras de los cuentos con su traducción, sin palabras chiquitas ni traducciones
+ * repetidas. Nivel 1: primero las cortas del tema. Nivel 2: primero las del tema. Nivel 3: primero las más largas.
  */
-export function parejasDeMemoria(mision: Mision, nivel: Nivel = 2, azar: Azar = Math.random): Pareja[] {
-  const glosario = (mision.cuento?.glosario ?? []).filter((g) => esPalabraDeJuego(g.en) && !/[()]/.test(g.es))
-  const importantes = new Set(palabrasDelTema(mision))
-  const porTema = [
-    ...mezclar(
-      glosario.filter((g) => importantes.has(g.en)),
-      azar,
-    ),
-    ...mezclar(
-      glosario.filter((g) => !importantes.has(g.en)),
-      azar,
-    ),
-  ]
-  const ordenadas =
-    nivel === 1
-      ? ordenarPor(porTema, (g) => (g.en.length <= CORTA ? 0 : 1))
-      : nivel === 3
-        ? ordenarPor(mezclar(glosario, azar), (g) => -g.en.length)
-        : porTema
-  const elegidas: Pareja[] = []
-  for (const g of ordenadas) {
-    if (elegidas.length === PAREJAS_POR_NIVEL[nivel]) break
-    if (elegidas.some((e) => e.en === g.en || e.es === g.es)) continue
-    elegidas.push({ en: g.en, es: g.es })
-  }
-  return elegidas
+export function parejasDeMemoria({ misiones, apoyo = [], vistas = [] }: Fuente, nivel: Nivel = 2, azar: Azar = Math.random): Pareja[] {
+  return elegir(
+    parejasDe(misiones, nivel, azar),
+    parejasDe(apoyo, nivel, azar),
+    PAREJAS_POR_NIVEL[nivel],
+    vistas,
+    (g) => g.en,
+    (a, b) => a.en === b.en || a.es === b.es,
+  ).map(({ en, es }) => ({ en, es }))
 }
 
 export type Carta = { id: string; pareja: string; texto: string; idioma: 'en' | 'es' }
@@ -149,16 +188,22 @@ export const cartasDe = (parejas: readonly Pareja[], azar: Azar = Math.random): 
     azar,
   )
 
-export type Completar = Extract<EjercicioDeUnidad, { tipo: 'completar' }>
 /** Una oración con hueco. Sin `pista` es una del cuento: se muestra su traducción como ayuda. */
 export type OracionAtrapa = { oracion: string; respuestas: readonly string[]; opciones: readonly string[]; traduccion: string; pista?: string }
 export const RONDAS_ATRAPA = 6
 const largoDe = (oracion: string) => palabrasDe(oracion).length
 
-/** Las oraciones del cuento con una palabra del tema tapada, con 3 palabras parecidas para confundir. */
-function oracionesDelCuento(mision: Mision, azar: Azar): OracionAtrapa[] {
-  const delTema = new Set(palabrasDelTema(mision).filter(esPalabraDeJuego))
-  const otras = [...new Set([...delTema, ...(mision.cuento?.glosario ?? []).map((g) => g.en).filter(esPalabraDeJuego)])]
+/** Las oraciones del cuento con una palabra del tema tapada, con 3 palabras para confundir (más parecidas cuanto más alto el nivel). */
+function oracionesDelCuento(mision: Mision, nivel: Nivel, azar: Azar): OracionAtrapa[] {
+  const delTema = new Set(palabrasDelTema([mision]).filter(esPalabraDeJuego))
+  const otras = [
+    ...new Set([
+      ...delTema,
+      ...glosarioDe([mision])
+        .map((g) => g.en)
+        .filter(esPalabraDeJuego),
+    ]),
+  ]
   return (mision.cuento?.oraciones ?? []).flatMap((o) => {
     const enLaOracion = palabrasDe(o.en)
     const tapada = enLaOracion.find((p) => delTema.has(p.toLowerCase()))
@@ -170,7 +215,7 @@ function oracionesDelCuento(mision: Mision, azar: Azar): OracionAtrapa[] {
       tapada,
       otras.filter((p) => !yaEstan.has(p)),
       3,
-      3,
+      nivel,
       azar,
     ).map(comoVa)
     if (confunden.length < 2) return []
@@ -178,56 +223,93 @@ function oracionesDelCuento(mision: Mision, azar: Azar): OracionAtrapa[] {
   })
 }
 
-/**
- * Las oraciones de "Atrapá la palabra". Nivel 1: las más cortas de la tarea, con 3 opciones bien
- * distintas. Nivel 2: las de la tarea al azar, con sus opciones. Nivel 3: las oraciones más largas del cuento,
- * largas, sin pista; si el cuento trae pocas, se completan con las más largas de la tarea.
- */
-export function oracionesParaAtrapar(mision: Mision, nivel: Nivel = 2, azar: Azar = Math.random): OracionAtrapa[] {
-  const todos = mision.estaciones.flatMap((e) => e.ejercicios)
-  const completar = todos.filter((e): e is Completar => e.tipo === 'completar' && e.tema === mision.tema.id)
-  const sinRepetir = mezclar(
-    completar.filter((e, i) => completar.findIndex((x) => x.oracion === e.oracion) === i),
+/** Los ejercicios de un tema como oraciones con hueco: los de completar, y los de encontrar el error con esa palabra tapada. */
+function oracionesDeEjercicios(mision: Mision): OracionAtrapa[] {
+  return [...mision.propios, ...(mision.extra?.ejercicios ?? [])]
+    .filter((e) => e.tema === mision.tema.id)
+    .flatMap((e): OracionAtrapa[] => {
+      if (e.tipo === 'completar')
+        return [{ oracion: e.oracion, respuestas: e.respuestas, opciones: e.opciones, traduccion: e.traduccion, pista: e.pista }]
+      if (e.tipo !== 'encontrar-error') return []
+      const conHueco = oracionCompleta({ ...e, correccion: '___' })
+      const opciones = opcionesDeCorreccion(e, mision.banco.ejercicios)
+      // La pista de estos habla de encontrar la palabra que está mal: acá se muestra la traducción.
+      return [{ oracion: conHueco, respuestas: [e.correccion], opciones, traduccion: e.traduccion }]
+    })
+}
+
+/** Las oraciones de unos temas, en el orden del nivel. */
+function oracionesDe(misiones: readonly Mision[], nivel: Nivel, azar: Azar): OracionAtrapa[] {
+  const deEjercicios = mezclar(misiones.flatMap(oracionesDeEjercicios), azar)
+  const delCuento = mezclar(
+    misiones.flatMap((m) => oracionesDelCuento(m, nivel, azar)),
     azar,
   )
   if (nivel === 1)
-    return ordenarPor(sinRepetir, (e) => largoDe(e.oracion))
-      .slice(0, RONDAS_ATRAPA)
-      .map((e) => {
-        const correcta = e.opciones.find((o) => e.respuestas.includes(o)) ?? e.respuestas[0]
-        return { ...e, opciones: [correcta, ...distractores(correcta, e.opciones, 2, 1, azar)] }
-      })
-  if (nivel === 2) return sinRepetir.slice(0, RONDAS_ATRAPA)
-  const delCuento = ordenarPor(mezclar(oracionesDelCuento(mision, azar), azar), (o) => -largoDe(o.oracion)).slice(0, RONDAS_ATRAPA)
-  const largas = ordenarPor(sinRepetir, (e) => -largoDe(e.oracion))
-  return [...delCuento, ...largas].slice(0, RONDAS_ATRAPA)
+    return ordenarPor([...deEjercicios, ...delCuento], (e) => largoDe(e.oracion)).map((e) => {
+      const correcta = e.opciones.find((o) => e.respuestas.includes(o)) ?? e.respuestas[0]
+      return { ...e, opciones: [correcta, ...distractores(correcta, e.opciones, 2, 1, azar)] }
+    })
+  if (nivel === 2) return [...deEjercicios, ...delCuento]
+  return [...ordenarPor(delCuento, (e) => -largoDe(e.oracion)), ...ordenarPor(deEjercicios, (e) => -largoDe(e.oracion))]
+}
+
+/**
+ * Las oraciones de "Atrapá la palabra". Nivel 1: las más cortas, con 3 opciones bien distintas. Nivel 2: las de los
+ * ejercicios y después las del cuento, al azar. Nivel 3: primero las más largas del cuento, con opciones parecidas.
+ */
+export function oracionesParaAtrapar({ misiones, apoyo = [], vistas = [] }: Fuente, nivel: Nivel = 2, azar: Azar = Math.random): OracionAtrapa[] {
+  return elegir(oracionesDe(misiones, nivel, azar), oracionesDe(apoyo, nivel, azar), RONDAS_ATRAPA, vistas, (o) => o.oracion)
 }
 
 export type Ronda = { palabra: string; opciones: string[] }
 export const RONDAS_ESCUCHA = 8
 export const OPCIONES_ESCUCHA: Record<Nivel, number> = { 1: 3, 2: 4, 3: 6 }
 
+// Suenan igual: nunca juntas entre las opciones, porque escuchando no se pueden distinguir.
+const SUENAN_IGUAL = [
+  'see sea',
+  'son sun',
+  'hear here',
+  'know no',
+  'right write',
+  'red read',
+  'blue blew',
+  'eight ate',
+  'wear where',
+  'buy bye',
+  'meet meat',
+  'our hour',
+  'one won',
+  'four for',
+  'week weak',
+  'flower flour',
+].map((g) => g.split(' '))
+const suenanIgual = (a: string, b: string) => a !== b && SUENAN_IGUAL.some((g) => g.includes(a) && g.includes(b))
+
+/** Las palabras para escuchar de unos temas, en el orden del nivel. */
+function palabrasParaEscuchar(misiones: readonly Mision[], nivel: Nivel, azar: Azar): string[] {
+  const delTema = palabrasDelTema(misiones).filter(esPalabraDeJuego)
+  const delCuento = [...new Set(glosarioDe(misiones).map((g) => g.en))].filter((p) => esPalabraDeJuego(p) && !delTema.includes(p))
+  const porTema = [...mezclar(delTema, azar), ...mezclar(delCuento, azar)]
+  if (nivel === 1) return ordenarPor(porTema, (p) => (p.length <= CORTA ? 0 : 1))
+  return nivel === 3 ? ordenarPor(mezclar(porTema, azar), (p) => -p.length) : porTema
+}
+
 /**
  * "Escuchá y tocá": suena una palabra y se elige entre varias. Nivel 1: primero las cortas del tema,
  * entre 3 que suenan muy distinto. Nivel 2: primero las del tema, entre 4 al azar. Nivel 3: primero las
  * largas, entre 6 que se parecen.
  */
-export function rondasParaEscuchar(mision: Mision, nivel: Nivel = 2, azar: Azar = Math.random): Ronda[] {
-  const delTema = palabrasDelTema(mision).filter(esPalabraDeJuego)
-  const delCuento = [...new Set((mision.cuento?.glosario ?? []).map((g) => g.en))].filter((p) => esPalabraDeJuego(p) && !delTema.includes(p))
-  const porTema = [...mezclar(delTema, azar), ...mezclar(delCuento, azar)]
-  if (porTema.length < 4) return []
-  const palabras =
-    nivel === 1
-      ? ordenarPor(porTema, (p) => (p.length <= CORTA ? 0 : 1))
-      : nivel === 3
-        ? ordenarPor(mezclar(porTema, azar), (p) => -p.length)
-        : porTema
-  const cuantas = Math.min(OPCIONES_ESCUCHA[nivel], palabras.length) - 1
-  return palabras.slice(0, RONDAS_ESCUCHA).map((palabra) => ({
-    palabra,
-    opciones: mezclar([palabra, ...distractores(palabra, palabras, cuantas, nivel, azar)], azar),
-  }))
+export function rondasParaEscuchar({ misiones, apoyo = [], vistas = [] }: Fuente, nivel: Nivel = 2, azar: Azar = Math.random): Ronda[] {
+  const propias = palabrasParaEscuchar(misiones, nivel, azar)
+  if (propias.length < 4) return []
+  const palabras = elegir(propias, palabrasParaEscuchar(apoyo, nivel, azar), RONDAS_ESCUCHA, vistas, (p) => p)
+  const paraConfundir = [...new Set([...propias, ...palabras])]
+  return palabras.map((palabra) => {
+    const otras = paraConfundir.filter((o) => !suenanIgual(o, palabra))
+    return { palabra, opciones: mezclar([palabra, ...distractores(palabra, otras, OPCIONES_ESCUCHA[nivel] - 1, nivel, azar)], azar) }
+  })
 }
 
 export const JUEGOS = [
@@ -238,9 +320,8 @@ export const JUEGOS = [
 export type IdJuego = (typeof JUEGOS)[number]['id']
 
 /** Si un tema tiene con qué armar cada juego. */
-export const puedeJugar = (mision: Mision, juego: IdJuego): boolean =>
-  juego === 'memoria'
-    ? parejasDeMemoria(mision).length >= 4
-    : juego === 'atrapa'
-      ? oracionesParaAtrapar(mision).length >= 2
-      : rondasParaEscuchar(mision).length >= 4
+export function puedeJugar(misiones: readonly Mision[], juego: IdJuego): boolean {
+  const fuente = { misiones }
+  if (juego === 'memoria') return parejasDeMemoria(fuente).length >= 4
+  return juego === 'atrapa' ? oracionesParaAtrapar(fuente).length >= 2 : rondasParaEscuchar(fuente).length >= 4
+}

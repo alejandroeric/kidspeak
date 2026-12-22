@@ -33,8 +33,7 @@ type Props = {
   onRepasar: () => void
   /** "Practicá cómo suena". */
   onPronunciar: () => void
-  /** "Jugar en inglés": si ya practicó algún tema con qué jugar. */
-  hayJuegos: boolean
+  /** "Jugar en inglés". */
   onJugar: () => void
   /** "Mi álbum de stickers": cuántos ganó. */
   stickersGanados: number
@@ -106,7 +105,6 @@ export function Inicio({
   paraRepasarHoy,
   onRepasar,
   onPronunciar,
-  hayJuegos,
   onJugar,
   stickersGanados,
   onAlbum,
@@ -179,16 +177,10 @@ export function Inicio({
             <Gamepad2 aria-hidden="true" className="size-6" />
             Jugar en inglés
           </h2>
-          {hayJuegos ? (
-            <>
-              <p className="text-lg">Memoria, Atrapá la palabra y Escuchá y tocá, con las palabras de tus temas.</p>
-              <Button variant="outline" onClick={onJugar} className="self-start">
-                Jugar
-              </Button>
-            </>
-          ) : (
-            <p className="text-lg">Cuando termines tu primera Misión o cargues una tarea, se abren los juegos.</p>
-          )}
+          <p className="text-lg">Memoria, Atrapá la palabra y Escuchá y tocá, con las palabras de todos tus temas.</p>
+          <Button variant="outline" onClick={onJugar} className="self-start">
+            Jugar
+          </Button>
         </section>
 
         <section aria-labelledby="mi-album" className="flex flex-col gap-2 rounded-3xl border-2 border-oro-luz/50 bg-noche/30 p-4">

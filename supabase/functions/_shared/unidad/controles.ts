@@ -1,4 +1,4 @@
-import { CUENTO_DE_UNIDAD, EJERCICIOS_DE_UNIDAD, TEORIA_DE_UNIDAD, type CuentoDeUnidad, type EjercicioDeUnidad, type Unidad } from '../contenido/esquemas.ts'
+import { CUENTO_DE_UNIDAD, EJERCICIOS_DE_UNIDAD, PREGUNTA_CUENTO, TEORIA_DE_UNIDAD, type CuentoDeUnidad, type EjercicioDeUnidad, type PreguntaCuento, type Unidad } from '../contenido/esquemas.ts'
 import type { TemaMapa } from '../curriculo/esquema.ts'
 
 // Controles del código sobre una unidad que armó la IA, ANTES de guardarla o mostrarla.
@@ -110,15 +110,61 @@ export function copiaDeLaTarea(oracion: string, oracionesDeLaTarea: string[]): b
 const VACIAS = new Set(['the', 'and', 'yes', 'not', 'are', 'is', 'has', 'have', 'does', 'his', 'her', 'its', 'with', 'for'])
 
 /** En las preguntas de opciones, la respuesta correcta tiene que estar en la oración que se cita. */
-function respuestaEnLaOracion(c: CuentoDeUnidad): string | undefined {
-  for (const [i, p] of c.preguntas.entries()) {
-    if (p.tipo !== 'opciones') continue
-    const oracion = new Set(normalizar(c.oraciones[p.oracion].en).split(' '))
-    const clave = normalizar(p.opciones[p.correcta])
-      .split(' ')
-      .filter((w) => w.length >= 3 && !VACIAS.has(w))
-    if (clave.length && !clave.some((w) => oracion.has(w))) return `la respuesta de la pregunta ${i + 1} no está en la oración que cita`
-  }
+function respuestaEnLaOracion(p: PreguntaCuento, oraciones: CuentoDeUnidad['oraciones']): boolean {
+  if (p.tipo !== 'opciones') return true
+  const oracion = new Set(normalizar(oraciones[p.oracion].en).split(' '))
+  const clave = normalizar(p.opciones[p.correcta])
+    .split(' ')
+    .filter((w) => w.length >= 3 && !VACIAS.has(w))
+  return !clave.length || clave.some((w) => oracion.has(w))
+}
+
+const textosDePregunta = (p: PreguntaCuento) => (p.tipo === 'opciones' ? [p.pregunta, p.preguntaEs, ...p.opciones] : [p.afirmacion, p.afirmacionEs])
+
+/** Cada vuelta del cuento usa 5: 3 de opciones y 2 de verdadero o falso. */
+const OPCIONES_POR_TANDA = 3
+const VF_POR_TANDA = 2
+
+/**
+ * Preguntas nuevas para un cuento que ya leyó. Las que fallan o repiten una que ya existe se descartan, y las
+ * que quedan se reparten en tandas de 5 (hasta 3). Con una tanda alcanza, pero se pide mejorar si no hay dos.
+ */
+export function controlarPreguntas(datos: unknown, cuento: CuentoDeUnidad): ResultadoParte<PreguntaCuento[][]> {
+  const crudas = (datos as { preguntas?: unknown } | null)?.preguntas
+  if (!Array.isArray(crudas)) return { ok: false, problemas: ['Falta la lista "preguntas".'] }
+  const clave = (p: PreguntaCuento) => normalizar(p.tipo === 'opciones' ? p.pregunta : p.afirmacion)
+  const usadas = new Set(cuento.preguntas.map(clave))
+  const descartados: string[] = []
+  const sirven = crudas.slice(0, 30).flatMap((cruda, i) => {
+    const forma = PREGUNTA_CUENTO.safeParse(cruda)
+    const p = forma.data
+    const noApta = p && palabraNoApta(textosDePregunta(p))
+    const motivo =
+      !p ? problemasDeForma(forma.error!).join('; ')
+      : p.oracion >= cuento.oraciones.length ? 'no hay oración con ese número'
+      : p.tipo === 'opciones' && new Set(p.opciones.map(normalizar)).size !== 3 ? 'las 3 opciones tienen que ser distintas'
+      : !respuestaEnLaOracion(p, cuento.oraciones) ? 'la respuesta no está en la oración que cita'
+      : usadas.has(clave(p)) ? 'repite una pregunta que ya existe'
+      : noApta ? `usa "${noApta}", que no es apta para chicos`
+      : undefined
+    if (motivo) descartados.push(`pregunta ${i + 1}: ${motivo}`)
+    if (!p || motivo) return []
+    usadas.add(clave(p))
+    return [p]
+  })
+  const opciones = sirven.filter((p) => p.tipo === 'opciones')
+  const vf = sirven.filter((p) => p.tipo === 'vf')
+  const cuantas = Math.min(3, Math.floor(opciones.length / OPCIONES_POR_TANDA), Math.floor(vf.length / VF_POR_TANDA))
+  const tandas = Array.from({ length: cuantas }, (_, n) => [
+    ...opciones.slice(n * OPCIONES_POR_TANDA, (n + 1) * OPCIONES_POR_TANDA),
+    ...vf.slice(n * VF_POR_TANDA, (n + 1) * VF_POR_TANDA),
+  ])
+  const problemas = [
+    `Sirven ${opciones.length} preguntas de opciones y ${vf.length} de verdadero o falso: hacen falta 9 y 6.`,
+    ...descartados.map((d) => `Descartada ${d}`),
+  ]
+  if (!cuantas) return { ok: false, problemas }
+  return { ok: true, valor: tandas, descartados, ...(cuantas < 2 && { mejorable: problemas }) }
 }
 
 /**
@@ -136,14 +182,14 @@ export function controlarCuento(
   const c = forma.data
   const textos = [
     c.titulo, c.tituloEs, ...c.oraciones.flatMap((o) => [o.en, o.es]), ...c.glosario.map((g) => g.es),
-    ...c.preguntas.flatMap((p) => (p.tipo === 'opciones' ? [p.pregunta, p.preguntaEs, ...p.opciones] : [p.afirmacion, p.afirmacionEs])),
+    ...c.preguntas.flatMap(textosDePregunta),
   ]
   const noApta = palabraNoApta(textos)
   if (noApta) return { motivo: `usa "${noApta}", que no es apta para chicos` }
   const copiada = c.oraciones.find((o) => copiaDeLaTarea(o.en, oracionesDeLaTarea))
   if (copiada) return { motivo: `copia una oración de la tarea: "${copiada.en}"` }
-  const sinRespuesta = respuestaEnLaOracion(c)
-  if (sinRespuesta) return { motivo: sinRespuesta }
+  const sinRespuesta = c.preguntas.findIndex((p) => !respuestaEnLaOracion(p, c.oraciones))
+  if (sinRespuesta >= 0) return { motivo: `la respuesta de la pregunta ${sinRespuesta + 1} no está en la oración que cita` }
   return { cuento: c }
 }
 
@@ -162,6 +208,8 @@ type Contexto = {
   nivelEsperado?: Unidad['tema']['nivel']
   /** Palabras de la tarea: los ejemplos y los ejercicios tienen que usarlas (la unidad es sobre la tarea). */
   vocabularioDeLaTarea?: string[]
+  /** Al pedir ejercicios nuevos para repasar: las oraciones que ya tiene. Los que las repiten (o se repiten entre sí) se descartan. */
+  yaUsadas?: string[]
 }
 
 /** Palabras que no dicen de qué trata la tarea: no cuentan para saber si la unidad usa su vocabulario. */
@@ -254,6 +302,7 @@ export function controlarEjercicios(datos: unknown, tema: Unidad['tema'], ctx: C
 
   const tarea = new Set(ctx.oracionesDeLaTarea.map(normalizar))
   const partes = new Set(tema.partes.map((p) => p.id))
+  const usadas = ctx.yaUsadas && new Set(ctx.yaUsadas.map(normalizar))
   const ids = new Set<string>()
   const descartados: string[] = []
   const ejercicios = forma.data.ejercicios.filter((e) => {
@@ -267,10 +316,12 @@ export function controlarEjercicios(datos: unknown, tema: Unidad['tema'], ctx: C
       : !e.pistaEjemplo ? 'falta el ejemplo de la pista (pistaEjemplo)'
       : !e.dificultad ? 'falta la dificultad (1, 2 o 3)'
       : tarea.has(normalizar(oracionDe(e))) || tarea.has(normalizar(e.pistaEjemplo.en)) ? 'copia una oración de la tarea'
+      : usadas?.has(normalizar(oracionDe(e))) ? 'repite una oración que la alumna ya practicó'
       : palabraNoApta(textosDeEjercicio(e)) ? 'usa una palabra no apta para chicos'
       : undefined
     ids.add(e.id)
     if (motivo) descartados.push(`${e.id}: ${motivo}`)
+    else usadas?.add(normalizar(oracionDe(e)))
     return !motivo
   })
 

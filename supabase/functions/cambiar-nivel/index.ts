@@ -48,5 +48,7 @@ Deno.serve(async (req) => {
     .eq('id', fila.id)
     .eq('adulto_id', usuario.id)
   if (error) return responder(req, { estado: 'error', motivo: 'otro' }, 500)
+  // El material extra era del cuento y los ejercicios anteriores: con los nuevos ya no sirve.
+  await clienteServidor().from('material_extra').delete().eq('unidad_id', fila.id)
   return responder(req, { ...resultado, unidadId: fila.id })
 })

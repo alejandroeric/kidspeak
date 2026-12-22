@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { EJERCICIOS, type Ejercicio, type EjercicioDeUnidad } from '@/contenido'
 import { PREFERENCIAS_INICIALES } from '@/perfil/perfil'
 import { armarMision, mezclarBloques, opcionesDeCorreccion } from './mision'
@@ -135,6 +135,13 @@ describe('TarjetaEjercicio', () => {
     expect(screen.queryByRole('button', { name: '¿No entendí?' })).toBeNull()
     equivocarse(completar)
     fireEvent.click(boton('Pasar al siguiente'))
+    // Antes de seguir ve cómo iba, con su traducción; el ejercicio ya no se puede tocar.
+    expect(onTerminado).not.toHaveBeenCalled()
+    expect(screen.getByText(completar.traduccion)).toBeInTheDocument()
+    expect(screen.getByText(/mañana la practicás otra vez/)).toBeInTheDocument()
+    expect(screen.queryByRole('group', { name: 'Opciones' })).toBeNull()
+    expect(boton('Siguiente')).toHaveFocus()
+    fireEvent.click(boton('Siguiente'))
     expect(onTerminado).toHaveBeenCalledWith({ aciertoPrimerIntento: false, pistasUsadas: 0, resuelto: false }, 1)
   })
 
@@ -279,6 +286,55 @@ describe('PantallaMision en un tema ya terminado', () => {
     fireEvent.click(boton('Empezar de nuevo'))
     expect(screen.getAllByRole('button', { name: /bloqueada/ }).length).toBeGreaterThan(0)
     expect(screen.queryByRole('button', { name: 'Empezar de nuevo' })).toBeNull()
+  })
+})
+
+describe('PantallaMision: dónde queda la pantalla y qué se repite', () => {
+  const abrirTerminada = () =>
+    render(
+      <PantallaMision
+        perfilId="p1"
+        preferencias={PREFERENCIAS_INICIALES}
+        inicial={armarMision('can')}
+        terminada
+        onIntento={vi.fn()}
+        onTerminar={vi.fn()}
+        onSalir={vi.fn()}
+      />,
+    )
+  afterEach(() => localStorage.clear())
+
+  it('al pasar de ejercicio no vuelve al camino: queda en la consigna', () => {
+    const lugares: Element[] = []
+    const original = Element.prototype.scrollIntoView
+    Element.prototype.scrollIntoView = function () {
+      lugares.push(this)
+    }
+    try {
+      abrirTerminada()
+      fireEvent.click(screen.getByRole('button', { name: /Practicá con ayuda/ }))
+      expect(lugares.at(-1)?.querySelector('img')).not.toBeNull() // la hoja de la estación
+      const arriba = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+      const antes = lugares.length
+      resolverBien(armarMision('can').estaciones[2].ejercicios[0])
+      fireEvent.click(boton('Siguiente'))
+      expect(lugares).toHaveLength(antes + 1)
+      expect(lugares.at(-1)?.firstElementChild).toBe(document.getElementById('consigna')!.closest('section'))
+      expect(arriba).not.toHaveBeenCalled()
+    } finally {
+      Element.prototype.scrollIntoView = original
+    }
+  })
+
+  it('en un tema terminado, volver a entrar a una estación trae otro ejercicio primero', () => {
+    abrirTerminada()
+    const entrar = (cual: RegExp) => {
+      fireEvent.click(screen.getByRole('button', { name: cual }))
+      return document.querySelector('section[aria-labelledby="consigna"]')!.textContent
+    }
+    const primera = entrar(/Probá sola/)
+    entrar(/Practicá con ayuda/)
+    expect(entrar(/Probá sola/)).not.toBe(primera)
   })
 })
 

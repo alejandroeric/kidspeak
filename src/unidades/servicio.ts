@@ -2,6 +2,8 @@ import { FunctionsFetchError, type SupabaseClient } from '@supabase/supabase-js'
 import { z } from 'zod'
 import { NIVEL, UNIDAD, type Unidad } from '@/contenido'
 import type { ResultadoArmar } from '../../supabase/functions/_shared/unidad/armar.ts'
+import { listarExtras, pedirExtra, type ExtraGuardado, type RespuestaExtra } from './extra'
+import type { Mision } from '@/mision/mision'
 
 // Lo que la app le pide al servidor sobre las unidades: armarla desde la tarea, listarlas, borrarlas y cambiarles el nivel.
 // La IA nunca corre en el navegador: todo pasa por las Edge Functions armar-unidad y cambiar-nivel.
@@ -40,6 +42,10 @@ export type ServicioUnidades = {
   borrar: (id: string) => Promise<boolean>
   /** Vuelve a armar los ejercicios de una unidad con otro nivel y la reemplaza. */
   cambiarNivel: (id: string, nivel: Nivel) => Promise<RespuestaArmar>
+  /** El material nuevo para repasar que ya tiene el perfil. null si no hay conexión. */
+  listarExtras: (perfilId: string) => Promise<ExtraGuardado[] | null>
+  /** Pide el de un tema (tarda uno o dos minutos). unidad: si es de una tarea cargada. */
+  pedirExtra: (perfilId: string, mision: Mision, unidad?: UnidadGuardada) => Promise<RespuestaExtra>
 }
 
 const FILA = z.object({
@@ -129,5 +135,7 @@ export function crearServicioUnidades(supabase: SupabaseClient<any, any, any>): 
       return !error
     },
     cambiarNivel: (unidadId, nivel) => pedir('cambiar-nivel', { unidadId, nivel }),
+    listarExtras: (perfilId) => listarExtras(supabase, perfilId),
+    pedirExtra: (perfilId, mision, unidad) => pedirExtra(supabase, perfilId, mision, unidad),
   }
 }

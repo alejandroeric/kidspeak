@@ -9,10 +9,12 @@ import type { Dependencias, TipoTope } from '../_shared/unidad/armar.ts'
 /**
  * Topes de IA por usuario y por día (se cambian con los secretos AI_TOPE_TAREAS y AI_TOPE_AYUDAS).
  * Tarea: leerla o cambiarle el nivel, unos US$0,30 cada una (hasta ~US$1 con reintento). Ayuda: menos de un centavo.
+ * Material: ejercicios y preguntas nuevos para repasar un tema, una vez por tema (AI_TOPE_MATERIAL).
  */
 const TOPES: Record<TipoTope, number> = {
   tarea: Number(Deno.env.get('AI_TOPE_TAREAS') ?? 5),
   ayuda: Number(Deno.env.get('AI_TOPE_AYUDAS') ?? 30),
+  material: Number(Deno.env.get('AI_TOPE_MATERIAL') ?? 2),
 }
 
 // Solo la app publicada y el servidor local de desarrollo pueden llamar a las funciones.

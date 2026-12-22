@@ -245,5 +245,15 @@ export type Unidad = z.infer<typeof UNIDAD>
 export const TEORIA_DE_UNIDAD = UNIDAD.pick({ tema: true, estrategias: true })
 export const EJERCICIOS_DE_UNIDAD = z.object({ ejercicios: z.array(EJERCICIO_DE_UNIDAD).min(1).max(24) })
 export type EjercicioDeUnidad = Unidad['ejercicios'][number]
+
+/** Ejercicios y preguntas nuevos para repasar un tema terminado (tabla material_extra). */
+export const MATERIAL_EXTRA = z.object({
+  ejercicios: z.array(EJERCICIO_DE_UNIDAD),
+  /** Tandas de 5 preguntas (3 de opciones y 2 de verdadero o falso). */
+  preguntas: z.array(z.array(PREGUNTA_CUENTO).length(5)),
+})
+export type MaterialExtra = z.infer<typeof MATERIAL_EXTRA>
+/** Cuántas veces se le puede pedir a la IA el material de un mismo tema. */
+export const INTENTOS_EXTRA = 2
 export type TemaDeUnidad = Unidad['tema']
 export type EstrategiaDeUnidad = Unidad['estrategias'][number]

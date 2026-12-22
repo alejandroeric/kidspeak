@@ -5,6 +5,9 @@ import {
   agregarRepasoSiHaceFalta,
   armarMision,
   armarMisionDeUnidad,
+  claveDeVuelta,
+  conExtra,
+  conVuelta,
   corregirCompletar,
   corregirOrdenar,
   ejemplosParaMirar,
@@ -179,6 +182,43 @@ describe('más práctica por Misión', () => {
     // Si se descartó alguno, "Probá sola" igual termina con el de desafío.
     const cinco = { ...seis, ejercicios: seis.ejercicios.filter((e) => !(e.dificultad === 1 && e.id.endsWith('-1'))) }
     expect(dificultades(cinco, 'proba').slice(-3)).toEqual([3, 3, 3])
+  })
+
+  it('al repasar cambian el orden y el reparto, sin repetir entre estaciones y con la misma dificultad', () => {
+    const u = unidadGrande()
+    u.ejercicios = u.ejercicios.filter((e) => !e.id.endsWith('-2')).sort((a, b) => a.dificultad! - b.dificultad!)
+    const base = armarMisionDeUnidad(u)
+    const de = (m: typeof base, tipo: string) => m.estaciones.find((e) => e.tipo === tipo)!.ejercicios
+    const ids = (m: typeof base) => [...de(m, 'practica'), ...de(m, 'proba')].map((e) => e.id)
+    for (const n of [1, 2, 3]) {
+      const otra = conVuelta(base, n)
+      expect(ids(otra)).not.toEqual(ids(base))
+      expect(new Set(ids(otra)).size).toBe(18)
+      expect(de(otra, 'practica').map((e) => e.dificultad)).toEqual([1, 1, 1, 1, 1, 1, 2, 2, 2])
+      expect(de(otra, 'proba').map((e) => e.dificultad)).toEqual([2, 2, 2, 3, 3, 3, 3, 3, 3])
+    }
+    expect(ids(conVuelta(base, 0))).toEqual(ids(base))
+    // Los temas fijos tienen 3 por tipo: van rotando, y también aparece el que no se usaba.
+    const can = armarMision('can')
+    expect(new Set([0, 1, 2].flatMap((n) => ids(conVuelta(can, n)))).size).toBe(9)
+  })
+
+  it('con material nuevo: una vuelta trae los ejercicios nuevos y la siguiente los de siempre; el cuento pasa por todas sus tandas', () => {
+    const can = armarMision('can')
+    const nuevos = unidadDePrueba().ejercicios.map((e) => ({ ...e, id: `extra-${e.id}` }))
+    const tanda = (n: number) => can.cuento!.preguntas.map((p) => (p.tipo === 'opciones' ? { ...p, pregunta: `T${n} ${p.pregunta}` } : p))
+    const m = conExtra(can, { id: 'x1', material: { ejercicios: nuevos, preguntas: [tanda(1), tanda(2)] } })
+    // La primera vez no cambia nada, y las vueltas se cuentan aparte: lo nuevo sale en la primera que viene.
+    expect(m.estaciones).toEqual(can.estaciones)
+    expect([claveDeVuelta(can), claveDeVuelta(m)]).toEqual(['can', 'x1'])
+    const son = (n: number) => conVuelta(m, n).estaciones.flatMap((e) => e.ejercicios.map((x) => x.id.startsWith('extra-')))
+    expect(new Set(son(1))).toEqual(new Set([true]))
+    expect(new Set(son(2))).toEqual(new Set([false]))
+    expect(new Set(son(3))).toEqual(new Set([true]))
+    expect([1, 2, 3].map((n) => conVuelta(m, n).cuento!.preguntas)).toEqual([tanda(1), tanda(2), can.cuento!.preguntas])
+    // Si solo salieron las preguntas, los ejercicios siguen rotando como antes.
+    const soloPreguntas = conExtra(can, { id: 'x1', material: { ejercicios: [], preguntas: [tanda(1)] } })
+    expect(conVuelta(soloPreguntas, 1).estaciones).toEqual(conVuelta(can, 1).estaciones)
   })
 
   it('los temas escritos a mano (3 por tipo) siguen dando 3 y 3', () => {

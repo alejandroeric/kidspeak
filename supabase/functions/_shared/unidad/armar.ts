@@ -16,8 +16,8 @@ import { controlarCuento, controlarEjercicios, controlarTeoria, type Teoria } fr
 //      a mano: la tarea manda. El código la controla y, si falla, reintenta una vez con los problemas.
 //   6. Si tampoco sale y el tema es de los 6 escritos a mano, se usa ese contenido como respaldo.
 
-/** Cada uno tiene su tope diario: las tareas (caras) y las ayudas nuevas (casi gratis). */
-export type TipoTope = 'tarea' | 'ayuda'
+/** Cada uno tiene su tope diario: las tareas (caras), las ayudas nuevas (casi gratis) y el material para repasar (extra.ts). */
+export type TipoTope = 'tarea' | 'ayuda' | 'material'
 
 export type Dependencias = {
   ia: ProveedorIA
@@ -42,7 +42,7 @@ export type Dependencias = {
 export const PLAZO_MS = 140_000
 export const MINIMO_LLAMADA_MS = 20_000
 type Reloj = { queda: () => number }
-function relojDe(deps: Dependencias): Reloj {
+export function relojDe(deps: Dependencias): Reloj {
   const ahora = deps.ahora ?? Date.now
   const fin = ahora() + PLAZO_MS
   return { queda: () => fin - ahora() }
@@ -120,7 +120,7 @@ export function extraerJson(texto: string): unknown {
  * Si pasa pero se puede mejorar, también se reintenta, y si no mejora queda lo primero.
  * Devuelve lo controlado, o null si tampoco pasó el reintento.
  */
-async function pedirControlado<T>(
+export async function pedirControlado<T>(
   ia: ProveedorIA,
   pedido: PedidoIA & { correccion?: unknown },
   controlar: (datos: unknown) => { ok: true; valor: T; mejorable?: string[] } | { ok: false; problemas: string[] },
@@ -176,6 +176,18 @@ function pedidoDe(temaMapa: TemaMapa, nivel: Nivel, tarea: DatosDeLaTarea) {
   }
 }
 
+/** El pedido de los pasos que se arman sobre una teoría ya controlada. */
+export function pedidoConTeoria(temaMapa: TemaMapa, nivel: Nivel, tarea: DatosDeLaTarea, tema: Unidad['tema']) {
+  return {
+    ...pedidoDe(temaMapa, nivel, tarea),
+    teoria: {
+      regla: tema.regla,
+      partes: tema.partes.map(({ id, titulo, explicacion }) => ({ id, titulo, explicacion })),
+      vocabulario: tema.vocabulario,
+    },
+  }
+}
+
 const ctxDe = (mapa: TemaMapa[], temaMapa: TemaMapa, nivel: Nivel, tarea: DatosDeLaTarea) => ({
   mapa,
   temaEsperado: temaMapa.id,
@@ -206,14 +218,7 @@ async function armarEjerciciosYCuento(
 ): Promise<Unidad | null> {
   const ctx = ctxDe(mapa, temaMapa, nivel, tarea)
   const { tema } = teoria
-  const contexto = JSON.stringify({
-    ...pedidoDe(temaMapa, nivel, tarea),
-    teoria: {
-      regla: tema.regla,
-      partes: tema.partes.map(({ id, titulo, explicacion }) => ({ id, titulo, explicacion })),
-      vocabulario: tema.vocabulario,
-    },
-  })
+  const contexto = JSON.stringify(pedidoConTeoria(temaMapa, nivel, tarea, tema))
   const [ejercicios, cuento] = await Promise.all([
     pedirControlado(ia, { tipo: 'armar-ejercicios', contexto }, (datos) => controlarEjercicios(datos, tema, ctx), reloj),
     pedirControlado(

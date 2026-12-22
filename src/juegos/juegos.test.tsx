@@ -1,12 +1,12 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { armarMision, armarMisionDeUnidad, BANCO_PREPARADO } from '@/mision/mision'
+import { armarMision, armarMisionDeUnidad, BANCO_PREPARADO, conExtra } from '@/mision/mision'
 import { PREFERENCIAS_INICIALES } from '@/perfil/perfil'
 import { unidadDePrueba } from '../../supabase/functions/_shared/unidad/deprueba'
 import { JUEGOS, oracionesParaAtrapar, parejasDeMemoria, PAREJAS_POR_NIVEL, parecido, puedeJugar, rondasParaEscuchar } from './datosJuegos'
 import { ContextoLogros } from '@/stickers/contextoLogros'
 import { PantallaJuegos } from './PantallaJuegos'
-import { anotarPartida, leerNivel } from './nivelJuegos'
+import { anotarPartida, anotarVistas, leerNivel, leerVistas } from './nivelJuegos'
 
 const PAREJAS_MEMORIA = PAREJAS_POR_NIVEL[1]
 
@@ -21,26 +21,32 @@ afterEach(() => {
 describe('los juegos se arman con cualquier tema', () => {
   it('los 6 temas preparados y una tarea cargada tienen los tres juegos', () => {
     const misiones = [...BANCO_PREPARADO.temas.map((t) => armarMision(t.id as never)), armarMisionDeUnidad(unidadDePrueba())]
-    for (const m of misiones) for (const j of JUEGOS) expect(puedeJugar(m, j.id), `${m.tema.id}: ${j.id}`).toBe(true)
+    for (const m of misiones) for (const j of JUEGOS) expect(puedeJugar([m], j.id), `${m.tema.id}: ${j.id}`).toBe(true)
   })
 
   it('Memoria: parejas del cuento sin palabras chiquitas ni traducciones repetidas', () => {
-    const parejas = parejasDeMemoria(armarMision('can'))
+    const parejas = parejasDeMemoria({ misiones: [armarMision('can')] })
     expect(parejas).toHaveLength(PAREJAS_POR_NIVEL[2])
     expect(parejas.map((p) => p.en)).not.toContain('the')
     expect(new Set(parejas.map((p) => p.es)).size).toBe(parejas.length)
   })
 
-  it('Atrapá: solo oraciones de completar del tema, sin repetir', () => {
+  it('Atrapá: oraciones de los ejercicios y del cuento, con un hueco y sin repetir', () => {
     const m = armarMision('can')
-    const oraciones = oracionesParaAtrapar(m)
-    expect(oraciones.length).toBeGreaterThanOrEqual(2)
-    for (const o of oraciones) expect(o).toMatchObject({ tipo: 'completar', tema: 'can' })
+    const oraciones = oracionesParaAtrapar({ misiones: [m] })
+    expect(oraciones).toHaveLength(6)
+    for (const o of oraciones) {
+      expect(o.oracion.split('___')).toHaveLength(2)
+      expect(
+        o.opciones.some((x) => o.respuestas.includes(x)),
+        o.oracion,
+      ).toBe(true)
+    }
     expect(new Set(oraciones.map((o) => o.oracion)).size).toBe(oraciones.length)
   })
 
   it('Escuchá y tocá: 4 opciones distintas y una es la que suena', () => {
-    for (const r of rondasParaEscuchar(armarMision('plurales'))) {
+    for (const r of rondasParaEscuchar({ misiones: [armarMision('plurales')] })) {
       expect(new Set(r.opciones).size).toBe(4)
       expect(r.opciones).toContain(r.palabra)
     }
@@ -54,10 +60,10 @@ describe('los niveles se ponen más difíciles', () => {
 
   it('Memoria: 4, 6 y 8 parejas, y las palabras del nivel 3 son más largas que las del 1', () => {
     for (const m of misiones) {
-      const n1 = parejasDeMemoria(m, 1)
-      const n3 = parejasDeMemoria(m, 3)
+      const n1 = parejasDeMemoria({ misiones: [m] }, 1)
+      const n3 = parejasDeMemoria({ misiones: [m] }, 3)
       expect(n1, m.tema.id).toHaveLength(PAREJAS_POR_NIVEL[1])
-      expect(parejasDeMemoria(m, 2).length, m.tema.id).toBeGreaterThanOrEqual(n1.length)
+      expect(parejasDeMemoria({ misiones: [m] }, 2).length, m.tema.id).toBeGreaterThanOrEqual(n1.length)
       expect(n3.length, m.tema.id).toBeGreaterThanOrEqual(PAREJAS_POR_NIVEL[2])
       expect(promedio(n3.map((p) => p.en.length)), m.tema.id).toBeGreaterThanOrEqual(promedio(n1.map((p) => p.en.length)))
     }
@@ -65,8 +71,8 @@ describe('los niveles se ponen más difíciles', () => {
 
   it('Atrapá: nivel 1 con oraciones cortas y 3 opciones; nivel 3 con oraciones del cuento, sin pista y con su traducción', () => {
     for (const m of misiones) {
-      const n1 = oracionesParaAtrapar(m, 1)
-      const n3 = oracionesParaAtrapar(m, 3)
+      const n1 = oracionesParaAtrapar({ misiones: [m] }, 1)
+      const n3 = oracionesParaAtrapar({ misiones: [m] }, 3)
       for (const o of n1) expect(o.opciones.length).toBeLessThanOrEqual(3)
       // El nivel 1 empieza por la más corta de la tarea.
       expect(n1[0].oracion.split(' ').length).toBeLessThanOrEqual(Math.min(...n1.map((o) => o.oracion.split(' ').length)))
@@ -83,9 +89,11 @@ describe('los niveles se ponen más difíciles', () => {
   it('Escuchá y tocá: 3, 4 y 6 opciones, y en el nivel 3 se parecen más entre sí', () => {
     for (const m of misiones) {
       const parecidoDe = (nivel: 1 | 3) =>
-        promedio(rondasParaEscuchar(m, nivel).flatMap((r) => r.opciones.filter((o) => o !== r.palabra).map((o) => parecido(r.palabra, o))))
-      for (const r of rondasParaEscuchar(m, 1)) expect(r.opciones).toHaveLength(3)
-      for (const r of rondasParaEscuchar(m, 3)) {
+        promedio(
+          rondasParaEscuchar({ misiones: [m] }, nivel).flatMap((r) => r.opciones.filter((o) => o !== r.palabra).map((o) => parecido(r.palabra, o))),
+        )
+      for (const r of rondasParaEscuchar({ misiones: [m] }, 1)) expect(r.opciones).toHaveLength(3)
+      for (const r of rondasParaEscuchar({ misiones: [m] }, 3)) {
         expect(new Set(r.opciones).size).toBe(6)
         expect(r.opciones).toContain(r.palabra)
       }
@@ -94,18 +102,75 @@ describe('los niveles se ponen más difíciles', () => {
   })
 
   it('sube con un error como mucho, nunca pasa del 3 y cada tema lleva su propio nivel', () => {
-    expect(leerNivel('p1', 'can', 'memoria')).toBe(1)
-    expect(anotarPartida('p1', 'can', 'memoria', 2)).toBe(1)
-    expect(anotarPartida('p1', 'can', 'memoria', 1)).toBe(2)
-    expect(anotarPartida('p1', 'can', 'memoria', 0)).toBe(3)
-    expect(anotarPartida('p1', 'can', 'memoria', 0)).toBe(3)
-    expect(leerNivel('p1', 'plurales', 'memoria')).toBe(1)
+    expect(leerNivel('p1', 'can', 'escucha')).toBe(1)
+    expect(anotarPartida('p1', 'can', 'escucha', 2)).toBe(1)
+    expect(anotarPartida('p1', 'can', 'escucha', 1)).toBe(2)
+    expect(anotarPartida('p1', 'can', 'escucha', 0)).toBe(3)
+    expect(anotarPartida('p1', 'can', 'escucha', 0)).toBe(3)
+    expect(leerNivel('p1', 'plurales', 'escucha')).toBe(1)
     expect(leerNivel('p1', 'can', 'atrapa')).toBe(1)
-    expect(leerNivel('p2', 'can', 'memoria')).toBe(1)
+    expect(leerNivel('p2', 'can', 'escucha')).toBe(1)
+  })
+
+  it('Memoria sube siempre que junta todas: buscar dónde están no es un error', () => {
+    expect(anotarPartida('p1', 'can', 'memoria', 7)).toBe(2)
+    expect(anotarPartida('p1', 'can', 'memoria', 12)).toBe(3)
   })
 })
 
-const tema = () => ({ clave: 'can', titulo: 'Can / Can’t', mision: armarMision('can') })
+describe('material nuevo', () => {
+  it('Atrapá también usa las oraciones nuevas del tema', () => {
+    const can = armarMision('can')
+    const e = can.propios.find((x) => x.tema === 'can' && x.tipo === 'completar')!
+    const nuevo = { ...e, id: 'extra-can-1', oracion: 'My cat ___ climb.' } as typeof e
+    const vistas = oracionesParaAtrapar({ misiones: [can], vistas: [] }, 2).map((o) => o.oracion)
+    const m = conExtra(can, { id: 'x', material: { ejercicios: [nuevo], preguntas: [] } })
+    expect(oracionesParaAtrapar({ misiones: [m], vistas }, 2).map((o) => o.oracion)).toContain('My cat ___ climb.')
+  })
+})
+
+describe('las partidas no se repiten', () => {
+  const can = armarMision('can')
+  const apoyo = (['to-be', 'plurales', 'present-simple', 'have-got'] as const).map((t) => armarMision(t))
+  const partida = {
+    memoria: (vistas: string[], nivel: 1 | 2 | 3) => parejasDeMemoria({ misiones: [can], apoyo, vistas }, nivel).map((p) => p.en),
+    atrapa: (vistas: string[], nivel: 1 | 2 | 3) => oracionesParaAtrapar({ misiones: [can], apoyo, vistas }, nivel).map((o) => o.oracion),
+    escucha: (vistas: string[], nivel: 1 | 2 | 3) => rondasParaEscuchar({ misiones: [can], apoyo, vistas }, nivel).map((x) => x.palabra),
+  }
+  const delTema = {
+    memoria: new Set(can.cuento!.glosario.map((g) => g.en)),
+    atrapa: null,
+    escucha: new Set([...can.tema.vocabulario, ...can.cuento!.glosario.map((g) => g.en)]),
+  }
+
+  it('cada partida trae cosas nuevas: a lo sumo la mitad es de antes, y siempre queda la mitad del tema', () => {
+    for (const j of ['memoria', 'atrapa', 'escucha'] as const)
+      for (const nivel of [1, 2, 3] as const) {
+        let vistas: string[] = []
+        let anterior: string[] = []
+        for (let n = 0; n < 5; n++) {
+          const sale = partida[j](vistas, nivel)
+          const cual = `${j}, nivel ${nivel}, partida ${n + 1}`
+          expect(new Set(sale).size, cual).toBe(sale.length)
+          expect(sale.filter((x) => anterior.includes(x)).length, cual).toBeLessThanOrEqual(Math.ceil(sale.length / 2))
+          expect(sale.filter((x) => vistas.includes(x)).length, cual).toBeLessThanOrEqual(Math.ceil(sale.length / 2))
+          const tema = delTema[j]
+          if (tema) expect(sale.filter((x) => tema.has(x)).length, cual).toBeGreaterThanOrEqual(Math.floor(sale.length / 2))
+          vistas = [...vistas.filter((v) => !sale.includes(v)), ...sale]
+          anterior = sale
+        }
+      }
+  })
+
+  it('recuerda lo que salió, por juego y tema, lo más nuevo al final', () => {
+    anotarVistas('p1', 'can', 'memoria', ['frog', 'fox'])
+    anotarVistas('p1', 'can', 'memoria', ['frog', 'tree'])
+    expect(leerVistas('p1', 'can', 'memoria')).toEqual(['fox', 'frog', 'tree'])
+    expect(leerVistas('p1', 'can', 'atrapa')).toEqual([])
+  })
+})
+
+const tema = () => ({ clave: 'can', titulo: 'Can / Can’t', misiones: [armarMision('can')] })
 
 const logros = { lograr: vi.fn(), practicar: vi.fn() }
 
@@ -138,6 +203,19 @@ describe('jugar', () => {
     )
     fireEvent.click(screen.getByRole('button', { name: /Plurals/ }))
     expect(screen.getByRole('heading', { name: 'Elegí un juego' })).toBeInTheDocument()
+  })
+
+  it('separa los temas de sus tareas de los demás, y "Mezcla de todo" juega con todos', () => {
+    const plurales = { clave: 'plurales', titulo: 'Plurals', misiones: [armarMision('plurales')] }
+    render(<PantallaJuegos perfilId="p1" temas={[{ ...tema(), deTarea: true }, plurales]} preferencias={PREFERENCIAS_INICIALES} onSalir={vi.fn()} />)
+    expect(screen.getByRole('heading', { name: 'De tus tareas' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Más temas' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Mezcla de todo' }))
+    expect(screen.getByText('Mezcla de todo')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /^Memoria/ }))
+    expect(screen.getAllByRole('button', { name: /boca abajo$/ })).toHaveLength(PAREJAS_MEMORIA * 2)
+    // Queda anotado lo que salió, para la próxima.
+    expect(leerVistas('p1', 'mezcla', 'memoria')).toHaveLength(PAREJAS_MEMORIA)
   })
 
   it('Memoria: dos cartas que no son pareja se tapan; juntar todas termina el juego', () => {

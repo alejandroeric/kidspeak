@@ -40,6 +40,7 @@ test('de la tarea al cuaderno: perfil, Misión completa y repaso al día siguien
 
   // 4. Las 6 estaciones. El primer ejercicio sale mal a propósito: va al cuaderno.
   let seEquivoco = false
+  let pasoSinResolver = false
   const revisadas = new Set<string>()
   for (let paso = 0; paso < 80; paso++) {
     ganados.push(...(await pegarStickers(page)))
@@ -81,13 +82,25 @@ test('de la tarea al cuaderno: perfil, Misión completa y repaso al día siguien
           await page.screenshot({ path: info.outputPath('pista.png'), fullPage: true })
         }
       }
+      // En "Probá sola" no hay ayudas: una la pasa sin resolver, y antes de seguir ve cómo iba.
+      if (!pasoSinResolver && !(await visible(page, '¿No entendí?')) && (await equivocarse(page))) {
+        pasoSinResolver = true
+        await page.getByRole('button', { name: 'Pasar al siguiente' }).click()
+        await expect(page.getByText('Mirá, va así:')).toBeVisible()
+        await revisarAccesibilidad(page, 'respuesta al pasar')
+        await page.screenshot({ path: info.outputPath('respuesta.png') })
+        await page.getByRole('button', { name: 'Siguiente', exact: true }).click()
+        continue
+      }
       await resolver(page)
+      // Al pasar de ejercicio la pantalla se queda en la consigna: no vuelve al camino.
+      if (await page.getByText(/^Ejercicio [2-9] de/).isVisible()) await expect(page.locator('#consigna')).toBeInViewport()
       continue
     }
     const siguiente = page.getByRole('button', { name: /^(Siguiente ejemplo|Seguir)$/ }).first()
     await siguiente.click()
   }
-  expect(seEquivoco).toBe(true)
+  expect(seEquivoco && pasoSinResolver).toBe(true)
 
   // 5. De vuelta en el inicio: el sticker de la Misión, el tema quedó hecho y el cuaderno espera a mañana.
   await expect(page.getByRole('heading', { name: '¡Hola, Pupi!' })).toBeVisible()
@@ -95,8 +108,14 @@ test('de la tarea al cuaderno: perfil, Misión completa y repaso al día siguien
   expect(ganados).toEqual(expect.arrayContaining(['sticker2_tarea', 'sticker_dia1', 'sticker_cuento', 'mision_lograda4']))
   await expect(page.getByText('Hoy no toca nada. Lo que practicaste vuelve en unos días.')).toBeVisible()
 
-  // 5b. Ya puede jugar con las palabras del tema: Memoria, Atrapá la palabra y Escuchá y tocá.
+  // 5b. Los juegos: el tema de su tarea, los fijos y la mezcla. Juega con el de la tarea.
   await page.getByRole('button', { name: 'Jugar', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Mezcla de todo' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'De tus tareas' })).toBeVisible()
+  await revisarAccesibilidad(page, 'elegí un tema')
+  await page.screenshot({ path: info.outputPath('temas-juegos.png'), fullPage: true })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  await page.getByRole('button', { name: /^Can/ }).click()
   await expect(page.getByRole('heading', { name: 'Elegí un juego' })).toBeVisible()
   await revisarAccesibilidad(page, 'elegí un juego')
   await page.getByRole('button', { name: /^Memoria/ }).click()

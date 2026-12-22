@@ -23,7 +23,7 @@ export type PedidoIA =
       correccion?: Correccion
     }
   | {
-      tipo: 'armar-tema' | 'armar-ejercicios' | 'armar-cuento' | 'ayuda-nueva'
+      tipo: 'armar-tema' | 'armar-ejercicios' | 'armar-cuento' | 'preguntas-cuento' | 'ayuda-nueva'
       /** Datos del pedido, ya calculados por el código (tema del mapa, nivel, vocabulario...), en JSON. */
       contexto: string
       correccion?: Correccion
@@ -193,6 +193,19 @@ export const SISTEMA: Record<PedidoIA['tipo'], string> = {
     '  { tipo: "vf", afirmacion, afirmacionEs, verdadera, oracion }. oracion es el número (desde 0) de la oración del cuento que',
     '  tiene la respuesta, y la respuesta correcta usa palabras de esa oración. Una sola opción correcta; las otras, claramente falsas.',
   ].join('\n'),
+  'preguntas-cuento': [
+    ...COMUN,
+    '',
+    'En este paso escribís PREGUNTAS NUEVAS de comprensión para un cuento que la alumna ya leyó (cuento, con sus oraciones numeradas).',
+    'Respondé solo con un objeto JSON, sin texto alrededor: { "preguntas": [...] }.',
+    'preguntas: 15 en total, sin repetir ni reformular las que ya existen (preguntasQueYaExisten) ni repetirse entre sí:',
+    '  - 9 { tipo: "opciones", pregunta, preguntaEs, opciones (3 distintas y cortas), correcta (0 a 2), oracion }',
+    '  - 6 { tipo: "vf", afirmacion, afirmacionEs, verdadera, oracion }: 3 verdaderas y 3 falsas.',
+    '  Las preguntas van en inglés, cortas y del nivel del pedido; preguntaEs y afirmacionEs son su traducción.',
+    '  oracion es el número de la oración del cuento que tiene la respuesta, y la opción correcta usa palabras de esa oración.',
+    '  Preguntá solo por lo que el cuento dice: nada que haya que suponer. Una sola opción correcta; las otras, claramente falsas',
+    '  según el cuento. Variá el lugar de la correcta y repartí las preguntas entre todas las oraciones.',
+  ].join('\n'),
   'ayuda-nueva': [
     'Sos Katy, una gata que ayuda a una alumna de primaria argentina con un ejercicio de inglés.',
     'Ya le diste algunas ayudas y no alcanzaron. Dale UNA ayuda nueva, distinta de las anteriores, en castellano rioplatense (vos),',
@@ -216,6 +229,7 @@ const MAX_TOKENS: Record<PedidoIA['tipo'], number> = {
   'armar-tema': 14000,
   'armar-ejercicios': 16000,
   'armar-cuento': 10000,
+  'preguntas-cuento': 8000,
   'ayuda-nueva': 2000,
   gemelos: 6000,
 }
@@ -227,6 +241,7 @@ export const ESPERA_MS: Record<PedidoIA['tipo'], number> = {
   'armar-tema': 110_000,
   'armar-ejercicios': 120_000,
   'armar-cuento': 120_000,
+  'preguntas-cuento': 110_000,
   'ayuda-nueva': 15_000,
   gemelos: 30_000,
 }
@@ -236,6 +251,7 @@ const ESFUERZO: Record<PedidoIA['tipo'], 'low' | 'medium'> = {
   'armar-tema': 'medium',
   'armar-ejercicios': 'medium',
   'armar-cuento': 'medium',
+  'preguntas-cuento': 'medium',
   'ayuda-nueva': 'low',
   gemelos: 'low',
 }
@@ -253,6 +269,7 @@ export class ProveedorAnthropic implements ProveedorIA {
       'armar-tema': inteligente,
       'armar-ejercicios': inteligente,
       'armar-cuento': inteligente,
+      'preguntas-cuento': inteligente,
       'ayuda-nueva': rapido,
       gemelos: rapido,
     }
@@ -369,6 +386,7 @@ const RESPUESTAS_FIJAS: Record<PedidoIA['tipo'], string> = {
   'armar-tema': '{}',
   'armar-ejercicios': '{}',
   'armar-cuento': '{}',
+  'preguntas-cuento': '{}',
   'ayuda-nueva': JSON.stringify({ texto: 'Fijate quién hace la acción y pensá cómo cambia el verbo.' }),
   gemelos: JSON.stringify({
     ejercicios: [

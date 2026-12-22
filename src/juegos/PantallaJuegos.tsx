@@ -1,4 +1,4 @@
-import { ArrowLeft, Ear, Home, Layers, Target } from 'lucide-react'
+import { ArrowLeft, Ear, Home, Layers, Shuffle, Target } from 'lucide-react'
 import { useEffect, useEffectEvent, useState } from 'react'
 import { Katy } from '@/components/katy/Katy'
 import { Button } from '@/components/ui/button'
@@ -10,15 +10,18 @@ import { clipsDeFestejo } from '@/voz/catalogo'
 import { Atrapa } from './Atrapa'
 import { JUEGOS, oracionesParaAtrapar, parejasDeMemoria, puedeJugar, rondasParaEscuchar, type IdJuego } from './datosJuegos'
 import { Escucha } from './Escucha'
-import type { OracionAtrapa, Pareja, Ronda } from './datosJuegos'
+import type { Fuente, OracionAtrapa, Pareja, Ronda } from './datosJuegos'
 import { Memoria } from './Memoria'
-import { anotarPartida, leerNivel, NIVEL_MAXIMO, type Nivel } from './nivelJuegos'
+import { anotarPartida, anotarVistas, leerNivel, leerVistas, NIVEL_MAXIMO, type Nivel } from './nivelJuegos'
 
-// "Jugar en inglés": elige un tema que ya practicó, después el juego. Los juegos son libres: no hay
+// "Jugar en inglés": elige un tema (los de sus tareas, los fijos o "Mezcla de todo"), después el juego. Los juegos son libres: no hay
 // "perdiste" ni van al cuaderno; jugar cuenta como día practicado. Cada juego tiene 3 niveles por tema:
 // si termina la partida bien, la próxima es más difícil.
 
-export type TemaParaJugar = { clave: string; titulo: string; nombreEs?: string; mision: Mision }
+/** `deTarea`: salió de una tarea cargada. `misiones`: todo lo que hay de ese tema (puede tener más de una tarea). */
+export type TemaParaJugar = { clave: string; titulo: string; nombreEs?: string; misiones: readonly Mision[]; deTarea?: boolean }
+
+const MEZCLA = 'mezcla'
 
 type Props = {
   perfilId: string
@@ -31,15 +34,42 @@ const ICONO: Record<IdJuego, typeof Layers> = { memoria: Layers, atrapa: Target,
 
 type Fin = { juego: IdJuego; texto: string; subio?: Nivel }
 
-/** Las palabras de una partida: se sortean una sola vez al empezarla, y "Jugar otra vez" trae otras. */
+/** Las palabras de una partida: se eligen una sola vez al empezarla, y "Jugar otra vez" trae otras. */
 type Datos = ({ juego: 'memoria'; parejas: Pareja[] } | { juego: 'atrapa'; oraciones: OracionAtrapa[] } | { juego: 'escucha'; rondas: Ronda[] }) & {
   nivel: Nivel
 }
 
-function sortear(mision: Mision, juego: IdJuego, nivel: Nivel): Datos {
-  if (juego === 'memoria') return { juego, nivel, parejas: parejasDeMemoria(mision, nivel) }
-  if (juego === 'atrapa') return { juego, nivel, oraciones: oracionesParaAtrapar(mision, nivel) }
-  return { juego, nivel, rondas: rondasParaEscuchar(mision, nivel) }
+function sortear(fuente: Fuente, juego: IdJuego, nivel: Nivel): Datos {
+  if (juego === 'memoria') return { juego, nivel, parejas: parejasDeMemoria(fuente, nivel) }
+  if (juego === 'atrapa') return { juego, nivel, oraciones: oracionesParaAtrapar(fuente, nivel) }
+  return { juego, nivel, rondas: rondasParaEscuchar(fuente, nivel) }
+}
+
+/** Lo que salió en una partida, para no repetirlo en la próxima. */
+const loQueSalio = (d: Datos): string[] =>
+  d.juego === 'memoria' ? d.parejas.map((p) => p.en) : d.juego === 'atrapa' ? d.oraciones.map((o) => o.oracion) : d.rondas.map((r) => r.palabra)
+
+function ListaTemas({ titulo, temas, onElegir }: { titulo: string; temas: readonly TemaParaJugar[]; onElegir: (t: TemaParaJugar) => void }) {
+  if (temas.length === 0) return null
+  return (
+    <>
+      <h3 className="mt-5 mb-2 text-xl">{titulo}</h3>
+      <ul className="grid gap-3 sm:grid-cols-2">
+        {temas.map((t) => (
+          <li key={t.clave}>
+            <Button
+              variant="outline"
+              className="h-auto min-h-14 w-full flex-wrap justify-start gap-x-2 gap-y-0 py-3 text-left whitespace-normal"
+              onClick={() => onElegir(t)}
+            >
+              <span lang="en">{t.titulo}</span>
+              {t.nombreEs && <span className="font-normal text-tinta-suave">({t.nombreEs})</span>}
+            </Button>
+          </li>
+        ))}
+      </ul>
+    </>
+  )
 }
 
 export function PantallaJuegos({ perfilId, temas, preferencias, onSalir }: Props) {
@@ -71,7 +101,10 @@ export function PantallaJuegos({ perfilId, temas, preferencias, onSalir }: Props
 
   function jugar(j: IdJuego) {
     if (!tema) return
-    setDatos(sortear(tema.mision, j, leerNivel(perfilId, tema.clave, j)))
+    const apoyo = tema.clave === MEZCLA ? [] : temas.filter((t) => t.clave !== tema.clave).flatMap((t) => t.misiones)
+    const nuevos = sortear({ misiones: tema.misiones, apoyo, vistas: leerVistas(perfilId, tema.clave, j) }, j, leerNivel(perfilId, tema.clave, j))
+    anotarVistas(perfilId, tema.clave, j, loQueSalio(nuevos))
+    setDatos(nuevos)
     setJuego(j)
     setFin(null)
     setPartida(partida + 1)
@@ -109,7 +142,7 @@ export function PantallaJuegos({ perfilId, temas, preferencias, onSalir }: Props
             <h1 className="text-3xl md:text-4xl">{titulo}</h1>
             {tema && (
               <p className="text-lg">
-                Tema: <span lang="en">{tema.titulo}</span>
+                Tema: <span lang={tema.clave === MEZCLA ? undefined : 'en'}>{tema.titulo}</span>
                 {tema.nombreEs && <span className="text-tinta-suave"> ({tema.nombreEs})</span>}
               </p>
             )}
@@ -122,20 +155,15 @@ export function PantallaJuegos({ perfilId, temas, preferencias, onSalir }: Props
               <h2 id="elegi-tema" className="mb-4 text-2xl">
                 ¿Con qué tema jugamos?
               </h2>
-              <ul className="flex flex-col gap-3">
-                {temas.map((t) => (
-                  <li key={t.clave}>
-                    <Button
-                      variant="outline"
-                      className="h-auto min-h-14 w-full justify-start py-3 text-left whitespace-normal"
-                      onClick={() => setTema(t)}
-                    >
-                      <span lang="en">{t.titulo}</span>
-                      {t.nombreEs && <span className="font-normal text-tinta-suave">({t.nombreEs})</span>}
-                    </Button>
-                  </li>
-                ))}
-              </ul>
+              <Button
+                className="h-auto min-h-14 w-full py-3 whitespace-normal"
+                onClick={() => setTema({ clave: MEZCLA, titulo: 'Mezcla de todo', misiones: temas.flatMap((t) => t.misiones) })}
+              >
+                <Shuffle aria-hidden="true" />
+                Mezcla de todo
+              </Button>
+              <ListaTemas titulo="De tus tareas" temas={temas.filter((t) => t.deTarea)} onElegir={setTema} />
+              <ListaTemas titulo="Más temas" temas={temas.filter((t) => !t.deTarea)} onElegir={setTema} />
             </section>
           ) : !juego ? (
             <section aria-labelledby="elegi-juego">
@@ -143,7 +171,7 @@ export function PantallaJuegos({ perfilId, temas, preferencias, onSalir }: Props
                 Elegí un juego
               </h2>
               <ul className="grid gap-3 sm:grid-cols-3">
-                {JUEGOS.filter((j) => puedeJugar(tema.mision, j.id)).map((j) => {
+                {JUEGOS.filter((j) => puedeJugar(tema.misiones, j.id)).map((j) => {
                   const Icono = ICONO[j.id]
                   return (
                     <li key={j.id}>

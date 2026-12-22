@@ -54,7 +54,6 @@ describe('Inicio: el botón "i"', () => {
         estadoNube="guardado"
         onModoAdulto={vi.fn()}
         onComoFunciona={onComoFunciona}
-        hayJuegos={false}
         onJugar={vi.fn()}
         stickersGanados={0}
         onAlbum={vi.fn()}

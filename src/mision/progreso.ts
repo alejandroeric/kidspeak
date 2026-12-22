@@ -22,3 +22,18 @@ export function marcarTemaHecho(perfilId: string, tema: string): string[] {
 export function desmarcarTemaHecho(perfilId: string, tema: string): void {
   localStorage.setItem(clave(perfilId), JSON.stringify(leerTemasHechos(perfilId).filter((t) => t !== tema)))
 }
+
+/** Cuántas veces se repasó un tema ya terminado, en esta compu: cada una trae los ejercicios en otro orden. */
+export function anotarVuelta(perfilId: string, tema: string): number {
+  const lugar = `ea-vueltas-${perfilId}`
+  let vueltas: Record<string, number> = {}
+  try {
+    const datos: unknown = JSON.parse(localStorage.getItem(lugar) ?? '{}')
+    if (datos && typeof datos === 'object' && !Array.isArray(datos)) vueltas = datos as Record<string, number>
+  } catch {
+    // Dato roto: se empieza de cero.
+  }
+  const n = (Number(vueltas[tema]) || 0) + 1
+  localStorage.setItem(lugar, JSON.stringify({ ...vueltas, [tema]: n }))
+  return n
+}

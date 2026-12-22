@@ -10,7 +10,8 @@ import { Explora, Mira, VolveATuTarea } from './Estaciones'
 import { ContextoBanco } from './contextoBanco'
 import { EstacionCuento } from './Cuento'
 import { useLogros } from '@/stickers/contextoLogros'
-import { agregarRepasoSiHaceFalta, esTemaPreparado, temaPorId, type Mision, type ResultadoEjercicio } from './mision'
+import { agregarRepasoSiHaceFalta, claveDeVuelta, conVuelta, esTemaPreparado, temaPorId, type Mision, type ResultadoEjercicio } from './mision'
+import { anotarVuelta } from './progreso'
 import { TarjetaEjercicio } from './TarjetaEjercicio'
 import { useVoz } from './useVoz'
 import { clipsTurnados, CONSIGNA_KATY } from '@/voz/catalogo'
@@ -41,6 +42,10 @@ export function PantallaMision({ perfilId, preferencias, inicial, onIntento, onT
   const [resultados, setResultados] = useState<ResultadoEjercicio[]>([])
   const { decir, reproducir, parar } = useVoz(preferencias)
   const hoja = useRef<HTMLDivElement>(null)
+  const tarjeta = useRef<HTMLDivElement>(null)
+  const anterior = useRef({ viendo, ejercicio })
+  /** En un tema terminado: las estaciones con ejercicios (o el cuento) que ya abrió con lo de esta vuelta. */
+  const abiertas = useRef(new Set<string>())
 
   const estacion = mision.estaciones[viendo]
   /** Una frase de Katy (cada vez otra versión, si tiene varias), en el idioma elegido en el perfil. Por defecto la dice sola. */
@@ -53,10 +58,15 @@ export function PantallaMision({ perfilId, preferencias, inicial, onIntento, onT
   })
   useEffect(() => presentar(), [viendo, ejercicio])
 
-  // Al cambiar de estación o de ejercicio, el foco va a la hoja nueva (teclado y lector de pantalla).
+  // Al cambiar de estación o de ejercicio, el foco va a la hoja nueva (teclado y lector de pantalla) y la
+  // pantalla se queda en el trabajo: en la hoja si cambió de estación, en la consigna si cambió de ejercicio.
   useEffect(() => {
+    const antes = anterior.current
+    anterior.current = { viendo, ejercicio }
     hoja.current?.focus({ preventScroll: true })
-    window.scrollTo?.({ top: 0 })
+    if (antes.viendo !== viendo) hoja.current?.scrollIntoView?.({ block: 'start' })
+    else if (antes.ejercicio !== ejercicio) tarjeta.current?.scrollIntoView?.({ block: 'start' })
+    else window.scrollTo?.({ top: 0 })
   }, [viendo, ejercicio])
 
   function avanzar(conMision = mision) {
@@ -100,6 +110,15 @@ export function PantallaMision({ perfilId, preferencias, inicial, onIntento, onT
   }
 
   function irA(i: number) {
+    // Al repasar un tema terminado, volver a una estación trae otra vuelta: otros ejercicios (u otro orden) y otras preguntas.
+    const { id, tipo, ejercicios } = mision.estaciones[i]
+    if (libre && (ejercicios.length || tipo === 'cuento')) {
+      if (abiertas.current.has(id)) {
+        setMision(conVuelta(mision, anotarVuelta(perfilId, claveDeVuelta(mision))))
+        abiertas.current.clear()
+      }
+      abiertas.current.add(id)
+    }
     setViendo(i)
     setEjercicio(0)
     setResultados([])
@@ -159,7 +178,7 @@ export function PantallaMision({ perfilId, preferencias, inicial, onIntento, onT
       )}
 
       {/* La hoja de la estación: su ilustración arriba y el trabajo abajo, sobre papel claro. */}
-      <div ref={hoja} tabIndex={-1} className="mt-2 overflow-hidden rounded-[1.75rem] marco-dorado outline-none">
+      <div ref={hoja} tabIndex={-1} className="mt-2 scroll-mt-2 overflow-hidden rounded-[1.75rem] marco-dorado outline-none">
         <img
           src={`${import.meta.env.BASE_URL}img/estaciones/${estacion.tipo}.webp`}
           alt=""
@@ -179,22 +198,25 @@ export function PantallaMision({ perfilId, preferencias, inicial, onIntento, onT
                 </p>
               )}
               <ContextoBanco.Provider value={mision.banco}>
-                <TarjetaEjercicio
-                  key={`${estacion.id}-${ejercicio}`}
-                  ejercicio={estacion.ejercicios[ejercicio]}
-                  conAyuda={estacion.tipo !== 'proba'}
-                  numero={ejercicio + 1}
-                  total={estacion.ejercicios.length}
-                  decir={decir}
-                  reproducir={reproducir}
-                  idiomaKaty={preferencias.idiomaKaty}
-                  onTerminado={alTerminarEjercicio}
-                />
+                <div ref={tarjeta} className="scroll-mt-4">
+                  <TarjetaEjercicio
+                    key={`${estacion.id}-${ejercicio}-${estacion.ejercicios[ejercicio].id}`}
+                    ejercicio={estacion.ejercicios[ejercicio]}
+                    conAyuda={estacion.tipo !== 'proba'}
+                    numero={ejercicio + 1}
+                    total={estacion.ejercicios.length}
+                    decir={decir}
+                    reproducir={reproducir}
+                    idiomaKaty={preferencias.idiomaKaty}
+                    onTerminado={alTerminarEjercicio}
+                  />
+                </div>
               </ContextoBanco.Provider>
             </>
           )}
           {estacion.tipo === 'cuento' && mision.cuento && (
             <EstacionCuento
+              key={JSON.stringify(mision.cuento.preguntas[0])}
               cuento={mision.cuento}
               acento={preferencias.voz}
               idiomaKaty={preferencias.idiomaKaty}

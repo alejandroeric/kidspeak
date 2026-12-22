@@ -15,13 +15,23 @@ import {
   type ItemCuaderno,
 } from '@/cuaderno/cuaderno'
 import { PantallaCuaderno } from '@/cuaderno/PantallaCuaderno'
-import type { EjercicioDeUnidad } from '@/contenido'
+import { TEMAS, type EjercicioDeUnidad } from '@/contenido'
 import { Button } from '@/components/ui/button'
 import { supabase } from '@/lib/supabase'
 import { PantallaMision } from '@/mision/PantallaMision'
-import { armarMision, armarMisionDeUnidad, BANCO_PREPARADO, esTemaPreparado, temaPorId, type Banco, type Mision } from '@/mision/mision'
+import {
+  armarMision,
+  armarMisionDeUnidad,
+  BANCO_PREPARADO,
+  claveDeVuelta,
+  conExtra,
+  conVuelta,
+  esTemaPreparado,
+  type Banco,
+  type Mision,
+} from '@/mision/mision'
 import { PantallaJuegos, type TemaParaJugar } from '@/juegos/PantallaJuegos'
-import { desmarcarTemaHecho, leerTemasHechos, marcarTemaHecho } from '@/mision/progreso'
+import { anotarVuelta, desmarcarTemaHecho, leerTemasHechos, marcarTemaHecho } from '@/mision/progreso'
 import { perfilVacio, type DatosPerfil, type Perfil } from '@/perfil/perfil'
 import { Candado } from '@/pantallas/Candado'
 import { CargarTarea } from '@/pantallas/CargarTarea'
@@ -56,6 +66,7 @@ import { crearRepositorioSincronizado } from '@/storage/repositorioSincronizado'
 import { crearRepositorioCuaderno } from '@/storage/repositorioCuaderno'
 import { crearRepositorioIntentos, type Intento } from '@/storage/repositorioIntentos'
 import { crearRepositorioPerfiles } from '@/storage/repositorioPerfiles'
+import { extraDe, faltaPedir, type ExtraGuardado } from '@/unidades/extra'
 import { crearServicioUnidades, type ServicioUnidades, type UnidadGuardada } from '@/unidades/servicio'
 
 type Acceso = 'verificando' | 'si' | 'no'
@@ -107,6 +118,10 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
   const [mision, setMision] = useState<{ clave: string; mision: Mision } | null>(null)
   /** null mientras no hay conexión (y nada guardado). */
   const [unidades, setUnidades] = useState<UnidadGuardada[] | null>(null)
+  /** Ejercicios y preguntas nuevos para repasar los temas terminados. null hasta saber qué hay. */
+  const [extras, setExtras] = useState<ExtraGuardado[] | null>(null)
+  /** Los temas que ya se pidieron desde que se abrió la app: si uno falla, no se insiste. */
+  const extrasPedidos = useRef(new Set<string>())
   /** "Mi cuaderno de repaso" del perfil: la copia de la compu, al día después de sincronizar. */
   const [cuaderno, setCuaderno] = useState<ItemCuaderno[]>([])
   /** Qué ayudas de Katy le sirvieron al perfil, para usarlas primero. */
@@ -205,20 +220,61 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
     },
     [unidadesSrv],
   )
-  const cargarUnidades = async (id: string) => setUnidades(await leerUnidades(id))
+  // Lo mismo con el material extra. Sin conexión y sin copia queda null: no se sabe qué hay, así que no se pide nada.
+  const leerExtras = useCallback(
+    async (id: string): Promise<ExtraGuardado[] | null> => {
+      const clave = `ea-extras-${id}`
+      const lista = await unidadesSrv.listarExtras(id)
+      if (lista) {
+        localStorage.setItem(clave, JSON.stringify(lista))
+        return lista
+      }
+      try {
+        const guardada: unknown = JSON.parse(localStorage.getItem(clave) ?? 'null')
+        return Array.isArray(guardada) ? (guardada as ExtraGuardado[]) : null
+      } catch {
+        return null
+      }
+    },
+    [unidadesSrv],
+  )
+  const cargarUnidades = async (id: string) => {
+    const [lista, nuevos] = await Promise.all([leerUnidades(id), leerExtras(id)])
+    setUnidades(lista)
+    setExtras(nuevos)
+  }
   useEffect(() => {
     if (!perfilId) return
     let vigente = true
     void leerUnidades(perfilId).then((lista) => vigente && setUnidades(lista))
+    void leerExtras(perfilId).then((lista) => vigente && setExtras(lista))
     return () => {
       vigente = false
     }
-  }, [perfilId, leerUnidades])
+  }, [perfilId, leerUnidades, leerExtras])
 
   function abrirMision(m: Mision | null, clave: string) {
     if (!m) return
-    setMision({ clave, mision: m })
+    // Repasar un tema terminado trae otra vuelta de ejercicios y de preguntas.
+    const repasa = perfilId && leerTemasHechos(perfilId).includes(m.tema.id)
+    setMision({ clave, mision: repasa ? conVuelta(m, anotarVuelta(perfilId, claveDeVuelta(m))) : m })
     setVista('alumna')
+  }
+
+  /** Abre un tema del inicio. Si ya lo terminó y todavía no tiene material nuevo, se pide por detrás para la próxima vez. */
+  function elegirTema(m: Mision | null, clave: string, unidad?: UnidadGuardada) {
+    if (!m || !perfilId) return
+    const extra = extraDe(extras ?? [], m.tema.id, unidad)
+    abrirMision(conExtra(m, extra), clave)
+    if (!extras || !leerTemasHechos(perfilId).includes(m.tema.id) || !faltaPedir(extra, Boolean(m.cuento))) return
+    const pedido = unidad?.unidad ? unidad.id : m.tema.id
+    if (extrasPedidos.current.has(pedido)) return
+    extrasPedidos.current.add(pedido)
+    void unidadesSrv.pedirExtra(perfilId, m, unidad).then(async (r) => {
+      anotarSaldo(r)
+      setSinSaldo(leerSinSaldo())
+      if (r.estado === 'listo') setExtras(await leerExtras(perfilId))
+    })
   }
   // Lectura chica de localStorage: se hace en cada render y siempre está al día.
   const temasHechos = perfilId ? leerTemasHechos(perfilId) : []
@@ -227,7 +283,7 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
   function bancoCompleto(): Banco {
     const generadas = (unidades ?? []).flatMap((u) => (u.unidad ? [u.unidad] : []))
     return {
-      ejercicios: [...BANCO_PREPARADO.ejercicios, ...generadas.flatMap((u) => u.ejercicios)],
+      ejercicios: [...BANCO_PREPARADO.ejercicios, ...generadas.flatMap((u) => u.ejercicios), ...(extras ?? []).flatMap((x) => x.material.ejercicios)],
       estrategias: [...BANCO_PREPARADO.estrategias, ...generadas.flatMap((u) => u.estrategias)],
       // Primero los de sus tareas: si el tema también está preparado, manda la explicación de la tarea.
       temas: [...generadas.map((u) => u.tema), ...BANCO_PREPARADO.temas],
@@ -347,6 +403,8 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
                   setSinSaldo(leerSinSaldo())
                   if (r.estado === 'lista') {
                     desmarcarTemaHecho(perfil.id, r.tema)
+                    // El servidor borró su material extra: cuando lo termine de nuevo, se puede volver a pedir.
+                    extrasPedidos.current.delete(id)
                     await cargarUnidades(perfil.id)
                   }
                   return r
@@ -441,19 +499,27 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
     const misTemas = (unidades ?? [])
       .filter((u, i, lista) => lista.findIndex((x) => x.tema === u.tema) === i && misionDe(u))
       .map((u) => ({ id: u.id, tema: u.tema, titulo: tituloDeUnidad(u), nombreEs: nombreEsDeUnidad(u) }))
-    // Se juega con lo que ya practicó: sus tareas cargadas y los temas preparados que terminó.
-    const preparadosHechos = temasHechos.filter(esTemaPreparado).filter((t) => !misTemas.some((m) => m.tema === t))
     if (vista === 'juegos') {
+      // Se juega con todos los temas: los de sus tareas (con todo lo cargado de cada uno) y los fijos.
       const temas: TemaParaJugar[] = [
-        ...misTemas.flatMap((m) => {
-          const u = unidades?.find((x) => x.id === m.id)
-          const mision = u ? misionDe(u) : null
-          return mision ? [{ clave: m.id, titulo: m.titulo, nombreEs: m.nombreEs, mision }] : []
-        }),
-        ...preparadosHechos.map((t) => {
-          const tema = temaPorId(t)
-          return { clave: t, titulo: tema.titulo, nombreEs: tema.nombreEs, mision: armarMision(t) }
-        }),
+        ...misTemas.map((m) => ({
+          clave: m.id,
+          titulo: m.titulo,
+          nombreEs: m.nombreEs,
+          deTarea: true,
+          misiones: [
+            ...(unidades ?? []).flatMap((u) =>
+              u.tema === m.tema && u.unidad ? [conExtra(armarMisionDeUnidad(u.unidad), extraDe(extras ?? [], u.tema, u))] : [],
+            ),
+            ...(esTemaPreparado(m.tema) ? [conExtra(armarMision(m.tema), extraDe(extras ?? [], m.tema))] : []),
+          ],
+        })),
+        ...TEMAS.filter((t) => !misTemas.some((m) => m.tema === t.id)).map((t) => ({
+          clave: t.id,
+          titulo: t.titulo,
+          nombreEs: t.nombreEs,
+          misiones: [conExtra(armarMision(t.id), extraDe(extras ?? [], t.id))],
+        })),
       ]
       return <PantallaJuegos perfilId={perfil.id} temas={temas} preferencias={perfil.preferencias} onSalir={() => setVista('alumna')} />
     }
@@ -464,17 +530,16 @@ export function AppConSesion({ usuarioId, servicioUnidades }: { usuarioId: strin
         onModoAdulto={() => setVista('candado')}
         onComoFunciona={() => setVista('como-funciona')}
         temasHechos={temasHechos}
-        onElegirTema={(t) => abrirMision(armarMision(t), t)}
+        onElegirTema={(t) => elegirTema(armarMision(t), t)}
         misTemas={misTemas}
         onElegirMiTema={(id) => {
           const u = unidades?.find((x) => x.id === id)
-          if (u) abrirMision(misionDe(u), u.id)
+          if (u) elegirTema(misionDe(u), u.id, u)
         }}
         onCargarTarea={() => setVista('cargar')}
         paraRepasarHoy={cuaderno.some((i) => !i.aprendido) ? tocanHoy(cuaderno).length : null}
         onRepasar={abrirCuaderno}
         onPronunciar={() => setVista('pronunciar')}
-        hayJuegos={misTemas.length + preparadosHechos.length > 0}
         onJugar={() => setVista('juegos')}
         stickersGanados={stickers.length}
         onAlbum={() => setVista('album')}

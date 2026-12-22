@@ -64,6 +64,8 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
   const [vichuHabla, avisarVichu] = useVichu()
   const [errores, setErrores] = useState(0)
   const [resuelto, setResuelto] = useState(false)
+  /** Pasó sin resolverlo: ve cómo iba la oración antes de seguir. */
+  const [mostrada, setMostrada] = useState(false)
   const [pistaVisible, setPistaVisible] = useState(false)
   const [ejemploVisible, setEjemploVisible] = useState(false)
   const [pistasUsadas, setPistasUsadas] = useState(0)
@@ -85,8 +87,8 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
   // Teclado: al acertar, las opciones desaparecen y el foco va a "Siguiente". Al errar, el botón que
   // probó se desactiva: el foco pasa a lo que todavía se puede probar, en vez de perderse.
   useEffect(() => {
-    if (resuelto) botonSiguiente.current?.focus()
-  }, [resuelto])
+    if (resuelto || mostrada) botonSiguiente.current?.focus()
+  }, [resuelto, mostrada])
   useEffect(() => {
     const activo = document.activeElement as HTMLButtonElement | null
     if (resuelto || intentos === 0 || (activo && activo !== document.body && !activo.disabled)) return
@@ -222,6 +224,13 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
     } else reproducir(clipsTurnados('que-parte', idiomaKaty))
   }
 
+  /** "Pasar al siguiente": primero ve la respuesta, así no se va sin saber cómo era. */
+  function mostrarRespuesta() {
+    setMostrada(true)
+    setEmocion('contenta')
+    reproducir([clipIngles(oracionCompleta(ejercicio))], { auto: true })
+  }
+
   // El sticker de preguntar se festeja al terminar el ejercicio, no en medio de la ayuda.
   const terminar = (resueltoFinal: boolean) => {
     logros.practicar()
@@ -230,7 +239,8 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
   }
 
   let aviso = ''
-  if (resuelto) aviso = errores === 0 ? '¡Bien! Te salió a la primera.' : '¡Bien! Lo lograste.'
+  if (mostrada) aviso = 'Mirá, va así:'
+  else if (resuelto) aviso = errores === 0 ? '¡Bien! Te salió a la primera.' : '¡Bien! Lo lograste.'
   else if (errores > 0) aviso = conAyuda ? 'Casi. Probá otra vez.' : 'Casi. Probá otra vez o pasá al siguiente.'
 
   return (
@@ -254,7 +264,11 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
         </div>
       </div>
 
-      <div ref={caja} className={cn('rounded-2xl border-[3px] bg-superficie p-4 md:p-6', resuelto ? 'border-turquesa' : 'border-linea')}>
+      <div
+        ref={caja}
+        hidden={mostrada}
+        className={cn('rounded-2xl border-[3px] bg-superficie p-4 md:p-6', resuelto ? 'border-turquesa' : 'border-linea')}
+      >
         {ejercicio.tipo === 'completar' && (
           <Completar
             ejercicio={{ ...ejercicio, opciones: opcionesDeCompletar(ejercicio, banco.ejercicios) }}
@@ -411,19 +425,20 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
         </motion.div>
       )}
 
-      {resuelto && (
+      {(resuelto || mostrada) && (
         <div className="flex flex-col gap-3 rounded-2xl bg-turquesa-claro p-4">
           <p lang="en" className="font-titulo text-xl">
             {oracionCompleta(ejercicio)}
           </p>
           <p className="text-tinta-suave">{ejercicio.traduccion}</p>
+          {mostrada && <p>Queda en tu cuaderno de repaso: mañana la practicás otra vez.</p>}
         </div>
       )}
 
       <div className="flex flex-wrap gap-3">
-        {resuelto ? (
+        {resuelto || mostrada ? (
           <>
-            <Button ref={botonSiguiente} onClick={() => terminar(true)}>
+            <Button ref={botonSiguiente} onClick={() => terminar(resuelto)}>
               Siguiente
             </Button>
             <span className="flex items-center gap-2">
@@ -443,7 +458,7 @@ export function TarjetaEjercicio({ ejercicio, conAyuda, numero, total, decir, re
               </Button>
             )}
             {!conAyuda && errores > 0 && (
-              <Button variant="outline" onClick={() => terminar(false)}>
+              <Button variant="outline" onClick={mostrarRespuesta}>
                 Pasar al siguiente
               </Button>
             )}

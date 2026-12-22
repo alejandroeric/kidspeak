@@ -7,6 +7,8 @@ import {
   type EjercicioDeUnidad,
   type EstrategiaDeUnidad,
   type IdTema,
+  type MaterialExtra,
+  type PreguntaCuento,
   type Tema,
   type TemaDeUnidad,
   type Unidad,
@@ -32,21 +34,43 @@ export type Banco = { ejercicios: readonly EjercicioDeUnidad[]; estrategias: rea
 export const BANCO_PREPARADO: Banco = { ejercicios: EJERCICIOS, estrategias: ESTRATEGIAS, temas: TEMAS }
 
 /** Un tema preparado (los 6 escritos a mano) o uno de una unidad que armó el servidor. Sin cuento, no hay estación de cuento. */
-export type Mision = { tema: TemaDeUnidad; estaciones: Estacion[]; banco: Banco; cuento?: CuentoDeUnidad }
+export type Mision = {
+  tema: TemaDeUnidad
+  estaciones: Estacion[]
+  banco: Banco
+  cuento?: CuentoDeUnidad
+  /** Los ejercicios de donde salen las estaciones, para repartirlos distinto al repasar. */
+  propios: readonly EjercicioDeUnidad[]
+  /** Lo nuevo para repasar (material extra), si ya se armó. `tandas`: las preguntas del cuento, primero las de siempre. */
+  extra?: { id: string; ejercicios: readonly EjercicioDeUnidad[]; tandas: readonly PreguntaCuento[][] }
+}
 
 const TIPOS_EJERCICIO = ['completar', 'ordenar', 'encontrar-error'] as const
 
 /** Ejercicios de cada tipo por estación: con una unidad de 18 (seis por tipo), 9 en "Practicá con ayuda" y 9 en "Probá sola". */
 export const POR_TIPO = 3
 
+/** La lista empezando desde otro lugar: con 1, el primero pasa al final. */
+const correr = <T>(lista: readonly T[], n: number): T[] => {
+  const desde = lista.length ? n % lista.length : 0
+  return [...lista.slice(desde), ...lista.slice(0, desde)]
+}
+
 /**
  * Ejercicios de un tema para una vuelta (0: con ayuda, 1: sola, 2: repaso): de cada tipo, la mitad de los que hay
  * (hasta POR_TIPO), intercalados (completar, ordenar, error, completar...). Si una vuelta se queda sin, repite uno.
  * Los de una unidad con dificultad vienen de más fácil a más difícil: "Probá sola" usa los últimos.
+ * `repeticion`: al repasar un tema terminado, corre el orden (dentro de cada dificultad) para que no toquen los mismos.
  */
-function vueltaDeEjercicios(ejercicios: readonly EjercicioDeUnidad[], tema: string, vuelta: number): EjercicioDeUnidad[] {
-  const porTipo = TIPOS_EJERCICIO.map((tipo) => {
-    const delTipo = ejercicios.filter((e) => e.tema === tema && e.tipo === tipo)
+function vueltaDeEjercicios(ejercicios: readonly EjercicioDeUnidad[], tema: string, vuelta: number, repeticion = 0): EjercicioDeUnidad[] {
+  const porTipo = correr(TIPOS_EJERCICIO, repeticion).map((tipo) => {
+    const todos = ejercicios.filter((e) => e.tema === tema && e.tipo === tipo)
+    const delTipo = [undefined, 1, 2, 3].flatMap((d) =>
+      correr(
+        todos.filter((e) => e.dificultad === d),
+        repeticion,
+      ),
+    )
     if (!delTipo.length) return []
     const k = Math.max(1, Math.min(POR_TIPO, Math.floor(delTipo.length / 2)))
     const tocan = vuelta === 1 && delTipo[0].dificultad ? delTipo.slice(-k) : delTipo.slice(vuelta * k, (vuelta + 1) * k)
@@ -80,6 +104,7 @@ function misionCon(tema: TemaDeUnidad, banco: Banco, cuento?: CuentoDeUnidad, ej
     tema,
     banco,
     cuento,
+    propios: ejercicios,
     estaciones: [
       { id: 'explora', tipo: 'explora', titulo: 'Explorá', tema: id, ejercicios: [] },
       { id: 'mira', tipo: 'mira', titulo: 'Escuchá y mirá', tema: id, ejercicios: [] },
@@ -89,6 +114,39 @@ function misionCon(tema: TemaDeUnidad, banco: Banco, cuento?: CuentoDeUnidad, ej
       { id: 'tarea', tipo: 'tarea', titulo: 'Volvé a tu tarea', tema: id, ejercicios: [] },
     ],
   }
+}
+
+/** Suma a la Misión el material nuevo de su tema. Se usa al repasar (conVuelta) y en los juegos; la primera vez no cambia nada. */
+export function conExtra(mision: Mision, extra?: { id: string; material: MaterialExtra }): Mision {
+  if (!extra) return mision
+  const { ejercicios, preguntas } = extra.material
+  return {
+    ...mision,
+    banco: { ...mision.banco, ejercicios: [...ejercicios, ...mision.banco.ejercicios] },
+    extra: { id: extra.id, ejercicios, tandas: mision.cuento ? [mision.cuento.preguntas, ...preguntas] : [] },
+  }
+}
+
+/** Con qué nombre se cuentan las vueltas de repaso: al llegar material nuevo se empieza de cero, así lo nuevo sale primero. */
+export const claveDeVuelta = (mision: Mision) => mision.extra?.id ?? mision.tema.id
+
+/**
+ * La misma Misión para otra vuelta de repaso (1, 2, 3...): los ejercicios en otro orden y repartidos distinto entre
+ * "Practicá con ayuda" y "Probá sola". Con material extra, una vuelta trae los nuevos y la siguiente los de siempre,
+ * y el cuento va pasando por sus tandas de preguntas.
+ */
+export function conVuelta(mision: Mision, vuelta: number): Mision {
+  const { extra, cuento } = mision
+  const hayNuevos = Boolean(extra?.ejercicios.length)
+  const ejercicios = hayNuevos && vuelta % 2 === 1 ? extra!.ejercicios : mision.propios
+  const repeticion = hayNuevos ? Math.floor(vuelta / 2) : vuelta
+  const estaciones = mision.estaciones.map((e) =>
+    e.tipo === 'practica' || e.tipo === 'proba'
+      ? { ...e, ejercicios: vueltaDeEjercicios(ejercicios, mision.tema.id, e.tipo === 'practica' ? 0 : 1, repeticion) }
+      : e,
+  )
+  const preguntas = extra?.tandas.length ? extra.tandas[vuelta % extra.tandas.length] : cuento?.preguntas
+  return { ...mision, estaciones, ...(cuento && preguntas && { cuento: { ...cuento, preguntas } }) }
 }
 
 export function armarMision(id: IdTema): Mision {

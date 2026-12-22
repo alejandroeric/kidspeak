@@ -67,7 +67,9 @@ export function PantallaCuaderno({ preferencias, ejercicios, paraDecir = [], pen
   useEffect(() => {
     presentar()
     hoja.current?.focus({ preventScroll: true })
-    window.scrollTo?.({ top: 0 })
+    // Al pasar de ejercicio la pantalla se queda en la hoja; solo al abrir se ve desde arriba.
+    if (n > 0) hoja.current?.scrollIntoView?.({ block: 'start' })
+    else window.scrollTo?.({ top: 0 })
   }, [n, terminado])
 
   function alTerminar(resultado: ResultadoEjercicio) {
@@ -125,7 +127,7 @@ export function PantallaCuaderno({ preferencias, ejercicios, paraDecir = [], pen
         </div>
       )}
 
-      <div ref={hoja} tabIndex={-1} className="mt-4 overflow-hidden rounded-[1.75rem] marco-dorado p-4 outline-none md:p-8">
+      <div ref={hoja} tabIndex={-1} className="mt-4 scroll-mt-2 overflow-hidden rounded-[1.75rem] marco-dorado p-4 outline-none md:p-8">
         {!terminado && repasando && (
           <p className="mb-4 w-fit rounded-2xl border-2 border-linea bg-superficie px-4 py-2">
             Estás repasando: <strong className="font-titulo">{repasando}</strong>
