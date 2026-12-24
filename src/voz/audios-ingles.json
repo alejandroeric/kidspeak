@@ -5304,5 +5304,19 @@
     "archivos": {
       "en": "audio/ingles/en/i-don-t-take-a-bath-in-the-morning.mp3"
     }
+  },
+  "champion-tongue": {
+    "momento": "sticker",
+    "en": "Champion tongue!",
+    "archivos": {
+      "en": "audio/ingles/en/champion-tongue.mp3"
+    }
+  },
+  "tongue-twister-queen": {
+    "momento": "sticker",
+    "en": "Tongue twister queen!",
+    "archivos": {
+      "en": "audio/ingles/en/tongue-twister-queen.mp3"
+    }
   }
 }
